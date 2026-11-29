@@ -111,11 +111,13 @@ async function workerSuite(label, worker) {
   const NOTIFY_URL = 'https://script.google.com/macros/s/TESTSCRIPTID/exec';
   const NOTIFY_SECRET = 'SECRET-notify-12345';
   let notifyCalls = [];
+  let confirmCalls = [];   // posts with kind "confirm" (the customer confirmation)
   let notifyMode = 200;   // an HTTP status, or 'throw' for a network failure
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
     if (href.startsWith(NOTIFY_URL)) {
-      notifyCalls.push({ url: href, init, body: JSON.parse(init.body) });
+      const sent = JSON.parse(init.body);
+      (sent.kind === 'confirm' ? confirmCalls : notifyCalls).push({ url: href, init, body: sent });
       if (notifyMode === 'throw') throw new Error('network down ' + NOTIFY_URL + ' ' + NOTIFY_SECRET);
       return new Response('ok', { status: notifyMode });
     }
@@ -1002,7 +1004,7 @@ async function workerSuite(label, worker) {
     try { await fn(); } finally { console.log = saved; }
     return out;
   };
-  const resetNotify = () => { resetFree(); notifyCalls = []; notifyMode = 200; };
+  const resetNotify = () => { resetFree(); notifyCalls = []; confirmCalls = []; notifyMode = 200; };
   // Starts a paid order and prepares its paid webhook. hook() delivers it.
   async function paidWith(env, extra = {}, sid = 'cs_nt_1', total = 14800, cur = 'eur') {
     const r = await post(order({ steam: 'https://store.steampowered.com/app/4242/', email: 'buyer@studio.co', quarter: '2027-Q2', wishlists: 5000, price: 19.99, notes: 'Line one\nLine two', news: true, waiver: true, page: '/steam-analysis/', ...extra }), env);
@@ -1110,6 +1112,53 @@ async function workerSuite(label, worker) {
     const r = await freePost(free(9300, { email: 'other@studio.co' }), undefined, notifyEnv);
     assert.equal(r.status, 409);
     assert.equal(notifyCalls.length, 0);
+    resetFree();
+  });
+
+  await test(label + ' ' + 'confirm: a free order asks for one confirmation, without NOTIFY_TO too', async () => {
+    resetNotify();
+    const r = await freePost(free(9400, { email: 'dev@studio.co' }), undefined, { ...notifyEnv, NOTIFY_TO: undefined });
+    assert.equal(r.status, 200);
+    assert.equal(confirmCalls.length, 1);
+    assert.deepEqual(confirmCalls[0].body, { secret: NOTIFY_SECRET, kind: 'confirm', to: 'dev@studio.co', orderId: lastRecord().id });
+    resetFree();
+  });
+  await test(label + ' ' + 'confirm: a paid order asks only from the webhook, once per session', async () => {
+    resetNotify();
+    const p = await paidWith(notifyEnv, {}, 'cs_cf_1', 9900);
+    assert.equal(confirmCalls.length, 0, 'nothing at checkout start');
+    await p.hook();
+    await p.hook();
+    assert.equal(confirmCalls.length, 1);
+    assert.deepEqual([confirmCalls[0].body.to, confirmCalls[0].body.orderId], ['buyer@studio.co', p.id]);
+  });
+  await test(label + ' ' + 'confirm: skipped for an invalid or missing address and for a session that is not an order', async () => {
+    resetNotify();
+    const cases = [
+      ['cs_cf_bad', { order_id: 'x1', tier: 'standard' }, { email: 'not-an-email' }],
+      ['cs_cf_none', { order_id: 'x2', tier: 'standard' }, {}],
+      ['cs_cf_other', { order_id: 'x3' }, { email: 'buyer@studio.co' }],
+    ];
+    for (const [sid, metadata, customer_details] of cases) {
+      const body = JSON.stringify({ type: 'checkout.session.completed', created, data: { object: { id: sid, payment_status: 'paid', metadata, customer_details, amount_total: 9900, currency: 'eur' } } });
+      const h = await call('/api/order/webhook', { method: 'POST', headers: signed(body), body }, notifyEnv);
+      assert.equal(h.status, 200, sid);
+    }
+    assert.equal(confirmCalls.length, 0);
+  });
+  await test(label + ' ' + 'confirm: the log has the status only, and a failure leaves the response and the record alone', async () => {
+    resetNotify();
+    for (const [i, mode] of [500, 'throw'].entries()) {
+      notifyMode = mode;
+      const logs = await logsDuring(async () => {
+        const f = await freePost(free(9500 + i, { email: 'private@studio.co' }), undefined, notifyEnv);
+        assert.deepEqual([f.status, await f.json()], [200, { ok: true }]);
+        assert.equal(lastRecord().rec.status, 'free_new');
+      });
+      assert.ok(logs.includes(mode === 500 ? 'confirmation email: status 500' : 'confirmation email: no response'), logs.join('|'));
+      assert.equal(logs.some((l) => l.includes('private@studio.co') || l.includes(NOTIFY_SECRET) || l.includes('TESTSCRIPTID')), false);
+    }
+    assert.equal(confirmCalls.length, 2);
     resetFree();
   });
 

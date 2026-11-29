@@ -85,7 +85,13 @@ The Worker sends one plain text email per order by posting to a Google Apps Scri
 - The body has one field per line. Empty fields show `-`. The Steam link has its own line. The IP address is not included. The customer's address is the `replyTo`, so replying to the email writes to the customer.
 - The send runs in `ctx.waitUntil` and catches every error, so a failing script never changes the order response. The log carries only the status code (`notification email failed: status 500`), never the URL or the secret.
 
-Variables (all three are needed; if one is missing the Worker skips the email and logs `notification email skipped` once):
+### Customer confirmation
+
+At the same two moments (Solo Dev order stored, Indie or Publisher order marked paid) the Worker also posts `{ secret, kind: "confirm", to, orderId }` to `NOTIFY_URL`, where `to` is the customer's address. The script must handle `kind: "confirm"` and de-duplicate by `orderId`; the Worker keeps no extra state. It needs `NOTIFY_URL` and `NOTIFY_SECRET` only, runs in `ctx.waitUntil` with a 5 second timeout, and logs `confirmation email: status <code>` or `confirmation email: no response`.
+
+The live script has two branches: deliver (`DELIVER_SECRET`) and notify/confirm (`NOTIFY_SECRET`).
+
+Variables (the notice needs all three; if one is missing the Worker skips it and logs `notification email skipped` once):
 
 | Name | Kind | What it is |
 | --- | --- | --- |
@@ -104,19 +110,74 @@ In the dashboard: Workers & Pages > checkout > Settings > Variables and secrets.
 Apps Script setup: script.google.com > New project > paste the code below > set `SECRET` and `TO` > Deploy > New deployment > type Web app > Execute as **Me**, Who has access **Anyone** > copy the `/exec` URL into `NOTIFY_URL`. After every code change create a **new version** of the deployment (Deploy > Manage deployments > edit > New version), because `/exec` runs the saved version. The first run asks you to authorise sending email.
 
 ```js
-// Google Apps Script web app: mails the order notices the checkout Worker posts.
-const SECRET = 'PASTE_THE_SAME_VALUE_AS_NOTIFY_SECRET';
-const TO = 'PASTE_THE_SAME_ADDRESS_AS_NOTIFY_TO';
-
 function doPost(e) {
+  var TO = 'michele@spritzconsulting.com';
+  function out(t) { return ContentService.createTextOutput(t); }
   try {
-    const data = JSON.parse(e.postData.contents);
-    if (!data.secret || data.secret !== SECRET || data.to !== TO) return ContentService.createTextOutput('forbidden');
-    MailApp.sendEmail({ to: TO, replyTo: data.replyTo, subject: data.subject, body: data.body });
-    return ContentService.createTextOutput('ok');
-  } catch (err) {
-    return ContentService.createTextOutput('error');
-  }
+    var data = JSON.parse(e.postData.contents);
+    var props = PropertiesService.getScriptProperties();
+    if (data.action === 'deliver') {
+      var ds = props.getProperty('DELIVER_SECRET');
+      if (!ds || data.secret !== ds) { return out('forbidden'); }
+      var to = String(data.to || '').trim();
+      var subject = String(data.subject || '').slice(0, 200);
+      var fname = String(data.filename || '');
+      if (!/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(to)) { return out('error'); }
+      if (!/ - (Solo Dev|Indie|Publisher) Analysis$/.test(subject)) { return out('error'); }
+      if (!/\.pdf$/i.test(fname)) { return out('error'); }
+      var bytes = Utilities.base64Decode(String(data.pdfBase64 || ''));
+      if (bytes.length < 1000 || bytes.length > 20971520 || bytes[0] !== 37 || bytes[1] !== 80 || bytes[2] !== 68 || bytes[3] !== 70) { return out('error'); }
+      var blob = Utilities.newBlob(bytes, 'application/pdf', fname);
+      MailApp.sendEmail({ to: to, replyTo: TO, subject: subject, body: String(data.body), attachments: [blob], name: 'Michele from Spritz Consulting' });
+      return out('ok');
+    }
+    if (data.kind === 'confirm') { return sendConfirm(data, props, out); }
+    var secret = props.getProperty('NOTIFY_SECRET');
+    if (!secret || data.secret !== secret || data.to !== TO) { return out('forbidden'); }
+    MailApp.sendEmail({ to: TO, replyTo: data.replyTo || '', subject: String(data.subject).slice(0, 200), body: String(data.body) });
+    addDeadline(data);
+    return out('ok');
+  } catch (err) { return out('error'); }
+}
+
+function addDeadline(data) {
+  try {
+    var subj = String(data.subject || '');
+    var body = String(data.body || '');
+    if (!/ order paid/i.test(subj)) { return; }
+    var d = /Due date: (\d{4})-(\d{2})-(\d{2})/.exec(body);
+    var o = /Order id: (\S+)/.exec(body);
+    if (!d || !o) { return; }
+    var props = PropertiesService.getScriptProperties();
+    var key = 'cal_' + o[1];
+    if (props.getProperty(key)) { return; }
+    var title = 'DECK DEADLINE: ' + subj.replace(/^New /, '').replace(' order paid', '').slice(0, 80);
+    CalendarApp.getDefaultCalendar().createAllDayEvent(title, new Date(Number(d[1]), Number(d[2]) - 1, Number(d[3])), { description: body.slice(0, 2000) });
+    props.setProperty(key, '1');
+  } catch (err2) { }
+}
+
+function authorizeCalendar() { CalendarApp.getDefaultCalendar().getName(); }
+
+function testDeadline() { addDeadline({ subject: 'New Test order paid: app 0', body: 'Order id: test-0\nDue date: 2026-11-30' }); }
+
+function sendConfirm(data, props, out) {
+  try {
+    if (!props.getProperty('NOTIFY_SECRET') || String(data.secret || '') !== props.getProperty('NOTIFY_SECRET')) { return out('forbidden'); }
+    var to = String(data.to || '').trim();
+    var oid = String(data.orderId || '').trim();
+    if (!/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(to) || !oid) { return out('error'); }
+    var key = 'conf_' + oid;
+    if (props.getProperty(key)) { return out('ok'); }
+    if (MailApp.getRemainingDailyQuota() < 10) { return out('quota'); }
+    var body = 'Hello,\n\n' +
+      'I received your request. Your deck is on the way and will arrive from this address.\n\n' +
+      'If you do not see it in your inbox within the time on the page, check your spam folder and mark the message as "Not spam". Replying "ok" to this message also helps.\n\n' +
+      'Michele from Spritz Consulting';
+    MailApp.sendEmail({ to: to, replyTo: 'michele@spritzconsulting.com', subject: 'I received your request', body: body, name: 'Michele from Spritz Consulting' });
+    props.setProperty(key, '1');
+    return out('ok');
+  } catch (err) { return out('error'); }
 }
 ```
 

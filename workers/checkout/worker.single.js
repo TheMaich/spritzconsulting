@@ -41,9 +41,24 @@
  *   A paid order sends it only from the webhook, once per Checkout session (the order:paid: key), never when it is only
  *   started. The send runs in ctx.waitUntil, catches every error and logs only a status code, so it can never fail or delay
  *   an order. With a variable missing it is skipped and logged once. The IP address is not part of the email.
+ * - Confirmation email: at the same two moments the Worker also posts { secret, kind: "confirm", to, orderId } to NOTIFY_URL,
+ *   and the script mails the customer. It has a 5 second timeout and the same guarantees; the script de-duplicates by orderId.
  */
 
 // ---- business-days.js ----------------------------------------------------------------
+/**
+ * Business-day helper for delivery due dates.
+ *
+ * A business day is Monday to Friday and not an Italian public holiday.
+ * The holiday list is hard-coded for 2026 and 2027 only. Outside those two
+ * years the helper skips weekends only and reports approx: true, so a due date
+ * is never silently wrong. Add the 2028 list before the end of 2027.
+ *
+ * Day 0 rule: an order paid on a business day up to 12:00 Europe/Rome counts
+ * from that day (day 0). Paid after 12:00, or on a weekend or holiday, it counts
+ * from the next business day (day 0). The due date is day 0 plus N business days.
+ */
+
 const FIRST_YEAR = 2026;
 const LAST_YEAR = 2027;
 
@@ -167,6 +182,7 @@ const FREE_DAY_TTL_SECONDS = 2 * 24 * 60 * 60;
 const FREE_ORDERS_PER_WINDOW = 5;
 const MAX_FIELD_LENGTH = 200;
 const MAX_NOTES_LENGTH = 1000;
+const CONFIRM_TIMEOUT_MS = 5000;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEAM_RE = /^https?:\/\/(store\.steampowered\.com|steamcommunity\.com)\//i;
@@ -722,6 +738,32 @@ function notifyOrder(env, ctx, replyTo, subject, lines) {
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job);
 }
 
+// Asks the same script to send the customer a plain confirmation. Only order paths call it; without an order id or a
+// valid address it does nothing. Like the notice it never throws and runs in ctx.waitUntil, it gives up after 5 seconds,
+// and the log carries only the status code, never the address.
+function sendConfirmation(env, ctx, { to, orderId }) {
+  if (!env.NOTIFY_URL || !env.NOTIFY_SECRET || !orderId || !EMAIL_RE.test(String(to || ''))) return;
+  const job = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CONFIRM_TIMEOUT_MS);
+    try {
+      const response = await fetch(env.NOTIFY_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: env.NOTIFY_SECRET, kind: 'confirm', to, orderId }),
+        signal: controller.signal,
+      });
+      console.log('confirmation email: status ' + response.status);
+    } catch (err) {
+      console.log('confirmation email: no response');
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job);
+}
+
 // The fields every notice starts with. The Steam link has its own line.
 function mailHead(order, appId) {
   return [
@@ -834,6 +876,7 @@ async function handleFreeOrder(request, env, ctx) {
   await env.CONTACT_SUBMISSIONS.put(appKey, String(appCount + 1), { expirationTtl: FREE_COUNTER_TTL_SECONDS });
   await env.CONTACT_SUBMISSIONS.put(dayKey, String(dayCount + 1), { expirationTtl: FREE_DAY_TTL_SECONDS });
   notifyFreeOrder(env, ctx, order);
+  sendConfirmation(env, ctx, { to: order.email, orderId: order.id });
   return json(200, { ok: true }, origin);
 }
 
@@ -936,6 +979,8 @@ async function handleWebhook(request, env, ctx) {
   await env.CONTACT_SUBMISSIONS.put(paidKey, paidAt.toISOString(), { expirationTtl: ORDER_TTL_SECONDS });
   // The order is paid and marked as processed: one notice per Checkout session.
   notifyPaidOrder(env, ctx, order);
+  // A paid session whose tier is not one of ours is not an order, so its buyer gets no confirmation.
+  if (tier) sendConfirmation(env, ctx, { to: order.email, orderId: order.id });
 
   // Global discount cleanup, after the record is safe. An INDIE- code is not redeemed by Stripe in this mode (the order
   // coupon carried the discount), so it is switched off here. The order coupon is deleted; the discount already applied stays.
