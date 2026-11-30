@@ -579,14 +579,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 64px 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -599,23 +591,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-wrap: balance;
 }
 .article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-3); }
 .article-wrap .byline{
-  margin: -28px 0 44px;
+  margin: 0 0 44px;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -949,17 +927,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .article-wrap .context-cta-line { margin: 0; }
 }
 
-/* Bolder pass: editorial amplification */
-.article-wrap .deck + p::first-letter{
-  font-family: var(--serif);
-  font-size: 5.6em;
-  font-weight: 600;
-  line-height: 0.74;
-  float: left;
-  margin: 8px 14px 0 0;
-  color: var(--clay);
-}
-
 .reading-progress{
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -1191,32 +1158,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </ol>
     </nav>
     <article>
-      <p class="category">Intellectual Property</p>
-      <h1>You own the IP. <em>What for?</em></h1>
-      <div class="meta">
-        <div>Topic <b>IP Ownership</b></div>
-        <div>Level <b>Foundational</b></div>
-        <div>Read time <b>~5 min</b></div>
-        <div>Published <b><time datetime="2026-05-20">20 May 2026</time></b></div>
-        <div>Updated <b><time datetime="2026-11-04">4 November 2026</time></b></div>
-      </div>
+      <h1>You own the IP. What for?</h1>
+      <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
       <p class="deck">There's a version of "you keep your game" that means almost nothing in practice. Ownership and control are different things, and the gap between them is where most of the risk lives.</p>
-      <p>"You keep your IP" is something publishers say early and often in a pitch. It sounds like the good news. Sometimes it is.</p>
+      <p>"You keep your IP" is something publishers say early and often in a pitch. It sounds like good news, and sometimes it is.</p>
       <p>IP ownership and IP control are different things. You can technically own your game and still be unable to release it on a new platform, publish a sequel, or do anything commercially meaningful with it, because the publisher holds a perpetual exclusive licence covering every exploitation of the work, everywhere in the world, for as long as the agreement is in effect. In a perpetual contract, that's forever.</p>
       <p>A lot of publishing deals are structured exactly this way and work fine while the relationship is active. The problem surfaces when things go quiet. When the publisher has moved on to their next slate. When the game isn't being promoted, isn't in any active campaigns, but is still under a licence that means you can't take it anywhere else.</p>
-      <h2>The three things that actually matter</h2>
+      <h2>The three things that matter</h2>
       <p>Whether "you keep your IP" means something in practice comes down to three things: scope, duration, and reversion.</p>
-      <p>Scope is what the publisher is actually licensed to do. Distribution only, or does the licence also cover porting, sequels, remasters, merchandise, and adaptations? The wider the scope, the less you can do with your own game even while owning it. I've seen contracts where "the Game and all derivative works" was the operative phrase. That phrase hands over most of the commercial future of your IP.</p>
+      <p>Scope is what the publisher is licensed to do. Distribution only, or does the licence also cover porting, sequels, remasters, merchandise, and adaptations? The wider the scope, the less you can do with your own game even while owning it. I've seen contracts where "the Game and all derivative works" was the operative phrase. That phrase hands over most of the commercial future of your IP.</p>
       <p>Duration is whether the licence has an end date. A ten-year licence from commercial release is a different thing from "in perpetuity." First drafts from publishers often default to perpetual. It's one of the things worth pushing back on even if you don't get everything else you want.</p>
       <p>Reversion is the practical exit. If the publisher doesn't release the game within 18 months of receiving the final build, rights revert automatically. If the game goes off sale for twelve months straight, rights revert. If the publisher goes bankrupt, rights revert immediately. Without these clauses, you're relying on goodwill and a phone call to get your game back. That's a bad position to negotiate from.</p>
       <div class="note">
         Publishers who have developer-friendly intentions will agree to time-limited licences and reasonable reversion clauses without much friction. The ones who resist all of it are telling you something worth knowing before you sign.
       </div>
       <h2>The question to ask</h2>
-      <p>Don't ask "do I keep my IP?" That question gets a yes in almost every pitch, regardless of what the contract actually says. Ask instead: what does my IP ownership let me do if this relationship doesn't work out?</p>
+      <p>Don't ask "do I keep my IP?" That question gets a yes in almost every pitch, regardless of what the contract says. Ask instead: what does my IP ownership let me do if this relationship doesn't work out?</p>
       <p>If the honest answer is "not much," that's not necessarily a deal-breaker. It depends on the publisher, the relationship, the deal structure, and what you're getting in return. But it should be a conscious decision, not something you discover two years later when you want to make a remaster and find out you need their sign-off.</p>
-      <p>To see what a deal actually pays before you sign, run it through the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>. Deal milestone and schedule sanity checks are part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service.</p>
+      <p>To see what a deal pays before you sign, run it through the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>. Deal milestone and schedule sanity checks are part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service.</p>
     </article>
 
     <section class="quick-answers" aria-labelledby="qa-h">
@@ -1251,7 +1211,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         </span>
         <div class="context-cta-text">
           <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
-          <p class="context-cta-line2">Not sure what your IP clause lets you do? Let's talk.</p>
+          <p class="context-cta-line2">Not sure what your IP clause lets you do?</p>
         </div>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="context-cta-btn" data-contact-cta>
           Get in touch

@@ -578,14 +578,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 64px 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -598,21 +590,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-wrap: balance;
 }
 .article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -850,17 +827,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .context-cta-line { grid-area: lead; margin: 0; text-align: left; }
   .context-cta-line2 { grid-area: sub; margin: 0; text-align: center; }
   .context-cta-btn { grid-area: btn; width: 100%; margin-left: 0; justify-content: center; }
-}
-
-/* Bolder pass: editorial amplification */
-.article-wrap .deck + p::first-letter{
-  font-family: var(--serif);
-  font-size: 5.6em;
-  font-weight: 600;
-  line-height: 0.74;
-  float: left;
-  margin: 8px 14px 0 0;
-  color: var(--clay);
 }
 
 .reading-progress{
@@ -1264,10 +1230,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </ol>
   </nav>
   <div class="deck-head">
-    <p class="category">Free Template</p>
-    <h1>Publisher <em>Pitch Deck</em> Template</h1>
-    <p class="deck">A game pitch deck for a publisher needs 14 slides, from the elevator pitch to the budget request. This free template gives you all 14 as a PowerPoint file that opens in Google Slides, with no email required. Before you fill it in, read <a href="/resources/publisher-pitch-risks.html">what a publisher actually reads in your pitch deck</a>.</p>
-    <div class="deck-byline">By <a href="/about/">Michele Di Nardo</a> &middot; Updated <time datetime="2026-10-28">28 October 2026</time></div>
+    <h1>Publisher Pitch Deck Template</h1>
+    <p class="deck">A game pitch deck for a publisher needs 14 slides, from the elevator pitch to the budget request. This free template gives you all 14 as a PowerPoint file that opens in Google Slides, with no email required. Before you fill it in, read <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a>.</p>
+    <div class="deck-byline">By <a href="/about/">Michele Di Nardo</a>. Updated <time datetime="2026-10-28">28 October 2026</time></div>
   </div>
 
   <div class="deck-cols">
@@ -1333,7 +1298,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <p style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px;">Keep reading</p>
     <ul style="list-style:none;margin:0;padding:0;display:grid;gap:16px;">
       <li>
-        <a href="/resources/publisher-pitch-risks.html" style="color:var(--clay);font-weight:600;">What a publisher actually reads in your pitch deck</a>
+        <a href="/resources/publisher-pitch-risks.html" style="color:var(--clay);font-weight:600;">What a publisher reads in your pitch deck</a>
         <span style="display:block;color:var(--ink-2);font-size:15px;">A publisher reads your pitch as a risk model. These are the five risks they check.</span>
       </li>
       <li>

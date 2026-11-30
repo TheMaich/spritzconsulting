@@ -579,14 +579,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 64px 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -599,23 +591,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-wrap: balance;
 }
 .article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-3); }
 .article-wrap .byline{
-  margin: -28px 0 44px;
+  margin: 0 0 44px;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -949,17 +927,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .article-wrap .context-cta-line { margin: 0; }
 }
 
-/* Bolder pass: editorial amplification */
-.article-wrap .deck + p::first-letter{
-  font-family: var(--serif);
-  font-size: 5.6em;
-  font-weight: 600;
-  line-height: 0.74;
-  float: left;
-  margin: 8px 14px 0 0;
-  color: var(--clay);
-}
-
 .reading-progress{
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -1191,15 +1158,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </ol>
   </nav>
   <article>
-    <p class="category">Contract Basics</p>
-    <h1>Three things to read <em>before you sign</em></h1>
-    <div class="meta">
-      <div>Topic <b>Contract Review</b></div>
-      <div>Level <b>Practical</b></div>
-      <div>Read time <b>~5 min</b></div>
-      <div>Published <b><time datetime="2026-05-20">20 May 2026</time></b></div>
-      <div>Updated <b><time datetime="2026-11-04">4 November 2026</time></b></div>
-    </div>
+    <h1>Three things to read before you sign</h1>
+    <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
     <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
     <p class="deck">You've got the offer. You probably don't have a lawyer yet. Here's where to start reading.</p>
     <p>Publishing contracts are long. They're written by lawyers representing the publisher. Most of the document is standard mechanics that won't directly affect your experience of the deal. A few clauses will define almost everything.</p>
@@ -1207,13 +1167,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h2>Net Revenue</h2>
     <p>This is the revenue base your split percentage gets applied to. It sounds like a technical definition. It's the most commercially important clause in the contract.</p>
     <p>What gets deducted before the split kicks in determines whether the percentage means anything. The standard deductions are platform fees (Steam at 30%, console stores similar), taxes, and refunds. Those are legitimate and expected. The ones to pay close attention to are porting costs, QA, localisation, marketing, and any markup on the advance. If all of those are fully recoverable and there's no cap on some of them, the recoupment pool can be large enough that a moderately successful game never exits it.</p>
-    <p>Write down every deduction. Run the worst-case sales waterfall. The result is your floor: what you'd actually receive if the game underperforms. If that number is zero for two or three years, you should know that before you sign. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> runs that chain of deductions for you.</p>
+    <p>Write down every deduction. Run the worst-case sales waterfall. The result is your floor: what you'd receive if the game underperforms. If that number is zero for two or three years, you should know that before you sign. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> runs that chain of deductions for you.</p>
     <h2>The licence</h2>
     <p>Most contracts have an IP ownership clause that says the developer retains their IP. That section is rarely the problem. The licence section is where it gets complicated.</p>
-    <p>The publisher's licence defines what they can actually do with your game, for how long, and on what terms. Is the licence limited to distribution, or does it cover porting, sequels, remasters, merchandise, and adaptations? Is it time-limited with an end date, or perpetual? What are the conditions under which rights revert to you if the publisher doesn't release the game, stops selling it, or goes under?</p>
-    <p>A developer can own their IP entirely and still be unable to do anything commercially meaningful with it because the licence is too wide and has no exit conditions. Ownership on paper is different from control in practice. The licence section is where you find out which one you actually have.</p>
+    <p>The publisher's licence defines what they can do with your game, for how long, and on what terms. Is the licence limited to distribution, or does it cover porting, sequels, remasters, merchandise, and adaptations? Is it time-limited with an end date, or perpetual? What are the conditions under which rights revert to you if the publisher doesn't release the game, stops selling it, or goes under?</p>
+    <p>A developer can own their IP entirely and still be unable to do anything commercially meaningful with it because the licence is too wide and has no exit conditions. Ownership on paper is different from control in practice. The licence section is where you find out which one you have.</p>
     <h2>The cure period</h2>
-    <p>When you're in breach of contract, the cure period is how long you have to fix it before the publisher can terminate the deal. Ten days isn't enough. Thirty is the standard. Sixty is better.</p>
+    <p>When you're in breach of contract, the cure period is how long you have to fix it before the publisher can terminate the deal. Ten days isn't enough, thirty is the standard, and sixty is better.</p>
     <p>This matters more than it sounds because some contracts attach consequences to an uncured breach that go beyond termination. In certain full-service publishing agreements, if the cure period expires without resolution, the publisher has the option to take ownership of your IP for no compensation. That clause has to come out of the contract before you sign, or be replaced with something that involves paying you fair market value if they want to acquire the rights.</p>
     <div class="note">
       Those three things won't tell you everything about the deal. They will tell you whether the deal has structural problems that no relationship, goodwill, or handshake agreement can fix later.
@@ -1237,7 +1197,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <span class="related-label">KEEP READING</span>
     <ul>
       <li>
-        <a href="/resources/what-5050-means.html">What '50/50' actually means</a>
+        <a href="/resources/what-5050-means.html">What '50/50' means</a>
         <span class="related-note">The split percentage is the last number to look at. Net Revenue is the first.</span>
       </li>
       <li>
@@ -1259,7 +1219,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         </span>
         <div class="context-cta-text">
           <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
-          <p class="context-cta-line2">Got an offer and no lawyer yet? Let's talk.</p>
+          <p class="context-cta-line2">Got an offer and no lawyer yet?</p>
         </div>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="context-cta-btn" data-contact-cta>
           Get in touch

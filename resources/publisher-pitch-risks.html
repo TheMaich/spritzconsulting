@@ -578,14 +578,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 64px 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -598,23 +590,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-wrap: balance;
 }
 .article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-3); }
 .article-wrap .byline{
-  margin: -28px 0 44px;
+  margin: 0 0 44px;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -948,17 +926,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .article-wrap .context-cta-line { margin: 0; }
 }
 
-/* Bolder pass: editorial amplification */
-.article-wrap .deck + p::first-letter{
-  font-family: var(--serif);
-  font-size: 5.6em;
-  font-weight: 600;
-  line-height: 0.74;
-  float: left;
-  margin: 8px 14px 0 0;
-  color: var(--clay);
-}
-
 .reading-progress{
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -1000,7 +967,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     {
       "@type": "Article",
       "@id": "https://spritzconsulting.com/resources/publisher-pitch-risks.html#article",
-      "headline": "What a publisher actually reads in your pitch deck",
+      "headline": "What a publisher reads in your pitch deck",
       "description": "Publishers judge your pitch on five risks: creative, financial, commercial, technical and team. What each one means, and what to prove before you send it.",
       "image": "https://spritzconsulting.com/assets/what-a-publisher-actually-reads-in-your-pitch-deck.png",
       "author": {
@@ -1088,7 +1055,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "What a publisher actually reads in your pitch deck",
+          "name": "What a publisher reads in your pitch deck",
           "item": "https://spritzconsulting.com/resources/publisher-pitch-risks.html"
         }
       ]
@@ -1186,23 +1153,16 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">What a publisher actually reads in your pitch deck</li>
+        <li aria-current="page">What a publisher reads in your pitch deck</li>
       </ol>
     </nav>
     <article>
-      <p class="category">Publishing Strategy</p>
-      <h1>What a publisher <em>actually reads</em> in your pitch deck</h1>
-      <div class="meta">
-        <div>Topic <b>Pitching</b></div>
-        <div>Level <b>Practical</b></div>
-        <div>Read time <b>~6 min</b></div>
-        <div>Published <b><time datetime="2026-05-22">22 May 2026</time></b></div>
-        <div>Updated <b><time datetime="2026-08-15">15 August 2026</time></b></div>
-      </div>
+      <h1>What a publisher reads in your pitch deck</h1>
+      <p class="meta-line">6 min read. Updated <time datetime="2026-08-15">15 August 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
       <p class="deck">A publisher evaluates your game by building a risk model. Most developers present their pitch as a story about the game. The publisher reads it as a story about what can go wrong.</p>
 
-      <p>At Raw Fury I picked projects up after the deal was signed, which is where you find out what the deck actually promised. The games nearly always looked interesting. What decided how the next two years went was whether there was a viable path from that deck to a shipped game, and how much risk sat between here and there.</p>
+      <p>At Raw Fury I picked projects up after the deal was signed, which is where you find out what the deck promised. The games nearly always looked interesting. What decided how the next two years went was whether there was a viable path from that deck to a shipped game, and how much risk sat between here and there.</p>
 
       <p>There are five categories of risk that come up in some form on almost every project. Knowing what they are doesn't change whether your game is a good pitch. But it changes how you prepare, and it changes which gaps in your deck are going to generate the most questions. The <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a> gives you fourteen slides to close them in.</p>
 
@@ -1233,7 +1193,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <p>Is there an audience for this game, and is that audience reachable at a cost that makes the deal work?</p>
 
-      <p>Some genres are crowded in a way that makes break-through genuinely difficult and expensive. Others have clear player appetite and not many good options. A game in a saturated space needs a specific answer to why someone would buy this instead of the ten similar titles already available on sale. A game in a cleaner space has more room, though "cleaner space" can also mean "smaller audience," which is its own problem.</p>
+      <p>Some genres are crowded in a way that makes break-through difficult and expensive. Others have clear player appetite and not many good options. A game in a saturated space needs a specific answer to why someone would buy this instead of the ten similar titles already available on sale. A game in a cleaner space has more room, though "cleaner space" can also mean "smaller audience," which is its own problem.</p>
 
       <p>The timing and positioning questions matter here. Who is this game for? Where do those players go to find new games? Is there a community that already exists, or does one need to be built from nothing? You pay far less to launch into a conversation that already exists than to start one from nothing. The pitches I had the least confidence in were the ones that answered "who is this for" with a genre name.</p>
 
@@ -1241,7 +1201,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <p>New technology, networked multiplayer, custom engine work, large open worlds, procedural generation at scale. All of these carry execution risk that's hard to assess from the outside and easy to underestimate from the inside.</p>
 
-      <p>What happens when a team pushes an engine well beyond its comfortable range, or implements a technology nobody there has used before? Unknowns, in volume. That's fine if it's accounted for in the schedule and the team has the experience to navigate it. It's a problem if the plan assumes everything goes smoothly, because it won't.</p>
+      <p>What happens when a team pushes an engine well beyond its comfortable range, or implements a technology nobody there has used before? That's a lot of unknowns, which is fine if they're accounted for in the schedule and the team has the experience to handle them. It's a problem if the plan assumes everything goes smoothly, because it won't.</p>
 
       <p>What publishers respond well to is honesty about the hard parts. Name the technical challenges and explain how you're approaching them. It reads as more credible than silence, every time. Everyone who has shipped knows the hard parts always show up. I have never once seen a schedule survive first contact with a certification queue. Teams that already know that are easier to work with than the ones still finding out.</p>
 
@@ -1249,7 +1209,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <p>Underneath all of it is whether the team can make the game.</p>
 
-      <p>Has this team shipped something of similar scope before, in this engine, together? Together, and on something that actually shipped. Both halves of that matter, and teams tend to answer only the half they can. Having shipped once, even something small, a team has already solved most of the hard coordination problems. Execution risk of that kind never shows up as a line in the budget, which is why a first project at this scale makes publishers uneasy.</p>
+      <p>Has this team shipped something of similar scope before, in this engine, together? Together, and on something that shipped. Both halves of that matter, and teams tend to answer only the half they can. Having shipped once, even something small, a team has already solved most of the hard coordination problems. Execution risk of that kind never shows up as a line in the budget, which is why a first project at this scale makes publishers uneasy.</p>
 
       <p>Processes matter here too, in a boring operational sense. The publisher is trying to work out whether milestone updates will be reliable, whether scope decisions get made or argued about for months, and whether the people in the room will still be working together eighteen months from now. A clear lead with actual decision-making authority and a team that has functioned under pressure before is a different risk profile from a collaborative structure where no one is obviously accountable.</p>
 
@@ -1284,7 +1244,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <ul>
         <li>
           <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a>
-          <span class="related-note">Fourteen slides, from elevator pitch to budget request. Free, no email.</span>
+          <span class="related-note">Fourteen slides, from elevator pitch to budget request, free with no email.</span>
         </li>
         <li>
           <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>
@@ -1301,7 +1261,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         </span>
         <div class="context-cta-text">
           <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
-          <p class="context-cta-line2">Getting a deck ready for a publisher call and want a second pair of eyes? Let's talk.</p>
+          <p class="context-cta-line2">Getting a deck ready for a publisher call and want a second pair of eyes?</p>
         </div>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="context-cta-btn" data-contact-cta>
           Get in touch

@@ -14,21 +14,21 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#E5B415" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#8A6600" media="(prefers-color-scheme: light)">
-<meta name="description" content="What a 50/50 revenue split actually pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example." />
+<meta name="description" content="What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example." />
 <meta name="author" content="Michele Di Nardo" />
 <meta name="robots" content="index, follow" />
 <meta name="color-scheme" content="dark light" />
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://spritzconsulting.com/resources/what-5050-means.html">
 <meta property="og:title" content="What a 50/50 Revenue Split Really Means | Spritz Consulting">
-<meta property="og:description" content="What a 50/50 revenue split actually pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.">
+<meta property="og:description" content="What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What a 50/50 Revenue Split Really Means | Spritz Consulting">
-<meta name="twitter:description" content="What a 50/50 revenue split actually pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.">
+<meta name="twitter:description" content="What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 
 <link rel="preload" href="/assets/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -579,14 +579,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 64px 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -599,23 +591,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-wrap: balance;
 }
 .article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-3); }
 .article-wrap .byline{
-  margin: -28px 0 44px;
+  margin: 0 0 44px;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -949,17 +927,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .article-wrap .context-cta-line { margin: 0; }
 }
 
-/* Bolder pass: editorial amplification */
-.article-wrap .deck + p::first-letter{
-  font-family: var(--serif);
-  font-size: 5.6em;
-  font-weight: 600;
-  line-height: 0.74;
-  float: left;
-  margin: 8px 14px 0 0;
-  color: var(--clay);
-}
-
 .reading-progress{
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -1001,8 +968,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     {
       "@type": "Article",
       "@id": "https://spritzconsulting.com/resources/what-5050-means.html#article",
-      "headline": "What '50/50' actually means",
-      "description": "What a 50/50 revenue split actually pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.",
+      "headline": "What '50/50' means",
+      "description": "What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal. See an example.",
       "image": "https://spritzconsulting.com/assets/og-image.jpg?v=5",
       "author": {
         "@type": "Person",
@@ -1089,7 +1056,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "What '50/50' actually means",
+          "name": "What '50/50' means",
           "item": "https://spritzconsulting.com/resources/what-5050-means.html"
         }
       ]
@@ -1187,34 +1154,27 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">What '50/50' actually means</li>
+        <li aria-current="page">What '50/50' means</li>
       </ol>
     </nav>
     <article>
-      <p class="category">Publishing Contracts</p>
-      <h1>What <em>'50/50'</em> actually means</h1>
-      <div class="meta">
-        <div>Topic <b>Revenue Share</b></div>
-        <div>Level <b>Foundational</b></div>
-        <div>Read time <b>~5 min</b></div>
-        <div>Published <b><time datetime="2026-05-20">20 May 2026</time></b></div>
-        <div>Updated <b><time datetime="2026-11-04">4 November 2026</time></b></div>
-      </div>
+      <h1>What '50/50' means</h1>
+      <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
       <p class="deck">The revenue split is the number everyone talks about in the pitch. It's also probably the least useful number in the whole contract.</p>
       <p>The split percentage was almost never where the interesting conversations were. The interesting decisions were in the definition of Net Revenue.</p>
-      <p>In a full-service publishing deal, the publisher funds development. They handle porting, QA, localisation, and marketing. All of that costs money, and in most contracts, all of it comes back out of your revenue share before the split actually applies. That's recoupment. It's the structure most developers understand in principle and don't fully model before signing.</p>
-      <h2>The math nobody runs</h2>
+      <p>In a full-service publishing deal, the publisher funds development. They handle porting, QA, localisation, and marketing. All of that costs money, and in most contracts, all of it comes back out of your revenue share before the split applies. That's recoupment, the structure most developers understand in principle and don't fully model before signing.</p>
+      <h2>A worked example</h2>
       <p>Say you sign a 50,000 euro advance. The publisher also spends 20,000 on a Switch port, 15,000 on localisation, 40,000 on marketing. Some contracts add a markup to the advance, 1.15x isn't uncommon. Before any split revenue reaches you, the publisher needs to recover roughly 132,500 euro.</p>
       <p>Then you subtract the platform cut (Steam takes 30%), taxes, and refunds. Your Net Revenue might be 0.60 euros for every 1.00 euro in gross sales before the recoupment pool is even touched.</p>
       <p>A game that brings in 200,000 euro on Steam might clear that pool with 20,000 left over. Post-recoupment split on 20,000 at 50% is 10,000 euro to you. On 200,000 in gross sales.</p>
       <p>None of this is hidden. It's in the contract. Most developers just don't run the numbers before signing. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> runs them for you, from net per unit to the copies it takes to recoup.</p>
       <div class="note">
-        Ask the publisher to model recoupment using three sales scenarios: their projections, half of their projections, and a quarter. A publisher confident in their deal structure will do this without hesitating. Most do. The ones who don't, that's information too.
+        Ask the publisher to model recoupment using three sales scenarios: their projections, half of their projections, and a quarter. A publisher confident in their deal structure will do this without hesitating, and most do. The ones who don't are telling you something too.
       </div>
-      <h2>What actually matters</h2>
+      <h2>What matters</h2>
       <p>The questions to ask before agreeing to anything: what's in the recoupment pool? Is there a markup on the advance? Is marketing 100% recoverable, or does the publisher absorb some of the risk? Some deals have moved away from full marketing recoupment. It's worth asking about.</p>
-      <p>If you're still earlier in the process, before any deal is on the table, start with <a href="/resources/publisher-pitch-risks.html">what a publisher actually reads in your pitch deck</a>. The way your pitch frames risk shapes the deal terms you get offered later.</p>
+      <p>If you're still earlier in the process, before any deal is on the table, start with <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a>. The way your pitch frames risk shapes the deal terms you get offered later.</p>
       <p>The split percentage is a secondary question. You can have a 70/30 in your favour and still wait years for your first payment if the recoupment pool is large enough and the net revenue calculation strips out enough before it gets to you.</p>
       <p>The number to focus on first is the Net Revenue definition. Get the complete list of deductions in writing. Run the waterfall for your worst-case sales scenario. That result is your floor. The split percentage only matters once you know what it's applied to.</p>
       <p>Deal milestone and schedule sanity checks are part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service. More guides and tools live in the <a href="/resources/">resources hub</a>.</p>
@@ -1252,7 +1212,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         </span>
         <div class="context-cta-text">
           <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
-          <p class="context-cta-line2">Looking at a deal like this and want a second pair of eyes? Let's talk.</p>
+          <p class="context-cta-line2">Looking at a deal like this and want a second pair of eyes?</p>
         </div>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="context-cta-btn" data-contact-cta>
           Get in touch
