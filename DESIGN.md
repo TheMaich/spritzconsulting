@@ -349,7 +349,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Price** (`.sa-price`): serif amounts in one line, `EUR / USD / GBP`, separated by a faint slash. A rule line closes the block. The amounts are information only. Stripe shows the buyer's currency at checkout.
 - **Hover and focus:** the card scales to 1.03 over 350ms, the border mixes 35% clay and a clay glow appears. The feature list blurs to 6% opacity and the "Made for" panel (`.sa-for`) fades in over it. Keyboard focus inside the card does the same.
 - **Touch screens** (`hover: none`): the panel is always visible above the list and the list does not blur.
-- **Solo Dev:** `.sa-tier.free` keeps a constant soft clay glow, and `.sa-limit` shows the cap of three analyses.
+- **Highlighted tier:** `.sa-tier.pick` (Indie) keeps a constant clay border and glow, and its button is filled.
+- **Solo Dev:** `.sa-limit` shows the cap of three analyses.
 - **Button** (`.sa-buy`): clay outline. On hover and focus it fills with clay, lifts 2px and glows. `:active` returns it to the baseline. On touch screens (`hover: none`) there is no hover, so it is filled with clay by default.
 - **Order:** the button carries `data-order="free|standard|premium"` and opens the Order modal below, on any page that loads the modal files. The `href` is the fallback when the script does not run. On the homepage it points to `/steam-analysis/?tier=free|standard|premium`.
 - **Reveal:** the card sits inside an element with `data-reveal`, so it fades up on scroll like every other section.
@@ -392,8 +393,9 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Navigation
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
-- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → underline `::after` scales to 0.6. Active → clay pill background, paper text.
-- **Resources link:** opted out of the numbered scheme — clay color at opacity 0.85, trailing `↗` arrow, distinct from the in-page anchors.
+- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → text turns ink, no underline. Active → clay pill background, paper text.
+- **Resources link:** same colour as the other nav links.
+- **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, mono `01`-style numbers in clay.
 
 ### Signature Components

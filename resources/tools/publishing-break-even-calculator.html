@@ -251,7 +251,6 @@ html{
   transition: transform .35s var(--ease);
 }
 .nav a:hover{ color: var(--ink); }
-.nav a:hover::after{ transform: scaleX(0.6); }
 .nav a.is-active{
   background: var(--clay);
   color: var(--paper);
@@ -265,14 +264,6 @@ html{
   transition: color .25s var(--ease);
 }
 
-.resources-link {
-  color: var(--clay);
-  opacity: 0.85;
-  transition: opacity 0.2s;
-}
-.resources-link:hover {
-  opacity: 1;
-}
 .resources-arrow {
   display: inline-block;
   will-change: transform;
@@ -290,11 +281,6 @@ html{
 @media (prefers-reduced-motion: reduce) {
   .resources-arrow { animation: none; }
   .resources-link:hover .resources-arrow { transform: none; }
-}
-.nav a.resources-link,
-.nav a.resources-link:hover,
-.mobile-menu nav a.resources-link {
-  color: var(--clay);
 }
 
 .menu-toggle{
@@ -2040,7 +2026,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/book-call.css?v=20261013">
+<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201">
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
    44px floor. Fine pointers keep the DESIGN.md component paddings unchanged. */

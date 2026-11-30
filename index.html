@@ -386,21 +386,12 @@ body.is-tab-hidden .dot{
   transition: transform .35s var(--ease);
 }
 .nav a:hover{ color: var(--ink); }
-.nav a:hover::after{ transform: scaleX(0.6); }
 .nav a.is-active{
   background: var(--clay);
   color: var(--paper);
 }
 .nav a.is-active::after{ transform: scaleX(0); }
 
-.resources-link {
-  color: var(--clay);
-  opacity: 0.85;
-  transition: opacity 0.2s;
-}
-.resources-link:hover {
-  opacity: 1;
-}
 .resources-arrow {
   display: inline-block;
   will-change: transform;
@@ -418,11 +409,6 @@ body.is-tab-hidden .dot{
 @media (prefers-reduced-motion: reduce) {
   .resources-arrow { animation: none; }
   .resources-link:hover .resources-arrow { transform: none; }
-}
-.nav a.resources-link,
-.nav a.resources-link:hover,
-.mobile-menu nav a.resources-link {
-  color: var(--clay);
 }
 
 .menu-toggle{
@@ -2476,7 +2462,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .theme-toggle button{ min-height: 44px; }
 }
 </style>
-<link rel="stylesheet" href="/assets/css/book-call.css?v=20261013">
+<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201">
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>

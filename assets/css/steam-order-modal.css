@@ -36,6 +36,7 @@ html.om-open{ overflow: hidden; scrollbar-gutter: stable; }
 .om-price del{ color: var(--ink-2); text-decoration-thickness: 1px; }
 .om-err{ margin: 0; font-size: 14.5px; }
 .om-submit{ width: 100%; }
+.btn.om-submit{ background: var(--clay); color: var(--paper); border-color: var(--clay); }
 .sa-modal [hidden]{ display: none !important; }   /* .btn sets display and would beat the hidden attribute */
 /* Checkbox rows (waiver, newsletter, Express): 180ms hover, a small press on :active, no motion if the visitor asks for none */
 .om-chk{ cursor: pointer; transition: color .18s var(--ease); }
