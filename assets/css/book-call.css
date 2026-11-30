@@ -19,7 +19,7 @@
   30%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--clay) 0%, transparent); }
   100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--clay) 0%, transparent); }
 }
-.nav a.book-call-cta.is-active{ animation: none; box-shadow: none; }
+.nav a.book-call-cta.is-active{ background: var(--clay); color: var(--paper); animation: none; box-shadow: none; }
 /* Phone menu: the same link carries the accent. */
 .mobile-menu nav a[data-booking]{ color: var(--clay); }
 @media (prefers-reduced-motion: reduce){

@@ -254,10 +254,10 @@ html{
 }
 .nav a:hover{ color: var(--ink); }
 .nav a.is-active{
-  background: var(--clay);
-  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--clay);
+  color: var(--clay);
 }
-.nav a.is-active .num{ color: var(--paper); }
+.nav a.is-active .num{ color: var(--clay); }
 .nav a.is-active::after{ transform: scaleX(0); }
 .nav a .num{
   color: var(--clay);
@@ -1978,7 +1978,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201b">
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
    44px floor. Fine pointers keep the DESIGN.md component paddings unchanged. */
@@ -2017,8 +2017,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <a href="/#services"><span>Consulting Services</span></a>
         <a href="/#faq"><span>FAQ</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
-        <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
+        <a href="/about/"><span>About</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
+        <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
       <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" id="menu-open">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -2040,8 +2041,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
+    <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
   <div class="foot">
     <span class="menu-tagline">production · publishing · audit</span>

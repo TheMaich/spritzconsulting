@@ -387,8 +387,8 @@ body.is-tab-hidden .dot{
 }
 .nav a:hover{ color: var(--ink); }
 .nav a.is-active{
-  background: var(--clay);
-  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--clay);
+  color: var(--clay);
 }
 .nav a.is-active::after{ transform: scaleX(0); }
 
@@ -2093,6 +2093,11 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     margin-top: 0;
   }
 }
+/* Seven header links need about 840px; below that the menu button takes over. */
+@media (max-width: 860px){
+  .nav{ display: none; }
+  .menu-toggle{ display: inline-flex; }
+}
 @media (max-width: 760px){
   .nav{ display: none; }
   .menu-toggle{ display: inline-flex; }
@@ -2462,7 +2467,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .theme-toggle button{ min-height: 44px; }
 }
 </style>
-<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201b">
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -2487,8 +2492,9 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
         <a href="#services"><span>Consulting Services</span></a>
         <a href="#faq"><span>FAQ</span></a>
         <a href="#testimonials"><span>Testimonials</span></a>
-        <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="nav_header"><span>Book a call</span></a>
+        <a href="/about/"><span>About</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
+        <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="nav_header"><span>Book a call</span></a>
       </nav>
       <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" id="menu-open">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -2510,8 +2516,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     <a href="#faq" data-menu-link><span>FAQ</span></a>
     <a href="#testimonials" data-menu-link><span>Testimonials</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="nav_header"><span>Book a call</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
+    <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="nav_header"><span>Book a call</span></a>
   </nav>
   <div class="foot">
     <span class="menu-tagline">production · publishing · audit</span>

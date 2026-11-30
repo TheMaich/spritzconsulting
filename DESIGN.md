@@ -371,7 +371,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Markup:** `<div class="sd-wrap">` around the `.sa-tiers` grid, then `<div class="sd-controls">` with `[data-sd-prev]`, `.sd-dots` and `[data-sd-next]`. Reuse it on the homepage with the same markup.
 - **Wide screens (901px and up):** nothing runs. The three cards sit side by side as before.
 - **Phone (900px and narrower):** a straight stack. The two cards behind step up and to the right by 14px (`--sd-dx`, `--sd-dy`) inside the side gutters, and the card in front is the only one that can be tapped. All three cards take the height of the tallest. Next arrow, previous arrow, the dots and a swipe move the deck; the front card leaves to the left in 180ms.
-- **What a deck card shows:** always the name, the price, the "Made for" paragraph and the buy button. The feature list is closed until the reader taps the card body or the dashed hint row ("Tap the card to see what's included", with a chevron that nudges until the first tap). A second tap closes it, and so does moving the deck. Opening grows every card in the deck to the same height; the buy button and links never toggle the list. The hint is a real button (`aria-expanded`, `aria-controls`), so the keyboard works. Wide screens keep the hover panel and the full list, with no hint.
+- **What a deck card shows:** always the name, the price, the feature list and the buy button. A tap on the card body or the dashed hint row ("Tap the card to see who it's for") swaps the list for the "Made for" paragraph; a second tap or a deck move swaps it back.
 - **Autoplay:** off (`AUTO = 0` in the script). The cards are tall and hold prices, so they wait for the reader. Set `AUTO` to a number of seconds to get the testimonial behaviour; it then pauses for hover, focus, an open order window, a hidden tab or the section off screen.
 - **Reduced motion:** no animation; the arrows still work.
 - **Without the script:** a row the reader scrolls.
@@ -393,7 +393,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Navigation
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
-- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → text turns ink, no underline. Active → clay pill background, paper text.
+- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, mono `01`-style numbers in clay.

@@ -5,9 +5,8 @@
    window or a hidden tab; a tap on the arrows does not pause it. Swipe left for the next card, right
    for the previous one. Reduced motion: no animation, no autoplay. Wider than 900px: nothing runs and
    the cards stay side by side.
-   Each card shows its name, price, the "Made for" paragraph and its button all the time; the feature
-   list opens when the reader taps the card body or its hint row, and closes on the next tap or when
-   the deck moves. */
+   Each card shows its name, price, feature list and button; a tap on the card body or its hint row
+   swaps the list for the "Made for" paragraph, and the next tap or a deck move swaps it back. */
 (function () {
   'use strict';
   var wrap = document.querySelector('.sd-wrap');
@@ -22,14 +21,16 @@
   var timer = 0, hovering = false, focused = false, inView = true, busy = false;
 
   function layout() { return wrap.getAttribute('data-layout'); }
-  var LABEL_CLOSED = 'Tap the card to see what\u2019s included', LABEL_OPEN = 'Tap to hide what\u2019s included';
+  var LABEL_CLOSED = 'Tap the card to see who it\u2019s for', LABEL_OPEN = 'Tap to see what\u2019s included';
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   function listOf(c) { return c.querySelector('.sa-body > ul'); }
+  function forOf(c) { return c.querySelector('.sa-for'); }
   function setOpen(c, on) {
-    var b = c.querySelector('.sa-more'), ul = listOf(c);
+    var b = c.querySelector('.sa-more'), ul = listOf(c), who = forOf(c);
     c.classList.toggle('is-open', on);
     if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.querySelector('.sa-more-t').textContent = on ? LABEL_OPEN : LABEL_CLOSED; }
-    if (ul) ul.hidden = !on;
+    if (ul) ul.hidden = on;
+    if (who) who.hidden = !on;
   }
   function closeAll() {
     var any = false;
@@ -70,6 +71,7 @@
       c.style.removeProperty('--sd-pose'); c.style.zIndex = ''; c.style.opacity = '';
       c.classList.remove('is-front', 'is-out', 'is-open'); c.removeAttribute('aria-hidden'); c.inert = false;
       var ul = listOf(c); if (ul) ul.hidden = false;
+      var who = forOf(c); if (who) who.hidden = false;
     });
     wrap.style.removeProperty('--sd-deck-h');
   }
@@ -102,13 +104,13 @@
   }
 
   cards.forEach(function (c, i) {
-    var ul = listOf(c), b = document.createElement('button');
-    if (!ul) return;
-    ul.id = ul.id || 'sd-list-' + i;
-    b.type = 'button'; b.className = 'sa-more'; b.setAttribute('aria-controls', ul.id); b.setAttribute('aria-expanded', 'false');
+    var who = forOf(c), b = document.createElement('button');
+    if (!who || !listOf(c)) return;
+    who.id = who.id || 'sd-for-' + i;
+    b.type = 'button'; b.className = 'sa-more'; b.setAttribute('aria-controls', who.id); b.setAttribute('aria-expanded', 'false');
     b.innerHTML = '<span class="sa-more-t"></span>' + CHEV;
     b.querySelector('.sa-more-t').textContent = LABEL_CLOSED;
-    ul.parentNode.insertBefore(b, ul);
+    who.parentNode.appendChild(b);
   });
   var swiped = false;
   track.addEventListener('click', function (e) {
