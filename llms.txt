@@ -15,6 +15,10 @@ Key facts:
 - [About Michele Di Nardo](https://spritzconsulting.com/about/): Career history and the full list of games worked on.
 - [Freelance indie game producer](https://spritzconsulting.com/freelance-game-producer/): Services, rates and common questions for studios and publishers hiring a freelance producer.
 
+## Steam Analysis
+
+- [Steam Game Analysis](https://spritzconsulting.com/steam-analysis/): A PDF analysis of one Steam game built from public data, before or after launch. Solo Dev tier free, Indie tier €99, Publisher tier €299.
+
 ## Guides
 
 - [What a publisher actually reads in your pitch deck](https://spritzconsulting.com/resources/publisher-pitch-risks.html): The five risks publishers assess (creative, financial, commercial, technical, team) and what to prove for each.

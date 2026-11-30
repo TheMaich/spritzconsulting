@@ -6,8 +6,7 @@
 <link rel="canonical" href="https://spritzconsulting.com/steam-analysis/">
 <title>Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting</title>
 <meta name="description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer." />
-<!-- DRAFT: noindex until the open points in the comment above <main> are closed. Then switch to "index, follow". -->
-<meta name="robots" content="noindex, nofollow" />
+<meta name="robots" content="index, follow" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/steam-analysis/">
 <meta property="og:title" content="Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting">
@@ -965,6 +964,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://spritzconsulting.com/steam-analysis/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spritzconsulting.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Steam analysis", "item": "https://spritzconsulting.com/steam-analysis/" }
+      ]
+    },
+    {
       "@type": "Service",
       "name": "Steam Game Sales Analysis & Revenue Forecast for Developers and Publishers",
       "serviceType": "Steam game sales analysis",
@@ -1286,17 +1293,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   </div>
 </div>
 
-<!--
-  DRAFT, NOT LAUNCHED. Closed: Solo Dev (free) within 1 day (changed from 2 hours, 14 Nov), tax behaviour of the prices unspecified until the accountant answers, released games now accepted (Michele, 14 Nov),
-  no accuracy claim until the back-test, no Raw Fury titles. Case studies live on the homepage, not here.
-  Still open before launch. Then set robots to "index, follow", add the page to sitemap.xml and llms.txt,
-  and link it from the four Steam calculators:
-  1. Order form: Indie and Publisher post to the checkout Worker (workers/checkout, /api/order). Still needed: deploy it, add the Stripe secrets, live price ids, Express products. Solo Dev posts to /api/order/free (stored in KV, delivered by hand).
-  2. Refund wording and the withdrawal waiver at checkout: accountant or lawyer; link full terms. (The refund FAQ was removed from the page; terms must say it.)
-  3. The EUR 120 consultation and the booking link are no longer on the page: decide where they go.
-  5. Order form removed with the Start section: the version buttons point to /#contact until the real order flow exists.
-  4. Solo Dev within 1 day: delivery can be semi-automatic (a person or a scheduled agent), no longer needs to be instant.
--->
 <main id="main">
 
   <section class="wrap sa-hero" id="top" aria-labelledby="hero-h1">
