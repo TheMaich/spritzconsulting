@@ -1,5 +1,5 @@
-/* Phone booking bar: a slim "Book a call" strip at the bottom of the screen, shown between the hero and the
-   contact form. assets/js/book-bar.js toggles .is-on. Without the script, and above 768px, it never shows.
+/* Phone bottom bar: a slim one-button strip at the bottom of the screen ("Book a call" on the homepage,
+   "Pick your tier" on Steam Analysis). assets/js/book-bar.js toggles .is-on and holds the show and hide rules. Without the script, and above 768px, it never shows.
    It sits under the header (40) and the phone menu (50). */
 .book-bar{ display: none; }
 @media (max-width: 768px){
@@ -14,5 +14,7 @@
   }
   .book-bar.is-on{ visibility: visible; transform: none; transition: transform .3s var(--ease); }
   .book-bar .btn{ display: flex; justify-content: center; width: 100%; min-height: 44px; }
+  /* Where the bar stays on to the end of the page, the footer makes room for it. */
+  .book-bar.keeps-end ~ .site-footer{ padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce){ .book-bar, .book-bar.is-on{ transition: none; } }

@@ -1,15 +1,17 @@
-/* Phone booking bar (assets/css/book-bar.css): on once the hero has scrolled away, off again as soon as the
-   contact section comes into view, and it stays off below it. */
+/* Phone bottom bar (assets/css/book-bar.css): on once the data-after element (default: the hero, #top) has
+   scrolled away. If the data-until element (default: #contact) exists, the bar goes off as soon as it comes
+   into view and stays off below it. */
 (function () {
   'use strict';
   var bar = document.querySelector('.book-bar');
-  var hero = document.getElementById('top');
-  var contact = document.getElementById('contact');
-  if (!bar || !hero || !contact) return;
+  if (!bar) return;
+  var after = document.querySelector(bar.dataset.after || '#top');
+  var until = document.querySelector(bar.dataset.until || '#contact');
+  if (!after) return;
   var frame = 0;
   function update() {
     frame = 0;
-    var on = hero.getBoundingClientRect().bottom <= 0 && contact.getBoundingClientRect().top >= window.innerHeight;
+    var on = after.getBoundingClientRect().bottom <= 0 && (!until || until.getBoundingClientRect().top >= window.innerHeight);
     bar.classList.toggle('is-on', on);
   }
   function queue() { if (!frame) frame = requestAnimationFrame(update); }
