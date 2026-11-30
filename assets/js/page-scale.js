@@ -15,7 +15,10 @@
   var T = window.__pageScaleTable;
   var MIN_W = 901, MIN_H = 560;
   var header = document.getElementById('site-header'), main = document.querySelector('main'), footer = document.querySelector('.site-footer');
-  var zoomed = [header, main, footer].filter(Boolean);
+  // <html data-scale="header">: only the header takes the homepage's K (the page keeps K = 1). The header's wrapper
+  // divides its width and side padding by K (page-scale.css) so the logo and the nav keep the content's edges.
+  var headerOnly = root.getAttribute('data-scale') === 'header';
+  var zoomed = (headerOnly ? [header] : [header, main, footer]).filter(Boolean);
 
   function release() {
     if (!root.classList.contains('ff-wait')) return;
@@ -60,7 +63,7 @@
     release();
   }
 
-  if (!main || !header) { release(); return; }
+  if ((!main && !headerOnly) || !header) { release(); return; }
   apply();
   var rz = 0;
   addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(apply); });
