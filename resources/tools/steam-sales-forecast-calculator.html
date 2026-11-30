@@ -1216,6 +1216,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .bench-table td{ color: var(--ink-2); }
 .bench-table td:nth-child(2){ color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bench-table a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.share-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 0; }
+.share-row .calc-hint{ margin: 0; }
 @media (max-width: 640px){ .bench-table td:nth-child(2){ white-space: normal; } }
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
@@ -1559,6 +1561,11 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           </div>
           <div class="sales-flag" id="year-flag" hidden></div>
         </div>
+      </div>
+
+      <div class="share-row">
+        <button type="button" class="preset-btn" id="share-btn">Copy link to this forecast</button>
+        <span class="calc-hint" id="share-status" role="status" aria-live="polite"></span>
       </div>
 
       <details class="expert-panel" id="after-panel">
@@ -2248,6 +2255,51 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       syncGroup(group, input.value);
     });
   });
+
+  // Shareable link. ?w=wishlists&p=price&t=full|ea restores the pre-launch inputs.
+  // Values are checked against strict patterns and only ever set as input values.
+  (function() {
+    var shareBtn = document.getElementById('share-btn');
+    var shareStatus = document.getElementById('share-status');
+
+    try {
+      var q = new URLSearchParams(location.search);
+      var w = q.get('w'), p = q.get('p'), t = q.get('t');
+      if (w && /^[0-9]{1,9}$/.test(w)) wishlistsInput.value = w;
+      if (p && /^[0-9]{1,4}(\.[0-9]{1,2})?$/.test(p)) priceInput.value = p;
+      if (t === 'ea' || t === 'full') {
+        launchType = t;
+        launchPills.forEach(function(b) {
+          var on = b.dataset.launch === t;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-checked', String(on));
+        });
+      }
+      document.querySelectorAll('.calc-presets').forEach(function(group) {
+        var input = document.getElementById(group.dataset.target);
+        if (input) syncGroup(group, input.value);
+      });
+    } catch (e) {}
+
+    function shareUrl() {
+      var parts = [];
+      var w = Math.round(readNum(wishlistsInput));
+      var p = Math.round(readNum(priceInput) * 100) / 100;
+      if (w > 0 && w < 1e9) parts.push('w=' + w);
+      if (p > 0 && p < 1e4) parts.push('p=' + p);
+      if (launchType === 'ea') parts.push('t=ea');
+      return location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '');
+    }
+
+    if (shareBtn) shareBtn.addEventListener('click', function() {
+      if (readNum(wishlistsInput) <= 0) { shareStatus.textContent = 'Enter your wishlists first.'; return; }
+      var url = shareUrl();
+      function done(ok) { shareStatus.textContent = ok ? 'Link copied.' : 'Copy this link: ' + url; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() { done(true); }, function() { done(false); });
+      } else { done(false); }
+    });
+  })();
 
   calculate();
 })();
