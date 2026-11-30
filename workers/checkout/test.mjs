@@ -833,6 +833,16 @@ async function workerSuite(label, worker) {
     const off = await (await call('/api/order/config', { method: 'GET' }, pctEnv(0))).json();
     assert.deepEqual(off, FULL_CONFIG);   // no new fields when the discount is off
   });
+  await test(label + ' ' + 'percent: config carries the ribbon name only with a discount, cleaned and cut to 20 characters', async () => {
+    const named = await (await call('/api/order/config', { method: 'GET' }, pctEnv(50, { PRICE_DISCOUNT_LABEL: '  Launch   Discount ' }))).json();
+    assert.equal(named.discountLabel, 'Launch Discount');
+    const long = await (await call('/api/order/config', { method: 'GET' }, pctEnv(50, { PRICE_DISCOUNT_LABEL: '<b>Black Friday</b> Mega Weekend Sale' }))).json();
+    assert.equal(long.discountLabel, 'bBlack Friday/b Mega');
+    const none = await (await call('/api/order/config', { method: 'GET' }, pctEnv(50))).json();
+    assert.equal('discountLabel' in none, false);
+    const off = await (await call('/api/order/config', { method: 'GET' }, pctEnv(0, { PRICE_DISCOUNT_LABEL: 'Launch Discount' }))).json();
+    assert.deepEqual(off, FULL_CONFIG);   // a name without a discount shows nothing
+  });
   await test(label + ' ' + 'percent: /api/order/promo shows the code price after the percentage', async () => {
     const r = await call('/api/order/promo?code=SOLODEV10', { method: 'GET', headers: { 'CF-Connecting-IP': '9.9.9.9' } }, pctEnv(50));
     assert.deepEqual(await r.json(), { valid: true, tier: 'premium', amounts: { eur: 134.5, usd: 148, gbp: 112 }, listAmounts: { eur: 269, usd: 296, gbp: 224 }, percentOff: 50 });

@@ -74,6 +74,10 @@ INDIE_PUBLISHER_AMOUNTS = { eur = 190, usd = 209, gbp = 158 }
 # to switch an INDIE- code off after payment). With 0 nothing changes: no coupon is made.
 PRICE_PERCENT_OFF = 0
 
+# Name on the discount ribbon of the Steam Analysis tier cards, for example "Launch Discount" (20 characters at most).
+# Empty: the ribbon shows only the percentage. The ribbon appears whenever PRICE_PERCENT_OFF is above 0.
+PRICE_DISCOUNT_LABEL = ""
+
 # Secrets (never in this file). Set them with:
 #   npx wrangler secret put STRIPE_SECRET_KEY       (restricted key: Checkout Sessions Write, Promotion Codes Read, Coupons Read)
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET   (signing secret of the /api/order/webhook endpoint)

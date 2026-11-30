@@ -2,7 +2,7 @@
 /**
  * Spritz Consulting order Worker (Steam Analysis, Indie and Publisher tiers).
  *
- *   GET  /api/order/config   what the order modal may offer (Express on or off, Express amounts)
+ *   GET  /api/order/config   what the order modal and the tier cards may show (Express, amounts, any global discount)
  *   POST /api/order          validate the order, store it, create a Stripe Checkout session
  *   POST /api/order/webhook  Stripe tells us the session was paid: mark it paid, compute due_date
  *   GET  /api/order/promo    is a promotion code valid (and for which tier and amounts)
@@ -322,7 +322,18 @@ function publicConfig(env) {
     }
     return out;
   };
-  return { enabled: expressEnabled(env), currencies: CURRENCIES, amounts: cut(amounts), express: cut(express), percentOff: pct, listAmounts: amounts, listExpress: express };
+  const out = { enabled: expressEnabled(env), currencies: CURRENCIES, amounts: cut(amounts), express: cut(express), percentOff: pct, listAmounts: amounts, listExpress: express };
+  const label = discountLabel(env);
+  if (label) out.discountLabel = label;
+  return out;
+}
+
+// The name the Steam Analysis page shows on the discount ribbon ("Launch Discount"), or '' when none is set.
+// Plain text only, at most DISCOUNT_LABEL_MAX characters; the page shows the percentage on its own without a name.
+const DISCOUNT_LABEL_MAX = 20;
+function discountLabel(env) {
+  const raw = String(env.PRICE_DISCOUNT_LABEL || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim();
+  return raw.slice(0, DISCOUNT_LABEL_MAX).trim();
 }
 
 // ---- Promotion codes --------------------------------------------------------------------

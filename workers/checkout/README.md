@@ -253,6 +253,10 @@ Publisher 2.99 EUR, Indie with Express 1.48 EUR), 50 runs a promotion.
 - A race exists: two orders with the same INDIE- code, both started before the first payment, can both pay the discount.
   The code is switched off at the first payment.
 - INDIE_PUBLISHER_AMOUNTS (JSON, whole units) replaces the built-in 190 / 209 / 158.
+- The Steam Analysis page reads the same config (`assets/js/steam-price-discount.js`). With any value above 0 the Indie and
+  Publisher cards strike the list prices through, show the discounted prices underneath and add a corner ribbon with the
+  percentage. PRICE_DISCOUNT_LABEL (plain text, 20 characters at most, e.g. "Launch Discount") puts a name on the ribbon and
+  comes back as `discountLabel`; without it the ribbon shows the percentage only. A test value such as 99 shows on the page too.
 
 ## Delivery date
 
