@@ -57,7 +57,7 @@
    struck through, the discounted prices sit underneath, and a gold corner ribbon names the discount and its percentage. */
 .sa-price.is-plain.is-sale{ padding-bottom: 20px; }
 .sa-was{ position: relative; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: clamp(18px, 8.5cqi, 30px); }   /* faded through the colour, not opacity, so the line stays at full strength */
-.sa-was::after{ content: ""; position: absolute; left: -3%; right: -3%; top: 50%; height: 3px; margin-top: -1px; border-radius: 2px; background: var(--clay); }
+.sa-was::after{ content: ""; position: absolute; left: -3%; right: -3%; top: 50%; height: 3px; margin-top: -1px; border-radius: 2px; background: var(--accent-2, #FF2EC8); }   /* signal magenta: the cancelled list price */
 .sa-now{ color: var(--ink); font-size: clamp(16px, 7.2cqi, 34px); }   /* decimals make this line longer than the list prices */
 .sa-vh{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .sa-tiers.has-sale .sa-tier{ padding-top: 72px; }   /* room under the ribbon so a long title stays clear of it; all cards, so they line up */

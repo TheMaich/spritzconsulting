@@ -217,7 +217,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 - **Clay Mustard** (`#E5B415`, deep `#C4970A`, soft wash `#2A1F05`): brand signature — primary button fill, headline emphasis (upright), kicker bar, scrollbar thumb, focus outline, aurora gradient, link hover. In light theme, deepens to `#8A6600` for legibility on the off-white.
 
 ### Secondary
-- **Magenta** (`#FF2EC8` dark / `#BE1383` light): danger state, form errors, and (light-theme only) kicker bar + numeral accent. Never a decorative accent — semantic role only.
+- **Magenta** (`#FF2EC8` dark / `#BE1383` light): danger state, form errors, and (light-theme only) kicker bar + numeral accent. Never a decorative accent — semantic role only. One more semantic use: the line through a cancelled list price on the Steam Analysis tier cards during a discount.
 
 ### Tertiary
 - **Success Green** (`#62C28A` dark / `#1F6B3D` light): form confirmation only. Not used decoratively.
