@@ -132,7 +132,7 @@
   --clay-deep:#C4970A;   /* hover */
   --clay-soft:#2A1F05;   /* accent wash */
   --accent-2:#FF2EC8;    /* magenta highlight, used sparingly */
-  --danger:#FF2EC8;      /* form error / alerts; promoted from --accent-2 to keep clay brand-only */
+  --danger:#E07BC5;      /* form error / alerts; muted for dark mode (light theme keeps #BE1383) */
   --success:#62C28A;     /* form success / confirmations */
   --portrait-bg:#E5B415; /* theme-invariant: matches portrait's mustard backdrop */
   --err-bg:#2A1020;
@@ -592,6 +592,11 @@ body.is-tab-hidden .dot{
   background: transparent;
 }
 .btn-ghost:hover{ border-color: var(--clay); color: var(--clay); }
+/* Larger variant for the hero and closing CTAs only */
+.btn-lg{ padding: 18px 32px; font-size: 19px; gap: 12px; }
+/* Dark theme: text on mustard takes the palette's dark mustard instead of blue-black */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 
 .services-producer-cta{ margin-top: 22px; }
 @media (max-width: 720px){ .services-producer-cta{ margin-bottom: 28px; } }
@@ -2467,7 +2472,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .theme-toggle button{ min-height: 44px; }
 }
 </style>
-<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201b">
+<link rel="stylesheet" href="/assets/css/book-call.css?v=20261201c">
 <link rel="stylesheet" href="/assets/css/book-bar.css?v=20261201b">
 </head>
 <body>
@@ -2540,11 +2545,11 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
           I&rsquo;m Michele Di Nardo, and Spritz Consulting is my independent game production and publishing consultancy. I help studios and publishers ship their games on schedule and within budget, from first build to release. No hiring round, no lengthy process, so we start solving problems straight away, not in two months.
         </p>
         <div class="cta-row" data-reveal>
-          <a class="btn btn-primary" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="hero">
+          <a class="btn btn-primary btn-lg" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="hero">
             <span>Book a 30-minute call</span>
             <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#services" data-cta="hero_services">
+          <a class="btn btn-ghost btn-lg" href="#services" data-cta="hero_services">
             <span>See consulting services</span>
             <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
           </a>
@@ -3220,7 +3225,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
         </p>
         <div class="contact-booking" data-reveal>
           <p>Prefer to talk? Book a free 30-minute discovery call.</p>
-          <a class="btn btn-ghost" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="contact_section">
+          <a class="btn btn-ghost btn-lg" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="contact_section">
             <span>Book a 30-minute call</span>
             <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
           </a>
@@ -3275,7 +3280,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
           </div>
           <div class="form-foot">
             <button type="submit" class="btn btn-primary">
-              <span>Submit</span>
+              <span>Send message</span>
               <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
             </button>
           </div>

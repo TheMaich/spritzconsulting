@@ -5,8 +5,14 @@
   background: var(--clay);
   color: var(--paper);
   font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
   animation: book-call-pulse 4s var(--ease) infinite;
 }
+html[data-theme="dark"] .nav a.book-call-cta,
+html[data-theme="dark"] .nav a.book-call-cta:hover,
+html[data-theme="dark"] .nav a.book-call-cta:focus-visible,
+html[data-theme="dark"] .nav a.book-call-cta.is-active{ color: var(--clay-soft); }
 .nav a.book-call-cta:hover,
 .nav a.book-call-cta:focus-visible{
   background: var(--clay);
