@@ -36,9 +36,9 @@
       },
       "paper-light": {
         "role": "neutral",
-        "displayName": "Warm Cream",
-        "canonical": "#F4F3ED",
-        "tonalRamp": ["#0A0B0E", "#2A2A24", "#4A4E58", "#5F6168", "#7E7F76", "#CFCDC2", "#DCDAD0", "#E9E7DE", "#FBFAF4"]
+        "displayName": "Cool Off-White",
+        "canonical": "#F2F4F8",
+        "tonalRamp": ["#0A0B0E", "#2A2A24", "#4A4E58", "#5F6168", "#7E7F76", "#CDD2DC", "#DBDFE7", "#E7EAF1", "#FAFBFD"]
       }
     },
     "typographyMeta": {
@@ -170,7 +170,7 @@
       "Single saturated accent — clay mustard #E5B415",
       "Three families: Familjen Grotesk display, Lato body (self-hosted in assets/fonts, no request to Google), Sofia Sans Extra Condensed 600 mono/label uppercase; the wordmark uses Familjen Grotesk 500 (the display face)",
       "Pill radius 999px for interactive; 8–18px for panels; 4px focus",
-      "Theme-paired: dark mustard-on-near-black, light deep-mustard-on-cream",
+      "Theme-paired: dark mustard-on-near-black, light deep-mustard-on-cool-off-white",
       "Magenta promoted to kicker accents in light theme only"
     ],
     "rules": [
@@ -187,7 +187,7 @@
       { "name": "The Ambient-Atmosphere Rule", "body": "Grain and aurora are always-on but barely-on. They produce a printed-and-photographed-slightly-out-of-focus feel without crossing into theme.", "section": "elevation" }
     ],
     "dos": [
-      "Do tint every neutral toward the brand hue. Paper #0A0B0E not #000; cream #F4F3ED not #fff.",
+      "Do tint every neutral toward the brand hue. Paper #0A0B0E not #000; cool off-white #F2F4F8 not #fff.",
       "Do keep clay (#E5B415) as the single chromatic accent. If light theme, deepen to #8A6600 for legibility.",
       "Do use Familjen Grotesk for display; the wordmark uses it too, at weight 500.",
       "Do use Sofia Sans Extra Condensed 600 uppercase for labels, kickers, nav, and meta — never for body.",

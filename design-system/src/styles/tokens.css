@@ -41,14 +41,14 @@
 }
 
 .spz-root[data-theme="light"] {
-  --spz-paper: #f4f3ed;
-  --spz-paper-2: #e9e7de;
-  --spz-paper-3: #fbfaf4;
+  --spz-paper: #f2f4f8;
+  --spz-paper-2: #e7eaf1;
+  --spz-paper-3: #fafbfd;
   --spz-ink: #0a0b0e;
   --spz-ink-2: #4a4e58;
   --spz-ink-3: #5f6168;
-  --spz-rule: #cfcdc2;
-  --spz-rule-soft: #dcdad0;
+  --spz-rule: #cdd2dc;
+  --spz-rule-soft: #dbdfe7;
   --spz-clay: #8a6600;
   --spz-clay-deep: #6b5000;
   --spz-clay-soft: #f3e4a8;

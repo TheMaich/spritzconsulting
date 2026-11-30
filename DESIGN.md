@@ -18,14 +18,14 @@ colors:
   success: "#62C28A"
   err-bg: "#2A1020"
   portrait-bg: "#E5B415"
-  paper-light: "#F4F3ED"
-  paper-2-light: "#E9E7DE"
-  paper-3-light: "#FBFAF4"
+  paper-light: "#F2F4F8"
+  paper-2-light: "#E7EAF1"
+  paper-3-light: "#FAFBFD"
   ink-light: "#0A0B0E"
   ink-2-light: "#4A4E58"
   ink-3-light: "#5F6168"
-  rule-light: "#CFCDC2"
-  rule-soft-light: "#DCDAD0"
+  rule-light: "#CDD2DC"
+  rule-soft-light: "#DBDFE7"
   clay-light: "#8A6600"
   clay-deep-light: "#6B5000"
   clay-soft-light: "#F3E4A8"
@@ -207,14 +207,14 @@ Rejects: SaaS gradient buttons; navy-and-cyan B2B template; glassmorphism beyond
 - Single saturated accent — clay mustard `#E5B415`. Touches: dot pulse, headline `<em>`, button primary, scrollbar thumb, focus ring, aurora wash.
 - Three families: Familjen Grotesk (display, variable wght), Lato (body, self-hosted in assets/fonts, no request to Google), Sofia Sans Extra Condensed 600 (mono/label uppercase). The wordmark uses Familjen Grotesk 500 (the display face).
 - Pill radius (999px) for interactive; 8–18px for panels; 4px focus.
-- Theme-paired: dark mustard-on-near-black; light deep-mustard-on-cream. Magenta promoted to kicker accents in light.
+- Theme-paired: dark mustard-on-near-black; light deep-mustard-on-cool-off-white. Magenta promoted to kicker accents in light.
 
 ## 2. Colors: The Mustard-on-Coal Palette
 
-The system runs on a single saturated brand color against a tinted near-black or warm cream. Primary carries identity; magenta carries danger and one light-theme expression; neutrals tilt warm.
+The system runs on a single saturated brand color against a tinted near-black or cool off-white. Primary carries identity; magenta carries danger and one light-theme expression; neutrals tilt warm.
 
 ### Primary
-- **Clay Mustard** (`#E5B415`, deep `#C4970A`, soft wash `#2A1F05`): brand signature — primary button fill, headline emphasis (upright), kicker bar, scrollbar thumb, focus outline, aurora gradient, link hover. In light theme, deepens to `#8A6600` for cream-surface legibility.
+- **Clay Mustard** (`#E5B415`, deep `#C4970A`, soft wash `#2A1F05`): brand signature — primary button fill, headline emphasis (upright), kicker bar, scrollbar thumb, focus outline, aurora gradient, link hover. In light theme, deepens to `#8A6600` for legibility on the off-white.
 
 ### Secondary
 - **Magenta** (`#FF2EC8` dark / `#BE1383` light): danger state, form errors, and (light-theme only) kicker bar + numeral accent. Never a decorative accent — semantic role only.
@@ -232,10 +232,10 @@ The system runs on a single saturated brand color against a tinted near-black or
 - **Rule** (`#262A33`) / **Rule-soft** (`#1C1F27`): dividers, card borders.
 
 ### Neutral (Light)
-- **Paper** (`#F4F3ED`): warm cream, not white.
-- **Paper-3** (`#FBFAF4`): elevated controls.
+- **Paper** (`#F2F4F8`): cool off-white tinted toward the dark theme's blue-grays, not white and not cream.
+- **Paper-3** (`#FAFBFD`): elevated controls.
 - **Ink** (`#0A0B0E`): primary text.
-- **Rule** (`#CFCDC2`): dividers.
+- **Rule** (`#CDD2DC`): dividers.
 
 ### Named Rules
 
@@ -243,7 +243,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **The Photographic-Origin Rule.** `--portrait-bg: #E5B415` is theme-invariant. The brand color is locked to the portrait's actual backdrop. Don't theme-shift it for variety.
 
-**The Tinted-Black Rule.** Never `#000`, never `#fff`. Paper is always tilted toward the brand hue (cool warm-coal in dark, warm cream in light).
+**The Tinted-Black Rule.** Never `#000`, never `#fff`. Paper is always tilted toward the brand hue (blue-tinted coal in dark, cool off-white in light).
 
 ## 3. Typography
 
@@ -422,8 +422,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 ## 6. Do's and Don'ts
 
 ### Do:
-- **Do** tint every neutral toward the brand hue. Paper `#0A0B0E` not `#000`; cream `#F4F3ED` not `#fff`.
-- **Do** keep clay (`#E5B415`) as the single chromatic accent. If light theme, deepen to `#8A6600` for legibility on cream.
+- **Do** tint every neutral toward the brand hue. Paper `#0A0B0E` not `#000`; cool off-white `#F2F4F8` not `#fff`.
+- **Do** keep clay (`#E5B415`) as the single chromatic accent. If light theme, deepen to `#8A6600` for legibility on the off-white.
 - **Do** use Familjen Grotesk (`--serif`, "Spritz Display") for any display text; the wordmark uses it too, at weight 500.
 - **Do** use Sofia Sans Extra Condensed 600 uppercase for labels, kickers, nav, and meta — never for body.
 - **Do** use the `::before` counter pattern (`decimal-leading-zero` in clay Sofia) for article H2 chapter marks.
