@@ -1,0 +1,18 @@
+/* Phone booking bar: a slim "Book a call" strip at the bottom of the screen, shown between the hero and the
+   contact form. assets/js/book-bar.js toggles .is-on. Without the script, and above 768px, it never shows.
+   It sits under the header (40) and the phone menu (50). */
+.book-bar{ display: none; }
+@media (max-width: 768px){
+  .book-bar{
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule);
+    visibility: hidden; transform: translateY(100%);
+    transition: transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .book-bar.is-on{ visibility: visible; transform: none; transition: transform .3s var(--ease); }
+  .book-bar .btn{ display: flex; justify-content: center; width: 100%; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce){ .book-bar, .book-bar.is-on{ transition: none; } }

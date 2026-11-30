@@ -396,6 +396,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
+- **Phone booking bar:** homepage, 768px and narrower (`assets/css/book-bar.css`, `assets/js/book-bar.js`): a full-width "Book a call" button fixed to the bottom edge, shown between the hero and the contact section.
 - **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, mono `01`-style numbers in clay.
 
 ### Signature Components
