@@ -1215,6 +1215,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .bench-table th{ font-weight: 500; color: var(--ink); }
 .bench-table td{ color: var(--ink-2); }
 .bench-table td:nth-child(2){ color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bench-table a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (max-width: 640px){ .bench-table td:nth-child(2){ white-space: normal; } }
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
@@ -1310,7 +1311,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           "name": "How do I estimate first-month and first-year Steam sales?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start from the Week 1 estimate. Month 1 is Week 1 times 1.33 (published range 1.23 to 1.47). Year One is a range from two methods: Week 1 times 3.16 (GameDiscoverCo's median Year 1 to Week 1 ratio, applied to units) and about 0.70 copies per wishlist (Chris Zukowski, 160 reader-submitted games, 2023 to 2025). The page flags the result when the two differ by more than 2x."
+            "text": "Start from the Week 1 estimate. Month 1 is Week 1 times 1.33 (published range 1.23 to 1.47). Year One is a range from two methods: Week 1 times 3.16 (GameDiscoverCo's median Year 1 to Week 1 ratio, applied to units) and about 0.70 copies per wishlist (Chris Zukowski, 126 of 160 reader-submitted games, 2023 to 2025 launches). The page flags the result when the two differ by more than 2x."
           }
         },
         {
@@ -1473,17 +1474,18 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           <caption>Steam wishlist to sales benchmarks used by this calculator</caption>
           <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Week 1 copies per wishlist, under 10,000 wishlists</th><td>0.20</td><td>GameDiscoverCo, all-game median</td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, 10,000 to 25,000</th><td>0.17</td><td>GameDiscoverCo, April 2024</td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, 25,000 or more</th><td>0.15</td><td>GameDiscoverCo, October 2025</td></tr>
-            <tr><th scope="row">Same, 25,000 or more and priced above $10</th><td>0.10</td><td>GameDiscoverCo, October 2025</td></tr>
-            <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>Gamalytic, April 2024</td></tr>
-            <tr><th scope="row">Year One copies compared with Week 1</th><td>3.16x</td><td>GameDiscoverCo</td></tr>
-            <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td>Chris Zukowski, 160 reader-submitted games</td></tr>
-            <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td>Chris Zukowski, October 2026</td></tr>
+            <tr><th scope="row">Week 1 copies per wishlist, all games (used here under 10,000 wishlists)</th><td>0.20</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, all-game median</td></tr>
+            <tr><th scope="row">Week 1 copies per wishlist, over 10,000 wishlists (used here for 10,000 to 25,000)</th><td>0.17</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a></td></tr>
+            <tr><th scope="row">Week 1 copies per wishlist, over 25,000 wishlists</th><td>0.15</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a></td></tr>
+            <tr><th scope="row">Same, counting only games priced above $10</th><td>0.10</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>. The page does not say outright that this sits inside the 25,000+ group.</td></tr>
+            <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>This tool's base, inside the range. Low end from <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, April 2024</a> (27% against 22%). High end derived from <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>.</td></tr>
+            <tr><th scope="row">Year One revenue compared with Week 1 revenue (applied here to copies)</th><td>3.16x</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, 2020 to 2023 releases</td></tr>
+            <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>, 126 of 160 reader-submitted games. The figure is read from a chart.</td></tr>
+            <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>. The figures are read from a chart.</td></tr>
           </tbody>
         </table>
       </div>
+      <p>Source pages last checked on 30 November 2026. The method, limits and every constant are under Advanced settings.</p>
       <p>Planning launch week too? Use the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
       <a href="/resources/tools/steam-wishlist-target-calculator.html" class="calc-step-link">← Previous step: Steam Wishlist Target Calculator</a>
     </article>
@@ -1717,7 +1719,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <h2>How many Steam sales does a wishlist turn into?</h2>
         <p>It falls as wishlists grow. GameDiscoverCo's median Week 1 conversion is about 0.20 copies per wishlist across all games, 0.17 above 10,000 wishlists and 0.15 above 25,000 (April 2024 and October 2025), and 0.10 for games priced above $10. The calculator's low case is about 0.025. Individual games vary by 10 to 20 times, so treat the median as a reference point, not a forecast.</p>
         <h2>How do I estimate first-month and first-year Steam sales?</h2>
-        <p>Start from the Week 1 estimate. Month 1 is Week 1 times 1.33 (published range 1.23 to 1.47). Year One is a range from two methods: Week 1 times 3.16 (GameDiscoverCo's median Year 1 to Week 1 ratio, applied to units) and about 0.70 copies per wishlist (Chris Zukowski, 160 reader-submitted games, 2023 to 2025). The page flags the result when the two differ by more than 2x.</p>
+        <p>Start from the Week 1 estimate. Month 1 is Week 1 times 1.33 (published range 1.23 to 1.47). Year One is a range from two methods: Week 1 times 3.16 (GameDiscoverCo's median Year 1 to Week 1 ratio, applied to units) and about 0.70 copies per wishlist (Chris Zukowski, 126 of 160 reader-submitted games, 2023 to 2025 launches). The page flags the result when the two differ by more than 2x.</p>
         <h2>What is a good wishlist to sales conversion rate on Steam?</h2>
         <p>There is no single good rate, because it falls as wishlists grow. About 0.20 copies per wishlist in Week 1 is the all-game median, and 0.15 to 0.17 for larger launches (GameDiscoverCo). Recent releases convert about half as well as 2020 to 2022 ones: Chris Zukowski measured 0.22 copies per wishlist in the launch month for 2023 to 2025 releases against 0.45.</p>
         <h2>How accurate is a Steam sales estimator?</h2>
@@ -2133,7 +2135,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
     items.push('Low case: 0.025 (about 1/10 of the median, GameDiscoverCo 2024 poll range).');
     items.push('Early Access factor 0.67 (Gamalytic Apr 2024: about 20% vs about 30% of wishlists in Month 1).');
     items.push('Month 1 / Week 1: 1.23 (Gamalytic, filtered ~700 games), 1.33 (base, this tool\'s choice inside the range), 1.47 (derived: Zukowski 0.22 / GameDiscoverCo 0.15). GameDiscoverCo\'s 1.39x is a revenue ratio.');
-    items.push('Year One / Week 1: 3.16 median, under 2 to over 6 (GameDiscoverCo Apr 2024, revenue ratios; applied here to units). Year One per wishlist: 0.70 (Zukowski Oct 2026, 160 reader-submitted games, 2023-25).');
+    items.push('Year One / Week 1: 3.16 median, under 2 to over 6 (GameDiscoverCo Apr 2024, revenue ratios; applied here to units). Year One per wishlist: 0.70 (Zukowski Oct 2026, 126 of 160 reader-submitted games, 2023-25 launches).');
     items.push('Boxleiter: 20x to 60x reviews (Steam Page Analyzer; stated accuracy 30 to 50%; works best with 50+ reviews).');
     ul.innerHTML = items.map(function(t) { return '<li>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('');
   }
