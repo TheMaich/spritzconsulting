@@ -63,9 +63,9 @@
 .sa-tiers.has-sale .sa-tier{ padding-top: 72px; }   /* room under the ribbon so a long title stays clear of it; all cards, so they line up */
 /* The band is centred on the corner diagonal, 50px in from the corner, so its text sits in the visible middle. */
 .sa-ribbon{ position: absolute; top: 0; right: 0; width: 160px; height: 160px; overflow: hidden; border-top-right-radius: 17px; pointer-events: none; z-index: 1; }
-.sa-band{ position: absolute; top: 32px; left: -10px; width: 240px; min-height: 36px; transform: rotate(45deg); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 5px 0; box-sizing: border-box; background: var(--clay); color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.05; text-transform: uppercase; text-align: center; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .55); }
+.sa-band{ position: absolute; top: 32px; left: -10px; width: 240px; min-height: 36px; transform: rotate(45deg); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 5px 0; box-sizing: border-box; background: var(--clay); color: var(--paper); font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.05; text-transform: uppercase; text-align: center; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .55); }
 /* Spritz Label ships one weight (600), so bold is drawn with a thin stroke in the text colour. */
 .sa-band{ -webkit-text-stroke: 0.6px currentColor; }
-.sa-ribbon:not(.has-name) .sa-band{ font-size: 16px; }
-.sa-band b{ font-weight: 600; font-size: 12.5px; letter-spacing: 0.04em; }
-.sa-ribbon.is-long .sa-band b{ font-size: 10.5px; letter-spacing: 0.02em; }
+.sa-ribbon:not(.has-name) .sa-band{ font-size: 17px; }
+.sa-band b{ font-weight: 600; font-size: 13.5px; letter-spacing: 0.04em; }
+.sa-ribbon.is-long .sa-band b{ font-size: 11.5px; letter-spacing: 0.02em; }
