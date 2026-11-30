@@ -670,6 +670,28 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   background: var(--clay);
   margin-bottom: 24px;
 }
+.article-wrap article > ul{
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.article-wrap article > ul li{
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-2);
+}
+.article-wrap article > ul li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .8em;
+  width: 8px;
+  height: 2px;
+  background: var(--clay);
+}
 .related {
   margin: 64px 0 0;
   padding-top: 34px;
@@ -1202,8 +1224,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </div>
     <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
     <p class="deck">Questions to ask before you sign a game publishing deal, in the order I'd read the contract. Each one comes from a guide that goes deeper.</p>
-    <p>This is the checklist version of five guides on this site. Keep it open next to the contract. Tick an item only when you have found the answer in the text, not when someone tells you it is fine.</p>
-    <p>It is general information, not legal advice. Get a games industry lawyer to review the contract before you sign.</p>
+    <p>This is the checklist version of five guides on this site. Keep it open next to the contract. It is general information, not legal advice. Get a games industry lawyer to review the contract before you sign.</p>
     <h2>1. Net Revenue and recoupment</h2>
     <ul>
       <li>Is the full list of deductions in writing? Platform fees, taxes and refunds are expected. Look hard at porting, QA, localisation, marketing and any markup on the advance.</li>
@@ -1243,6 +1264,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <li>If the cure period expires, can the publisher take ownership of your IP for no compensation? That clause should come out, or be replaced with payment at fair market value.</li>
     </ul>
     <p>Detail: <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>.</p>
+    <div class="note">
+      Tick an item only when you have found the answer in the text, not when someone tells you it is fine.
+    </div>
+
     <h2>6. Before you sign</h2>
     <ul>
       <li>Has a games industry lawyer who has read publishing agreements before reviewed the contract?</li>
