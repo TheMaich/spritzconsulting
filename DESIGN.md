@@ -505,17 +505,15 @@ Parts of the current site that break a principle and wait for a fix. Remove a li
 
 Retiring by decision (big visual changes, each needs Michele's yes before it ships):
 - Slop 1: `.arrow` spans in primary buttons on about 20 pages.
-- Slop 9: nav numerals `01`–`05` on every page, the article H2 counters (resources articles), "01 My Experience" on the homepage.
+- Slop 9: nav numerals `01`–`05` on every page, the H2 counters on the budget, launch week, break-even and wishlist target calculators, "01 My Experience" on the homepage.
 - Slop 10: `dot-pulse` on the wordmark dot (every page), `book-call-pulse` (`assets/css/book-call.css`), `services-tab-pulse` on the homepage services tabs.
 
-Smaller breaks (audit of the 27 live pages, 1 Dec 2026):
-- Tip 8: Title Case headings: "Fractional Publishing Production Support", "Strategic Publishing Support", "The Consulting Services I can help you with" (homepage); the H1s of the calculator pages and the pitch deck template. Most `<title>` tags are Title Case too; change those only with Michele's OK, since they show in search results.
-- Copy rule: an em dash in the `<title>` of `resources/tools/publisher-deal-comparison.html`.
+Smaller breaks (audit of the 26 live pages, 1 Dec 2026):
+- Tip 8: Title Case headings: "Fractional Publishing Production Support", "Strategic Publishing Support", "The Consulting Services I can help you with" (homepage); the H1s of the calculator pages. Most `<title>` tags are Title Case too; change those only with Michele's OK, since they show in search results.
 - Tip 17: `.bench-table` in `resources/tools/steam-sales-forecast-calculator.html` left-aligns its number column; the `.calc-faq` tables on the budget, launch week, break-even and simship pages left-align every cell.
 - Tip 19: `404.html` offers only text links; it needs one button (back to the homepage or Book a call).
 - Slop 2: `·` separators in the logo marquee `title` tooltips on the homepage.
-- Slop 3: a kicker sits above the H1 on the homepage, `/resources/` and `/resources/tools/`. Keep only where it says something the H1 does not.
-- Slop 8: "compounds quietly" in `publisher-deal-comparison.html`.
-- Slop 16: "real" as an intensifier in `steam-analysis/index.html` ("commits real money"), `resources/marketing-invoice.html` ("real financial risk"), `resources/publisher-pitch-risks.html` ("real decision-making authority"), and the game budget calculator `<title>` ("Real All-In Cost"). The literal uses (real wishlist count versus an estimate) stay.
+- Slop 3: a kicker sits above the H1 on the homepage and `/resources/tools/`. Keep only where it says something the H1 does not.
+- Slop 16: "real" as an intensifier in `steam-analysis/index.html` ("commits real money"), `resources/publisher-pitch-risks.html` ("real decision-making authority"), and the game budget calculator `<title>` ("Real All-In Cost"). The literal uses (real wishlist count versus an estimate) stay.
 - Not checked by script, check on the page when touched: tips 2, 10, 13, 15, 18 (button proportions, baselines, side padding, heading spacing, small gaps) and tip 20 (hero CTA size: the homepage uses `.btn-lg`; `/steam-analysis/` has no button in the hero at all; the first CTAs are the tier cards).
 - Exception, not a break: the `/steam-analysis/` H1 "Steam Game Analysis for Developers and Publishers" stays as written (decision 30 Nov 2026).
