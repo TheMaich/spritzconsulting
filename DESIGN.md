@@ -258,7 +258,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 - **Display** (Familjen 400, `clamp(44px, 7.4vw, 112px)`, lh 0.94, ls -0.06em): hero H1. The emphasized phrase is set upright in clay.
 - **Headline** (Familjen 400, `clamp(40px, 5.4vw, 76px)`, lh 1.0, ls -0.055em): resources hero, calculator hero.
 - **Article H1** (Familjen 600, `clamp(48px, 8vw, 104px)`, lh 1.02, ls -0.065em): article title.
-- **Article H2** (Familjen 600, `clamp(26px, 3.4vw, 40px)`, lh 1.12, ls -0.05em): with `01` `02` mono counters in clay above, plus top border-rule.
+- **Article H2** (Familjen 600, `clamp(26px, 3.4vw, 40px)`, lh 1.12, ls -0.05em): top border-rule above, no number.
 - **Title** (Familjen 500, `clamp(22px, 2.4vw, 32px)`, lh 1.15, ls -0.04em): resource card title, calculator input label.
 - **Deck/Lede** (Familjen 500, `clamp(20px, 2.4vw, 28px)`, lh 1.5, ls -0.04em): article deck under H1, with bottom rule.
 - **Body** (Lato 400, 17px, lh 1.55): default site copy.
@@ -270,11 +270,11 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **The Upright-Clay Rule.** Clay emphasis is upright. `em` in headlines and in body copy takes `color: var(--clay)` and `font-style: normal`, never an italic. The one exception is the tier name in the Steam Analysis tier cards on `/steam-analysis/`, which stays a clay italic. Do not add italics anywhere else.
 
-**The Counter-Header Rule.** (Retiring, see §7 slop 9: no new counters.) Article H2 carries an `::before` numeral counter (`01`, `02`) in clay Sofia above the heading. The number is the marker, the heading is the content.
+**No-Counter Rule.** Headings carry no numbers: no `01` `02` counters above H2s, no numbered nav links (removed by 1 Dec 2026, see §7 slop 9).
 
 **The Op-Size Rule.** Familjen Grotesk has no `opsz` axis, so neither display sizes nor the wordmark need `font-variation-settings`.
 
-**The Mono-For-Numbers Rule.** Any numeric value rendered in chrome (nav `01`–`05`, article counter, breakdown rows, calc result) uses `font-variant-numeric: tabular-nums`.
+**The Mono-For-Numbers Rule.** Any numeric value rendered in chrome (breakdown rows, calc result, prices) uses `font-variant-numeric: tabular-nums`.
 
 **The Label-Caps Rule.** Everything set in --mono is uppercase. Sofia Sans has lowercase glyphs (Bebas Neue had none), so every rule that sets font-family: var(--mono) also sets text-transform: uppercase; the form fields use --mono-data and keep the case the visitor types.
 
@@ -393,11 +393,11 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Navigation
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
-- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums (retiring, see §7 slop 9). Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
+- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Phone bottom bar:** 768px and narrower (`assets/css/book-bar.css`, `assets/js/book-bar.js`): one full-width button fixed to the bottom edge. Homepage: "Book a call", shown between the hero and the contact section. Steam Analysis: "Pick your tier", jumps to `#versions`, shown once the tier cards have scrolled away and kept to the end of the page.
-- **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, mono `01`-style numbers in clay.
+- **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, no numbers.
 
 ### Signature Components
 
@@ -406,8 +406,6 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 **Aurora.** Two radial mustard blobs at `position: fixed`, drift 28vw / 22vw on slow 34s + 44s alternates, blur via large radius rather than CSS filter blur. Behind everything, opacity 0.42 dark / 0.28 light. Paused on tab hide. Hidden on the homepage (`.bg-aurora{ display: none; }`): above the shader veil it put `--ink-2` body text at 2.36:1, and 3.0:1 even without the shader; other pages still run it.
 
 **Grain.** Inline SVG fractalNoise filter, baseFrequency 0.9, `position: fixed inset: -10%`, `background-position` animated 140px loop, blend-mode `screen` dark / `multiply` light, opacity 0.05. Permanent, never decorative; it's the texture of the page itself.
-
-**Article H2 counter rules.** `counter-reset: h2` on article root, `counter-increment: h2` per H2, `::before { content: counter(h2, decimal-leading-zero); }` in clay Sofia above, with `border-top: 1px solid rule` and 72px top margin. The numbered, ruled break IS the chapter mark.
 
 **Scroll-linked frame reveal.** At most one frame per page (`[data-scroll-frame]`). A `--p` progress var, 0 → 1, is driven by scroll position and eased with smoothstep (`t*t*(3-2t)`): raw `t` hits 0 when the frame's top sits at 88% of the viewport and 1 when its centre reaches 50%. `clip-path` opens from `inset(26% 22%)` to `inset(0)` (radius 18px throughout); the wrapper unrotates from 7deg to a resting 1.6deg; the frame rises 56px; the image settles from `scale(1.28)` to `scale(1)`, drifts 8% vertically and brightens from 0.7 to 1. The caption fades in late, over the last 30% of `--p`. Depth comes from `drop-shadow` on the rotating wrapper, never `box-shadow` on the frame — `clip-path` would cut a box-shadow off. `--p` defaults to 1 in CSS, so no-JS and reduced-motion visitors get the final state, at rest on 1.6deg, with no listener attached. Used once, on the "01 My Experience" photo — it earns its weight by being rare.
 
@@ -427,7 +425,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Do** use Familjen Grotesk (`--serif`, "Spritz Display") for any display text; the wordmark uses it too, at weight 500.
 - **Do** use Sofia Sans Extra Condensed 600 uppercase for labels, kickers, nav, and meta — never for body.
 - **Do** follow §7 Principles on every change; it wins over older lines here.
-- **Do** apply `font-variant-numeric: tabular-nums` to every chrome number (counters, breakdown values, calculator results, nav numerals).
+- **Do** apply `font-variant-numeric: tabular-nums` to every chrome number (breakdown values, calculator results, prices).
 - **Do** colour the emphasized phrase in headlines clay (`<em>`) and keep it upright (`font-style: normal`).
 - **Do** keep CTA cards, TL;DR cards, and result cards at radius 14–18px; pills at 999px; inputs at 8px.
 - **Do** clamp display sizes (`clamp(44px, 7.4vw, 112px)`) and clamp section padding (`clamp(80px, 12vw, 160px)`).
@@ -486,7 +484,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 6. **Sparkle icons.** None, anywhere.
 7. **Everything in a card.** Cards only for real containers (see Cards / Containers). A plain section is not a card.
 8. **The word "quiet".** Not as a mood word ("quiet confidence", "quietly powerful"). The literal meaning stays ("when a publisher goes quiet").
-9. **Numbered sections.** No new numbered sections or counters. Decision 1 Dec 2026: the nav numerals, the article H2 counters (Counter-Header Rule) and "01 My Experience" are being retired.
+9. **Numbered sections.** No new numbered sections or counters. The nav numerals and the H2 counters are gone (1 Dec 2026).
 10. **Pulsing green dots.** No pulsing status dots in any colour. Decision 1 Dec 2026: the wordmark dot pulse and the Book a call pulse ring are being retired. The dot in the logo itself stays.
 11. **Blurry glows behind the hero.** No new blurred glow blobs. Decision 1 Dec 2026: the shader background and the small clay corner glows inside cards stay; the aurora stays hidden.
 12. **Instrument Serif.** Never. Display is Familjen Grotesk only.
@@ -505,7 +503,7 @@ Parts of the current site that break a principle and wait for a fix. Remove a li
 
 Retiring by decision (big visual changes, each needs Michele's yes before it ships):
 - Slop 1: `.arrow` spans in primary buttons on about 20 pages.
-- Slop 9: nav numerals `01`–`05` on every page, the H2 counters on the budget, launch week, break-even and wishlist target calculators, "01 My Experience" on the homepage.
+- Slop 9: the `01` `02` numbers on the `/privacy/` terms headings (`.terms-list`) and on the `/steam-analysis/` recap list (`.sa-recap`).
 - Slop 10: `dot-pulse` on the wordmark dot (every page), `book-call-pulse` (`assets/css/book-call.css`), `services-tab-pulse` on the homepage services tabs.
 
 Smaller breaks (audit of the 26 live pages, 1 Dec 2026):
