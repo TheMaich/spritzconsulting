@@ -653,14 +653,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -698,19 +705,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -742,17 +736,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1160,11 +1143,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <article>
       <h1>You own the IP. What for?</h1>
       <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
-      <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">There's a version of "you keep your game" that means almost nothing in practice. Ownership and control are different things, and the gap between them is where most of the risk lives.</p>
       <p>"You keep your IP" is something publishers say early and often in a pitch. It sounds like good news, and sometimes it is.</p>
       <p>IP ownership and IP control are different things. You can technically own your game and still be unable to release it on a new platform, publish a sequel, or do anything commercially meaningful with it, because the publisher holds a perpetual exclusive licence covering every exploitation of the work, everywhere in the world, for as long as the agreement is in effect. In a perpetual contract, that's forever.</p>
-      <p>A lot of publishing deals are structured exactly this way and work fine while the relationship is active. The problem surfaces when things go quiet. When the publisher has moved on to their next slate. When the game isn't being promoted, isn't in any active campaigns, but is still under a licence that means you can't take it anywhere else.</p>
+      <p>A lot of publishing deals are structured exactly this way and work fine while the relationship is active. The problem surfaces when things go quiet: the publisher has moved on to their next slate, and the game isn't being promoted, isn't in any active campaigns, but is still under a licence that means you can't take it anywhere else.</p>
       <h2>The three things that matter</h2>
       <p>Whether "you keep your IP" means something in practice comes down to three things: scope, duration, and reversion.</p>
       <p>Scope is what the publisher is licensed to do. Distribution only, or does the licence also cover porting, sequels, remasters, merchandise, and adaptations? The wider the scope, the less you can do with your own game even while owning it. I've seen contracts where "the Game and all derivative works" was the operative phrase. That phrase hands over most of the commercial future of your IP.</p>
@@ -1190,7 +1173,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
     <div class="related">
-      <span class="related-label">KEEP READING</span>
+      <h2 class="related-label">Keep reading</h2>
       <ul>
         <li>
           <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>

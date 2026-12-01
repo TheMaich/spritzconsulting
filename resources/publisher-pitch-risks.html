@@ -652,14 +652,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -697,19 +704,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -741,17 +735,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1159,7 +1142,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <article>
       <h1>What a publisher reads in your pitch deck</h1>
       <p class="meta-line">6 min read. Updated <time datetime="2026-08-15">15 August 2026</time>.</p>
-      <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">A publisher evaluates your game by building a risk model. Most developers present their pitch as a story about the game. The publisher reads it as a story about what can go wrong.</p>
 
       <p>At Raw Fury I picked projects up after the deal was signed, which is where you find out what the deck promised. The games nearly always looked interesting. What decided how the next two years went was whether there was a viable path from that deck to a shipped game, and how much risk sat between here and there.</p>
@@ -1199,7 +1182,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <h2>Technical risk</h2>
 
-      <p>New technology, networked multiplayer, custom engine work, large open worlds, procedural generation at scale. All of these carry execution risk that's hard to assess from the outside and easy to underestimate from the inside.</p>
+      <p>New technology, networked multiplayer, custom engine work, large open worlds and procedural generation at scale all carry execution risk that's hard to assess from the outside and easy to underestimate from the inside.</p>
 
       <p>What happens when a team pushes an engine well beyond its comfortable range, or implements a technology nobody there has used before? That's a lot of unknowns, which is fine if they're accounted for in the schedule and the team has the experience to handle them. It's a problem if the plan assumes everything goes smoothly, because it won't.</p>
 
@@ -1209,18 +1192,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <p>Underneath all of it is whether the team can make the game.</p>
 
-      <p>Has this team shipped something of similar scope before, in this engine, together? Together, and on something that shipped. Both halves of that matter, and teams tend to answer only the half they can. Having shipped once, even something small, a team has already solved most of the hard coordination problems. Execution risk of that kind never shows up as a line in the budget, which is why a first project at this scale makes publishers uneasy.</p>
+      <p>Has this team shipped something of similar scope before, in this engine, together? Working together and shipping something both matter, and teams tend to answer only the half they can. Having shipped once, even something small, a team has already solved most of the hard coordination problems. Execution risk of that kind never shows up as a line in the budget, which is why a first project at this scale makes publishers uneasy.</p>
 
       <p>Processes matter here too, in a boring operational sense. The publisher is trying to work out whether milestone updates will be reliable, whether scope decisions get made or argued about for months, and whether the people in the room will still be working together eighteen months from now. A clear lead with actual decision-making authority and a team that has functioned under pressure before is a different risk profile from a collaborative structure where no one is obviously accountable.</p>
 
       <p>On one project I picked up after signature, the entire rendering pipeline lived in a single programmer's head and none of it was written down. They left mid-development, and the team spent most of a milestone rebuilding knowledge that had walked out with them.</p>
 
-      <p>Team conflicts, unresolved co-founder dynamics, key dependencies on one person who is also the lead programmer and the art director. These come out eventually. I would rather hear about them on a call than discover them in month nine, and so would the publisher.</p>
+      <p>Team conflicts, unresolved co-founder dynamics and key dependencies on one person who is also the lead programmer and the art director all come out eventually. I would rather hear about them on a call than discover them in month nine, and so would the publisher.</p>
       <p>Pitch deck shaping and review is part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service. More guides and tools live in the <a href="/resources/">resources hub</a>.</p>
     </article>
 
     <div class="tldr">
-      <div class="tldr-label">TL;DR</div>
+      <h2 class="tldr-label">Key points</h2>
       <ul>
         <li>Publishers evaluate five risk categories: creative risk, financial viability, commercial opportunity, technical risk, and team execution.</li>
         <li>A deck with comparable titles and realistic revenue projections is a different conversation from one that relies on the game being good.</li>
@@ -1240,14 +1223,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
     <div class="related">
-      <span class="related-label">KEEP READING</span>
+      <h2 class="related-label">Keep reading</h2>
       <ul>
         <li>
-          <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a>
-          <span class="related-note">Fourteen slides, from elevator pitch to budget request, free with no email.</span>
+          <a href="/resources/publisher-pitch-deck-template.html">Publisher pitch deck template</a>
+          <span class="related-note">Its fourteen slides run from elevator pitch to budget request, free with no email.</span>
         </li>
         <li>
-          <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>
+          <a href="/resources/tools/publishing-break-even-calculator.html">Publishing break-even calculator</a>
           <span class="related-note">Turn the budget in your pitch into the units you need to clear recoupment.</span>
         </li>
       </ul>

@@ -675,14 +675,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -720,19 +727,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -764,17 +758,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1182,10 +1165,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <article>
     <h1>Publishing contract checklist</h1>
     <p class="meta-line">6 min read. Updated <time datetime="2026-11-30">30 November 2026</time>.</p>
-    <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+    <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">Questions to ask before you sign a game publishing deal, in the order I'd read the contract. Each one comes from a guide that goes deeper.</p>
     <p>This is the checklist version of five guides on this site. Keep it open next to the contract. It is general information, not legal advice. Get a games industry lawyer to review the contract before you sign.</p>
-    <h2>1. Net Revenue and recoupment</h2>
+    <h2>1. Net revenue and recoupment</h2>
     <ul>
       <li>Is the full list of deductions in writing? Platform fees, taxes and refunds are expected. Look hard at porting, QA, localisation, marketing and any markup on the advance.</li>
       <li>What is in the recoupment pool? Is there a markup on the advance? A 1.15x markup is not unusual.</li>
@@ -1246,7 +1229,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
   <div class="related">
-    <span class="related-label">KEEP READING</span>
+    <h2 class="related-label">Keep reading</h2>
     <ul>
       <li>
         <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>

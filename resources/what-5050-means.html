@@ -653,14 +653,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -698,19 +705,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -742,17 +736,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1160,20 +1143,20 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <article>
       <h1>What '50/50' means</h1>
       <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
-      <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">The revenue split is the number everyone talks about in the pitch. It's also probably the least useful number in the whole contract.</p>
       <p>The split percentage was almost never where the interesting conversations were. The interesting decisions were in the definition of Net Revenue.</p>
       <p>In a full-service publishing deal, the publisher funds development. They handle porting, QA, localisation, and marketing. All of that costs money, and in most contracts, all of it comes back out of your revenue share before the split applies. That's recoupment, the structure most developers understand in principle and don't fully model before signing.</p>
       <h2>A worked example</h2>
       <p>Say you sign a 50,000 euro advance. The publisher also spends 20,000 on a Switch port, 15,000 on localisation, 40,000 on marketing. Some contracts add a markup to the advance, 1.15x isn't uncommon. Before any split revenue reaches you, the publisher needs to recover roughly 132,500 euro.</p>
       <p>Then you subtract the platform cut (Steam takes 30%), taxes, and refunds. Your Net Revenue might be 0.60 euros for every 1.00 euro in gross sales before the recoupment pool is even touched.</p>
-      <p>A game that brings in 200,000 euro on Steam might clear that pool with 20,000 left over. Post-recoupment split on 20,000 at 50% is 10,000 euro to you. On 200,000 in gross sales.</p>
+      <p>A game that brings in 200,000 euro on Steam might clear that pool with 20,000 left over. Post-recoupment split on 20,000 at 50% is 10,000 euro to you, on 200,000 in gross sales.</p>
       <p>None of this is hidden. It's in the contract. Most developers just don't run the numbers before signing. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> runs them for you, from net per unit to the copies it takes to recoup.</p>
       <div class="note">
         Ask the publisher to model recoupment using three sales scenarios: their projections, half of their projections, and a quarter. A publisher confident in their deal structure will do this without hesitating, and most do. The ones who don't are telling you something too.
       </div>
       <h2>What matters</h2>
-      <p>The questions to ask before agreeing to anything: what's in the recoupment pool? Is there a markup on the advance? Is marketing 100% recoverable, or does the publisher absorb some of the risk? Some deals have moved away from full marketing recoupment. It's worth asking about.</p>
+      <p>The questions to ask before agreeing to anything: what's in the recoupment pool? Is there a markup on the advance? Is marketing 100% recoverable, or does the publisher absorb some of the risk? Some deals have moved away from full marketing recoupment, so it's worth asking about.</p>
       <p>If you're still earlier in the process, before any deal is on the table, start with <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a>. The way your pitch frames risk shapes the deal terms you get offered later.</p>
       <p>The split percentage is a secondary question. You can have a 70/30 in your favour and still wait years for your first payment if the recoupment pool is large enough and the net revenue calculation strips out enough before it gets to you.</p>
       <p>The number to focus on first is the Net Revenue definition. Get the complete list of deductions in writing. Run the waterfall for your worst-case sales scenario. That result is your floor. The split percentage only matters once you know what it's applied to.</p>
@@ -1191,7 +1174,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
     <div class="related">
-      <span class="related-label">KEEP READING</span>
+      <h2 class="related-label">Keep reading</h2>
       <ul>
         <li>
           <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>

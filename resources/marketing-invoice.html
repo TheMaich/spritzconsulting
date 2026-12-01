@@ -653,14 +653,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -698,19 +705,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -742,17 +736,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1160,7 +1143,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <article>
     <h1>Marketing is part of the deal. So is the invoice.</h1>
     <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
-    <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+    <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">In a full-service publishing deal, the publisher handles your marketing. That bill usually comes out of your share, and you often have no say in how large it gets.</p>
     <p>One of the things that makes full-service publishing attractive is the marketing. You're a small team that makes games. You probably don't have a PR network, a community team, or a working relationship with Valve. The publisher does, and that has value.</p>
     <p>What's less obvious until the royalty statement arrives is that in most full-service deals, the marketing done on your behalf is fully recoverable from your revenue share. The publisher spends 50,000 euros on your launch campaign. That 50,000 goes into the recoupment pool alongside your advance and any service costs. You pay it back out of your side before any split revenue reaches you. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> shows how many copies it takes to clear that pool, and the <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam wishlist calculator</a> shows how many wishlists that means.</p>
@@ -1168,7 +1151,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h2>Uncapped marketing spend</h2>
     <p>An uncapped recoverable marketing budget with sole publisher discretion means the publisher can decide what your game needs and spend accordingly. You're not in the room. You see the royalty statement.</p>
     <p>I've watched this play out in both directions. Sometimes the publisher's spending was effective and made the game's launch better than the studio could have managed alone. Sometimes the budget was spent in ways the developer found questionable and had no contractual way to challenge. The contract determines which of those situations you're in before you even know it matters.</p>
-    <p>A few things worth getting into the contract specifically: a defined or capped marketing budget, ideally as a number rather than a category. The <a href="/resources/tools/game-budget-calculator.html">Publisher&rsquo;s Game Budget Calculator</a> puts that number next to development and services in one all-in total. Some form of written approval right on large individual expenditures, a threshold above which you have to be consulted. And the question of what percentage of marketing costs are recoverable. Some publishers absorb a portion of marketing risk rather than passing 100% back through the recoupment pool. The range varies a lot across deals and it's worth asking about directly.</p>
+    <p>A few things worth getting into the contract specifically: a defined or capped marketing budget, ideally as a number rather than a category. The <a href="/resources/tools/game-budget-calculator.html">Publisher&rsquo;s Game Budget Calculator</a> puts that number next to development and services in one all-in total. Ask for some form of written approval right on large individual expenditures, with a threshold above which you have to be consulted. Then there is the question of what percentage of marketing costs are recoverable. Some publishers absorb a portion of marketing risk rather than passing 100% back through the recoupment pool. The range varies a lot across deals and it's worth asking about directly.</p>
     <div class="note">
       In pitch conversations I was involved in at Raw Fury, marketing recoupment was one of the recurring reasons developers stayed in the red longer than the sales numbers seemed to justify. It's not an exotic problem.
     </div>
@@ -1188,7 +1171,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
   <div class="related">
-    <span class="related-label">KEEP READING</span>
+    <h2 class="related-label">Keep reading</h2>
     <ul>
       <li>
         <a href="/resources/what-5050-means.html">What '50/50' means</a>
@@ -1199,7 +1182,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <span class="related-note">Nobody negotiates for year three. That's when the contract structure starts to matter.</span>
       </li>
       <li>
-        <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>
+        <a href="/resources/tools/publishing-break-even-calculator.html">Publishing break-even calculator</a>
         <span class="related-note">Model the recoupment pool with marketing in it and see the unit target it creates.</span>
       </li>
     </ul>

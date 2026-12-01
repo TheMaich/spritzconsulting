@@ -653,14 +653,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -698,19 +705,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -742,17 +736,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1160,11 +1143,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <article>
     <h1>Three things to read before you sign</h1>
     <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
-    <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+    <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">You've got the offer. You probably don't have a lawyer yet. Here's where to start reading.</p>
-    <p>Publishing contracts are long. They're written by lawyers representing the publisher. Most of the document is standard mechanics that won't directly affect your experience of the deal. A few clauses will define almost everything.</p>
+    <p>Publishing contracts are long, and they're written by lawyers representing the publisher. Most of the document is standard mechanics that won't directly affect your experience of the deal. A few clauses will define almost everything.</p>
     <p>If you're reading a contract for the first time, here's where I'd start.</p>
-    <h2>Net Revenue</h2>
+    <h2>Net revenue</h2>
     <p>This is the revenue base your split percentage gets applied to. It sounds like a technical definition. It's the most commercially important clause in the contract.</p>
     <p>What gets deducted before the split kicks in determines whether the percentage means anything. The standard deductions are platform fees (Steam at 30%, console stores similar), taxes, and refunds. Those are legitimate and expected. The ones to pay close attention to are porting costs, QA, localisation, marketing, and any markup on the advance. If all of those are fully recoverable and there's no cap on some of them, the recoupment pool can be large enough that a moderately successful game never exits it.</p>
     <p>Write down every deduction. Run the worst-case sales waterfall. The result is your floor: what you'd receive if the game underperforms. If that number is zero for two or three years, you should know that before you sign. The <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a> runs that chain of deductions for you.</p>
@@ -1194,7 +1177,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
   <div class="related">
-    <span class="related-label">KEEP READING</span>
+    <h2 class="related-label">Keep reading</h2>
     <ul>
       <li>
         <a href="/resources/what-5050-means.html">What '50/50' means</a>

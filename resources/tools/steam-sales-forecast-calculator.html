@@ -474,14 +474,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding: 28px clamp(20px, 4vw, 56px) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
-.article-wrap .category{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.125em;
-  color: var(--clay);
-  margin: 0 0 12px;
-}
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
@@ -493,22 +485,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap h1 em{ color: var(--clay); font-style: normal; }
-.article-wrap .meta{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.065em;
-  color: var(--ink-3);
-}
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -1457,14 +1434,8 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       </ol>
     </nav>
     <article>
-      <p class="category">Tools</p>
-      <h1>Steam Sales Predictor: <em>Wishlist to Sales Calculator</em></h1>
-      <div class="meta">
-        <div>Type <b>Calculator</b></div>
-        <div>Topic <b>Steam Sales</b></div>
-        <div>Published <b><time datetime="2026-05-25">25 May 2026</time></b></div>
-        <div>Updated <b><time datetime="2026-11-23">23 November 2026</time></b></div>
-      </div>
+      <h1>Steam Sales Predictor: Wishlist to Sales Calculator</h1>
+      <p class="meta-line">Updated <time datetime="2026-11-23">23 November 2026</time>.</p>
       <div class="experimental-badge">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Experimental
@@ -1738,7 +1709,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <ul>
           <li><strong>Experimental tool.</strong> This calculator is based on publicly available industry data, but the underlying metrics are subject to significant variance, genre-specific differences, and market conditions that no dataset fully captures. Use it to explore possible scenarios and pressure-test assumptions. Don't use it as a basis for financial decisions without cross-referencing with your own data and professional advice.</li>
           <li><strong>Where the Week 1 conversion comes from.</strong> The calculator picks a median by wishlist tier: 0.20 copies per wishlist for under 10,000 wishlists (the all-games median, no tier-specific value exists), 0.17 for 10,000 to 25,000 (median for launches above 10,000 wishlists), and 0.15 for 25,000 and above. Sources: <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a> (100+ games) and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (partly paywalled; the points cited here are visible before the paywall)</a>. For games priced above $10 the October 2025 data gives 0.10 against 0.15 overall. No source gives a figure for cheaper games, so the sub-$10 value is unsourced, and the ease between $10 and $15 is this tool's own choice that avoids a jump at $10. Gamalytic found price effects confounded with wishlist count. The low case uses about 0.025, roughly one tenth of the median, from the 2024 poll range (about one tenth to ten times the median). Results between the worst and best performers still vary by 10 to 20x.</li>
-          <li><strong>What actually drives outperformance.</strong> The games that converted best in 2024 to 2025 shared two patterns: they went viral with influencers and friend groups (co-op titles especially), or they were major franchises where casual players showed up without wishlisting first. Single-player games that blew up on social video also outperformed. None of these are things you can model in advance. Source: <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (partly paywalled; the points cited here are visible before the paywall)</a></li>
+          <li><strong>What drives outperformance.</strong> The games that converted best in 2024 to 2025 shared two patterns: they went viral with influencers and friend groups (co-op titles especially), or they were major franchises where casual players showed up without wishlisting first. Single-player games that blew up on social video also outperformed. None of these are things you can model in advance. Source: <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (partly paywalled; the points cited here are visible before the paywall)</a></li>
           <li><strong>How Month 1 is estimated.</strong> Gamalytic's 29 April 2024 analysis covers about 700 games released after September 2023, each with at least 5,000 wishlists and at least 500 first-month copies (units, not revenue). It finds median Month 1 sales at 27% of launch wishlists and Week 1 at 22%, which implies 1.23. That filter removes weak sellers. Pairing Chris Zukowski's Month 1 figure (0.22) with GameDiscoverCo's Week 1 median (0.15) implies 1.47. The calculator uses 1.33 as the base inside that range and shows both ends. GameDiscoverCo's 1.39x Month 1 to Week 1 ratio is a gross revenue ratio, not units. The same 75% Week 1 share assumption appears in the <a href="/resources/tools/steam-wishlist-target-calculator.html">Wishlist Target Calculator</a>. Sources: <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, Apr 2024</a>, <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a> and <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a>.</li>
           <li><strong>How Year One is estimated.</strong> Two methods, shown as a range. Method A multiplies Week 1 by 3.16, GameDiscoverCo's median Year 1 to Week 1 gross revenue ratio (range under 2x to over 6x, 100+ games, April 2024). That is a revenue ratio applied to units. Method B takes about 0.70 copies per wishlist by the end of year one for 2023-25 releases (Chris Zukowski, October 2026; 160 reader-submitted games, 34 from 2020-22 and 126 from 2023-25). The datasets differ, so the page flags the result when the methods differ by more than 2x. Viral or multiplayer titles can exceed both. Sources: <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a>, <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a> and <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer, 15 Oct 2026</a>.</li>
           <li><strong>Early Access adjustment.</strong> Gamalytic's April 2024 data (about 700 games) shows Early Access Month 1 conversion at about 20% of wishlists against about 30% for full releases, roughly one third lower. The calculator applies a factor of 0.67 to the low case, Week 1, Month 1 and Year One. Source: <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, Apr 2024</a></li>

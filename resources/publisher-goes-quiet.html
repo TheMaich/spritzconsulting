@@ -653,14 +653,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-top: 34px;
   border-top: 1px solid var(--rule);
 }
-.related-label {
+.article-wrap .tldr-label,
+.article-wrap .related-label{
   display: block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--ink-3);
-  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 18px;
 }
 .related ul {
   list-style: none;
@@ -698,19 +705,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 64px 0;
 }
 
-.tldr-label {
-  display: inline-block;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.145em;
-  color: var(--paper);
-  background: var(--clay);
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
 .tldr ul {
   list-style: none;
   padding: 0;
@@ -742,17 +736,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 14px;
   padding: 32px 34px;
   margin: 64px 0;
-}
-.article-wrap .quick-answers h2.tldr-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: 0.145em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-top: 0;
-  margin: 0 0 8px;
 }
 .quick-answers h3 {
   font-family: var(--sans);
@@ -1160,16 +1143,16 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <article>
       <h1>When your publisher goes quiet</h1>
       <p class="meta-line">5 min read. Updated <time datetime="2026-11-04">4 November 2026</time>.</p>
-      <p class="byline">By <a href="/about/">Michele Di Nardo</a>, independent producer. 10 years across Raw Fury, Rebellion and 34BigThings.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Nobody negotiates for three years post-launch. That's usually when the contract structure starts to matter.</p>
       <p>The deal gets signed, the game ships, and the launch campaign runs. A few months later, the publisher is in production on six other titles and your game has been out for nine months. This is how publishing works.</p>
       <p>The question is what the contract says about it.</p>
-      <p>A perpetual publishing contract with no publication obligation means, in theory, a publisher can hold the rights to your game and choose not to actively sell it. Not pull it, not delist it. Just not promote it, not invest in it, not take it anywhere new. And you can't sign elsewhere, can't self-publish, can't port it to a platform they haven't gotten around to, so you wait.</p>
+      <p>A perpetual publishing contract with no publication obligation means, in theory, a publisher can hold the rights to your game and choose not to actively sell it. It doesn't have to pull or delist the game to stop promoting it, investing in it or taking it anywhere new. And you can't sign elsewhere, can't self-publish, can't port it to a platform they haven't gotten around to, so you wait.</p>
       <p>I've seen studios in this situation. It's usually a natural consequence of how publishing slates work and how most contracts get drafted. No one thinks about the three-year scenario when everyone is excited about the launch.</p>
       <h2>What to negotiate before signing</h2>
       <p>The thing to get right before you sign is what happens if the relationship loses momentum. Launch plans change, priorities shift, key people leave publishers.</p>
       <p>A fixed term gives the contract an end date. Rights return when it expires. A renewable term means both parties have to actively decide to continue, which is a checkpoint. Either is better than perpetual.</p>
-      <p>A publication deadline means the publisher is contractually obligated to release the game within a defined window after you deliver the final build, typically 12 to 18 months. If they miss it, rights revert automatically. No phone call, no negotiation. To see what has to happen between final build and launch, work back from a release date with the <a href="/resources/tools/simship-calculator.html">Simship Work-Back Schedule Planner</a>.</p>
+      <p>A publication deadline means the publisher is contractually obligated to release the game within a defined window after you deliver the final build, typically 12 to 18 months. If they miss it, rights revert automatically. That takes no phone call and no negotiation. To see what has to happen between final build and launch, work back from a release date with the <a href="/resources/tools/simship-calculator.html">Simship Work-Back Schedule Planner</a>.</p>
       <p>A commercial inactivity clause means that if the game has been off all storefronts or has generated no revenue for twelve consecutive months, rights come back to you. This covers the scenario where the game is technically available but is effectively abandoned.</p>
       <p>A publisher insolvency provision means that if the company enters bankruptcy or ceases operations, rights revert immediately. Without this, your game could end up in the hands of whoever buys the publisher's assets, which is a situation you really don't want to negotiate your way out of from scratch.</p>
       <div class="note">
@@ -1178,7 +1161,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <h2>The breach question</h2>
       <p>There's one more thing that tends to get drafted unevenly: what constitutes a breach on the publisher's side. Developer breach definitions in contracts tend to be specific and detailed. Publisher breach definitions, when they exist at all, tend to be vague.</p>
       <p>If you build in a termination right for publisher breach with a clear list of what that covers, you have an exit option that doesn't depend on the other side being cooperative or feeling guilty about it. That's a different kind of bargaining power than goodwill.</p>
-      <p>Think about exit before you sign. Not because you expect it to go wrong. Because the time to negotiate a way out is before you're inside.</p>
+      <p>Think about exit before you sign. You don't need to expect it to go wrong: the time to negotiate a way out is before you're inside.</p>
       <p>Deal milestone and schedule sanity checks are part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service.</p>
     </article>
 
@@ -1193,7 +1176,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </section>
 
     <div class="related">
-      <span class="related-label">KEEP READING</span>
+      <h2 class="related-label">Keep reading</h2>
       <ul>
         <li>
           <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>
