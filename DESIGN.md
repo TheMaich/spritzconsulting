@@ -270,7 +270,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **The Upright-Clay Rule.** Clay emphasis is upright. `em` in headlines and in body copy takes `color: var(--clay)` and `font-style: normal`, never an italic. The one exception is the tier name in the Steam Analysis tier cards on `/steam-analysis/`, which stays a clay italic. Do not add italics anywhere else.
 
-**The Counter-Header Rule.** Article H2 carries an `::before` numeral counter (`01`, `02`) in clay Sofia above the heading. The number is the marker, the heading is the content.
+**The Counter-Header Rule.** (Retiring, see §7 slop 9: no new counters.) Article H2 carries an `::before` numeral counter (`01`, `02`) in clay Sofia above the heading. The number is the marker, the heading is the content.
 
 **The Op-Size Rule.** Familjen Grotesk has no `opsz` axis, so neither display sizes nor the wordmark need `font-variation-settings`.
 
@@ -302,7 +302,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Buttons
 - **Shape:** pill (radius 999px) for `.btn`, `.preset-btn`, `.res-cta`, `.calc-handoff-btn`.
-- **Primary** (`btn-primary`): clay fill, paper text, `padding: 14px 22px`, `shadow-sm`. Hover → `clay-deep`, no shadow change. Right-arrow icon translates 3px on hover via `.arrow` span.
+- **Primary** (`btn-primary`): clay fill, paper text, `padding: 14px 22px`, `shadow-sm`. Hover → `clay-deep`, no shadow change. Right-arrow icon translates 3px on hover via `.arrow` span (retiring, see §7 slop 1: no new arrows).
 - **Ghost** (`btn-ghost`): transparent fill, `1px solid rule`, ink text. Hover → border becomes clay, text becomes clay.
 - **Preset chip** (`.preset-btn`): paper-3 fill, rule border, ink text, mono label. Hover → border 70%-mix clay, bg 8%-mix clay, text clay. Active → clay fill, paper text.
 - **CTA on resource card** (`.res-cta`): clay pill, paper text, has magnetic translate(`--mx`, `--my`) on parent hover (JS sets vars), reduced-motion disables.
@@ -393,7 +393,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Navigation
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
-- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
+- **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Number prefix (`01`–`04`) in clay tabular-nums (retiring, see §7 slop 9). Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Phone bottom bar:** 768px and narrower (`assets/css/book-bar.css`, `assets/js/book-bar.js`): one full-width button fixed to the bottom edge. Homepage: "Book a call", shown between the hero and the contact section. Steam Analysis: "Pick your tier", jumps to `#versions`, shown once the tier cards have scrolled away and kept to the end of the page.
@@ -401,7 +401,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Signature Components
 
-**Wordmark dot.** `.wordmark .dot` is a 10px clay circle that pulses 1.8s ease-in-out (`scale 1 → 1.18`, opacity drop, expanding box-shadow ring). The dot replaces the typographic period in "spritz·consulting" — brand mark + heartbeat. Reduced-motion disables.
+**Wordmark dot.** (Pulse retiring, see §7 slop 10; the dot stays.) `.wordmark .dot` is a 10px clay circle that pulses 1.8s ease-in-out (`scale 1 → 1.18`, opacity drop, expanding box-shadow ring). The dot replaces the typographic period in "spritz·consulting" — brand mark + heartbeat. Reduced-motion disables.
 
 **Aurora.** Two radial mustard blobs at `position: fixed`, drift 28vw / 22vw on slow 34s + 44s alternates, blur via large radius rather than CSS filter blur. Behind everything, opacity 0.42 dark / 0.28 light. Paused on tab hide. Hidden on the homepage (`.bg-aurora{ display: none; }`): above the shader veil it put `--ink-2` body text at 2.36:1, and 3.0:1 even without the shader; other pages still run it.
 
@@ -426,7 +426,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Do** keep clay (`#E5B415`) as the single chromatic accent. If light theme, deepen to `#8A6600` for legibility on the off-white.
 - **Do** use Familjen Grotesk (`--serif`, "Spritz Display") for any display text; the wordmark uses it too, at weight 500.
 - **Do** use Sofia Sans Extra Condensed 600 uppercase for labels, kickers, nav, and meta — never for body.
-- **Do** use the `::before` counter pattern (`decimal-leading-zero` in clay Sofia) for article H2 chapter marks.
+- **Do** follow §7 Principles on every change; it wins over older lines here.
 - **Do** apply `font-variant-numeric: tabular-nums` to every chrome number (counters, breakdown values, calculator results, nav numerals).
 - **Do** colour the emphasized phrase in headlines clay (`<em>`) and keep it upright (`font-style: normal`).
 - **Do** keep CTA cards, TL;DR cards, and result cards at radius 14–18px; pills at 999px; inputs at 8px.
@@ -448,3 +448,74 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Don't** use em dashes in UI copy or articles (project convention — commas/colons/parens instead).
 - **Don't** let scroll-wheel change number-input values on the calculators. Blur on wheel.
 - **Don't** ship animations that ignore `prefers-reduced-motion`. Aurora, grain drift, dot pulse, and `.res-cta` magnetic transform all opt out correctly — keep that contract.
+
+## 7. Principles
+
+Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI design slop indicators (avoid these). They apply to every new page and every change. Where a principle clashes with a brand rule above, the decision is written next to it and wins. Check a change against this section before it ships; when an old part of the site breaks a rule, fix it when that part is next touched, or list it under "Known breaks" below.
+
+### Design tips (do)
+
+1. **Left-align long text.** Any text that runs past two lines is left-aligned. Centre only headings, short labels and the tier card title and price.
+2. **Text fills half the button.** On a short label the text takes about half the button width; the rest is side padding. Never a label squeezed edge to edge.
+3. **Keep body text regular.** Lato 400 for body. Bold only for a few words of emphasis, never a whole paragraph.
+4. **Tint your greys blue.** Greys come from the tokens (`ink-2`, `ink-3`, `rule`), which already lean blue. No neutral hex greys such as `#888`.
+5. **Keep Delete far from Save.** Remove, reset and cancel actions sit apart from the main action and look different from it (ghost or text button, other side or separate row).
+6. **Tight headline line height.** Headings use 0.94 to 1.15. Never the body line height on a heading.
+7. **Layer your shadows.** A shadow has at least two layers: a hairline that grounds and a soft drop (as `shadow-sm` and `shadow-md` do). Flat-At-Rest and Clay-Tinted-Shadow still hold.
+8. **Use sentence case.** Everything set in Familjen Grotesk or Lato (headings, ledes, body, alt text, page titles) is sentence case, never Title Case. Decision 1 Dec 2026: the Label-Caps Rule stays, so everything set in `--mono` (nav, buttons, kickers, meta, the discount ribbon) remains uppercase.
+9. **Tint text on colour.** Text on a coloured fill takes a token tinted toward that fill (`paper` on clay), never `#000` or `#fff`.
+10. **Align on the baseline.** In a row that mixes sizes (amount and currency, label and value, icon and text) align on the baseline, not the centre.
+11. **Labels, not placeholders.** Every input has a visible label. A placeholder may show a format or an example (`DD/MM/YYYY`), never the field's only name.
+12. **One hue per colour.** Each colour family keeps one hue across its shades (clay, clay-deep, clay-soft). Make a new shade with `color-mix()` from the token, not a new hex with a drifted hue.
+13. **More padding on the sides.** Buttons, chips and pills get more side padding than top and bottom padding, about 1.5 to 2 times.
+14. **Say what buttons do.** A button label names the action: "Book a call", "Order the Indie analysis". Never "Submit", "Click here" or "Learn more" on its own.
+15. **More space above headings.** The space above a heading is at least twice the space below it, so the heading sits with the text it introduces.
+16. **Mute colours in dark mode.** Decision 1 Dec 2026: clay stays `#E5B415` in the dark theme (Photographic-Origin Rule). Any other saturated colour, and any large colour fill, is muted in the dark theme. No new neon tones.
+17. **Right-align numbers.** Number columns in tables and breakdown rows are right-aligned and use `tabular-nums`.
+18. **Gap = small text's height.** Between a small label and the thing it belongs to, the gap equals the small text's size (12 to 14px label, 12 to 14px gap).
+19. **Add a CTA to empty states.** An empty state (no results, an empty calculator result, the 404 page) says what to do next and gives a button for it.
+20. **Bigger landing page CTAs.** The main CTA in a landing page hero (homepage, `/steam-analysis/`) is larger than inline buttons: at least 52px tall with a larger label.
+
+### Slop indicators (avoid)
+
+1. **Arrows on every button.** No new arrow icons in buttons. Decision 1 Dec 2026: the existing `.arrow` spans are being retired.
+2. **Little dots between words.** No `·` separators in copy, meta lines or lists. Use a comma, a line break or a rule.
+3. **Overusing eyebrows.** A kicker only where it adds information the heading does not. Never one above every section.
+4. **Cream backgrounds.** No cream or beige. The light theme paper stays the cool off-white `#F2F4F8`.
+5. **One italic word in the headline.** Covered by the Upright-Clay Rule: emphasis is upright clay. The tier name italic in the tier cards is the one documented exception.
+6. **Sparkle icons.** None, anywhere.
+7. **Everything in a card.** Cards only for real containers (see Cards / Containers). A plain section is not a card.
+8. **The word "quiet".** Not as a mood word ("quiet confidence", "quietly powerful"). The literal meaning stays ("when a publisher goes quiet").
+9. **Numbered sections.** No new numbered sections or counters. Decision 1 Dec 2026: the nav numerals, the article H2 counters (Counter-Header Rule) and "01 My Experience" are being retired.
+10. **Pulsing green dots.** No pulsing status dots in any colour. Decision 1 Dec 2026: the wordmark dot pulse and the Book a call pulse ring are being retired. The dot in the logo itself stays.
+11. **Blurry glows behind the hero.** No new blurred glow blobs. Decision 1 Dec 2026: the shader background and the small clay corner glows inside cards stay; the aurora stays hidden.
+12. **Instrument Serif.** Never. Display is Familjen Grotesk only.
+13. **Coloured left borders.** Never (already in Don'ts).
+14. **Three icon cards in a row.** No rows of identical icon, title and text cards. The three tier cards are three real products with prices and stay.
+15. **Pills above the headline.** No badge pill ("New", "Now booking") above a hero H1.
+16. **The word "real".** Not as an intensifier ("real results", "real insight"). Use it only where something is literally contrasted with a fake or an estimate, and prefer a precise word.
+17. **Made up stats.** Every number on the site has a source: client results, public data or the deck. No round invented figures.
+18. **Two word sentences.** No runs of short punchy fragments ("Fast. Simple. Done."). Same as the no verbless fragments rule.
+19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations.
+20. **Dithering.** No dither or halftone patterns. Decision 1 Dec 2026: the 5% grain overlay stays; it is film noise, not dithering.
+
+### Known breaks
+
+Parts of the current site that break a principle and wait for a fix. Remove a line when it is fixed.
+
+Retiring by decision (big visual changes, each needs Michele's yes before it ships):
+- Slop 1: `.arrow` spans in primary buttons on about 20 pages.
+- Slop 9: nav numerals `01`–`05` on every page, the article H2 counters (resources articles), "01 My Experience" on the homepage.
+- Slop 10: `dot-pulse` on the wordmark dot (every page), `book-call-pulse` (`assets/css/book-call.css`), `services-tab-pulse` on the homepage services tabs.
+
+Smaller breaks (audit of the 27 live pages, 1 Dec 2026):
+- Tip 8: Title Case headings: "Fractional Publishing Production Support", "Strategic Publishing Support", "The Consulting Services I can help you with" (homepage); the H1s of the calculator pages and the pitch deck template. Most `<title>` tags are Title Case too; change those only with Michele's OK, since they show in search results.
+- Copy rule: an em dash in the `<title>` of `resources/tools/publisher-deal-comparison.html`.
+- Tip 17: `.bench-table` in `resources/tools/steam-sales-forecast-calculator.html` left-aligns its number column; the `.calc-faq` tables on the budget, launch week, break-even and simship pages left-align every cell.
+- Tip 19: `404.html` offers only text links; it needs one button (back to the homepage or Book a call).
+- Slop 2: `·` separators in the logo marquee `title` tooltips on the homepage.
+- Slop 3: a kicker sits above the H1 on the homepage, `/resources/` and `/resources/tools/`. Keep only where it says something the H1 does not.
+- Slop 8: "compounds quietly" in `publisher-deal-comparison.html`.
+- Slop 16: "real" as an intensifier in `steam-analysis/index.html` ("commits real money"), `resources/marketing-invoice.html` ("real financial risk"), `resources/publisher-pitch-risks.html` ("real decision-making authority"), and the game budget calculator `<title>` ("Real All-In Cost"). The literal uses (real wishlist count versus an estimate) stay.
+- Not checked by script, check on the page when touched: tips 2, 10, 13, 15, 18 (button proportions, baselines, side padding, heading spacing, small gaps) and tip 20 (hero CTA size: the homepage uses `.btn-lg`; `/steam-analysis/` has no button in the hero at all; the first CTAs are the tier cards).
+- Exception, not a break: the `/steam-analysis/` H1 "Steam Game Analysis for Developers and Publishers" stays as written (decision 30 Nov 2026).
