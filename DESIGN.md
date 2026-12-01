@@ -484,7 +484,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 6. **Sparkle icons.** None, anywhere.
 7. **Everything in a card.** Cards only for real containers (see Cards / Containers). A plain section is not a card.
 8. **The word "quiet".** Not as a mood word ("quiet confidence", "quietly powerful"). The literal meaning stays ("when a publisher goes quiet").
-9. **Numbered sections.** No new numbered sections or counters. The nav numerals and the H2 counters are gone (1 Dec 2026).
+9. **Numbered sections.** No new numbered sections or counters. The nav numerals, the H2 counters and the numbered privacy terms are gone (1 Dec 2026); the site has no numbered sections left.
 10. **Pulsing green dots.** No pulsing status dots in any colour. Decision 1 Dec 2026: the wordmark dot pulse and the Book a call pulse ring are being retired. The dot in the logo itself stays.
 11. **Blurry glows behind the hero.** No new blurred glow blobs. Decision 1 Dec 2026: the shader background and the small clay corner glows inside cards stay; the aurora stays hidden.
 12. **Instrument Serif.** Never. Display is Familjen Grotesk only.
@@ -503,7 +503,6 @@ Parts of the current site that break a principle and wait for a fix. Remove a li
 
 Retiring by decision (big visual changes, each needs Michele's yes before it ships):
 - Slop 1: `.arrow` spans in primary buttons on about 20 pages.
-- Slop 9: the `01` `02` numbers on the `/privacy/` terms headings (`.terms-list`) and on the `/steam-analysis/` recap list (`.sa-recap`).
 - Slop 10: `dot-pulse` on the wordmark dot (every page), `book-call-pulse` (`assets/css/book-call.css`), `services-tab-pulse` on the homepage services tabs.
 
 Smaller breaks (audit of the 26 live pages, 1 Dec 2026):

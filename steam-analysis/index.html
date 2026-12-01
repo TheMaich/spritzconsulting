@@ -1137,10 +1137,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .sa-no{ color: var(--ink-3, var(--ink-2)); opacity: .7; }
 
 /* Three-step recap */
-.sa-recap{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; counter-reset: r; }
-.sa-recap li{ counter-increment: r; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
-.sa-recap li::before{ content: "0" counter(r); display: block; font-family: var(--mono); font-size: 13px; letter-spacing: 0.065em; color: var(--clay); margin-bottom: 8px; }
-.sa-recap b{ color: var(--ink); font-weight: 700; }
 
 /* What you get */
 .sa-inside{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 48px; border-top: 1px solid var(--rule); }
