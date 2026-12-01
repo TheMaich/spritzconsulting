@@ -1127,10 +1127,14 @@ async function workerSuite(label, worker) {
 
   await test(label + ' ' + 'confirm: a free order asks for one confirmation, without NOTIFY_TO too', async () => {
     resetNotify();
+    const before = dueDate(new Date(), 1).due;
     const r = await freePost(free(9400, { email: 'dev@studio.co' }), undefined, { ...notifyEnv, NOTIFY_TO: undefined });
+    const after = dueDate(new Date(), 1).due;   // before and after differ only if the run crosses the noon cutoff
     assert.equal(r.status, 200);
     assert.equal(confirmCalls.length, 1);
-    assert.deepEqual(confirmCalls[0].body, { secret: NOTIFY_SECRET, kind: 'confirm', to: 'dev@studio.co', orderId: lastRecord().id });
+    const { due, ...rest } = confirmCalls[0].body;
+    assert.deepEqual(rest, { secret: NOTIFY_SECRET, kind: 'confirm', to: 'dev@studio.co', orderId: lastRecord().id });
+    assert.ok(due === before || due === after, 'due: ' + due);
     resetFree();
   });
   await test(label + ' ' + 'confirm: a paid order asks only from the webhook, once per session', async () => {
@@ -1141,6 +1145,20 @@ async function workerSuite(label, worker) {
     await p.hook();
     assert.equal(confirmCalls.length, 1);
     assert.deepEqual([confirmCalls[0].body.to, confirmCalls[0].body.orderId], ['buyer@studio.co', p.id]);
+  });
+  await test(label + ' ' + 'confirm: a paid order carries the stored due_date, normal and Express', async () => {
+    const seen = [];
+    for (const [express, sid, total] of [[false, 'cs_cf_due', 9900], [true, 'cs_cf_due_x', 14800]]) {
+      resetNotify();
+      const p = await paidWith(notifyEnv, { express }, sid, total);
+      await p.hook();
+      const rec = JSON.parse(kv.get('order:' + p.id));
+      assert.match(rec.due_date, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(confirmCalls.length, 1);
+      assert.equal(confirmCalls[0].body.due, rec.due_date, sid);
+      seen.push(rec.due_date);
+    }
+    assert.ok(seen[1] < seen[0], 'Express is due earlier: ' + seen.join(' '));
   });
   await test(label + ' ' + 'confirm: skipped for an invalid or missing address and for a session that is not an order', async () => {
     resetNotify();
@@ -1176,6 +1194,24 @@ async function workerSuite(label, worker) {
 
 await workerSuite('source:', worker);
 await workerSuite('single:', workerSingle);
+
+// No route can send a confirmation without a due date, so the function is taken from the single file and called directly.
+await test('confirm: due is left out when it is missing or not a YYYY-MM-DD string', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('./worker.single.js', import.meta.url), 'utf8');
+  const fn = /^function sendConfirmation[\s\S]*?^\}/m.exec(src)[0];
+  const sent = [];
+  const send = new Function('EMAIL_RE', 'CONFIRM_TIMEOUT_MS', 'fetch', 'console', 'return ' + fn)(
+    /@/, 5000, async (url, init) => { sent.push(JSON.parse(init.body)); return { status: 200 }; }, { log() {} });
+  const env = { NOTIFY_URL: 'https://example.test/exec', NOTIFY_SECRET: 's' };
+  for (const due of [undefined, null, '', '2026-1-5', '2026-12-02T00:00:00Z', 20261202, ['2026-12-02']]) {
+    send(env, null, { to: 'a@b.co', orderId: 'o1', due });
+    assert.equal('due' in sent.at(-1), false, 'due: ' + JSON.stringify(due));
+  }
+  send(env, null, { to: 'a@b.co', orderId: 'o1', due: '2026-12-02' });
+  assert.equal(sent.at(-1).due, '2026-12-02');
+  assert.equal(sent.length, 8);
+});
 
 await test('worker.single.js has no import or named export left', async () => {
   const { readFileSync } = await import('node:fs');

@@ -87,7 +87,7 @@ The Worker sends one plain text email per order by posting to a Google Apps Scri
 
 ### Customer confirmation
 
-At the same two moments (Solo Dev order stored, Indie or Publisher order marked paid) the Worker also posts `{ secret, kind: "confirm", to, orderId }` to `NOTIFY_URL`, where `to` is the customer's address. The script must handle `kind: "confirm"` and de-duplicate by `orderId`; the Worker keeps no extra state. It needs `NOTIFY_URL` and `NOTIFY_SECRET` only, runs in `ctx.waitUntil` with a 5 second timeout, and logs `confirmation email: status <code>` or `confirmation email: no response`.
+At the same two moments (Solo Dev order stored, Indie or Publisher order marked paid) the Worker also posts `{ secret, kind: "confirm", to, orderId, due }` to `NOTIFY_URL`, where `to` is the customer's address and `due` is the optional delivery date (`YYYY-MM-DD`). Solo Dev counts 1 business day from the order (see "Delivery date"); a paid order sends its stored `due_date`, the same value as in the "order paid" notice. The Worker leaves `due` out when it has no valid date. The script must handle `kind: "confirm"` and de-duplicate by `orderId`; the Worker keeps no extra state. It needs `NOTIFY_URL` and `NOTIFY_SECRET` only, runs in `ctx.waitUntil` with a 5 second timeout, and logs `confirmation email: status <code>` or `confirmation email: no response`.
 
 The live script has two branches: deliver (`DELIVER_SECRET`) and notify/confirm (`NOTIFY_SECRET`).
 
@@ -107,7 +107,7 @@ npx wrangler secret put NOTIFY_TO
 
 In the dashboard: Workers & Pages > checkout > Settings > Variables and secrets.
 
-Apps Script setup: script.google.com > New project > paste the code below > set `SECRET` and `TO` > Deploy > New deployment > type Web app > Execute as **Me**, Who has access **Anyone** > copy the `/exec` URL into `NOTIFY_URL`. After every code change create a **new version** of the deployment (Deploy > Manage deployments > edit > New version), because `/exec` runs the saved version. The first run asks you to authorise sending email.
+Apps Script setup: script.google.com > New project > paste the code below (`TO` is written at the top of `doPost`) > add the script properties `NOTIFY_SECRET` (same value as in the Worker) and `DELIVER_SECRET` under Project Settings > Script properties > Deploy > New deployment > type Web app > Execute as **Me**, Who has access **Anyone** > copy the `/exec` URL into `NOTIFY_URL`. After every code change create a **new version** of the deployment (Deploy > Manage deployments > edit > New version), because `/exec` runs the saved version. The first run asks you to authorise sending email.
 
 ```js
 function doPost(e) {

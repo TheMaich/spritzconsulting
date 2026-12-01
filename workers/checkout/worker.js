@@ -40,8 +40,8 @@
  *   A paid order sends it only from the webhook, once per Checkout session (the order:paid: key), never when it is only
  *   started. The send runs in ctx.waitUntil, catches every error and logs only a status code, so it can never fail or delay
  *   an order. With a variable missing it is skipped and logged once. The IP address is not part of the email.
- * - Confirmation email: at the same two moments the Worker also posts { secret, kind: "confirm", to, orderId } to NOTIFY_URL,
- *   and the script mails the customer. It has a 5 second timeout and the same guarantees; the script de-duplicates by orderId.
+ * - Confirmation email: at the same two moments the Worker also posts { secret, kind: "confirm", to, orderId, due } to NOTIFY_URL
+ *   (due is the delivery date, YYYY-MM-DD, left out when unknown), and the script mails the customer. It has a 5 second timeout and the same guarantees; the script de-duplicates by orderId.
  */
 
 import { dueDate } from './business-days.js';
@@ -656,9 +656,11 @@ function notifyOrder(env, ctx, replyTo, subject, lines) {
 
 // Asks the same script to send the customer a plain confirmation. Only order paths call it; without an order id or a
 // valid address it does nothing. Like the notice it never throws and runs in ctx.waitUntil, it gives up after 5 seconds,
-// and the log carries only the status code, never the address.
-function sendConfirmation(env, ctx, { to, orderId }) {
+// and the log carries only the status code, never the address. due is sent only when it is a YYYY-MM-DD string.
+function sendConfirmation(env, ctx, { to, orderId, due }) {
   if (!env.NOTIFY_URL || !env.NOTIFY_SECRET || !orderId || !EMAIL_RE.test(String(to || ''))) return;
+  const payload = { secret: env.NOTIFY_SECRET, kind: 'confirm', to, orderId };
+  if (typeof due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(due)) payload.due = due;
   const job = (async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CONFIRM_TIMEOUT_MS);
@@ -667,7 +669,7 @@ function sendConfirmation(env, ctx, { to, orderId }) {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secret: env.NOTIFY_SECRET, kind: 'confirm', to, orderId }),
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
       console.log('confirmation email: status ' + response.status);
@@ -792,7 +794,8 @@ async function handleFreeOrder(request, env, ctx) {
   await env.CONTACT_SUBMISSIONS.put(appKey, String(appCount + 1), { expirationTtl: FREE_COUNTER_TTL_SECONDS });
   await env.CONTACT_SUBMISSIONS.put(dayKey, String(dayCount + 1), { expirationTtl: FREE_DAY_TTL_SECONDS });
   notifyFreeOrder(env, ctx, order);
-  sendConfirmation(env, ctx, { to: order.email, orderId: order.id });
+  // Solo Dev has 1 business day, counted by the same rule as the paid tiers.
+  sendConfirmation(env, ctx, { to: order.email, orderId: order.id, due: dueDate(new Date(), 1).due });
   return json(200, { ok: true }, origin);
 }
 
@@ -896,7 +899,7 @@ async function handleWebhook(request, env, ctx) {
   // The order is paid and marked as processed: one notice per Checkout session.
   notifyPaidOrder(env, ctx, order);
   // A paid session whose tier is not one of ours is not an order, so its buyer gets no confirmation.
-  if (tier) sendConfirmation(env, ctx, { to: order.email, orderId: order.id });
+  if (tier) sendConfirmation(env, ctx, { to: order.email, orderId: order.id, due: order.due_date });
 
   // Global discount cleanup, after the record is safe. An INDIE- code is not redeemed by Stripe in this mode (the order
   // coupon carried the discount), so it is switched off here. The order coupon is deleted; the discount already applied stays.
