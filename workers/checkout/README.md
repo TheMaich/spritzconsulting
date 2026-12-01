@@ -65,7 +65,7 @@ set `EXPRESS_ENABLED = "true"`, deploy.
 Keys in the `CONTACT_SUBMISSIONS` namespace. Order records expire after 30 days (the order form promises deletion after 30 days). The Solo Dev counters have their own expiry, described in "Solo Dev (free) orders" below:
 
 - `order:<uuid>`: the order (tier, express, Steam link, email, optional fields, status, and after payment
-  `paidAt`, `due_date`, `due_start_date`, `due_date_approx`, `amountTotal`, `paidCurrency` (the currency Stripe used), `expectedTotal` and `amountMatches`, plus `listTotal` (the total at list price)). `promo` and `discountApplied` are written only when Stripe took money off (`total_details.amount_discount` above 0); otherwise neither key exists, and `expectedTotal` is the list total.
+  `paidAt`, `due_date`, `due_start_date`, `due_date_approx`, `amountTotal`, `paidCurrency` (the currency Stripe used), `expectedTotal` and `amountMatches`, plus `listTotal` (the total at list price)). `promo` and `discountApplied` are written only when Stripe took money off (`total_details.amount_discount` above 0); otherwise neither key exists, and `expectedTotal` is the list total. A code typed on the Stripe page is the exception (see "Codes typed on the Stripe page").
 - `order:paid:<checkout session id>`: marks a session as processed, so a repeated Stripe delivery changes nothing.
 - `order:rl:<ip>`: rate limit, 5 orders per IP per 10 minutes.
 
@@ -233,6 +233,21 @@ An `INDIE-` code gives a buyer who already holds an Indie analysis the Publisher
 
 The Worker accepts a code only when all of these hold: it starts with `INDIE-`, it is active, its coupon id equals `INDIE_PUBLISHER_COUPON_ID`,
 the order is Publisher, and `times_redeemed` is below `max_redemptions`. A wrong, used or wrong-tier code is ignored without an error and the buyer pays the full price.
+
+## Codes typed on the Stripe page
+
+A Publisher session without a discount sets `allow_promotion_codes=true`, so Stripe shows its own promotion code field.
+Indie sessions and sessions that already carry a discount (`PROMOS`, `INDIE-`, `PRICE_PERCENT_OFF`) do not set it.
+
+- The Worker does not check these codes: any active promotion code in the Stripe account can be typed. Limit each coupon to
+  the Publisher product in Stripe, or it can discount Indie-only or Express amounts too.
+- A code worth the whole total completes the session as `no_payment_required`. The webhook marks it paid (and sends the
+  emails) only with a valid signature, `amount_total` 0 and `amount_discount` above 0.
+- The record stores `stripeDiscount` (cents) and `discountApplied`. If the event carries `discounts[].promotion_code`, the id is
+  stored as `promotionCodeId`. The webhook then asks Stripe once for that code (`GET /v1/promotion_codes/{id}`, 3 second
+  limit, Promotion Codes: Read) and stores it as `promo`. If that fails, the order is still paid and the email shows the id.
+  If the event carries no id, the email shows "-": find the code on the session in the Stripe dashboard.
+- `expectedTotal` is the list total minus `stripeDiscount`.
 
 ## Global discount (PRICE_PERCENT_OFF)
 

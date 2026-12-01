@@ -26,6 +26,9 @@
  *   against PROMOS and never reaches Stripe. The lookup must return an active code on the coupon in
  *   INDIE_PUBLISHER_COUPON_ID with times_redeemed below max_redemptions, and the order must be Publisher. The session
  *   then sends discounts[0][promotion_code]. Anything else is ignored silently and charges the full price.
+ * - A Publisher session without a discount sets allow_promotion_codes, so the buyer can type a Stripe promotion code on the
+ *   Stripe page. Which products a code discounts is set on its coupon in Stripe. A code worth the whole total completes the
+ *   session as no_payment_required: the webhook counts it as paid when amount_total is 0 and amount_discount is above 0.
  * - Global discount: PRICE_PERCENT_OFF (whole percent, default 0). Above 0 the Worker works out the final total per currency
  *   (the code price first, then the percentage, Express included) and makes ONE coupon for the order with an amount per
  *   currency, because Stripe Checkout takes one discount per session. The coupon lives 25 hours; the webhook deletes it
@@ -183,6 +186,7 @@ const FREE_ORDERS_PER_WINDOW = 5;
 const MAX_FIELD_LENGTH = 200;
 const MAX_NOTES_LENGTH = 1000;
 const CONFIRM_TIMEOUT_MS = 5000;
+const PROMO_FETCH_TIMEOUT_MS = 3000;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEAM_RE = /^https?:\/\/(store\.steampowered\.com|steamcommunity\.com)\//i;
@@ -546,6 +550,10 @@ async function createCheckoutSession(env, order, lines, origin, promo, orderCoup
     if (promo.promotionCode) params.set('discounts[0][promotion_code]', promo.promotionCode);
     else params.set('discounts[0][coupon]', promo.coupon);
     params.set('metadata[promo]', promo.code);
+  } else if (order.tier === 'premium') {
+    // Publisher without a discount: the buyer can type a promotion code on the Stripe page. Stripe refuses this field
+    // together with discounts[], so it is set only here.
+    params.set('allow_promotion_codes', 'true');
   }
   params.set('payment_intent_data[metadata][order_id]', order.id);
   // The page reads plan and express to say how soon the analysis arrives. It uses "plan", not "tier", because ?tier= opens the order form.
@@ -592,6 +600,40 @@ async function verifyStripeSignature(rawBody, header, secret, nowSeconds) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const expected = toHex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(t + '.' + rawBody)));
   return signatures.some((s) => safeEqual(s, expected));
+}
+
+// The promotion code of a discount typed on the Stripe page, from the session's discounts list. A webhook payload
+// normally carries only the id; an expanded object also carries the code.
+function typedPromotion(session) {
+  const list = Array.isArray(session.discounts) ? session.discounts : [];
+  const raw = (list.find((d) => d && d.promotion_code) || {}).promotion_code;
+  if (!raw) return { code: '', id: '' };
+  if (typeof raw === 'object') return { code: clip(raw.code, 40), id: clip(raw.id, MAX_FIELD_LENGTH) };
+  return { code: '', id: clip(raw, MAX_FIELD_LENGTH) };
+}
+
+// The typed code behind a promotion code id, with one GET to Stripe. Best effort: a wrong id, a refused key, a network
+// error or no answer in time gives '', and the paid order goes on with the id only.
+async function fetchPromotionCode(env, id) {
+  if (!/^promo_[A-Za-z0-9_]+$/.test(id) || !env.STRIPE_SECRET_KEY) return '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PROMO_FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch('https://api.stripe.com/v1/promotion_codes/' + id, {
+      method: 'GET', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY }, signal: controller.signal,
+    });
+    if (!response.ok) {
+      console.log('promotion code fetch failed: stripe_' + response.status);
+      return '';
+    }
+    const found = await response.json();
+    return clip(found && found.code, 40);
+  } catch (err) {
+    console.log('promotion code fetch failed: ' + (err && err.message));
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // ---- Routes ------------------------------------------------------------------------------
@@ -809,7 +851,7 @@ function notifyPaidOrder(env, ctx, order) {
     'Planned price: ' + mailValue(order.price),
     'Notes: ' + mailValue(order.notes),
     'Newsletter consent: ' + yesNo(order.news === true),
-    'Promo code: ' + mailValue(order.promo),
+    'Promo code: ' + mailValue(order.promo || order.promotionCodeId),
     'Amount paid: ' + mailAmount(order.amountTotal, order.paidCurrency),
     'Currency: ' + mailValue(String(order.paidCurrency || '').toUpperCase()),
     'Expected total: ' + mailAmount(order.expectedTotal, order.paidCurrency),
@@ -922,7 +964,14 @@ async function handleWebhook(request, env, ctx) {
   }
 
   const session = event && event.data && event.data.object;
-  if (!event || event.type !== 'checkout.session.completed' || !session || session.payment_status !== 'paid') {
+  if (!event || event.type !== 'checkout.session.completed' || !session) {
+    return json(200, { ok: true, ignored: true }, '');
+  }
+  // A code worth the whole total completes the session with nothing to pay. It counts only when the total is 0 and a
+  // discount brought it there.
+  const free = session.payment_status === 'no_payment_required' && session.amount_total === 0
+    && Number(session.total_details && session.total_details.amount_discount) > 0;
+  if (session.payment_status !== 'paid' && !free) {
     return json(200, { ok: true, ignored: true }, '');
   }
 
@@ -963,7 +1012,8 @@ async function handleWebhook(request, env, ctx) {
   order.paidCurrency = session.currency;
   // A promotion is recorded only when Stripe took money off (total_details.amount_discount above 0). The code comes from the
   // session metadata; an order saved by an earlier version of the Worker carries it in the record instead.
-  const promoCode = String(meta.promo || order.promo || '');
+  // A record that already carries stripeDiscount was written by this webhook: its promo is the typed code, not one sent here.
+  const promoCode = String(meta.promo || (order.stripeDiscount ? '' : order.promo) || '');
   const pct = Number.isInteger(Number(meta.percent_off)) && Number(meta.percent_off) > 0 && Number(meta.percent_off) <= 100 ? Number(meta.percent_off) : 0;
   delete order.percentOff;
   if (pct) order.percentOff = pct;
@@ -971,6 +1021,16 @@ async function handleWebhook(request, env, ctx) {
   const discounted = !!promoCode && discount > 0;
   delete order.promo;
   delete order.discountApplied;
+  // A discount on a session the Worker sent without one comes from a code typed on the Stripe page.
+  const stripeDiscount = !promoCode && !pct && !meta.coupon_id && discount > 0 ? discount : 0;
+  if (stripeDiscount) {
+    const typed = typedPromotion(session);
+    order.stripeDiscount = stripeDiscount;
+    order.discountApplied = true;
+    if (typed.id) order.promotionCodeId = typed.id;
+    const code = typed.code || await fetchPromotionCode(env, typed.id);
+    if (code) order.promo = code;
+  }
   if (discounted) {
     order.promo = promoCode;
     order.discountApplied = true;
@@ -979,11 +1039,16 @@ async function handleWebhook(request, env, ctx) {
   }
   // Stripe chose the currency, so the expected total is worked out now, from the currency it used.
   // With a discount the base is the discounted amount (it counts only while the code still maps to this tier); without one it is the list amount.
+  // For a code typed on the Stripe page it is the list total minus what Stripe took off.
   const promo = discounted ? paidPromo(env, promoCode, order.tier) : null;
   order.expectedTotal = expectedTotal(env, order.tier, !!order.express, session.currency, promo, pct);
   order.amountMatches = typeof order.expectedTotal === 'number' ? session.amount_total === order.expectedTotal : null;
-  if (order.amountMatches === false) console.log('paid amount differs from the expected total: ' + session.id);
   order.listTotal = expectedTotal(env, order.tier, !!order.express, session.currency, null);
+  if (stripeDiscount && typeof order.listTotal === 'number') {
+    order.expectedTotal = order.listTotal - stripeDiscount;
+    order.amountMatches = session.amount_total === order.expectedTotal;
+  }
+  if (order.amountMatches === false) console.log('paid amount differs from the expected total: ' + session.id);
   order.businessDays = days;
   order.due_date = due ? due.due : null;
   order.due_start_date = due ? due.start : null;

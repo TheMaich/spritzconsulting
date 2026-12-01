@@ -107,6 +107,7 @@ async function workerSuite(label, worker) {
   let stripeCalls = [];
   const stripePromoCodes = new Map();   // code -> Stripe promotion code object
   let promoLookupStatus = 200;
+  let codeFetchMode = 200;   // GET of one promotion code: an HTTP status, 'throw' or 'hang'
   // Mocked notification script (NOTIFY_URL): every call is recorded here, apart from the Stripe calls.
   const NOTIFY_URL = 'https://script.google.com/macros/s/TESTSCRIPTID/exec';
   const NOTIFY_SECRET = 'SECRET-notify-12345';
@@ -122,6 +123,12 @@ async function workerSuite(label, worker) {
       return new Response('ok', { status: notifyMode });
     }
     stripeCalls.push({ url: href, method: init.method || 'GET', auth: (init.headers || {}).Authorization, params: new URLSearchParams(init.body || '') });
+    if (href.startsWith('https://api.stripe.com/v1/promotion_codes/') && (init.method || 'GET') === 'GET') {
+      if (codeFetchMode === 'throw') throw new Error('network down');
+      if (codeFetchMode === 'hang') return new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+      if (codeFetchMode !== 200) return new Response(JSON.stringify({ error: { type: 'invalid_request_error', message: 'x' } }), { status: codeFetchMode });
+      return new Response(JSON.stringify({ id: href.split('/').pop(), object: 'promotion_code', code: 'LAUNCH100' }), { status: 200 });
+    }
     if (href.startsWith('https://api.stripe.com/v1/promotion_codes')) {
       if (promoLookupStatus !== 200) return new Response(JSON.stringify({ error: { type: 'invalid_request_error', message: 'x' } }), { status: promoLookupStatus });
       const q = new URL(href).searchParams;
@@ -685,6 +692,115 @@ async function workerSuite(label, worker) {
     assert.equal(stripeCalls[0].params.get('line_items[0][price]'), 'price_std');
     assert.equal(stripeCalls[0].params.get('line_items[1][price]'), 'price_x_std');
   });
+  // ---- codes typed on the Stripe page, and free orders -------------------------------------------
+  await test(label + ' ' + 'stripe field: a Publisher order without a discount allows promotion codes, with and without Express', async () => {
+    stripePromoCodes.clear();
+    for (const extra of [{}, { express: true }, { promo: 'NOPE123' }, { promo: 'SOLODEV20' }, { promo: 'INDIE-UNKNOWN1' }]) {
+      stripeCalls = [];
+      assert.equal((await post(order({ version: 'premium', ...extra }))).status, 200);
+      const p = checkoutCall().params;
+      assert.equal(p.get('allow_promotion_codes'), 'true', JSON.stringify(extra));
+      assert.equal([...p.keys()].some((k) => k.startsWith('discounts[')), false, JSON.stringify(extra));
+    }
+  });
+  await test(label + ' ' + 'stripe field: absent for Indie and for every session with a discount', async () => {
+    stripePromoCodes.clear();
+    addPromo('INDIE-FIELD001');
+    const half = { ...baseEnv, PRICE_PERCENT_OFF: '50' };
+    const cases = [
+      [{}, baseEnv],
+      [{ express: true }, baseEnv],
+      [{ promo: 'SOLODEV20' }, baseEnv],
+      [{ version: 'premium', promo: 'SOLODEV10' }, baseEnv],
+      [{ version: 'premium', promo: 'INDIE-FIELD001' }, baseEnv],
+      [{ version: 'premium' }, half],
+      [{ version: 'premium', promo: 'SOLODEV10' }, half],
+      [{}, half],
+    ];
+    for (const [extra, env] of cases) {
+      stripeCalls = [];
+      assert.equal((await post(order(extra), env)).status, 200);
+      assert.equal(checkoutCall().params.get('allow_promotion_codes'), null, JSON.stringify(extra));
+    }
+  });
+  const mailEnv = { ...baseEnv, NOTIFY_URL, NOTIFY_SECRET, NOTIFY_TO: 'owner@example.com' };
+  const freeBody = (id, sid, session = {}) => JSON.stringify({ type: 'checkout.session.completed', created, data: { object: {
+    id: sid, payment_status: 'no_payment_required', metadata: { order_id: id, tier: 'premium', express: 'false' },
+    amount_total: 0, currency: 'eur', total_details: { amount_discount: 29900 },
+    discounts: [{ coupon: null, promotion_code: 'promo_free' }], ...session } } });
+  const hook = (body, secret) => call('/api/order/webhook', { method: 'POST', headers: signed(body, secret), body }, mailEnv);
+  await test(label + ' ' + 'free order: marked paid once, one notice and one confirmation', async () => {
+    await post(order({ version: 'premium' }));
+    const { id } = lastRecord();
+    notifyCalls = []; confirmCalls = []; stripeCalls = [];
+    const body = freeBody(id, 'cs_free_1');
+    assert.equal((await hook(body)).status, 200);
+    const rec = JSON.parse(kv.get('order:' + id));
+    assert.deepEqual([rec.status, rec.amountTotal, rec.stripeDiscount, rec.expectedTotal, rec.amountMatches, rec.listTotal, rec.discountApplied, rec.promotionCodeId],
+      ['paid', 0, 29900, 0, true, 29900, true, 'promo_free']);
+    assert.equal(rec.promo, 'LAUNCH100', 'the event had only the id: the code was fetched');
+    assert.ok(rec.due_date);
+    assert.ok(kv.has('order:paid:cs_free_1'));
+    assert.equal((await (await hook(body)).json()).duplicate, true);
+    assert.deepEqual([notifyCalls.length, confirmCalls.length], [1, 1]);
+    assert.ok(notifyCalls[0].body.body.includes('Promo code: LAUNCH100'));
+    assert.deepEqual(stripeCalls.map((c) => [c.method, c.url, c.auth]), [['GET', 'https://api.stripe.com/v1/promotion_codes/promo_free', 'Bearer sk_test_x']], 'one fetch, none for the repeat');
+    assert.ok(notifyCalls[0].body.body.includes('Amount paid: 0.00 EUR'));
+  });
+  await test(label + ' ' + 'free order: a forged event is rejected and changes nothing', async () => {
+    await post(order({ version: 'premium' }));
+    const { id, key } = lastRecord();
+    const before = kv.get(key);
+    notifyCalls = []; confirmCalls = []; stripeCalls = [];
+    const body = freeBody(id, 'cs_free_forged');
+    assert.equal((await hook(body, 'wrong')).status, 400);
+    assert.equal((await call('/api/order/webhook', { method: 'POST', body }, mailEnv)).status, 400);
+    assert.equal(kv.get(key), before);
+    assert.equal(kv.has('order:paid:cs_free_forged'), false);
+    assert.equal(stripeCalls.length, 0);
+    assert.deepEqual([notifyCalls.length, confirmCalls.length], [0, 0]);
+  });
+  await test(label + ' ' + 'free order: a failed code fetch (403, 500, network, timeout) still pays the order and shows the id', async () => {
+    try {
+      for (const [i, mode] of [403, 500, 'throw', 'hang'].entries()) {
+        codeFetchMode = 200;
+        await post(order({ version: 'premium' }));
+        const { id } = lastRecord();
+        notifyCalls = []; confirmCalls = [];
+        codeFetchMode = mode;
+        assert.equal((await hook(freeBody(id, 'cs_free_err_' + i))).status, 200, String(mode));
+        const rec = JSON.parse(kv.get('order:' + id));
+        assert.deepEqual([rec.status, rec.promotionCodeId, 'promo' in rec, rec.amountMatches], ['paid', 'promo_free', false, true], String(mode));
+        assert.ok(kv.has('order:paid:cs_free_err_' + i));
+        assert.deepEqual([notifyCalls.length, confirmCalls.length], [1, 1], String(mode));
+        assert.ok(notifyCalls[0].body.body.includes('Promo code: promo_free'), String(mode));
+      }
+    } finally { codeFetchMode = 200; }
+  });
+  await test(label + ' ' + 'free order: no_payment_required is ignored unless the total is 0 and a discount brought it there', async () => {
+    await post(order({ version: 'premium' }));
+    const { id, key } = lastRecord();
+    const before = kv.get(key);
+    notifyCalls = []; confirmCalls = [];
+    const cases = [{ amount_total: 100 }, { amount_total: undefined }, { total_details: { amount_discount: 0 } }, { total_details: undefined }, { payment_status: 'unpaid' }];
+    for (const [i, session] of cases.entries()) {
+      const r = await hook(freeBody(id, 'cs_free_no_' + i, session));
+      assert.equal((await r.json()).ignored, true, JSON.stringify(session));
+    }
+    assert.equal(kv.get(key), before);
+    assert.deepEqual([notifyCalls.length, confirmCalls.length], [0, 0]);
+  });
+  await test(label + ' ' + 'stripe field: a paid code typed on the Stripe page matches (GBP with Express) and keeps the code when it arrives', async () => {
+    await post(order({ version: 'premium', express: true }));
+    const { id } = lastRecord();
+    stripeCalls = [];
+    const { rec } = await pay(id, 'premium', true, 31800, 'gbp', { session: { total_details: { amount_discount: 3000 },
+      discounts: [{ promotion_code: { id: 'promo_typed', code: 'LAUNCH30' } }] } });
+    assert.deepEqual([rec.stripeDiscount, rec.expectedTotal, rec.amountMatches, rec.promo, rec.promotionCodeId, rec.discountApplied],
+      [3000, 31800, true, 'LAUNCH30', 'promo_typed', true]);
+    assert.equal(stripeCalls.length, 0, 'the event carried the code: no fetch');
+  });
+
   // ---- PRICE_PERCENT_OFF: one global discount, one coupon per order ------------------------------
   const couponCalls = () => stripeCalls.filter((c) => c.url === 'https://api.stripe.com/v1/coupons' && c.method === 'POST');
   const deleteCalls = () => stripeCalls.filter((c) => c.method === 'DELETE');
