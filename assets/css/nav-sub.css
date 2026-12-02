@@ -19,10 +19,19 @@
   background: var(--paper); border: 1px solid var(--rule-soft, var(--rule)); border-radius: 18px;
 }
 .nav-item:hover .nav-sub,
-.nav-item:focus-within .nav-sub{
+.nav-item:focus-within .nav-sub,
+.nav-item.is-open .nav-sub{
   opacity: 1; visibility: visible; transform: none;
   transition-delay: 0s;
 }
+/* Escape (assets/js/nav-sub.js): closed until the pointer or focus leaves and comes back. */
+.nav-item.is-dismissed .nav-sub,
+.nav-item.is-dismissed:hover .nav-sub,
+.nav-item.is-dismissed:focus-within .nav-sub{
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition-delay: 0s, 0s, 0s;
+}
+.nav-item.is-open > a .nav-caret{ transform: translateY(1px) rotate(225deg); }
 .nav-sub a{ justify-content: flex-start; }
 /* Mobile menu: the sub link sits under About, indented. */
 .mobile-menu nav a.menu-sub{ padding-left: 28px; font-size: 0.8em; opacity: .8; }
