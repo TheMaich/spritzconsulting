@@ -258,6 +258,8 @@
     exp.style.minHeight = px(expFrame);
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
+    // Subpages read this to zoom their header by exactly the same K (assets/js/page-scale.js).
+    try { sessionStorage.setItem('ps-k', JSON.stringify({ k: K, w: root.clientWidth, h: innerHeight })); } catch (e) {}
     window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops };
     dispatchEvent(new Event('framefit'));
   }

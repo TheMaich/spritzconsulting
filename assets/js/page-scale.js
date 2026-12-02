@@ -58,7 +58,12 @@
   function apply() {
     var vw = root.clientWidth, vh = innerHeight;
     var on = T && !/[?&]fit=off/.test(location.search) && vw >= MIN_W && vh >= MIN_H;
-    setK(on ? Math.floor(lookup(vw, vh) * 1000) / 1000 : 1);
+    // The homepage saves the K it actually used for this window size; use it so the header matches exactly.
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('ps-k') || 'null'); } catch (e) {}
+    var k = on ? Math.floor(lookup(vw, vh) * 1000) / 1000 : 1;
+    if (on && saved && saved.w === vw && saved.h === vh && saved.k >= CLAMP_MIN && saved.k <= CLAMP_MAX) k = saved.k;
+    setK(k);
     root.classList.toggle('ps-on', !!on);
     release();
   }

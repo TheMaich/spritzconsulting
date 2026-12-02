@@ -9,10 +9,5 @@ html.ff-wait [data-reveal].is-in{ opacity: 0 !important; transform: translateY(1
    container, so the sticky header keeps working. */
 html.ps-on body{ overflow-x: clip; }
 
-/* Header-only pages (<html data-scale="header">): the header is zoomed by K like the homepage's, the page is not.
-   Width and side padding are divided by K (viewport units inside the zoom are scaled too), so the zoomed header
-   spans the same window width as the unzoomed content and the logo lines up with the content's left edge. */
-html[data-scale="header"] #site-header .wrap{
-  max-width: calc(1280px / var(--kz, 1));
-  padding-inline: calc(clamp(20px, 4vw, 56px) / var(--kz, 1));
-}
+/* Header-only pages (<html data-scale="header">): the header is zoomed by the homepage's K and keeps the homepage's
+   bar width and side padding, so it sits in the same place on every page. */
