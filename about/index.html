@@ -1001,7 +1001,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         },
         {
           "@type": "EducationalOrganization",
-          "name": "AIV – Accademia Italiana Videogiochi",
+          "name": "AIV, Accademia Italiana Videogiochi",
           "url": "https://www.aiv01.it/"
         }
       ],
@@ -1012,7 +1012,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "subjectOf": [
         {
           "@type": "WebPage",
-          "name": "Jury – Indie Arena Booth",
+          "name": "Jury, Indie Arena Booth",
           "url": "https://home.indiearenabooth.de/jury",
           "publisher": {
             "@type": "Organization",
@@ -1098,7 +1098,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-chips li{ margin: 0; padding: 0; border: 0; }
 .about-chip-group{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .about-chip-group .about-chips{ margin: 0; }
-.about-chip-label{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-3); }
+.about-chip-label{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-2); }
 .about-chips a{ display: inline-block; padding: 5px 13px; font-family: var(--sans); font-size: 14px; line-height: 1.4; color: var(--ink-2); text-decoration: none; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 999px; transition: border-color .2s ease, color .2s ease, transform .2s ease; }
 .about-chips a:hover, .about-chips a:focus-visible{ color: var(--ink); border-color: var(--clay); }
 .about-chips a:active{ transform: scale(0.97); }
@@ -1108,13 +1108,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .about-timeline li.has-logo{ grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
   .co-logo{ width: 44px; height: 44px; padding: 5px; }
 }
-.about-timeline .when{ display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-3); }
-.about-timeline h3{ margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); }
-.about-timeline h3 span{ color: var(--ink-3); font-weight: 400; }
+.about-timeline .when{ display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-2); }
+.about-timeline h3{ margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+.about-timeline h3 span{ display: block; margin-top: 3px; color: var(--ink-2); font-family: var(--sans); font-size: 17px; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .about-timeline p{ margin-bottom: 16px; }
 .about-community{ margin: 0 0 44px; padding-left: 1.1em; color: var(--ink-2); }
 .about-community li{ margin-bottom: 8px; }
-.about-community span{ color: var(--ink-3); font-size: 15px; }
+.about-community span{ display: block; color: var(--ink-2); font-size: 15px; }
+.crumbs li[aria-current="page"]{ color: var(--ink-2); }
 </style>
 <link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
@@ -1154,10 +1155,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <div class="nav-item">
           <a href="/#consultancy" class="is-active" aria-haspopup="true"><span>About</span><i class="nav-caret" aria-hidden="true"></i></a>
           <div class="nav-sub"><div class="nav-sub-inner">
-            <a href="/about/" class="is-active" aria-current="page"><span>My Experience</span></a>
+            <a href="/about/" class="is-active" aria-current="page"><span>My experience</span></a>
           </div></div>
         </div>
-        <a href="/#services"><span>Consulting Services</span></a>
+        <a href="/#services"><span>Consulting services</span></a>
         <a href="/#faq"><span>FAQ</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
@@ -1179,8 +1180,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   </div>
   <nav aria-label="Mobile">
     <a href="/#consultancy" data-menu-link><span>About</span></a>
-    <a href="/about/" class="menu-sub" data-menu-link aria-current="page"><span>My Experience</span></a>
-    <a href="/#services" data-menu-link><span>Consulting Services</span></a>
+    <a href="/about/" class="menu-sub" data-menu-link aria-current="page"><span>My experience</span></a>
+    <a href="/#services" data-menu-link><span>Consulting services</span></a>
     <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
@@ -1211,70 +1212,70 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </figure>
       <p class="deck">Or Miki for short. I&rsquo;m a freelance game producer, and Spritz Consulting is my production and publishing consultancy. I help studios and publishers ship on schedule and within budget, from first build to release.</p>
       <h2>Studio side, publisher side, and everything in between.</h2>
-      <p>I started as a playtester for Milestone and EA DICE, then moved into part-time QA at Milestone. Since then I have worked in QA at 34BigThings and Rebellion, in production at 34BigThings, in publishing production at Raw Fury, and as Producer at Untold Games on City&nbsp;20. The teams ranged from AAA studios to one-person indie developers. In June 2026 I founded Spritz Consulting.</p>
+      <p>I started as a playtester for Milestone and EA DICE, then moved into part-time QA at Milestone. Since then I have worked in QA at 34BigThings and Rebellion, in production at 34BigThings, in publishing production at Raw Fury, and as producer at Untold Games on City&nbsp;20. The teams ranged from AAA studios to one-person indie developers. In June 2026 I founded Spritz Consulting.</p>
       <h2>Career</h2>
       <ol class="about-timeline">
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/android-chrome-192x192.png" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">Jun 2026 &ndash; now</span>
-          <h3>Spritz Consulting <span>&middot; Founder</span></h3>
+          <span class="when">Jun 2026 to now</span>
+          <h3>Spritz Consulting <span>Founder</span></h3>
           <p>I manage releases on PlayStation, Xbox and Nintendo platforms, from onboarding and certification to launch. For independent studios I also plan delivery, track milestones and select vendors. Before a studio meets a real publisher, I run pitch reviews and mock publisher interviews with them.</p>
           <div class="about-chip-group"><span class="about-chip-label">Worked with</span><ul class="about-chips" aria-label="Worked with"><li><a href="https://goldpact.gg/" target="_blank" rel="noopener noreferrer">Goldpact Goblins</a></li></ul></div>
           <div class="about-chip-group"><span class="about-chip-label">Currently working with</span><ul class="about-chips" aria-label="Currently working with"><li><a href="https://thesecretsauce.uk/" target="_blank" rel="noopener noreferrer">Secret Sauce</a></li></ul></div>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-untoldgames.webp" width="257" height="196" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">Feb &ndash; Apr 2026</span>
-          <h3>Untold Games <span>&middot; Producer</span></h3>
-          <p>I worked as Producer for City&nbsp;20, a live, Early Access game with a 15-person team. I worked on developing the schedule, the roadmap and the backlog for the future updates, while coordinating work arrangement with various freelancers outside the studio, for various purposes such as Audio and SFX work, Trailers and Marketing activities.</p>
+          <span class="when">Feb to Apr 2026</span>
+          <h3>Untold Games <span>Producer</span></h3>
+          <p>I worked as producer for City&nbsp;20, a live, Early Access game with a 15-person team. I worked on developing the schedule, the roadmap and the backlog for the future updates, while coordinating work arrangement with various freelancers outside the studio, for various purposes such as audio and SFX work, trailers and marketing activities.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1597980/City_20/" target="_blank" rel="noopener noreferrer">City 20</a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">2022 &ndash; 2025</span>
-          <h3>Raw Fury <span>&middot; Quality &amp; Line Producer, then Publishing Producer</span></h3>
+          <span class="when">2022 to 2025</span>
+          <h3>Raw Fury <span>Quality and line producer, then publishing producer</span></h3>
           <p>Between Raw Fury, the external developers and the platform holders, I owned the delivery pipeline for several titles: milestones, backlog, legal compliance, and the QA, localization and deployment vendors. I also translated development constraints into commercial options for executive leadership, who used them to decide on scope, timing and cost. Across those titles I worked through about 15 different languages in total. I planned demo builds around international events as well. One of them finished 10% under budget and launched to Overwhelmingly Positive user reviews.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1637320/Dome_Keeper/" target="_blank" rel="noopener noreferrer">Dome Keeper</a></li><li><a href="https://store.steampowered.com/app/1658150/Moonstone_Island/" target="_blank" rel="noopener noreferrer">Moonstone Island</a></li><li><a href="https://store.steampowered.com/app/1466390/Kathy_Rain_2_Soothsayer/" target="_blank" rel="noopener noreferrer">Kathy Rain 2</a></li><li><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer">Ereban: Shadow Legacy</a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-34bigthings.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">2021 &ndash; 2022</span>
-          <h3>34BigThings <span>&middot; Associate Producer</span></h3>
-          <p>As Associate Producer, I was the trait d'union between the internal QA team, the Studio's direction and the external publishing organisation of Saber Interactive, comprising external QA teams, Production and Release Management. I worked to successfully deliver Redout&nbsp;2 with a simship on 7 different platforms.</p>
+          <span class="when">2021 to 2022</span>
+          <h3>34BigThings <span>Associate producer</span></h3>
+          <p>As associate producer, I was the trait d'union between the internal QA team, the studio's direction and the external publishing organisation of Saber Interactive, comprising external QA teams, production and release management. I worked to successfully deliver Redout&nbsp;2 with a simship on 7 different platforms.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1799930/Redout_2/" target="_blank" rel="noopener noreferrer">Redout 2</a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-rebellion.webp" width="500" height="222" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">2018 &ndash; 2021</span>
-          <h3>Rebellion <span>&middot; Senior QA Tester, then Lead QA Tester</span></h3>
+          <span class="when">2018 to 2021</span>
+          <h3>Rebellion <span>Senior QA tester, then lead QA tester</span></h3>
           <p>On three QA projects launched on Google Stadia I was the QA lead, directing internal teams and external QA vendors from triage to fix. I also designed the QA process for a new platform, and it became the company-wide standard. I worked in QA on the four Rebellion games below as well.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1029690/Sniper_Elite_5/" target="_blank" rel="noopener noreferrer">Sniper Elite 5</a></li><li><a href="https://store.steampowered.com/app/312660/Sniper_Elite_4/" target="_blank" rel="noopener noreferrer">Sniper Elite 4</a></li><li><a href="https://store.steampowered.com/app/312670/Strange_Brigade/" target="_blank" rel="noopener noreferrer">Strange Brigade</a></li><li><a href="https://store.steampowered.com/app/694280/Zombie_Army_4_Dead_War/" target="_blank" rel="noopener noreferrer">Zombie Army 4: Dead War</a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-34bigthings.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
-          <span class="when">2016 &ndash; 2018</span>
-          <h3>34BigThings <span>&middot; QA Tester, then QA Manager</span></h3>
-          <p>I was the first full-time QA tester the company hired. At first I worked on the update cycle and the DLC release that followed Redout&rsquo;s launch on PC. In those same months I worked as Release Manager for Redout&rsquo;s PS4 and Xbox One releases, and I was trusted with a small team as its QA manager. Alongside that I started on a few smaller games, such as Super Inefficient Golf.</p>
+          <span class="when">2016 to 2018</span>
+          <h3>34BigThings <span>QA tester, then QA manager</span></h3>
+          <p>I was the first full-time QA tester the company hired. At first I worked on the update cycle and the DLC release that followed Redout&rsquo;s launch on PC. In those same months I worked as release manager for Redout&rsquo;s PS4 and Xbox One releases, and I was trusted with a small team as its QA manager. Alongside that I started on a few smaller games, such as Super Inefficient Golf.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/517710/Redout_Enhanced_Edition/" target="_blank" rel="noopener noreferrer">Redout</a></li><li><a href="https://store.steampowered.com/app/772480/Super_Inefficient_Golf/" target="_blank" rel="noopener noreferrer">Super Inefficient Golf</a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-milestone.webp" width="225" height="225" alt="" loading="lazy" decoding="async"></span>
           <span class="when">Early career</span>
-          <h3>Milestone and EA DICE <span>&middot; Playtester, then part-time QA tester</span></h3>
+          <h3>Milestone and EA DICE <span>Playtester, then part-time QA tester</span></h3>
           <p>I started out playtesting for Milestone and for EA DICE in Stockholm in 2016, then moved to part-time QA at Milestone on Ride, MXGP3 and Valentino Rossi: The Game.</p>
           <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer">Ride</a></li><li><a href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer">MXGP3</a></li><li><a href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer">Valentino Rossi: The Game</a></li></ul>
         </li>
       </ol>
       <h2>Teaching, juries and talks</h2>
       <ul class="about-community">
-        <li>Co-founder, <a href="https://scuolanash.it/spritz-consulting/" target="_blank" rel="noopener noreferrer">Scuola Nash</a> <span>&middot; game development school</span></li>
-        <li>Founder, Beer2Peer <span>&middot; created and first ran the game developer meetup in Turin</span></li>
-        <li>Teacher, <a href="https://www.aiv01.it/docenti/michele-di-nardo/" target="_blank" rel="noopener noreferrer">AIV &ndash; Accademia Italiana Videogiochi</a></li>
-        <li>Juror, <a href="https://home.indiearenabooth.de/jury" target="_blank" rel="noopener noreferrer">Indie Arena Booth</a> at gamescom <span>&middot; since 2023</span></li>
+        <li>Co-founder, <a href="https://scuolanash.it/spritz-consulting/" target="_blank" rel="noopener noreferrer">Scuola Nash</a> <span>game development school</span></li>
+        <li>Founder, Beer2Peer <span>created and first ran the game developer meetup in Turin</span></li>
+        <li>Teacher, <a href="https://www.aiv01.it/docenti/michele-di-nardo/" target="_blank" rel="noopener noreferrer">AIV, Accademia Italiana Videogiochi</a></li>
+        <li>Juror, <a href="https://home.indiearenabooth.de/jury" target="_blank" rel="noopener noreferrer">Indie Arena Booth</a> at gamescom <span>since 2023</span></li>
         <li>Juror, <a href="https://www.redbull.com/it-it/projects/red-bull-indie-forge/giuria-indie-forge" target="_blank" rel="noopener noreferrer">Red Bull Indie Forge</a></li>
-        <li>Mentor, <a href="https://firstplayable.it/team/michele-di-nardo/" target="_blank" rel="noopener noreferrer">First Playable</a> <span>&middot; IIDEA mentoring programme, 2026</span></li>
-        <li>Speaker, Canary Islands Games forum <span>&middot; June 2024</span></li>
-        <li>Master in Game Design, Event Horizon School <span>&middot; 2015&ndash;2017</span></li>
+        <li>Mentor, <a href="https://firstplayable.it/team/michele-di-nardo/" target="_blank" rel="noopener noreferrer">First Playable</a> <span>IIDEA mentoring programme, 2026</span></li>
+        <li>Speaker, Canary Islands Games forum <span>June 2024</span></li>
+        <li>Master in Game Design, Event Horizon School <span>2015 to 2017</span></li>
       </ul>
       <h2>Where to find me</h2>
       <p>I&rsquo;m on <a href="https://www.linkedin.com/in/michele-dinardo/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href="https://www.malt.com/profile/micheledinardo" target="_blank" rel="noopener noreferrer">Malt</a>, my game credits are on <a href="https://www.mobygames.com/person/878901/michele-di-nardo/" target="_blank" rel="noopener noreferrer">MobyGames</a>, and Spritz Consulting has a <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer">company page</a>. To work together, see my <a href="/freelance-game-producer/">freelance game producer services</a> or <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="about_page">book a 30-minute call</a>. Guides and calculators from the production side live in <a href="/resources/">Resources</a>.</p>
@@ -1306,7 +1307,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   </div>
   <div class="wrap footer-meta">
     <div class="links">
-      <a href="/about/" aria-current="page"><span>My Experience</span></a>
+      <a href="/about/" aria-current="page"><span>My experience</span></a>
       <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
