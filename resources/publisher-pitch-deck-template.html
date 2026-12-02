@@ -1138,6 +1138,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .deck-faq p{ margin: 0 0 12px; color: var(--ink-2); line-height: 1.7; }
 </style>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/nav-sub.css?v=20261202">
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
    44px floor. Fine pointers keep the DESIGN.md component paddings unchanged. */
@@ -1185,11 +1186,15 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </a>
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
-        <a href="/#consultancy"><span>My Experience</span></a>
+        <div class="nav-item">
+          <a href="/#consultancy" aria-haspopup="true"><span>About</span><i class="nav-caret" aria-hidden="true"></i></a>
+          <div class="nav-sub"><div class="nav-sub-inner">
+            <a href="/about/"><span>My Experience</span></a>
+          </div></div>
+        </div>
         <a href="/#services"><span>Consulting Services</span></a>
         <a href="/#faq"><span>FAQ</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
-        <a href="/about/"><span>About</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1208,11 +1213,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     </button>
   </div>
   <nav aria-label="Mobile">
-    <a href="/#consultancy" data-menu-link><span>My Experience</span></a>
+    <a href="/#consultancy" data-menu-link><span>About</span></a>
+    <a href="/about/" class="menu-sub" data-menu-link><span>My Experience</span></a>
     <a href="/#services" data-menu-link><span>Consulting Services</span></a>
     <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
-    <a href="/about/" data-menu-link><span>About</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
