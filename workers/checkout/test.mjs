@@ -389,6 +389,36 @@ async function workerSuite(label, worker) {
   const promoGet = (code, ip = '9.9.9.' + Math.floor(Math.random() * 250), env = baseEnv) => call('/api/order/promo' + (code === undefined ? '' : '?code=' + encodeURIComponent(code)), {
     method: 'GET', headers: { Origin: 'https://spritzconsulting.com', 'CF-Connecting-IP': ip } }, env);
 
+  await test(label + ' ' + 'Indie and Publisher orders without a discount show the promotion code field on Stripe', async () => {
+    for (const version of ['standard', 'premium']) {
+      for (const express of [false, true]) {
+        stripeCalls = [];
+        assert.equal((await post(order({ version, express }))).status, 200);
+        assert.equal(stripeCalls[0].params.get('allow_promotion_codes'), 'true', version + ' ' + express);
+      }
+    }
+  });
+  await test(label + ' ' + 'an order that carries a discount does not ask Stripe for the code field (Stripe refuses both)', async () => {
+    stripeCalls = [];
+    assert.equal((await post(order({ promo: 'SOLODEV20' }))).status, 200);
+    assert.equal(stripeCalls[0].params.get('allow_promotion_codes'), null);
+    stripeCalls = [];
+    assert.equal((await post(order({ version: 'premium' }), { ...baseEnv, PRICE_PERCENT_OFF: 20 })).status, 200);
+    const p = stripeCalls[stripeCalls.length - 1].params;
+    assert.ok(p.get('discounts[0][coupon]'), 'the global discount coupon is sent');
+    assert.equal(p.get('allow_promotion_codes'), null);
+  });
+  await test(label + ' ' + 'a code typed on the Stripe page is recorded and the amount still matches', async () => {
+    await post(order());
+    const { id } = lastRecord();
+    const { rec } = await pay(id, 'standard', false, 7900, 'eur', { session: { total_details: { amount_discount: 2000 } } });
+    assert.deepEqual([rec.checkoutDiscount, rec.expectedTotal, rec.amountMatches, rec.promo, rec.discountApplied], [2000, 9900, true, undefined, undefined]);
+    await post(order());
+    const second = lastRecord().id;
+    const plain = await pay(second, 'standard', false, 9900, 'eur', {});
+    assert.equal('checkoutDiscount' in plain.rec, false);
+    assert.equal(plain.rec.amountMatches, true);
+  });
   await test(label + ' ' + 'a valid code sends its coupon, the code and a cancel URL that keeps the promo', async () => {
     stripeCalls = [];
     assert.equal((await post(order({ promo: 'SOLODEV20' }))).status, 200);

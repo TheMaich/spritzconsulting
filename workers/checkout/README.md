@@ -234,6 +234,22 @@ An `INDIE-` code gives a buyer who already holds an Indie analysis the Publisher
 The Worker accepts a code only when all of these hold: it starts with `INDIE-`, it is active, its coupon id equals `INDIE_PUBLISHER_COUPON_ID`,
 the order is Publisher, and `times_redeemed` is below `max_redemptions`. A wrong, used or wrong-tier code is ignored without an error and the buyer pays the full price.
 
+## Promotion code field on Stripe's page
+
+An Indie or Publisher order that carries no discount of its own is created with `allow_promotion_codes=true`, so the Stripe
+Checkout page shows "Add promotion code" and the buyer can type a Stripe promotion code.
+
+- Stripe refuses `allow_promotion_codes` together with `discounts[]`. An order that already has a discount (a `?promo=` code
+  that belongs to the tier, or a global discount above 0) is created without the flag, so its page shows no code field.
+- Only Stripe promotion codes work in that field (Product catalogue > Coupons > the coupon > Promotion codes). A code that exists
+  only in `PROMOS` (SOLODEV20, SOLODEV10) is a Stripe coupon without a promotion code: it works through the `?promo=` link, and
+  it works in the field only once a promotion code with the same text is made for the coupon in Stripe.
+- Limit each coupon to the tier's product (Indie or Publisher) in Stripe, so a code made for one tier is refused on the other and
+  never discounts the Express line.
+- The webhook records money taken off by a code typed on Stripe's page as `checkoutDiscount` (smallest currency unit), checks
+  `amountMatches` against the paid total plus that discount, and the notification email shows "Code typed at checkout".
+  The code text itself is in Stripe (the session's discount), not in the record.
+
 ## Global discount (PRICE_PERCENT_OFF)
 
 One variable lowers every price by the same percentage: 0 gives the prices as decided, 99 gives test prices (Indie 0.99 EUR,

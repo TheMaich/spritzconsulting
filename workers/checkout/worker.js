@@ -25,6 +25,10 @@
  *   against PROMOS and never reaches Stripe. The lookup must return an active code on the coupon in
  *   INDIE_PUBLISHER_COUPON_ID with times_redeemed below max_redemptions, and the order must be Publisher. The session
  *   then sends discounts[0][promotion_code]. Anything else is ignored silently and charges the full price.
+ * - Promotion code field on Stripe's page: an order that carries no discount of its own (no ?promo= code, no global
+ *   discount) is created with allow_promotion_codes=true, so a buyer of the Indie or the Publisher analysis can type a Stripe
+ *   promotion code on the Checkout page. Stripe does not allow the field together with discounts[], so an order that already
+ *   carries a discount does not show it. The webhook records a discount that came from that field (checkoutDiscount).
  * - Global discount: PRICE_PERCENT_OFF (whole percent, default 0). Above 0 the Worker works out the final total per currency
  *   (the code price first, then the percentage, Express included) and makes ONE coupon for the order with an amount per
  *   currency, because Stripe Checkout takes one discount per session. The coupon lives 25 hours; the webhook deletes it
@@ -451,6 +455,9 @@ async function createCheckoutSession(env, order, lines, origin, promo, orderCoup
     if (promo.promotionCode) params.set('discounts[0][promotion_code]', promo.promotionCode);
     else params.set('discounts[0][coupon]', promo.coupon);
     params.set('metadata[promo]', promo.code);
+  } else {
+    // No discount of its own: Stripe's page shows the promotion code field. (Stripe refuses allow_promotion_codes together with discounts[].)
+    params.set('allow_promotion_codes', 'true');
   }
   params.set('payment_intent_data[metadata][order_id]', order.id);
   // The page reads plan and express to say how soon the analysis arrives. It uses "plan", not "tier", because ?tier= opens the order form.
@@ -715,6 +722,7 @@ function notifyPaidOrder(env, ctx, order) {
     'Notes: ' + mailValue(order.notes),
     'Newsletter consent: ' + yesNo(order.news === true),
     'Promo code: ' + mailValue(order.promo),
+    'Code typed at checkout: ' + (order.checkoutDiscount ? 'Yes, ' + mailAmount(order.checkoutDiscount, order.paidCurrency) + ' off' : 'No'),
     'Amount paid: ' + mailAmount(order.amountTotal, order.paidCurrency),
     'Currency: ' + mailValue(String(order.paidCurrency || '').toUpperCase()),
     'Expected total: ' + mailAmount(order.expectedTotal, order.paidCurrency),
@@ -874,6 +882,10 @@ async function handleWebhook(request, env, ctx) {
   if (pct) order.percentOff = pct;
   const discount = Number(session.total_details && session.total_details.amount_discount);
   const discounted = !!promoCode && discount > 0;
+  // Money taken off by a code the buyer typed on Stripe's page: no promo in the metadata and no global percentage.
+  const checkoutDiscount = !promoCode && !pct && discount > 0 ? discount : 0;
+  delete order.checkoutDiscount;
+  if (checkoutDiscount) order.checkoutDiscount = checkoutDiscount;
   delete order.promo;
   delete order.discountApplied;
   if (discounted) {
@@ -886,7 +898,7 @@ async function handleWebhook(request, env, ctx) {
   // With a discount the base is the discounted amount (it counts only while the code still maps to this tier); without one it is the list amount.
   const promo = discounted ? paidPromo(env, promoCode, order.tier) : null;
   order.expectedTotal = expectedTotal(env, order.tier, !!order.express, session.currency, promo, pct);
-  order.amountMatches = typeof order.expectedTotal === 'number' ? session.amount_total === order.expectedTotal : null;
+  order.amountMatches = typeof order.expectedTotal === 'number' ? session.amount_total + checkoutDiscount === order.expectedTotal : null;
   if (order.amountMatches === false) console.log('paid amount differs from the expected total: ' + session.id);
   order.listTotal = expectedTotal(env, order.tier, !!order.express, session.currency, null);
   order.businessDays = days;
