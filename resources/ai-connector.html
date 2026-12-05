@@ -580,9 +580,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 /* Full width page (DESIGN.md "Page width"): the intro keeps a reading measure,
    each section puts its heading in the left third and its body in the right two thirds. */
-.article-wrap article > p, .article-wrap article > .copy-field{ max-width: 72ch; }
-/* The deck's rule runs the full width; the padding keeps its text to 40ch. */
-.article-wrap .deck{ max-width: none; padding-right: max(0px, calc(100% - 40ch)); }
+/* Intro: the address and its explanation side by side, so no text column
+   leaves the right side of the page empty. */
+@media (min-width: 1100px){
+  .conn-intro{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .conn-intro > div > :last-child, .conn-intro > p{ margin-bottom: 0; }
+}
 .conn-section{ margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
 .article-wrap .conn-section > h2{ margin: 0 0 20px; padding: 0; border: 0; }
 .conn-body > :last-child{ margin-bottom: 0; }
@@ -1183,12 +1186,16 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <p class="meta-line">Updated <time datetime="2026-12-05">5 December 2026</time>.</p>
     <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">Three of my publishing calculators also run inside Claude and other AI assistants. You add one address, then ask your question in plain words.</p>
-    <p>Copy this address. It is all your assistant needs:</p>
-    <div class="copy-field">
-      <code id="mcp-url">https://spritzconsulting.com/mcp</code>
-      <button type="button" class="copy-btn" data-copy="#mcp-url" data-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy address</span></button>
+    <div class="conn-intro">
+      <div>
+        <p>Copy this address. It is all your assistant needs:</p>
+        <div class="copy-field">
+          <code id="mcp-url">https://spritzconsulting.com/mcp</code>
+          <button type="button" class="copy-btn" data-copy="#mcp-url" data-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy address</span></button>
+        </div>
+      </div>
+      <p>The address points to an MCP server. MCP (Model Context Protocol) is the open standard that AI assistants use to call outside tools. The server needs no account and no key, and it runs the same maths as the calculator pages.</p>
     </div>
-    <p>The address points to an MCP server. MCP (Model Context Protocol) is the open standard that AI assistants use to call outside tools. The server needs no account and no key, and it runs the same maths as the calculator pages.</p>
 
     <section class="conn-section">
       <h2>Add it to Claude</h2>
