@@ -19,7 +19,7 @@ import { gameBudget } from '../../shared/calc/game-budget.mjs';
 const SITE = 'https://spritzconsulting.com';
 const SERVER_INFO = {
   name: 'spritz-consulting',
-  title: 'Spritz Consulting publishing tools',
+  title: 'Game publishing tools - Spritz Consulting',
   version: '0.1.0',
   // Shown by clients that read serverInfo.icons. The files are the site's own app icons.
   icons: [
