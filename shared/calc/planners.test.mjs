@@ -22,29 +22,33 @@ test('dates: rejects impossible dates', () => {
 test('simship: four platforms, external QA, 7-8 languages match the page', () => {
   const r = simshipSchedule({ releaseDate: '2027-10-14', platforms: ['pc', 'switch', 'ps', 'xbox'], externalQA: true, locTier: '7-8' }, T);
   assert.deepEqual(r.milestones.map((m) => m.dateText.split(' to ')[0] + ' | ' + m.label + ' | ' + m.platform), [
-    'Jun 29, 2027 | Localization delivery | All platforms',
-    'Jul 13, 2027 | External QA start | All platforms',
-    'Jul 20, 2027 | Content lock / feature complete | All platforms',
-    'Jul 22, 2027 | Final internal QA | All platforms',
-    'Aug 3, 2027 | Submission 1 | Nintendo Switch',
-    'Aug 3, 2027 | External QA end | All platforms',
-    'Aug 5, 2027 | Submission 1 | Xbox',
-    'Aug 6, 2027 | Submission 1 | PlayStation',
-    'Aug 25, 2027 | Submission 2 | PlayStation',
-    'Aug 26, 2027 | Submission 2 | Xbox',
-    'Aug 31, 2027 | Submission 2 | Nintendo Switch',
-    'Sep 9, 2027 | Submission 3 (final) | PlayStation',
+    'Jun 17, 2027 | Localization delivery | All platforms',
+    'Jul 1, 2027 | External QA start | All platforms',
+    'Jul 8, 2027 | Content lock / feature complete | All platforms',
+    'Jul 9, 2027 | Final internal QA | All platforms',
+    'Jul 22, 2027 | Submission 1 | Nintendo Switch',
+    'Jul 22, 2027 | External QA end | All platforms',
+    'Jul 26, 2027 | Submission 1 | Xbox',
+    'Jul 27, 2027 | Submission 1 | PlayStation',
+    'Aug 18, 2027 | Submission 2 | PlayStation',
+    'Aug 19, 2027 | Submission 2 | Xbox',
+    'Aug 24, 2027 | Submission 2 | Nintendo Switch',
+    'Sep 2, 2027 | Submission 3 (final) | PlayStation',
+    'Sep 7, 2027 | Submission 3 (final) | Xbox',
     'Sep 11, 2027 | Store page submission | PlayStation',
-    'Sep 14, 2027 | Submission 3 (final) | Xbox',
+    'Sep 16, 2027 | Submission 3 (final) | Nintendo Switch',
     'Sep 16, 2027 | Store page submission | Xbox',
-    'Sep 23, 2027 | Submission 3 (final) | Nintendo Switch',
+    'Sep 21, 2027 | Store page submission | Nintendo Switch',
     'Sep 27, 2027 | Store page submission | PC / Steam',
     'Sep 28, 2027 | Build submission | PC / Steam',
-    'Sep 28, 2027 | Store page submission | Nintendo Switch',
+    'Oct 5, 2027 | eShop approval deadline | Nintendo Switch',
     'Oct 12, 2027 | Full content approval deadline | All platforms',
     'Oct 14, 2027 | Release date | All platforms',
   ]);
-  assert.deepEqual(r.warnings, { endOfYearFreeze: false, summerSlowdown: true, switchStoreTight: false });
+  assert.deepEqual(r.warnings, { endOfYearFreeze: false, summerSlowdown: true, switchStoreTight: false, switchNotThursday: null });
+  const tue = simshipSchedule({ releaseDate: '2027-04-20', platforms: ['switch'] }, T);
+  assert.deepEqual(tue.warnings.switchNotThursday, { nearestThursdays: ['2027-04-15', '2027-04-22'] });
+  assert.equal(simshipSchedule({ releaseDate: '2027-04-20', platforms: ['pc'] }, T).warnings.switchNotThursday, null);
 });
 
 test('simship: refuses past dates and an empty platform list', () => {
@@ -130,6 +134,8 @@ test('pages still use the constants these modules mirror', () => {
   assert.ok(s.includes("var LOC_LEAD = { 'efigs': 14, '7-8': 21, '10+': 35 };"));
   assert.ok(s.includes("ps:     { name: 'PlayStation',     store: 28, cert: { check: 5,  fix: 5, last: 3 } },"));
   assert.ok(s.includes('if (isSummer(d)) return 0.67;'));
+  assert.ok(s.includes('var SWITCH_RELEASE_OK = 5;'));
+  assert.ok(s.includes('Math.max(halfBuf, SWITCH_STORE_REVIEW + SWITCH_RELEASE_OK)'));
   const c = page('console-physical-release-planner.html');
   assert.ok(c.includes('var goldDate = subWorkdays(release, 35);'));
   assert.ok(c.includes('var CERT_BUFFER_WD = 40;'));

@@ -8,6 +8,8 @@ import { parseISODate, todayUTC, addDays, iso, fmt, isHolidayFreeze } from './da
 
 export const SAFETY_PCT = 0.20;
 export const SWITCH_STORE_REVIEW = 10;
+// Business days Nintendo takes from eShop approval to the OK to release (Michele, 5 Dec 2026).
+export const SWITCH_RELEASE_OK = 5;
 export const STEAM_BUILD_REVIEW = 12;
 export const LAUNCH_BUFFER = 2;
 export const LOC_LEAD = Object.freeze({ efigs: 14, '7-8': 21, '10+': 35 });
@@ -62,12 +64,13 @@ export function simshipSchedule(i, today = todayUTC()) {
   const recap = [];
   let switchStoreTight = false;
   const approvalGate = subWorkdays(release, LAUNCH_BUFFER);
+  const switchStoreDue = subWorkdays(approvalGate, SWITCH_RELEASE_OK);
 
   const pipelineDays = (c) => (c.check + c.fix) * 2 + c.last;
   function latestSub1(c, key) {
     const pipeline = pipelineDays(c);
     const halfBuf = Math.max(1, Math.round(pipeline * SAFETY_PCT / 2));
-    const lead = key === 'switch' ? Math.max(halfBuf, SWITCH_STORE_REVIEW) : halfBuf;
+    const lead = key === 'switch' ? Math.max(halfBuf, SWITCH_STORE_REVIEW + SWITCH_RELEASE_OK) : halfBuf;
     const goLive = subWorkdays(approvalGate, lead);
     const cushion = Math.max(1, Math.round(halfBuf / 2));
     const s3 = subWorkdays(goLive, c.last);
@@ -123,8 +126,10 @@ export function simshipSchedule(i, today = todayUTC()) {
     if (key === 'switch') {
       const swApproval = approvalByKey.switch;
       if (swApproval && storeDate < swApproval) storeDate = swApproval;
-      const latestStore = subWorkdays(approvalGate, SWITCH_STORE_REVIEW);
+      const latestStore = subWorkdays(switchStoreDue, SWITCH_STORE_REVIEW);
       if (storeDate > latestStore) switchStoreTight = true;
+      allDates.push(switchStoreDue);
+      recap.push({ date: switchStoreDue, label: 'eShop approval deadline', platform: def.name, note: 'Store page approved. Nintendo gives the OK to release ' + SWITCH_RELEASE_OK + ' business days later', type: 'Store' });
     }
     allDates.push(storeDate);
     recap.push({ date: storeDate, label: 'Store page submission', platform: def.name, note: 'Store review track', type: 'Store' });
@@ -152,6 +157,13 @@ export function simshipSchedule(i, today = todayUTC()) {
 
   const holidayHit = isHolidayFreeze(release) || allDates.some(isHolidayFreeze);
   const summerHit = isSummer(release) || allDates.some(isSummer);
+  // Nintendo only approves releases on Thursdays.
+  let switchNotThursday = null;
+  if (selected.includes('switch') && release.getUTCDay() !== 4) {
+    const back = (release.getUTCDay() - 4 + 7) % 7;
+    const prev = addDays(release, -back);
+    switchNotThursday = { nearestThursdays: [iso(prev), iso(addDays(prev, 7))] };
+  }
   return {
     valid: true,
     inputs: { releaseDate: iso(release), platforms: selected, externalQA: qaOn, locTier },
@@ -164,6 +176,7 @@ export function simshipSchedule(i, today = todayUTC()) {
       endOfYearFreeze: holidayHit,
       summerSlowdown: summerHit,
       switchStoreTight,
+      switchNotThursday,
     },
   };
 }

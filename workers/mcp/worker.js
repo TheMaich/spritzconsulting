@@ -161,6 +161,8 @@ const TOOLS = [
       'store page submissions, the full approval deadline and release. Same model as spritzconsulting.com/resources/tools/simship-calculator.html. ' +
       'Console cert windows are planning estimates (Switch 10 working days per check, PlayStation 5, Xbox 6, each with 5 days to fix and a 3 day final check); ' +
       'the Steam build goes in 12 working days before release because Valve said on 3 Nov 2026 that build reviews were taking up to 12. ' +
+      'On Switch the eShop page must be approved 5 business days before the approval deadline, because Nintendo gives the OK to release 5 business days after it; ' +
+      'Nintendo only approves releases on Thursdays, so a Switch simship on another weekday is flagged. ' +
       'Weekends and 20 Dec to 10 Jan do not count as cert days; 15 Jul to 15 Aug counts as a slowdown. Dates are calendar dates in UTC.',
     inputSchema: {
       type: 'object',
@@ -180,7 +182,8 @@ const TOOLS = [
         const w = [];
         if (x.warnings.endOfYearFreeze) w.push('part of the plan falls in the 20 Dec to 10 Jan freeze');
         if (x.warnings.summerSlowdown) w.push('part of the plan falls in the 15 Jul to 15 Aug slowdown, already stretched');
-        if (x.warnings.switchStoreTight) w.push('the Switch store page has less than 10 working days of review before launch');
+        if (x.warnings.switchStoreTight) w.push('the Switch store page has less than 10 working days of review before its approval deadline');
+        if (x.warnings.switchNotThursday) w.push('Nintendo only approves releases on Thursdays and this date is not one; the nearest Thursdays are ' + x.warnings.switchNotThursday.nearestThursdays.join(' and '));
         return `Simship schedule for ${x.inputs.releaseDate}:` + (w.length ? ' Note: ' + w.join('; ') + '.' : '');
       },
       (m) => `${m.dateText}: ${m.label} (${m.platform})`),
