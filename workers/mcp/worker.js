@@ -41,17 +41,19 @@ const TOOLS = [
       'Works out the net revenue a game keeps per copy sold after platform share, regional pricing, ' +
       'publisher license fee, sales tax and refunds, and how many copies must sell to recoup a budget ' +
       '(1x, 2x and 3x). Same chain of deductions as spritzconsulting.com/resources/tools/publishing-break-even-calculator.html. ' +
-      'Omitted factors use that page\'s defaults. Prices are in USD.',
+      'Omitted factors use that page\'s starting values (0.70, 0.80, 0.90, 0.95, no license fee). ' +
+      'These are round examples from the calculator, not measured figures: replace them with the game\'s own platform share, ' +
+      'regional pricing, tax and refund numbers when they are known. Prices are in USD.',
     inputSchema: {
       type: 'object',
       properties: {
         srp: num('Suggested retail price per copy in USD, for example 29.99.', 0, 1000),
         budget: num('Project budget to recoup in USD. Leave out to skip the copies-to-recoup counts.', 0, 1e9),
-        platformShare: num('Share of the price the platform leaves to the seller, 0 to 1. 0.70 means a 30% platform fee. Default 0.70.', 0, 1),
-        regionalAdjuster: num('Average effect of regional pricing and currency, 0 to 1. Default 0.80.', 0, 1),
-        licenseFeePct: num('Publisher license fee in percent of net, 0 to 50. Default 0.', 0, 50),
-        taxRetention: num('Share kept after sales tax and VAT, 0 to 1. Default 0.90.', 0, 1),
-        returnRetention: num('Share kept after refunds and chargebacks, 0 to 1. Default 0.95.', 0, 1),
+        platformShare: num('Share of the price the platform leaves to the seller, 0 to 1. 0.70 means a 30% platform fee. Calculator starting value 0.70; use the actual fee.', 0, 1),
+        regionalAdjuster: num('Average effect of regional pricing and currency, 0 to 1. Calculator starting value 0.80; depends on where the game sells.', 0, 1),
+        licenseFeePct: num('Publisher license fee in percent of net, 0 to 50. Starting value 0; use the contract figure.', 0, 50),
+        taxRetention: num('Share kept after sales tax and VAT, 0 to 1. Calculator starting value 0.90; depends on the markets.', 0, 1),
+        returnRetention: num('Share kept after refunds and chargebacks, 0 to 1. Calculator starting value 0.95; use the game\'s own refund rate when known.', 0, 1),
       },
       required: ['srp'],
       additionalProperties: false,
@@ -77,7 +79,7 @@ const TOOLS = [
       type: 'object',
       properties: {
         devBudget: num('Development budget in USD.', 0, 1e9),
-        markupPct: num('Publisher markup on the development budget, in percent, 0 to 15. Default 0.', 0, 15),
+        markupPct: num('Publisher markup on the development budget, in percent, 0 to 15. Starting value 0.', 0, 15),
         marketing: num('Marketing budget in USD. Default 0.', 0, 1e9),
         services: num('Services budget (QA, localization, ports and similar) in USD. Default 0.', 0, 1e9),
       },
