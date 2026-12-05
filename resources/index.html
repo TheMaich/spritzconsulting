@@ -255,33 +255,7 @@ html{
   box-shadow: inset 0 0 0 1px var(--clay);
   color: var(--clay);
 }
-.nav a.is-active .num{ color: var(--clay); }
 .nav a.is-active::after{ transform: scaleX(0); }
-.nav a .num{
-  color: var(--clay);
-  margin-right: 6px;
-  font-variant-numeric: tabular-nums;
-  transition: color .25s var(--ease);
-}
-
-.resources-arrow {
-  display: inline-block;
-  will-change: transform;
-  animation: resources-arrow-drift 2.4s ease-in-out infinite;
-  transition: transform .25s ease;
-}
-.resources-link:hover .resources-arrow {
-  animation: none;
-  transform: translate(3px, -3px);
-}
-@keyframes resources-arrow-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50%      { transform: translate(2px, -2px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .resources-arrow { animation: none; }
-  .resources-link:hover .resources-arrow { transform: none; }
-}
 
 .menu-toggle{
   display: none;
@@ -356,7 +330,6 @@ html{
   letter-spacing: -0.045em; line-height: 1;
 }
 .mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
-.mobile-menu nav a .num{ font-family: var(--mono); text-transform: uppercase; font-size: 13px; color: var(--clay); letter-spacing: 0.045em; }
 .mobile-menu .foot{
   margin-top: auto;
   font-family: var(--mono); font-size: 14px; color: var(--ink-2);
@@ -421,9 +394,6 @@ html{
   padding-top: clamp(48px, 6vw, 88px);
   padding-bottom: clamp(32px, 4vw, 56px);
 }
-.resources-hero .kicker{
-  margin-bottom: 22px;
-}
 .resources-h2{
   font-family: var(--serif);
   font-weight: 400;
@@ -439,7 +409,6 @@ html{
 .resources-deck{
   font-size: clamp(16px, 1.2vw, 19px);
   color: var(--ink-2);
-  max-width: 62ch;
   line-height: 1.55;
   margin: 0;
 }
@@ -461,11 +430,15 @@ html{
 /* AI connector block above the resource list. */
 .res-connector{ margin-bottom: 56px; }
 .res-connector-inner{
-  display: grid; gap: 22px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 22px clamp(32px, 4vw, 64px);
   padding: clamp(24px, 3vw, 36px); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 16px;
 }
 .res-connector h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
-.res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; max-width: 70ch; }
+.res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; }
+.res-connector-text{ flex: 1 1 360px; min-width: 0; }
+.res-connector .res-connector-actions{ flex: 0 1 auto; min-width: 0; flex-direction: column; align-items: flex-start; }
+@media (max-width: 520px){ .res-connector .res-connector-actions{ flex-basis: 100%; align-items: stretch; } }
+.res-ai-row{ flex: 1 1 100%; }
 .res-connector-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .res-copy-field{ display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
 .res-copy-field code{ flex: 1 1 auto; min-width: 0; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 15px; color: var(--ink); }
@@ -1050,7 +1023,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-pitch-deck-template.html" class="res-card is-unlocked" data-category="decks">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1062,7 +1035,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-pitch-risks.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1074,7 +1047,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/ip-ownership.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1086,7 +1059,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/what-5050-means.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1098,7 +1071,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-goes-quiet.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1110,7 +1083,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/marketing-invoice.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1122,7 +1095,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/three-things-before-signing.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
@@ -1134,7 +1107,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publishing-contract-checklist.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
