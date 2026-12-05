@@ -44,3 +44,6 @@ ds-bundle/
 .env
 .env.local
 *.local
+
+# Wrangler local state
+.wrangler/
