@@ -56,6 +56,35 @@ test('game budget: "$150,000" strings', () => {
   assert.equal(gameBudget({ devBudget: '$150,000' }).total, 150000);
 });
 
+test('game budget: no estimates when marketing and services are given (0 counts as given)', () => {
+  assert.equal(gameBudget({ devBudget: 250000, marketing: 100000, services: 75000 }).estimates, undefined);
+  assert.equal(gameBudget({ devBudget: 250000, marketing: 0, services: 0 }).estimates, undefined);
+});
+
+test('game budget: estimates marketing and services when left out', () => {
+  const r = gameBudget({ devBudget: 400000, markupPct: 10 });
+  assert.equal(r.total, 440000);
+  assert.deepEqual(
+    { low: r.estimates.marketing.low, typical: r.estimates.marketing.typical, high: r.estimates.marketing.high },
+    { low: 80000, typical: 133000, high: 200000 });
+  assert.deepEqual(
+    { low: r.estimates.services.low, typical: r.estimates.services.typical, high: r.estimates.services.high },
+    { low: 100000, typical: 120000, high: 140000 });
+  assert.deepEqual(r.estimates.totalWithEstimates, { low: 620000, typical: 693000, high: 780000 });
+  assert.match(r.estimates.note, /not an offer/);
+});
+
+test('game budget: only the missing part is estimated', () => {
+  const r = gameBudget({ devBudget: 400000, marketing: 150000 });
+  assert.equal(r.estimates.marketing, undefined);
+  assert.equal(r.estimates.services.typical, 120000);
+  assert.equal(r.estimates.totalWithEstimates.typical, 670000);
+});
+
+test('game budget: no development budget, no estimates', () => {
+  assert.equal(gameBudget({}).estimates, undefined);
+});
+
 // Drift guard: if the page formula changes, this fails and the modules must follow.
 test('pages still use the formulas these modules mirror', () => {
   const be = readFileSync(new URL('../../resources/tools/publishing-break-even-calculator.html', import.meta.url), 'utf8');
@@ -65,6 +94,9 @@ test('pages still use the formulas these modules mirror', () => {
   const gb = readFileSync(new URL('../../resources/tools/game-budget-calculator.html', import.meta.url), 'utf8');
   assert.ok(gb.includes('var total = dev + markupAmt + marketing + services;'));
   assert.ok(gb.includes('var markupAmt = dev * (markupPct / 100);'));
+  // The estimate shares come from this sentence on the page.
+  assert.ok(gb.includes('marketing lands at 20 to 50% of the development budget, most often about a third'));
+  assert.ok(gb.includes('Services usually run 25 to 35%'));
 });
 
 // ---- Steam wishlist target ----
