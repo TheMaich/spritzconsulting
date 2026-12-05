@@ -451,6 +451,36 @@ html{
 .resources-about a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
 .resources-about a:hover{ color: var(--clay-deep); }
 
+/* AI connector block above the resource list. */
+.res-connector{ margin-bottom: 56px; }
+.res-connector-inner{
+  display: grid; gap: 22px;
+  padding: clamp(24px, 3vw, 36px); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 16px;
+}
+.res-connector h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
+.res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; max-width: 70ch; }
+.res-connector-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.res-copy-field{ display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.res-copy-field code{ flex: 1 1 auto; min-width: 0; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 15px; color: var(--ink); }
+.res-copy-btn{
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--clay); background: var(--clay); color: var(--paper); cursor: pointer;
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.55), 0 2px 8px -2px rgba(229,180,21,0.22);
+  transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.res-copy-btn:hover{ background: var(--clay-deep); border-color: var(--clay-deep); }
+.res-copy-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
+.res-copy-btn svg{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.res-connector-link{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; }
+.res-connector-link:hover{ color: var(--clay-deep); }
+@media (max-width: 520px){
+  .res-copy-field{ flex: 1 1 100%; min-width: 0; box-sizing: border-box; flex-direction: column; align-items: stretch; padding: 12px; }
+  .res-copy-field code{ white-space: normal; overflow-wrap: anywhere; font-size: 13px; text-align: center; }
+  .res-copy-btn{ justify-content: center; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce){ .res-copy-btn{ transition: none; } }
+
 .res-filters {
   display: flex;
   width: fit-content;
@@ -852,6 +882,22 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     <p class="resources-deck">Practical guides and calculators for publishing deals, production and platform delivery.</p>
   </section>
 
+  <section class="res-connector wrap" aria-labelledby="res-connector-h">
+    <div class="res-connector-inner">
+      <div class="res-connector-text">
+        <h2 id="res-connector-h">Use the calculators inside your AI assistant</h2>
+        <p>The game budget, publishing break-even and Steam wishlist target calculators also run inside Claude, ChatGPT and other assistants that support MCP. Add this address as a connector, then ask your question in plain words.</p>
+      </div>
+      <div class="res-connector-actions">
+        <div class="res-copy-field">
+          <code id="res-mcp-url">https://spritzconsulting.com/mcp</code>
+          <button type="button" class="res-copy-btn" data-copy="#res-mcp-url" data-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy address</span></button>
+        </div>
+        <a class="res-connector-link" href="/resources/tools/ai-connector.html">How to add it to Claude</a>
+      </div>
+    </div>
+  </section>
+
   <div class="res-filters" role="tablist" aria-label="Resource type">
     <button type="button" class="res-filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
     <button type="button" class="res-filter-btn" role="tab" aria-selected="false" data-filter="articles" tabindex="-1">Articles</button>
@@ -1212,5 +1258,23 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 })();
 </script>
 
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var label = btn.querySelector('span');
+    btn.addEventListener('click', function(){
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.trim();
+      function show(msg){ label.textContent = msg; setTimeout(function(){ label.textContent = btn.getAttribute('data-label'); }, 1800); }
+      // If the browser blocks the clipboard, select the text so a copy shortcut works.
+      function fallback(){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected'); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ show('Copied'); }, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
