@@ -947,6 +947,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 /* AI connector page */
 .article-wrap ol.steps{ margin: 0 0 26px; padding-left: 1.4em; color: var(--ink-2); }
 .article-wrap ol.steps li{ margin-bottom: 12px; padding-left: 6px; }
+.article-wrap ol.steps a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+.article-wrap ol.steps a:hover{ color: var(--clay-deep); }
 .article-wrap ol.steps li::marker{ color: var(--clay); font-family: var(--mono); }
 .copy-field{
   display: flex; align-items: center; gap: 12px;
@@ -1056,12 +1058,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Tools",
-          "item": "https://spritzconsulting.com/resources/tools/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
           "name": "AI connector",
           "item": "https://spritzconsulting.com/resources/tools/ai-connector.html"
         }
@@ -1159,7 +1155,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <ol>
       <li><a href="/">Home</a></li>
       <li><a href="/resources/">Resources</a></li>
-      <li><a href="/resources/tools/">Tools</a></li>
       <li aria-current="page">AI connector</li>
     </ol>
   </nav>
@@ -1177,10 +1172,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
     <h2>Add it to Claude</h2>
     <ol class="steps">
-      <li>Open Claude on the web or in the desktop app, go to the settings and find Connectors.</li>
-      <li>Add a custom connector. Call it Spritz Consulting and paste the address.</li>
+      <li>In Claude on the web or in the desktop app, open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Customize, then Connectors</a>.</li>
+      <li>Select Add, then Add custom connector.</li>
+      <li>Paste the address as the server URL. If Claude asks for a name, call it Spritz Consulting. Click Continue.</li>
+      <li>The connector needs no sign-in, so keep the option Claude marks as Detected and click Add.</li>
       <li>Start a new chat and ask your question. The first time Claude wants to run one of the tools, it asks you to allow it.</li>
     </ol>
+    <p>On the Free plan you can add one custom connector. On Team and Enterprise plans an Owner adds it in Organization settings, then Connectors, and each member connects it from their own list. Anthropic's guide to <a href="https://claude.com/docs/connectors/custom/add-unlisted" target="_blank" rel="noopener">adding a connector that isn't in the directory</a> has the full steps.</p>
     <p>In Claude Code, this command adds the connector:</p>
     <div class="copy-field">
       <code id="mcp-cmd">claude mcp add --transport http spritz https://spritzconsulting.com/mcp</code>
@@ -1233,8 +1231,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h2 class="related-label">Keep reading</h2>
     <ul>
       <li>
-        <a href="/resources/tools/">All the tools</a>
-        <span class="related-note">Nine calculators for budgets, schedules, launches and Steam sales.</span>
+        <a href="/resources/">All resources</a>
+        <span class="related-note">Guides and calculators for publishing deals, production and platform delivery.</span>
       </li>
       <li>
         <a href="/resources/tools/publishing-break-even-calculator.html">Publishing break-even calculator</a>
