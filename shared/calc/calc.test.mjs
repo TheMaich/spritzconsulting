@@ -66,3 +66,50 @@ test('pages still use the formulas these modules mirror', () => {
   assert.ok(gb.includes('var total = dev + markupAmt + marketing + services;'));
   assert.ok(gb.includes('var markupAmt = dev * (markupPct / 100);'));
 });
+
+// ---- Steam wishlist target ----
+import { wishlistTarget, copiesPerWishlist, NEW_CURVE } from './wishlist-target.mjs';
+
+test('wishlist curve hits the anchors and interpolates', () => {
+  close(copiesPerWishlist(NEW_CURVE, 1), 0.22);
+  close(copiesPerWishlist(NEW_CURVE, 6), 0.43);
+  close(copiesPerWishlist(NEW_CURVE, 12), 0.70);
+  close(copiesPerWishlist(NEW_CURVE, 5), 0.22 + 0.21 * 4 / 5);
+  close(copiesPerWishlist(NEW_CURVE, 9), 0.43 + 0.27 * 3 / 6);
+  close(copiesPerWishlist(NEW_CURVE, 30), 0.70);
+});
+
+test('wishlist target: page defaults, 50,000 units in 5 months', () => {
+  const r = wishlistTarget({ unitsTarget: 50000 });
+  const rate = 0.22 + 0.21 * 4 / 5;
+  assert.equal(r.inputs.months, 5);
+  assert.equal(r.wishlistsNeeded.typical, Math.ceil(50000 / rate));
+  assert.equal(r.wishlistsNeeded.strong, Math.ceil(50000 / rate / 1.68));
+  assert.equal(r.wishlistsNeeded.weak, Math.ceil(50000 / rate * 1.68));
+  assert.equal(r.beyondCurve, false);
+  assert.equal(r.gap, null);
+});
+
+test('wishlist target: gap, reached and prelaunch', () => {
+  const t = wishlistTarget({ unitsTarget: 10000, months: 12 }).wishlistsNeeded.typical;
+  assert.equal(t, Math.ceil(10000 / 0.70));
+  assert.equal(wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 5000 }).gap.remaining, Math.ceil(10000 / 0.70 - 5000));
+  assert.equal(wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 20000 }).gap.reached, true);
+  const pre = wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 20000, prelaunch: true });
+  assert.equal(pre.inputs.currentWishlists, 0);
+  assert.equal(pre.gap.remaining, t);
+});
+
+test('wishlist target: months below 1 clamp to 1, beyond 12 flagged', () => {
+  assert.equal(wishlistTarget({ unitsTarget: 1000, months: 0 }).inputs.months, 1);
+  assert.equal(wishlistTarget({ unitsTarget: 1000, months: 24 }).beyondCurve, true);
+});
+
+test('wishlist page still uses the curves this module mirrors', () => {
+  const p = readFileSync(new URL('../../resources/tools/steam-wishlist-target-calculator.html', import.meta.url), 'utf8');
+  assert.ok(p.includes('var NEW_CURVE = { 1: 0.22, 6: 0.43, 12: 0.70 };'));
+  assert.ok(p.includes('var OLD_CURVE = { 1: 0.45, 6: 0.82, 12: 0.99 };'));
+  assert.ok(p.includes('var QUALITY_GAP = 1.68;'));
+  assert.ok(p.includes('if (months <= 6) return c[1] + (c[6] - c[1]) * (months - 1) / 5;'));
+  assert.ok(p.includes('var months = Math.max(1, num(monthsInput, 5));'));
+});
