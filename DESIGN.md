@@ -316,8 +316,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Hero-right panel:** rule border, paper-3 fill, `border-radius: 18px`, `padding: 28px`, `shadow-md`. Deck cards inside tilt ±1.6° at rest, slide-and-blur out of focus when inactive.
 - **TL;DR card:** paper-2 fill, rule border, radius 14px, `padding: 32px 34px`. Label is a clay pill with paper text, 12px Sofia XCond, ls 0.145em. List items get a clay `·` bullet.
 - **CTA card:** paper-2 fill, rule border, radius 16px, `padding: 48px`. `::before` adds a soft clay radial wash at 100% 50%. Hover scales 1.025, clay-mix border, clay-tinted box-shadow; `::after` gradient frame fades in. The whole card is the hover target. (Single-column on mobile.)
-- **Resource card (`.res-card`):** flat divided row, `border-bottom: 1px solid rule`, 56px icon column + 1fr body. Hover bg → 4%-mix clay tint, title color → clay. Unlocked variant promotes the icon stroke and border to clay (30%-mix).
-- **Icon box (`.res-icon`):** 48px paper-3 square, rule border, radius 12px. Houses a 22px stroked icon at 1.5 stroke-width.
+- **Resource card (`.res-card`):** flat divided row, `border-bottom: 1px solid rule`, 56px icon column + 1fr body, CTA pill on the right. Hover bg → 4%-mix clay tint, title color → clay, icon → clay-deep. Below 768px the icon is hidden and the row stacks.
+- **Icon (`.res-icon`):** no box. A 44px slot holds a 36px clay line icon at 1.75 stroke-width. Each tool has its own icon; articles share a document icon and decks a screen icon, so the icon tells the type (decision 5 Dec 2026).
 
 ### Inputs
 - **Wrap** (`.calc-input-wrap`): paper-2 fill, rule border, radius 8px, overflow hidden so the prefix/suffix chips read as integral parts. Focus-within → clay border.
