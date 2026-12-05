@@ -59,6 +59,8 @@ export function physicalReleasePlan(i, today = todayUTC()) {
   rows.push({ date: subWorkdays(release, MANUFACTURING_WD), label: 'Manufacturing', region: 'ALL', type: 'Physical', note: 'Disc or cartridge production begins. Roughly the final 15 to 20 days before release.' });
   rows.push({ date: certStart, endDate: goldDate, label: 'Platform certification window', region: 'ALL', type: 'Certification', note: 'Platform certification, up to three lot-check rounds plus padding. This assumes the longest case, a Nintendo Switch style chain.' });
   rows.sort((a, b) => a.date - b.date);
+  // Milestones whose latest date is already behind us.
+  const passed = rows.filter((r) => r.date < today).map((r) => ({ label: r.label, date: iso(r.date) }));
 
   return {
     valid: true,
@@ -69,7 +71,9 @@ export function physicalReleasePlan(i, today = todayUTC()) {
       label: r.label, region: r.region, type: r.type,
       ...(r.note ? { note: r.note } : {}),
       ...(r.materials ? { materials: r.materials, approvalCost: r.cost } : {}),
+      ...(r.date < today ? { passed: true } : {}),
     })),
+    warnings: { passedDeadlines: passed },
     note: 'Each rating row is the latest date to submit so approval lands by the gold master. Dates and approval costs are indicative starting estimates; confirm current figures and required materials with each rating body.',
   };
 }

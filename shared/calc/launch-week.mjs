@@ -63,7 +63,12 @@ export function launchWeekPlan(i) {
   add('Send the first wave of press review keys', addDays(rel, -PRESS_KEYS_LEAD_DAYS), ['PRAgency', 'Publisher'], 1);
   add('Store page updated: copy, screenshots, and launch trailer', addDays(rel, -14), hasPub ? ['Publisher'] : ['Developer'], 2);
   if (embargoOn) add('Review embargo lifts', emb, ['PRAgency'], 4);
-  if (!trailerReady) add('Finish the trailer', addDays(rel, -3), ['Developer'], 5);
+  if (!trailerReady) {
+    // Due before the first thing that needs it: the store page update or the embargo lift.
+    let trailerDue = addDays(rel, -14);
+    if (embargoOn && emb < trailerDue) trailerDue = emb;
+    add('Finish the launch trailer', trailerDue, ['Developer'], 0);
+  }
   add('Start the social content calendar', addDays(rel, -7), ['Developer', 'Publisher'], 6);
   add('Send the second wave of keys to creators', addDays(rel, -5), ['PRAgency', 'Publisher'], 7);
   if (steam) add('Turn on the Steam broadcast and widget', addDays(rel, -3), hasPub ? ['Publisher'] : ['Developer'], 8);

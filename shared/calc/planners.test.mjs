@@ -70,6 +70,11 @@ test('console physical: EU/UK, NA, JP match the page', () => {
     'Sep 16, 2027 | Manufacturing',
     'Oct 14, 2027 | Release date',
   ]);
+  assert.deepEqual(r.warnings.passedDeadlines, []);
+  const near = physicalReleasePlan({ releaseDate: '2027-04-20', territories: ['eu-uk', 'na', 'jp'] }, T);
+  assert.deepEqual(near.warnings.passedDeadlines.map((p) => p.label + ' ' + p.date), [
+    'CERO submission (JP) 2026-10-27', 'ESRB submission (NA) 2026-11-10', 'PEGI submission (EU) 2026-11-24', 'USK submission (DE) 2026-12-01',
+  ]);
 });
 
 test('launch week: Steam + Switch, publisher, embargo, trailer not ready match the page', () => {
@@ -77,12 +82,12 @@ test('launch week: Steam + Switch, publisher, embargo, trailer not ready match t
   assert.deepEqual(r.actions.map((a) => a.dateText.replace(' (morning)', '') + ' | ' + a.action + ' | ' + a.owner), [
     'Feb 15, 2027 | Latest date to submit the Steam store page for review | Publisher',
     'Feb 22, 2027 | Latest date to submit the Steam build for review | Developer / Publisher',
+    'Feb 24, 2027 | Finish the launch trailer | Developer',
     'Feb 24, 2027 | Store page updated: copy, screenshots, and launch trailer | Publisher',
     'Feb 24, 2027 | Pricing and launch discount set | Developer / Publisher',
     'Mar 3, 2027 | Send the first wave of press review keys | Publisher',
     'Mar 3, 2027 | Start the social content calendar | Developer / Publisher',
     'Mar 5, 2027 | Send the second wave of keys to creators | Publisher',
-    'Mar 7, 2027 | Finish the trailer | Developer',
     'Mar 7, 2027 | Turn on the Steam broadcast and widget | Publisher',
     'Mar 7, 2027 | Check the console store pages are live | Publisher',
     'Mar 8, 2027 | Review embargo lifts | Developer',
@@ -139,10 +144,12 @@ test('pages still use the constants these modules mirror', () => {
   const c = page('console-physical-release-planner.html');
   assert.ok(c.includes('var goldDate = subWorkdays(release, 35);'));
   assert.ok(c.includes('var CERT_BUFFER_WD = 40;'));
+  assert.ok(c.includes('var past = rows.filter(function(r) { return r.date < midnightToday; });'));
   assert.ok(c.includes("ratings.push({ region: 'JP', lead: 49,"));
   const l = page('launch-week-planner-helper.html');
   assert.ok(l.includes('var STEAM_BUILD_REVIEW_DAYS = 12;'));
   assert.ok(l.includes('addBusinessDays(addDays(rel, -14), -7)'));
+  assert.ok(l.includes("add('Finish the launch trailer', trailerDue, ['Developer'], 0);"));
   for (const p of ['steam-launch-outlook-calculator.html', 'steam-sales-forecast-calculator.html']) {
     assert.ok(page(p).includes('<script src="/assets/js/steam-models.js"></script>'), p);
   }

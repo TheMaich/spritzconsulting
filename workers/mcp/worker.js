@@ -209,8 +209,9 @@ const TOOLS = [
     annotations: { title: 'Console physical release planner', ...READ_ONLY_DATED },
     run: (a) => physicalReleasePlan(a),
     summarize: (r) => scheduleText(r,
-      (x) => `Physical release plan for ${x.inputs.releaseDate}` + (x.inputs.territories.length ? ` (${x.inputs.territories.join(', ')})` : ' (no territories, so no rating rows)') + ':',
-      (m) => `${m.dateText}: ${m.label}` + (m.approvalCost ? ` (approval cost ${m.approvalCost})` : '')),
+      (x) => `Physical release plan for ${x.inputs.releaseDate}` + (x.inputs.territories.length ? ` (${x.inputs.territories.join(', ')})` : ' (no territories, so no rating rows)') + ':' +
+        (x.warnings.passedDeadlines.length ? ` Some deadlines have already passed (${x.warnings.passedDeadlines.map((p) => p.label).join(', ')}): submit as soon as possible and ask each rating body for its current turnaround, or move the physical release later.` : ''),
+      (m) => `${m.dateText}: ${m.label}` + (m.approvalCost ? ` (approval cost ${m.approvalCost})` : '') + (m.passed ? ' [already passed]' : '')),
   },
   {
     name: 'plan_launch_week',
