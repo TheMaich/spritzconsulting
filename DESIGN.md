@@ -309,7 +309,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Filter Chips
 - **Container** (`.res-filters`): rule-bordered pill bar, paper-3 fill, 5px inner padding, holds chip group as a segmented control.
-- **Chip** (`.res-filter-btn`): pill, `13px 48px`, weight 600, 16px size. Default — transparent fill, rule border, ink text. Hover → border `ink-3`. Active → ink fill, paper text, ink border.
+- **Chip** (`.res-filter-btn`): pill, `12px 22px` (side padding about 1.8 times the vertical, §7 tip 13; was `13px 48px` until 5 Dec 2026), weight 600, 16px size. Default — transparent fill, rule border, ink text. Hover → border `ink-3`. Active → ink fill, paper text, ink border.
 - Mobile (`<768px`): chips flex to fill row, padding shrinks to `12px 16px`.
 
 ### Cards / Containers

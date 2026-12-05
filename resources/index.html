@@ -445,7 +445,14 @@ html{
 }
 
 /* About these resources: short intro under the cards. */
-.resources-about{ margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.resources-about{ margin-top: 56px; padding-top: 28px; }
+/* The rule above the list and the about section stops at the content edges
+   (the logo and the Book a call button), not at the edge of the padded box. */
+.resources-list, .resources-about{ position: relative; }
+.resources-list::before, .resources-about::before{
+  content: ""; position: absolute; top: 0; height: 1px; background: var(--rule);
+  left: calc(clamp(20px, 4vw, 56px) * var(--kz, 1)); right: calc(clamp(20px, 4vw, 56px) * var(--kz, 1));
+}
 .resources-about h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); margin: 0 0 14px; }
 .resources-about p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; }
 .resources-about a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
@@ -471,7 +478,25 @@ html{
 }
 .res-copy-btn:hover{ background: var(--clay-deep); border-color: var(--clay-deep); }
 .res-copy-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
-.res-copy-btn svg{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Copy button states, same as on the connector page: idle (copy icon), copied
+   (check draws in), error (cross). Icons and labels crossfade in one grid cell. */
+.res-copy-btn{ transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1), transform .12s cubic-bezier(0.16, 1, 0.3, 1); touch-action: manipulation; user-select: none; }
+.res-copy-btn:active{ transform: translateY(1px); }
+.cb-icons, .cb-labels{ display: grid; }
+.cb-icons > *, .cb-labels > *{ grid-area: 1 / 1; }
+.cb-icon{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cb-icon, .cb-labels > span{ transition: opacity .32s cubic-bezier(0.23, 1, 0.32, 1), transform .32s cubic-bezier(0.23, 1, 0.32, 1), filter .32s cubic-bezier(0.23, 1, 0.32, 1); }
+.cb-icon{ opacity: 0; transform: scale(.92); }
+.cb-labels > span{ white-space: nowrap; opacity: 0; transform: translateY(3px); filter: blur(3px); }
+.res-copy-btn[data-status="idle"] .cb-copy,
+.res-copy-btn[data-status="copied"] .cb-check,
+.res-copy-btn[data-status="error"] .cb-x{ opacity: 1; transform: none; }
+.res-copy-btn[data-status="idle"] [data-for="idle"],
+.res-copy-btn[data-status="copied"] [data-for="copied"],
+.res-copy-btn[data-status="error"] [data-for="error"]{ opacity: 1; transform: none; filter: none; }
+.cb-check path{ stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .26s cubic-bezier(0.23, 1, 0.32, 1); }
+.res-copy-btn[data-status="copied"] .cb-check path{ stroke-dashoffset: 0; }
+.cb-status{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .res-setup-btn{
   display: inline-flex; align-items: center; min-height: 40px; padding: 10px 20px; border-radius: 999px;
   border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: transparent;
@@ -493,7 +518,7 @@ html{
   .res-copy-btn{ justify-content: center; min-height: 44px; }
 }
 @media (max-width: 520px){ .res-setup-btn{ flex: 1 1 100%; justify-content: center; min-height: 44px; } }
-@media (prefers-reduced-motion: reduce){ .res-copy-btn, .res-setup-btn{ transition: none; } }
+@media (prefers-reduced-motion: reduce){ .res-copy-btn, .res-setup-btn, .cb-icon, .cb-labels > span, .cb-check path{ transition: none; } .res-copy-btn:active{ transform: none; } }
 
 .res-filters {
   display: flex;
@@ -511,7 +536,7 @@ html{
   background: transparent;
   font: inherit;
   color: var(--ink);
-  padding: 13px 48px;
+  padding: 12px 22px;
   border-radius: 999px;
   cursor: pointer;
   letter-spacing: -0.005em;
@@ -565,7 +590,6 @@ html{
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--rule);
 }
 .res-card{
   display: grid;
@@ -905,7 +929,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       <div class="res-connector-actions">
         <div class="res-copy-field">
           <code id="res-mcp-url">https://spritzconsulting.com/mcp</code>
-          <button type="button" class="res-copy-btn" data-copy="#res-mcp-url" data-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy address</span></button>
+          <button type="button" class="res-copy-btn" data-copy="#res-mcp-url" data-status="idle" aria-label="Copy address"><span class="cb-icons" aria-hidden="true"><svg class="cb-icon cb-copy" viewBox="0 0 14 14"><path d="M9.6 5.1V3.7A1.7 1.7 0 0 0 7.9 2H3.7A1.7 1.7 0 0 0 2 3.7v4.2a1.7 1.7 0 0 0 1.7 1.7h1.4"/><rect x="5.1" y="5.1" width="6.9" height="6.9" rx="1.7"/></svg><svg class="cb-icon cb-check" viewBox="0 0 14 14"><path pathLength="1" d="M2.9 7.4 5.6 10.1 11.1 4"/></svg><svg class="cb-icon cb-x" viewBox="0 0 14 14"><path d="M3.6 3.6 10.4 10.4"/><path d="M10.4 3.6 3.6 10.4"/></svg></span><span class="cb-labels" aria-hidden="true"><span data-for="idle">Copy address</span><span data-for="copied">Copied</span><span data-for="error">Text selected</span></span><span class="cb-status" role="status" aria-live="polite"></span></button>
         </div>
         <a class="res-setup-btn" href="/resources/ai-connector.html">Set up the connector</a>
       </div>
@@ -939,8 +963,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publisher's game budget calculator</h2>
-          <p class="res-desc">Build a realistic project budget from dev costs, publisher markup, marketing, and services. The starting point for any deal conversation.</p>
+          <h2 class="res-title">Publisher's game budget calculator</h2>
+          <p class="res-desc">Build a realistic project budget from dev costs, publisher markup, marketing, and services. It is the starting point for any deal conversation.</p>
         </div>
         <span class="res-cta">Open</span>
       </div>
@@ -951,7 +975,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publishing break-even calculator</h2>
+          <h2 class="res-title">Publishing break-even calculator</h2>
           <p class="res-desc">See how many units you need to sell to clear recoupment at 1x, 2x and 3x, after platform cut, regional pricing, tax and returns.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -963,7 +987,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam wishlist target calculator</h2>
+          <h2 class="res-title">Steam wishlist target calculator</h2>
           <p class="res-desc">Turn your unit target into the wishlist count you need by launch, with a gap from your current wishlists.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -977,7 +1001,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Simship work-back schedule planner</h2>
+          <h2 class="res-title">Simship work-back schedule planner</h2>
           <p class="res-desc">Work back from your launch date to schedule cert, QA, content lock and submissions across every platform in your simship.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -994,7 +1018,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Launch week planning helper</h2>
+          <h2 class="res-title">Launch week planning helper</h2>
           <p class="res-desc">Enter your release date and get a dated launch-week plan, from press keys and embargo to store checks and the day-zero social push.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -1006,8 +1030,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam launch outlook calculator</h2>
-          <p class="res-desc">Project your Steam follower velocity from page open to launch and see if you are on track to hit your wishlist target with this free tool.</p>
+          <h2 class="res-title">Steam launch outlook calculator</h2>
+          <p class="res-desc">Project your Steam follower velocity from page open to launch and see if you are on track to hit your wishlist target.</p>
         </div>
         <span class="res-cta">Open</span>
       </div>
@@ -1018,7 +1042,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam sales forecast calculator</h2>
+          <h2 class="res-title">Steam sales forecast calculator</h2>
           <p class="res-desc">Estimate your Steam launch sales from wishlists and followers. Then track post-launch performance against industry benchmarks.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -1030,7 +1054,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publisher pitch deck template</h2>
+          <h2 class="res-title">Publisher pitch deck template</h2>
           <p class="res-desc">This free deck for pitching your game to a publisher has fourteen slides, from elevator pitch to budget request. The download needs no email.</p>
         </div>
         <span class="res-cta">Download</span>
@@ -1042,7 +1066,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">What a publisher reads in your pitch deck</h2>
+          <h2 class="res-title">What a publisher reads in your pitch deck</h2>
           <p class="res-desc">A publisher reads your pitch as a risk model. These are the five risks they check.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1054,7 +1078,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">You own the IP. What for?</h2>
+          <h2 class="res-title">You own the IP. What for?</h2>
           <p class="res-desc">'You keep your IP' sounds like the good news. But ownership and control are different things, and the gap between them is where most of the risk lives.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1066,7 +1090,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">What '50/50' means</h2>
+          <h2 class="res-title">What '50/50' means</h2>
           <p class="res-desc">What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1078,7 +1102,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">When your publisher goes quiet</h2>
+          <h2 class="res-title">When your publisher goes quiet</h2>
           <p class="res-desc">Nobody negotiates for year three. That's usually when the contract structure starts to matter.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1090,7 +1114,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Marketing is part of the deal. So is the invoice.</h2>
+          <h2 class="res-title">Marketing is part of the deal. So is the invoice.</h2>
           <p class="res-desc">In a full-service publishing deal, the publisher handles your marketing. That bill usually comes out of your share.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1102,7 +1126,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Three things to read before you sign</h2>
+          <h2 class="res-title">Three things to read before you sign</h2>
           <p class="res-desc">You've got the offer. You probably don't have a lawyer yet. Here's where to start reading.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1114,7 +1138,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publishing contract checklist</h2>
+          <h2 class="res-title">Publishing contract checklist</h2>
           <p class="res-desc">Questions to ask before you sign a game publishing deal, in the order I'd read the contract.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1126,7 +1150,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
   <section class="resources-about wrap" aria-labelledby="res-about-h">
     <h2 id="res-about-h">What&rsquo;s here, and who it&rsquo;s for</h2>
     <p>Free guides and calculators for indie and mid-size game studios working with a publisher, or getting ready to pitch one. The tools follow the order a deal usually takes: <a href="/resources/tools/game-budget-calculator.html">build the budget</a>, <a href="/resources/tools/publishing-break-even-calculator.html">check how many copies it takes to recoup</a>, <a href="/resources/tools/steam-wishlist-target-calculator.html">turn that into a Steam wishlist target</a>, then plan <a href="/resources/tools/simship-calculator.html">certification and store submissions</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week</a>.</p>
-    <p>Everything here comes from ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from real projects, and each tool says where its numbers come from. No email or signup needed. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
+    <p>Everything here comes from ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from shipped projects, and each tool says where its numbers come from. You need no email or signup. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
     <p>Have feedback, or an idea to improve one of these resources? Write to me at hello[at]spritzconsulting.com.</p>
   </section>
 </main>
@@ -1287,18 +1311,37 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 
 <script>
 (function(){
+  // Copy, then show "Copied" for 2 s. Without clipboard access, try execCommand;
+  // if that fails too, select the text so a copy shortcut works.
+  function fallback(text){
+    var area = document.createElement('textarea');
+    area.value = text; area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area); area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  function select(el){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
   document.querySelectorAll('[data-copy]').forEach(function(btn){
-    var label = btn.querySelector('span');
+    var live = btn.querySelector('.cb-status');
+    var timer;
+    function set(status, el){
+      btn.setAttribute('data-status', status);
+      var msg = btn.querySelector('[data-for="' + status + '"]');
+      live.textContent = status === 'idle' ? '' : msg.textContent;
+      if (status === 'error') select(el);
+      clearTimeout(timer);
+      if (status !== 'idle') timer = setTimeout(function(){ set('idle'); }, 2000);
+    }
     btn.addEventListener('click', function(){
       var el = document.querySelector(btn.getAttribute('data-copy'));
       if (!el) return;
       var text = el.textContent.trim();
-      function show(msg){ label.textContent = msg; setTimeout(function(){ label.textContent = btn.getAttribute('data-label'); }, 1800); }
-      // If the browser blocks the clipboard, select the text so a copy shortcut works.
-      function fallback(){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected'); }
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function(){ show('Copied'); }, fallback);
-      } else { fallback(); }
+        navigator.clipboard.writeText(text).then(function(){ set('copied'); }, function(){ set(fallback(text) ? 'copied' : 'error', el); });
+      } else { set(fallback(text) ? 'copied' : 'error', el); }
     });
   });
 })();
