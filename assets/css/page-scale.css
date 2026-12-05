@@ -11,3 +11,9 @@ html.ps-on body{ overflow-x: clip; }
 
 /* Header-only pages (<html data-scale="header">): the header is zoomed by the homepage's K and keeps the homepage's
    bar width and side padding, so it sits in the same place on every page. */
+html[data-scale="header"] main .wrap,
+html[data-scale="header"] .site-footer .wrap{
+  /* The content and the footer follow the zoomed header box, so their edges line up with the logo and the Book a call button. */
+  max-width: calc(1280px * var(--kz, 1));
+  padding-inline: calc(clamp(20px, 4vw, 56px) * var(--kz, 1));
+}

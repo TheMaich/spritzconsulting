@@ -573,10 +573,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 .article-wrap{
-  max-width: 1280px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px clamp(20px, 4vw, 56px) 0;
+  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
@@ -1117,7 +1117,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-community span{ display: block; color: var(--ink-2); font-size: 15px; }
 .crumbs li[aria-current="page"]{ color: var(--ink-2); }
 </style>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
      first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
 <script>
