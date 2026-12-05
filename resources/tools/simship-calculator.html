@@ -2011,6 +2011,10 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
         <div class="holiday-warn" id="switch-store-warn" hidden role="alert">
           <p><strong>Tight Switch store window.</strong> On Switch the eShop page can only be submitted after the build passes lot check, which leaves limited time before launch for Nintendo to review the store page. Verify the eShop page can be reviewed in time, or pull the Switch cert earlier, before locking this schedule.</p>
         </div>
+        <div class="holiday-warn" id="switch-thursday-warn" hidden role="alert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <p><strong>Nintendo only approves releases on Thursdays.</strong> <span class="thu-detail"></span> Move the simship date to a Thursday so the Switch version can launch with the other platforms.</p>
+        </div>
         <div id="timeline-wrap">
           <div class="tl-empty">Pick a target release date to generate your work-back schedule.</div>
         </div>
@@ -2198,6 +2202,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
   var holidayEl = document.getElementById('holiday-warn');
   var summerEl = document.getElementById('summer-warn');
   var switchStoreEl = document.getElementById('switch-store-warn');
+  var switchThuEl = document.getElementById('switch-thursday-warn');
   var copyBtn = document.getElementById('wbs-copy-btn');
   var ganttWrap = document.getElementById('gantt-wrap');
   var lastTSV = '';
@@ -2207,6 +2212,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
   var DAY = 86400000;
   var SAFETY_PCT = 0.20; // total buffer as a fraction of pipeline length; split 50/50 below
   var SWITCH_STORE_REVIEW = 10; // working days the Switch eShop page needs before launch (store is gated by lot check)
+  var SWITCH_RELEASE_OK = 5; // business days Nintendo takes from eShop approval to the OK to release
   var STEAM_BUILD_REVIEW = 12; // working days Valve's Steam build review can take (Valve, 3 Nov 2026: up to 12)
   var LAUNCH_BUFFER = 2; // working days everything must be approved before the actual go-live (launch cushion)
   var LOC_LEAD = { 'efigs': 14, '7-8': 21, '10+': 35 }; // calendar days before content lock
@@ -2236,7 +2242,8 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
   function fmt(d) {
     return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
   }
-  function addDays(base, n) { return new Date(base.getTime() + n * DAY); }
+  // Calendar days, not 24-hour blocks, so a daylight saving change cannot move a date by one.
+  function addDays(base, n) { var d = new Date(base.getTime()); d.setDate(d.getDate() + n); return d; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function isWorkday(d) { var g = d.getDay(); return g !== 0 && g !== 6; }
   // Per-day cert progress weight. Weekends and the winter/holiday freeze are a hard 0
@@ -2275,6 +2282,14 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
     return (m === 6 && day >= 15) || (m === 7 && day <= 15);
   }
 
+  // Nintendo only approves releases on Thursdays: the Thursdays on or before and after a date.
+  var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function thursdayNote(d) {
+    var back = (d.getDay() - 4 + 7) % 7;
+    var prev = addDays(d, -back), next = addDays(prev, 7);
+    return fmt(d) + ' is a ' + WEEKDAYS[d.getDay()] + '. The nearest Thursdays are ' + fmt(prev) + ' and ' + fmt(next) + '.';
+  }
+
   function radioValue(list) {
     var v = 'no';
     list.forEach(function(r) { if (r.checked) v = r.value; });
@@ -2293,6 +2308,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
       holidayEl.hidden = true;
       summerEl.hidden = true;
       switchStoreEl.hidden = true;
+      switchThuEl.hidden = true;
       clearExtras();
       return;
     }
@@ -2302,6 +2318,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
       holidayEl.hidden = true;
       summerEl.hidden = true;
       switchStoreEl.hidden = true;
+      switchThuEl.hidden = true;
       clearExtras();
       return;
     }
@@ -2310,6 +2327,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
       holidayEl.hidden = true;
       summerEl.hidden = true;
       switchStoreEl.hidden = true;
+      switchThuEl.hidden = true;
       clearExtras();
       return;
     }
@@ -2327,14 +2345,18 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
     // Everything (builds approved + store pages accepted) must be locked LAUNCH_BUFFER working days
     // before go-live. The whole tail is anchored to this gate, not to the release date itself.
     var approvalGate = subWorkdays(release, LAUNCH_BUFFER);
+    // Switch: Nintendo gives the OK to release SWITCH_RELEASE_OK business days after the eShop page is
+    // approved, and that OK must be in by the approval gate, so the eShop approval is due this many days earlier.
+    var switchStoreDue = subWorkdays(approvalGate, SWITCH_RELEASE_OK);
 
     function pipelineDays(c) { return (c.check + c.fix) * 2 + c.last; }
     function latestSub1(c, key) {
       var pipeline = pipelineDays(c);
       var halfBuf  = Math.max(1, Math.round(pipeline * SAFETY_PCT / 2));
       // Switch store is gated by lot check and needs its own eShop review window before launch, so the
-      // final check (lot check pass) must end at least SWITCH_STORE_REVIEW working days before the gate.
-      var lead     = (key === 'switch') ? Math.max(halfBuf, SWITCH_STORE_REVIEW) : halfBuf;
+      // final check (lot check pass) must end SWITCH_STORE_REVIEW working days before the eShop approval,
+      // which itself is due SWITCH_RELEASE_OK business days before the gate.
+      var lead     = (key === 'switch') ? Math.max(halfBuf, SWITCH_STORE_REVIEW + SWITCH_RELEASE_OK) : halfBuf;
       var goLive   = subWorkdays(approvalGate, lead);
       var cushion  = Math.max(1, Math.round(halfBuf / 2));
       var s3 = subWorkdays(goLive, c.last);
@@ -2418,15 +2440,20 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
       var def = PLATFORMS[key];
       var storeBuf = Math.max(1, Math.round(def.store * SAFETY_PCT / 2));
       var storeDate = addDays(approvalGate, -(def.store + storeBuf));
-      var note;
+      var note = 'Store review track';
       if (key === 'switch') {
         var swApproval = approvalByKey['switch'];
         if (swApproval && storeDate < swApproval) storeDate = swApproval; // gate: after lot check pass
-        var latestStore = subWorkdays(approvalGate, SWITCH_STORE_REVIEW); // eShop needs >= 10 working days review
+        var latestStore = subWorkdays(switchStoreDue, SWITCH_STORE_REVIEW); // eShop needs >= 10 working days review
         if (storeDate > latestStore) switchStoreTight = true;             // safety net: lot check still left too little time
-        note = 'Store review track';
-      } else {
-        note = 'Store review track';
+        allDates.push(storeDate, switchStoreDue);
+        recap.push({ date: storeDate, label: 'Store page submission', plat: def.name, note: note, kind: 'store' });
+        recap.push({ date: switchStoreDue, label: 'eShop approval deadline', plat: def.name, note: 'Store page approved. Nintendo gives the OK to release ' + SWITCH_RELEASE_OK + ' business days later', kind: 'store' });
+        storeRows.push({ plat: def.name, segments: [
+          { start: storeDate, end: switchStoreDue, cls: 'is-store', name: 'Store review window' },
+          { start: switchStoreDue, end: approvalGate, cls: 'is-fix', name: 'Nintendo OK to release' }
+        ], markers: [storeDate] });
+        return;
       }
       allDates.push(storeDate);
       recap.push({ date: storeDate, label: 'Store page submission', plat: def.name, note: note, kind: 'store' });
@@ -2739,6 +2766,9 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
     holidayEl.hidden = !holidayHit;
     summerEl.hidden = !summerHit;
     switchStoreEl.hidden = !switchStoreTight;
+    var thuHit = selected.indexOf('switch') > -1 && release.getDay() !== 4;
+    switchThuEl.hidden = !thuHit;
+    if (thuHit) switchThuEl.querySelector('.thu-detail').textContent = thursdayNote(release);
 
     // Show the "windows extended" note whenever its freeze alert is showing.
     var holidayAdj = holidayEl.querySelector('.adj-note');
