@@ -14,8 +14,10 @@ routes = [
 
 # Private test copy: `npx wrangler deploy --env staging`
 # Lives at https://spritz-mcp-staging.<your-subdomain>.workers.dev/mcp, no route on the
-# spritzconsulting.com zone. Routes are not inherited, so none are listed here.
+# spritzconsulting.com zone. The empty routes list is required: without it wrangler
+# copies the production routes onto the staging Worker.
 # Set the token once (it never goes in git):  npx wrangler secret put AUTH_TOKEN --env staging
 [env.staging]
 name = "spritz-mcp-staging"
 workers_dev = true
+routes = []
