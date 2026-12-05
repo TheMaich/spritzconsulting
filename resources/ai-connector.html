@@ -989,7 +989,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .copy-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
 .copy-btn.is-ghost{ background: transparent; color: var(--ink); border-color: var(--rule); box-shadow: none; }
 .copy-btn.is-ghost:hover{ color: var(--clay); border-color: var(--clay); background: transparent; }
-.copy-btn svg{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Copy button states: idle (copy icon), copied (check draws in), error (cross).
+   Icons and labels stack in one grid cell and crossfade, so the width never jumps. */
+.copy-btn{ transition: background .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease); touch-action: manipulation; user-select: none; }
+.copy-btn:active{ transform: translateY(1px); }
+.cb-icons, .cb-labels{ display: grid; }
+.cb-icons > *, .cb-labels > *{ grid-area: 1 / 1; }
+.cb-icon{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cb-icon, .cb-labels > span{ transition: opacity .32s cubic-bezier(0.23, 1, 0.32, 1), transform .32s cubic-bezier(0.23, 1, 0.32, 1), filter .32s cubic-bezier(0.23, 1, 0.32, 1); }
+.cb-icon{ opacity: 0; transform: scale(.92); }
+.cb-labels > span{ white-space: nowrap; opacity: 0; transform: translateY(3px); filter: blur(3px); }
+.copy-btn[data-status="idle"] .cb-copy,
+.copy-btn[data-status="copied"] .cb-check,
+.copy-btn[data-status="error"] .cb-x{ opacity: 1; transform: none; }
+.copy-btn[data-status="idle"] [data-for="idle"],
+.copy-btn[data-status="copied"] [data-for="copied"],
+.copy-btn[data-status="error"] [data-for="error"]{ opacity: 1; transform: none; filter: none; }
+.cb-check path{ stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .26s cubic-bezier(0.23, 1, 0.32, 1); }
+.copy-btn[data-status="copied"] .cb-check path{ stroke-dashoffset: 0; }
+.cb-status{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tool-defs{ margin: 0 0 26px; border-top: 1px solid var(--rule); }
 .tool-defs > div{ padding: 20px 0; border-bottom: 1px solid var(--rule); }
 .tool-defs dt{ font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 8px; }
@@ -1009,7 +1027,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .copy-field{ flex-direction: column; align-items: stretch; padding: 14px; }
   .copy-btn{ justify-content: center; min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce){ .copy-btn{ transition: none; } }
+@media (prefers-reduced-motion: reduce){ .copy-btn, .cb-icon, .cb-labels > span, .cb-check path{ transition: none; } .copy-btn:active{ transform: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -1192,7 +1210,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <p>Copy this address. It is all your assistant needs:</p>
         <div class="copy-field">
           <code id="mcp-url">https://spritzconsulting.com/mcp</code>
-          <button type="button" class="copy-btn" data-copy="#mcp-url" data-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy address</span></button>
+          <button type="button" class="copy-btn" data-copy="#mcp-url" data-status="idle" aria-label="Copy address"><span class="cb-icons" aria-hidden="true"><svg class="cb-icon cb-copy" viewBox="0 0 14 14"><path d="M9.6 5.1V3.7A1.7 1.7 0 0 0 7.9 2H3.7A1.7 1.7 0 0 0 2 3.7v4.2a1.7 1.7 0 0 0 1.7 1.7h1.4"/><rect x="5.1" y="5.1" width="6.9" height="6.9" rx="1.7"/></svg><svg class="cb-icon cb-check" viewBox="0 0 14 14"><path pathLength="1" d="M2.9 7.4 5.6 10.1 11.1 4"/></svg><svg class="cb-icon cb-x" viewBox="0 0 14 14"><path d="M3.6 3.6 10.4 10.4"/><path d="M10.4 3.6 3.6 10.4"/></svg></span><span class="cb-labels" aria-hidden="true"><span data-for="idle">Copy address</span><span data-for="copied">Copied</span><span data-for="error">Text selected</span></span><span class="cb-status" role="status" aria-live="polite"></span></button>
         </div>
       </div>
       <p>The address points to an MCP server. MCP (Model Context Protocol) is the open standard that AI assistants use to call outside tools. The server needs no account and no key, and it runs the same maths as the calculator pages.</p>
@@ -1212,7 +1230,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <p>In Claude Code, this command adds the connector:</p>
       <div class="copy-field">
         <code id="mcp-cmd">claude mcp add --transport http spritz https://spritzconsulting.com/mcp</code>
-        <button type="button" class="copy-btn is-ghost" data-copy="#mcp-cmd" data-label="Copy command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy command</span></button>
+        <button type="button" class="copy-btn is-ghost" data-copy="#mcp-cmd" data-status="idle" aria-label="Copy command"><span class="cb-icons" aria-hidden="true"><svg class="cb-icon cb-copy" viewBox="0 0 14 14"><path d="M9.6 5.1V3.7A1.7 1.7 0 0 0 7.9 2H3.7A1.7 1.7 0 0 0 2 3.7v4.2a1.7 1.7 0 0 0 1.7 1.7h1.4"/><rect x="5.1" y="5.1" width="6.9" height="6.9" rx="1.7"/></svg><svg class="cb-icon cb-check" viewBox="0 0 14 14"><path pathLength="1" d="M2.9 7.4 5.6 10.1 11.1 4"/></svg><svg class="cb-icon cb-x" viewBox="0 0 14 14"><path d="M3.6 3.6 10.4 10.4"/><path d="M10.4 3.6 3.6 10.4"/></svg></span><span class="cb-labels" aria-hidden="true"><span data-for="idle">Copy command</span><span data-for="copied">Copied</span><span data-for="error">Text selected</span></span><span class="cb-status" role="status" aria-live="polite"></span></button>
       </div>
       </div>
     </section>
@@ -1547,18 +1565,36 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </script>
 <script>
 (function(){
+  // Copy, then show "Copied" for 2 s. Without clipboard access, try execCommand;
+  // if that fails too, select the text so a copy shortcut works.
+  function fallback(text){
+    var area = document.createElement('textarea');
+    area.value = text; area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area); area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
   document.querySelectorAll('[data-copy]').forEach(function(btn){
-    var label = btn.querySelector('span');
+    var live = btn.querySelector('.cb-status');
+    var timer;
+    function set(status, el){
+      btn.setAttribute('data-status', status);
+      var msg = btn.querySelector('[data-for="' + status + '"]');
+      live.textContent = status === 'idle' ? '' : msg.textContent;
+      if (status === 'error') select(el);
+      clearTimeout(timer);
+      if (status !== 'idle') timer = setTimeout(function(){ set('idle'); }, 2000);
+    }
     btn.addEventListener('click', function(){
       var el = document.querySelector(btn.getAttribute('data-copy'));
       if (!el) return;
       var text = el.textContent.trim();
-      function show(msg){ label.textContent = msg; setTimeout(function(){ label.textContent = btn.getAttribute('data-label'); }, 1800); }
-      // If the browser blocks the clipboard, select the text so a copy shortcut works.
-      function fallback(){ select(el); show('Selected'); }
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function(){ show('Copied'); }, fallback);
-      } else { fallback(); }
+        navigator.clipboard.writeText(text).then(function(){ set('copied'); }, function(){ set(fallback(text) ? 'copied' : 'error', el); });
+      } else { set(fallback(text) ? 'copied' : 'error', el); }
     });
   });
   function select(el){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
