@@ -63,6 +63,16 @@ await test('game budget call returns total and absolute link', async () => {
   assert.equal(r.result.structuredContent.total, 450000);
   assert.equal(r.result.structuredContent.breakEvenLink, 'https://spritzconsulting.com/resources/tools/publishing-break-even-calculator.html?budget=450000');
 });
+await test('game budget without marketing and services returns estimates and the caveat', async () => {
+  const r = await rpc('tools/call', { name: 'calculate_game_budget', arguments: { devBudget: 400000, markupPct: 10 } });
+  const e = r.result.structuredContent.estimates;
+  assert.equal(e.marketing.typical, 133000);
+  assert.equal(e.services.typical, 120000);
+  const text = r.result.content[0].text;
+  assert.match(text, /Estimated marketing: \$80,000 to \$200,000, typically \$133,000/);
+  assert.match(text, /Estimated total budget: \$620,000 to \$780,000, typically \$693,000/);
+  assert.match(text, /not an offer/);
+});
 await test('out of range argument is a tool error, not a crash', async () => {
   const r = await rpc('tools/call', { name: 'calculate_publishing_break_even', arguments: { srp: 10, licenseFeePct: 80 } });
   assert.equal(r.result.isError, true);
