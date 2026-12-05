@@ -1,0 +1,23 @@
+name = "spritz-mcp"
+main = "worker.js"
+compatibility_date = "2026-07-20"
+
+# Production is only reachable on the zone routes below, never on *.workers.dev.
+workers_dev = false
+
+# Public, read only MCP endpoint: https://spritzconsulting.com/mcp
+# No KV, no secrets, no bindings. wrangler bundles ../../shared/calc into the Worker.
+routes = [
+  { pattern = "spritzconsulting.com/mcp*", zone_name = "spritzconsulting.com" },
+  { pattern = "www.spritzconsulting.com/mcp*", zone_name = "spritzconsulting.com" }
+]
+
+# Private test copy: `npx wrangler deploy --env staging`
+# Lives at https://spritz-mcp-staging.<your-subdomain>.workers.dev/mcp, no route on the
+# spritzconsulting.com zone. The empty routes list is required: without it wrangler
+# copies the production routes onto the staging Worker.
+# Set the token once (it never goes in git):  npx wrangler secret put AUTH_TOKEN --env staging
+[env.staging]
+name = "spritz-mcp-staging"
+workers_dev = true
+routes = []

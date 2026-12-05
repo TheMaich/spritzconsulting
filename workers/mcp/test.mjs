@@ -1,0 +1,128 @@
+// Run with: node workers/mcp/test.mjs   (no dependencies)
+import assert from 'node:assert/strict';
+import worker from './worker.js';
+
+let failed = 0;
+async function test(name, fn) {
+  try { await fn(); console.log('ok   ' + name); }
+  catch (e) { failed++; console.log('FAIL ' + name + '\n     ' + (e && e.message)); }
+}
+
+const call = (body, init = {}) =>
+  worker.fetch(new Request('https://spritzconsulting.com/mcp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+    ...init,
+  }));
+const rpc = async (method, params, id = 1) => (await call({ jsonrpc: '2.0', id, method, params })).json();
+
+await test('initialize echoes a supported protocol version', async () => {
+  const r = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } });
+  assert.equal(r.result.protocolVersion, '2025-03-26');
+  assert.ok(r.result.capabilities.tools);
+});
+await test('initialize advertises the Spritz icons', async () => {
+  const r = await rpc('initialize', { protocolVersion: '2025-06-18' });
+  const icons = r.result.serverInfo.icons;
+  assert.ok(icons.length >= 1);
+  for (const i of icons) assert.match(i.src, /^https:\/\/spritzconsulting\.com\/android-chrome-\d+x\d+\.png$/);
+});
+await test('/favicon.ico redirects to the site favicon', async () => {
+  const res = await worker.fetch(new Request('https://x.workers.dev/favicon.ico'));
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), 'https://spritzconsulting.com/favicon.ico');
+});
+await test('initialize falls back to latest for an unknown version', async () => {
+  const r = await rpc('initialize', { protocolVersion: '1999-01-01' });
+  assert.equal(r.result.protocolVersion, '2025-06-18');
+});
+await test('notification gets 202 and no body', async () => {
+  const res = await call({ jsonrpc: '2.0', method: 'notifications/initialized' });
+  assert.equal(res.status, 202);
+  assert.equal(await res.text(), '');
+});
+await test('tools/list returns both tools without internals', async () => {
+  const r = await rpc('tools/list');
+  assert.deepEqual(r.result.tools.map((t) => t.name), ['calculate_publishing_break_even', 'calculate_game_budget']);
+  for (const t of r.result.tools) {
+    assert.equal(t.run, undefined);
+    assert.equal(t.annotations.readOnlyHint, true);
+    assert.equal(t.inputSchema.type, 'object');
+  }
+});
+await test('break-even call matches the page maths', async () => {
+  const r = await rpc('tools/call', { name: 'calculate_publishing_break_even', arguments: { srp: 29.99, budget: 150000 } });
+  const sc = r.result.structuredContent;
+  assert.equal(sc.netPerUnitRounded, 14.36);
+  assert.equal(sc.unitsToRecoup.x1, Math.ceil(150000 / (29.99 * 0.70 * 0.80 * 0.90 * 0.95)));
+  assert.match(r.result.content[0].text, /Net per copy: \$14\.36/);
+});
+await test('game budget call returns total and absolute link', async () => {
+  const r = await rpc('tools/call', { name: 'calculate_game_budget', arguments: { devBudget: 250000, markupPct: 10, marketing: 100000, services: 75000 } });
+  assert.equal(r.result.structuredContent.total, 450000);
+  assert.equal(r.result.structuredContent.breakEvenLink, 'https://spritzconsulting.com/resources/tools/publishing-break-even-calculator.html?budget=450000');
+});
+await test('out of range argument is a tool error, not a crash', async () => {
+  const r = await rpc('tools/call', { name: 'calculate_publishing_break_even', arguments: { srp: 10, licenseFeePct: 80 } });
+  assert.equal(r.result.isError, true);
+  assert.match(r.result.content[0].text, /licenseFeePct/);
+});
+await test('missing, unknown and string arguments are rejected', async () => {
+  for (const args of [{}, { srp: 10, foo: 1 }, { srp: '10' }, { srp: NaN }]) {
+    const r = await rpc('tools/call', { name: 'calculate_publishing_break_even', arguments: args });
+    assert.equal(r.result.isError, true, JSON.stringify(args));
+  }
+});
+await test('unknown tool and unknown method are JSON-RPC errors', async () => {
+  assert.equal((await rpc('tools/call', { name: 'nope', arguments: {} })).error.code, -32602);
+  assert.equal((await rpc('nope')).error.code, -32601);
+});
+await test('malformed JSON gives parse error 400', async () => {
+  const res = await call('{not json');
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).error.code, -32700);
+});
+await test('batch returns an array, notifications dropped', async () => {
+  const res = await call([
+    { jsonrpc: '2.0', id: 1, method: 'ping' },
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+  ]);
+  const body = await res.json();
+  assert.equal(body.length, 2);
+});
+await test('oversized body is refused', async () => {
+  const res = await call('x'.repeat(20000));
+  assert.equal(res.status, 413);
+});
+await test('GET is 405, OPTIONS is 204 with CORS, other paths 404', async () => {
+  assert.equal((await worker.fetch(new Request('https://spritzconsulting.com/mcp'))).status, 405);
+  const o = await worker.fetch(new Request('https://spritzconsulting.com/mcp', { method: 'OPTIONS' }));
+  assert.equal(o.status, 204);
+  assert.equal(o.headers.get('access-control-allow-origin'), '*');
+  assert.equal((await worker.fetch(new Request('https://spritzconsulting.com/other', { method: 'POST' }))).status, 404);
+});
+await test('responses are never cached', async () => {
+  const res = await call({ jsonrpc: '2.0', id: 1, method: 'ping' });
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+});
+
+await test('with AUTH_TOKEN set, POST needs the right bearer token', async () => {
+  const env = { AUTH_TOKEN: 's3cret-token' };
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' });
+  const mk = (auth) => new Request('https://x.workers.dev/mcp', { method: 'POST', body, headers: auth ? { Authorization: auth } : {} });
+  assert.equal((await worker.fetch(mk(null), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer wrong'), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer s3cret-token-x'), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer s3cret-token'), env)).status, 200);
+  const pre = await worker.fetch(new Request('https://x.workers.dev/mcp', { method: 'OPTIONS' }), env);
+  assert.equal(pre.status, 204);
+});
+await test('without AUTH_TOKEN the endpoint is open', async () => {
+  const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","id":1,"method":"ping"}' }), {});
+  assert.equal(res.status, 200);
+});
+
+if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
+console.log('\nall passed');
