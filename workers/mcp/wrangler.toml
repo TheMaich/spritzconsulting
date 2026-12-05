@@ -1,0 +1,10 @@
+name = "spritz-mcp"
+main = "worker.js"
+compatibility_date = "2026-07-20"
+
+# Public, read only MCP endpoint: https://spritzconsulting.com/mcp
+# No KV, no secrets, no bindings. wrangler bundles ../../shared/calc into the Worker.
+routes = [
+  { pattern = "spritzconsulting.com/mcp*", zone_name = "spritzconsulting.com" },
+  { pattern = "www.spritzconsulting.com/mcp*", zone_name = "spritzconsulting.com" }
+]
