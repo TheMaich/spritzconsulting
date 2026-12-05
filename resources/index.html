@@ -484,10 +484,8 @@ html{
 .res-ai-label{ font-family: var(--mono); font-size: 13px; letter-spacing: 0.125em; text-transform: uppercase; color: var(--ink-2); }
 .res-ai-logos{ display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .res-ai-logos li{ display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--paper-3); border: 1px solid var(--rule); }
-.res-ai-logos svg{ width: 20px; height: 20px; fill: var(--ink); transition: fill .2s var(--ease); }
-/* Monochrome at rest; a logo shows its own brand colour only on hover (DESIGN.md section 7). */
-.res-ai-logos li:hover svg{ fill: var(--brand, var(--ink)); }
-@media (prefers-reduced-motion: reduce){ .res-ai-logos svg{ transition: none; } }
+/* Each logo in its own brand colour; black and white brands use ink (DESIGN.md section 7). */
+.res-ai-logos svg{ width: 20px; height: 20px; fill: var(--brand, var(--ink)); }
 .res-ai-more{ font-size: 15px; color: var(--ink-2); }
 @media (max-width: 520px){
   .res-copy-field{ flex: 1 1 100%; min-width: 0; box-sizing: border-box; flex-direction: column; align-items: stretch; padding: 12px; }
