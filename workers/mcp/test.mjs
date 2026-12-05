@@ -42,9 +42,13 @@ await test('notification gets 202 and no body', async () => {
   assert.equal(res.status, 202);
   assert.equal(await res.text(), '');
 });
-await test('tools/list returns both tools without internals', async () => {
+await test('tools/list returns every tool without internals', async () => {
   const r = await rpc('tools/list');
-  assert.deepEqual(r.result.tools.map((t) => t.name), ['calculate_publishing_break_even', 'calculate_game_budget', 'calculate_steam_wishlist_target']);
+  assert.deepEqual(r.result.tools.map((t) => t.name), [
+    'calculate_publishing_break_even', 'calculate_game_budget', 'calculate_steam_wishlist_target',
+    'plan_simship_schedule', 'plan_console_physical_release', 'plan_launch_week',
+    'project_steam_launch_wishlists', 'forecast_steam_sales',
+  ]);
   for (const t of r.result.tools) {
     assert.equal(t.run, undefined);
     assert.equal(t.annotations.readOnlyHint, true);
@@ -137,6 +141,51 @@ await test('wishlist target rejects a non boolean prelaunch and months over 52',
     const r = await rpc('tools/call', { name: 'calculate_steam_wishlist_target', arguments: args });
     assert.equal(r.result.isError, true, JSON.stringify(args));
   }
+});
+
+// The schedule tools use today's date, so pick dates well ahead of any run date.
+const tool = (name, args) => rpc('tools/call', { name, arguments: args });
+await test('simship call returns a dated schedule', async () => {
+  const r = await tool('plan_simship_schedule', { releaseDate: '2031-10-14', platforms: ['pc', 'switch'] });
+  assert.notEqual(r.result.isError, true, JSON.stringify(r.result));
+  const m = r.result.structuredContent.milestones;
+  assert.equal(m.at(-1).label, 'Release date');
+  assert.ok(m.some((x) => x.label === 'Build submission' && x.platform === 'PC / Steam'));
+  assert.match(r.result.content[0].text, /Oct 14, 2031: Release date/);
+});
+await test('simship rejects an unknown platform, a bad date and a past date', async () => {
+  for (const args of [{ releaseDate: '2031-10-14', platforms: ['dreamcast'] }, { releaseDate: '14/10/2031', platforms: ['pc'] }, { releaseDate: '2001-01-01', platforms: ['pc'] }]) {
+    const r = await tool('plan_simship_schedule', args);
+    assert.equal(r.result.isError, true, JSON.stringify(args));
+  }
+});
+await test('physical release call lists the rating bodies for the territories', async () => {
+  const r = await tool('plan_console_physical_release', { releaseDate: '2031-10-14', territories: ['eu-uk', 'jp'] });
+  const labels = r.result.structuredContent.milestones.map((x) => x.label);
+  for (const l of ['CERO submission (JP)', 'PEGI submission (EU)', 'USK submission (DE)', 'Physical gold master ready']) assert.ok(labels.includes(l), l);
+  assert.ok(!labels.includes('ESRB submission (NA)'));
+});
+await test('launch week call adds the Steam deadlines only with Steam', async () => {
+  const withSteam = await tool('plan_launch_week', { releaseDate: '2031-03-12', platforms: ['steam'] });
+  const without = await tool('plan_launch_week', { releaseDate: '2031-03-12', platforms: ['xbox'] });
+  const has = (r) => r.result.structuredContent.actions.some((a) => a.action.startsWith('Latest date to submit the Steam build'));
+  assert.equal(has(withSteam), true);
+  assert.equal(has(without), false);
+});
+await test('launch outlook call validates bursts and returns three scenarios', async () => {
+  const ok = await tool('project_steam_launch_wishlists', { followers: 3000, launchDate: '2031-05-01', followersLast30: 300, wishlistTarget: 50000, bursts: [{ date: '2031-02-20', followers: 2000, type: 'next-fest' }] });
+  const sc = ok.result.structuredContent.scenarios;
+  assert.ok(sc.low.wishlists < sc.base.wishlists && sc.base.wishlists < sc.high.wishlists);
+  const bad = await tool('project_steam_launch_wishlists', { followers: 3000, launchDate: '2031-05-01', bursts: [{ date: '2031-02-20', followers: 2000, type: 'rocket' }] });
+  assert.equal(bad.result.isError, true);
+  assert.match(bad.result.content[0].text, /bursts\[0\]\.type/);
+});
+await test('sales forecast call matches the page model', async () => {
+  const r = await tool('forecast_steam_sales', { wishlists: 30000, price: 19.99, actualWeek1: 4000 });
+  const sc = r.result.structuredContent;
+  assert.equal(sc.preLaunch.week1, 3000);
+  assert.equal(sc.postLaunch.status, 'On track');
+  assert.match(r.result.content[0].text, /Week 1 about 3,000 copies/);
 });
 
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }

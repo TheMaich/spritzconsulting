@@ -4,8 +4,11 @@
  * POST /mcp   JSON-RPC 2.0 over the MCP Streamable HTTP transport, JSON responses only.
  * GET  /mcp   405 (this server never opens a server-initiated stream).
  *
- * Tools: calculate_publishing_break_even, calculate_game_budget, calculate_steam_wishlist_target.
- * The maths lives in shared/calc and is the same code path the site pages mirror.
+ * Tools: calculate_publishing_break_even, calculate_game_budget, calculate_steam_wishlist_target,
+ * plan_simship_schedule, plan_console_physical_release, plan_launch_week,
+ * project_steam_launch_wishlists, forecast_steam_sales.
+ * The maths lives in shared/calc and mirrors the site pages. The two Steam projection tools call
+ * assets/js/steam-models.js, the same file the pages load.
  *
  * Privacy: no KV, no logging of request bodies, no cookies. Nothing is stored.
  * Auth: none in production. If the AUTH_TOKEN secret is set (staging), every POST needs
@@ -16,12 +19,16 @@
 import { breakEven } from '../../shared/calc/break-even.mjs';
 import { gameBudget } from '../../shared/calc/game-budget.mjs';
 import { wishlistTarget } from '../../shared/calc/wishlist-target.mjs';
+import { simshipSchedule } from '../../shared/calc/simship.mjs';
+import { physicalReleasePlan, TERRITORIES } from '../../shared/calc/console-physical.mjs';
+import { launchWeekPlan } from '../../shared/calc/launch-week.mjs';
+import { launchOutlook, salesForecast, BUCKETS, BURST_TYPES } from '../../shared/calc/steam.mjs';
 
 const SITE = 'https://spritzconsulting.com';
 const SERVER_INFO = {
   name: 'spritz-consulting',
   title: 'Game publishing tools - Spritz Consulting',
-  version: '0.1.0',
+  version: '0.2.0',
   // Shown by clients that read serverInfo.icons. The files are the site's own app icons.
   icons: [
     { src: SITE + '/android-chrome-512x512.png', mimeType: 'image/png', sizes: ['512x512'] },
@@ -33,6 +40,17 @@ const MAX_BODY_BYTES = 16 * 1024;
 const MAX_BATCH = 20;
 
 const num = (description, min, max, extra = {}) => ({ type: 'number', description, minimum: min, maximum: max, ...extra });
+const date = (description) => ({ type: 'string', format: 'date', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description });
+const bool = (description) => ({ type: 'boolean', description });
+const oneOf = (values, description) => ({ type: 'string', enum: values, description });
+const listOf = (values, description) => ({ type: 'array', items: { type: 'string', enum: values }, uniqueItems: true, maxItems: values.length, description });
+const f = (n) => n.toLocaleString('en-US');
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+// Schedule and Steam projection tools depend on today's date, so the same call can give a
+// different answer tomorrow: not idempotent in the strict sense.
+const READ_ONLY_DATED = { ...READ_ONLY, idempotentHint: false };
+// A planner that could not run (bad date, no platform) returns its reason as the text.
+const scheduleText = (r, head, line) => (r.valid ? head(r) + '\n' + r.milestones.map(line).join('\n') : r.reason);
 
 const TOOLS = [
   {
@@ -134,6 +152,194 @@ const TOOLS = [
       return t;
     },
   },
+  {
+    name: 'plan_simship_schedule',
+    title: 'Simship work-back schedule planner',
+    description:
+      'Builds a work-back schedule for a simultaneous release (simship) of a game on PC / Steam, Nintendo Switch, PlayStation and Xbox: ' +
+      'localization delivery, content lock, internal QA, three console certification submissions per console, the Steam build submission, ' +
+      'store page submissions, the full approval deadline and release. Same model as spritzconsulting.com/resources/tools/simship-calculator.html. ' +
+      'Console cert windows are planning estimates (Switch 10 working days per check, PlayStation 5, Xbox 6, each with 5 days to fix and a 3 day final check); ' +
+      'the Steam build goes in 12 working days before release because Valve said on 3 Nov 2026 that build reviews were taking up to 12. ' +
+      'Weekends and 20 Dec to 10 Jan do not count as cert days; 15 Jul to 15 Aug counts as a slowdown. Dates are calendar dates in UTC.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        releaseDate: date('Release date shared by every platform, YYYY-MM-DD. Must be today or later.'),
+        platforms: listOf(['pc', 'switch', 'ps', 'xbox'], 'Platforms in the simship: pc (PC / Steam), switch, ps (PlayStation), xbox.'),
+        externalQA: bool('True if an external QA company tests before the first submission. Default false.'),
+        locTier: oneOf(['efigs', '7-8', '10+'], 'Localization scope: efigs (5 languages, default), 7-8 languages, or 10+. More languages move loc delivery earlier.'),
+      },
+      required: ['releaseDate', 'platforms'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Simship work-back schedule planner', ...READ_ONLY_DATED },
+    run: (a) => simshipSchedule(a),
+    summarize: (r) => scheduleText(r,
+      (x) => {
+        const w = [];
+        if (x.warnings.endOfYearFreeze) w.push('part of the plan falls in the 20 Dec to 10 Jan freeze');
+        if (x.warnings.summerSlowdown) w.push('part of the plan falls in the 15 Jul to 15 Aug slowdown, already stretched');
+        if (x.warnings.switchStoreTight) w.push('the Switch store page has less than 10 working days of review before launch');
+        return `Simship schedule for ${x.inputs.releaseDate}:` + (w.length ? ' Note: ' + w.join('; ') + '.' : '');
+      },
+      (m) => `${m.dateText}: ${m.label} (${m.platform})`),
+  },
+  {
+    name: 'plan_console_physical_release',
+    title: 'Console physical release planner',
+    description:
+      'Works back from a release date to the latest age rating submissions, the platform certification window, the physical gold master ' +
+      'and the start of manufacturing for a boxed console game. Same model as spritzconsulting.com/resources/tools/console-physical-release-planner.html. ' +
+      'Territories pick the rating bodies: eu-uk gives PEGI and USK, na gives ESRB, jp CERO, au ACB, kr GRAC, br DJCTQ. ' +
+      'Gold master is 35 working days before release, manufacturing starts 20 working days before, and the cert window is the 40 working days before the gold master. ' +
+      'Rating lead times and approval costs are indicative starting estimates, to confirm with each rating body. Dates are calendar dates in UTC.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        releaseDate: date('Release date of the boxed edition, YYYY-MM-DD. Must be today or later.'),
+        territories: listOf(TERRITORIES, 'Territories with a physical release: eu-uk, na (US and Canada), jp, au, kr, br.'),
+      },
+      required: ['releaseDate'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Console physical release planner', ...READ_ONLY_DATED },
+    run: (a) => physicalReleasePlan(a),
+    summarize: (r) => scheduleText(r,
+      (x) => `Physical release plan for ${x.inputs.releaseDate}` + (x.inputs.territories.length ? ` (${x.inputs.territories.join(', ')})` : ' (no territories, so no rating rows)') + ':',
+      (m) => `${m.dateText}: ${m.label}` + (m.approvalCost ? ` (approval cost ${m.approvalCost})` : '')),
+  },
+  {
+    name: 'plan_launch_week',
+    title: 'Launch week planning helper',
+    description:
+      'Lists the launch actions around a game\'s release day with a date and an owner each: review keys, store page, Steam store page and build ' +
+      'review deadlines, embargo, press release, social posts, go-live checks and the post-launch follow-up. ' +
+      'Same plan as spritzconsulting.com/resources/tools/launch-week-planner-helper.html. The Steam store page deadline counts back 7 business days ' +
+      'from 14 days before release (Valve asks for at least 7 and wants the page public as Coming Soon for 2 weeks); the Steam build deadline is ' +
+      '12 business days before release (Valve, 3 Nov 2026). Business days skip weekends only. Actions between 20 Dec and 10 Jan are flagged.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        releaseDate: date('Release date, YYYY-MM-DD.'),
+        platforms: listOf(['steam', 'switch', 'playstation', 'xbox'], 'Platforms at launch. Steam adds the Steam review deadlines; any console adds the console store check.'),
+        publisher: bool('True if a publisher manages PR and the store pages. Default false.'),
+        prAgency: bool('True if an external PR agency handles press. Default false.'),
+        embargoDate: date('Review embargo lift date, YYYY-MM-DD, before the release date and in the same month. Leave out if there is no embargo.'),
+        trailerReady: bool('False if the launch trailer is not finished yet. Default true.'),
+      },
+      required: ['releaseDate'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Launch week planning helper', ...READ_ONLY },
+    run: (a) => launchWeekPlan(a),
+    summarize: (r) => (r.valid
+      ? `Launch plan for ${r.inputs.releaseDate}:` + (r.warnings.endOfYearFreeze ? ' Some actions fall in the 20 Dec to 10 Jan break, when press and creators are mostly offline.' : '') +
+        (r.warnings.embargoMovedToLaunchMonth ? ' The embargo was moved to the first day of the launch month.' : '') + '\n' +
+        r.actions.map((a) => `${a.dateText}: ${a.action} (${a.owner})`).join('\n')
+      : r.reason),
+  },
+  {
+    name: 'project_steam_launch_wishlists',
+    title: 'Steam launch outlook (followers to wishlists)',
+    description:
+      'Projects a Steam game\'s followers and wishlists at launch from today\'s followers, the recent follower pace and planned bursts ' +
+      '(Next Fest, demo, trailer, press), in low, base and high cases, and compares them with a wishlist target. ' +
+      'Same model as spritzconsulting.com/resources/tools/steam-launch-outlook-calculator.html. Wishlists per follower come from GameDiscoverCo ' +
+      '(Jun 2023 survey of 125+ games: median 12x, most between 7x and 20x; 16.1x median for games with more than 50,000 launch wishlists, May 2026), ' +
+      'or from the game\'s own wishlists divided by followers when currentWishlists is given. Pace decay, pace spread and the burst cap are assumptions ' +
+      'of the tool, not published figures. The model has not yet been checked against real launches.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        followers: num('Steam followers today.', 0, 1e8),
+        launchDate: date('Planned launch date, YYYY-MM-DD, today or later.'),
+        pageOpenDate: date('Date the Steam page went live, YYYY-MM-DD. Used for the lifetime pace when followersLast30 is missing.'),
+        followersLast30: num('Followers gained in the last 30 days. The best measure of today\'s pace.', 0, 1e8),
+        gameType: oneOf(BUCKETS, 'deep (systemic: 4X, strategy, survival), casual (narrative, relaxing, puzzle) or unsure (all-game median, default).'),
+        wishlistTarget: num('Launch wishlist target to compare against.', 0, 1e9),
+        currentWishlists: num('Wishlists today from Steamworks. Replaces the survey multiplier with the game\'s own ratio.', 0, 1e9),
+        multiplierOverride: num('Own wishlists-per-follower multiplier, if known.', 0, 100),
+        bursts: {
+          type: 'array', maxItems: 20,
+          description: 'Follower bursts. Future ones are added to the projection; past ones (date today or earlier) are taken out of the pace.',
+          items: {
+            type: 'object',
+            properties: {
+              date: date('Day of the burst, YYYY-MM-DD.'),
+              followers: num('Followers the burst adds.', 0, 1e8),
+              type: oneOf(BURST_TYPES, 'Kind of burst.'),
+            },
+            required: ['date', 'followers'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['followers', 'launchDate'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Steam launch outlook (followers to wishlists)', ...READ_ONLY_DATED },
+    run: (a) => launchOutlook(a),
+    summarize: (r) => {
+      if (!r.valid) return r.reason;
+      const s = r.scenarios;
+      let t = `Launch on ${r.inputs.launchDate} (${r.inputs.daysToLaunch} days from ${r.inputs.today}). ` +
+        `Projected launch wishlists: ${f(s.low.wishlists)} low, ${f(s.base.wishlists)} base, ${f(s.high.wishlists)} high ` +
+        `(followers ${f(s.low.followers)} / ${f(s.base.followers)} / ${f(s.high.followers)}; multipliers ${s.low.multiplier}x / ${s.base.multiplier}x / ${s.high.multiplier}x). ` +
+        `Pace used: about ${f(r.pace.followersPerWeek)} followers a week.`;
+      if (r.gap) {
+        t += r.gap.extraFollowersBase > 0
+          ? ` To reach ${f(r.gap.target)} at the base multiplier the game needs about ${f(r.gap.followersNeededBase)} followers at launch, ${f(r.gap.extraFollowersBase)} more than the base case` +
+            (r.gap.extraFollowersPerWeekBase !== null ? ` (${f(r.gap.extraFollowersPerWeekBase)} extra a week).` : '.')
+          : ` The base case reaches the ${f(r.gap.target)} target.`;
+        t += ` Treat the base as +/-${r.gap.uncertaintyPct}% or more.`;
+      }
+      if (r.warnings.length) t += '\n' + r.warnings.join('\n');
+      return t;
+    },
+  },
+  {
+    name: 'forecast_steam_sales',
+    title: 'Steam sales forecast',
+    description:
+      'Estimates Steam copies sold in Week 1, Month 1 and Year One from the wishlists at launch, price and launch type (full release or Early Access), ' +
+      'and optionally checks actual Week 1 sales after launch. Same model as spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html. ' +
+      'Week 1 conversion: 0.20 per wishlist under 10,000 wishlists, 0.17 from 10,000 to 25,000, 0.15 above 25,000 (GameDiscoverCo 2024 and Oct 2025); ' +
+      'games over $10 convert lower (0.10 vs 0.15, GameDiscoverCo Oct 2025); Early Access x0.67 (Gamalytic Apr 2024). Year One uses two methods: ' +
+      'Week 1 x 3.16 (GameDiscoverCo Apr 2024) and 0.70 copies per wishlist (Chris Zukowski, Oct 2026). Not yet checked against real launches.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        wishlists: num('Wishlists at launch.', 0, 1e9),
+        price: num('Launch price in USD.', 0, 1000),
+        launchType: oneOf(['full', 'ea'], 'full (default) or ea for Early Access.'),
+        followers: num('Steam followers, for a cross-check of the wishlist figure.', 0, 1e8),
+        gameType: oneOf(BUCKETS, 'deep, casual or unsure (default), used only for the follower cross-check.'),
+        actualWeek1: num('After launch: copies actually sold in Week 1.', 0, 1e8),
+        reviews: num('After launch: Steam reviews so far, for a rough reviews x 20 to 60 cross-check.', 0, 1e8),
+        postLaunchWishlists: num('After launch: wishlists at launch as Steamworks reports them, if different from wishlists.', 0, 1e9),
+      },
+      required: ['wishlists'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Steam sales forecast', ...READ_ONLY },
+    run: (a) => salesForecast(a),
+    summarize: (r) => {
+      const p = r.preLaunch;
+      let t = `From ${f(r.inputs.wishlists)} launch wishlists: Week 1 about ${f(p.week1)} copies (low case ${f(p.week1LowCase)}), ` +
+        `Month 1 ${f(p.month1.base)} (${f(p.month1.low)} to ${f(p.month1.high)}), Year One ${f(p.year1.low)} to ${f(p.year1.high)} copies. ` +
+        `Week 1 conversion used: ${(r.conversion.week1Rate * 100).toFixed(1)}%.`;
+      if (p.year1.methodsDisagree) t += ' The two Year One methods differ by more than 2x, so Year One is very uncertain.';
+      if (p.grossUSD) t += ` Gross before Steam's cut and taxes: Week 1 $${f(p.grossUSD.week1)}, Year One $${f(p.grossUSD.year1Low)} to $${f(p.grossUSD.year1High)}.`;
+      if (r.followerCheck && r.followerCheck.outOfRange) t += ` The wishlist figure is outside the ${f(r.followerCheck.impliedWishlistsLow)} to ${f(r.followerCheck.impliedWishlistsHigh)} range the followers suggest.`;
+      if (r.postLaunch) {
+        const q = r.postLaunch;
+        t += ` After launch: ${q.status}` + (q.conversionPct !== null ? ` (${q.conversionPct}% vs ${q.medianPct}% median)` : '') +
+          `, Year One from actual Week 1: ${f(q.year1.methodA)} copies.`;
+      }
+      return t;
+    },
+  },
 ];
 
 const TOOL_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
@@ -143,26 +349,54 @@ function publicTool(t) {
   return rest;
 }
 
-function validateArgs(schema, args) {
-  if (args === undefined || args === null) args = {};
-  if (typeof args !== 'object' || Array.isArray(args)) return 'Arguments must be an object.';
-  for (const key of Object.keys(args)) {
-    if (!(key in schema.properties)) return `Unknown argument "${key}".`;
+// Checks one value against the small JSON Schema subset the tools use.
+function checkValue(key, spec, v) {
+  switch (spec.type) {
+    case 'boolean':
+      return typeof v === 'boolean' ? null : `"${key}" must be true or false.`;
+    case 'number':
+      if (typeof v !== 'number' || !Number.isFinite(v)) return `"${key}" must be a number.`;
+      return v < spec.minimum || v > spec.maximum ? `"${key}" must be between ${spec.minimum} and ${spec.maximum}.` : null;
+    case 'string':
+      if (typeof v !== 'string') return `"${key}" must be a string.`;
+      if (spec.enum && !spec.enum.includes(v)) return `"${key}" must be one of: ${spec.enum.join(', ')}.`;
+      if (spec.pattern && !new RegExp(spec.pattern).test(v)) return `"${key}" must be a date in YYYY-MM-DD form.`;
+      return null;
+    case 'array': {
+      if (!Array.isArray(v)) return `"${key}" must be a list.`;
+      if (spec.maxItems !== undefined && v.length > spec.maxItems) return `"${key}" can have at most ${spec.maxItems} items.`;
+      if (spec.uniqueItems && new Set(v).size !== v.length) return `"${key}" has duplicate items.`;
+      for (let n = 0; n < v.length; n++) {
+        const problem = checkValue(`${key}[${n}]`, spec.items, v[n]);
+        if (problem) return problem;
+      }
+      return null;
+    }
+    case 'object':
+      return checkObject(spec, v, key + '.');
+    default:
+      return `"${key}" has an unsupported type.`;
+  }
+}
+
+function checkObject(schema, obj, prefix = '') {
+  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return prefix ? `"${prefix.slice(0, -1)}" must be an object.` : 'Arguments must be an object.';
+  for (const key of Object.keys(obj)) {
+    if (!(key in schema.properties)) return `Unknown argument "${prefix}${key}".`;
   }
   for (const key of schema.required || []) {
-    if (args[key] === undefined) return `Missing required argument "${key}".`;
+    if (obj[key] === undefined) return `Missing required argument "${prefix}${key}".`;
   }
   for (const [key, spec] of Object.entries(schema.properties)) {
-    const v = args[key];
-    if (v === undefined) continue;
-    if (spec.type === 'boolean') {
-      if (typeof v !== 'boolean') return `"${key}" must be true or false.`;
-      continue;
-    }
-    if (typeof v !== 'number' || !Number.isFinite(v)) return `"${key}" must be a number.`;
-    if (v < spec.minimum || v > spec.maximum) return `"${key}" must be between ${spec.minimum} and ${spec.maximum}.`;
+    if (obj[key] === undefined) continue;
+    const problem = checkValue(prefix + key, spec, obj[key]);
+    if (problem) return problem;
   }
   return null;
+}
+
+function validateArgs(schema, args) {
+  return checkObject(schema, args === undefined || args === null ? {} : args);
 }
 
 const rpcResult = (id, result) => ({ jsonrpc: '2.0', id, result });
@@ -202,6 +436,10 @@ function handleMessage(msg) {
         return rpcResult(msg.id, { isError: true, content: [{ type: 'text', text: problem }] });
       }
       const result = tool.run(params.arguments || {});
+      // A schedule or projection that cannot run (date in the past, no platform) is a tool error.
+      if (result && result.valid === false) {
+        return rpcResult(msg.id, { isError: true, content: [{ type: 'text', text: result.reason }] });
+      }
       return rpcResult(msg.id, {
         content: [{ type: 'text', text: tool.summarize(result) }],
         structuredContent: result,
