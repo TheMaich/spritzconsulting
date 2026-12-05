@@ -7,7 +7,9 @@
  * Tools: calculate_publishing_break_even, calculate_game_budget.
  * The maths lives in shared/calc and is the same code path the site pages mirror.
  *
- * Privacy: no KV, no logging of request bodies, no cookies, no auth. Nothing is stored.
+ * Privacy: no KV, no logging of request bodies, no cookies. Nothing is stored.
+ * Auth: none in production. If the AUTH_TOKEN secret is set (staging), every POST needs
+ * "Authorization: Bearer <token>".
  * Rate limiting is a Cloudflare rate limiting rule on /mcp, not code (see README).
  */
 
@@ -159,7 +161,7 @@ function handleMessage(msg) {
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization, Mcp-Protocol-Version, Mcp-Session-Id',
   'Access-Control-Max-Age': '86400',
 };
 
@@ -170,8 +172,17 @@ function respond(status, body) {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
+// Constant-time string compare so the token cannot be guessed from response timing.
+function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const x = enc.encode(a), y = enc.encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/mcp' && url.pathname !== '/mcp/') return respond(404, { error: 'Not found' });
 
@@ -181,6 +192,16 @@ export default {
     }
     if (request.method !== 'POST') {
       return new Response(null, { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS', 'Cache-Control': 'no-store' } });
+    }
+
+    if (env && env.AUTH_TOKEN) {
+      const m = /^Bearer (.+)$/.exec(request.headers.get('Authorization') || '');
+      if (!m || !safeEqual(m[1], env.AUTH_TOKEN)) {
+        return new Response(JSON.stringify(rpcError(null, -32001, 'Unauthorized')), {
+          status: 401,
+          headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'WWW-Authenticate': 'Bearer', 'Cache-Control': 'no-store' },
+        });
+      }
     }
 
     const declared = parseInt(request.headers.get('Content-Length') || '0', 10);

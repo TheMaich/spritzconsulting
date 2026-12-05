@@ -97,5 +97,21 @@ await test('responses are never cached', async () => {
   assert.equal(res.headers.get('cache-control'), 'no-store');
 });
 
+await test('with AUTH_TOKEN set, POST needs the right bearer token', async () => {
+  const env = { AUTH_TOKEN: 's3cret-token' };
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' });
+  const mk = (auth) => new Request('https://x.workers.dev/mcp', { method: 'POST', body, headers: auth ? { Authorization: auth } : {} });
+  assert.equal((await worker.fetch(mk(null), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer wrong'), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer s3cret-token-x'), env)).status, 401);
+  assert.equal((await worker.fetch(mk('Bearer s3cret-token'), env)).status, 200);
+  const pre = await worker.fetch(new Request('https://x.workers.dev/mcp', { method: 'OPTIONS' }), env);
+  assert.equal(pre.status, 204);
+});
+await test('without AUTH_TOKEN the endpoint is open', async () => {
+  const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","id":1,"method":"ping"}' }), {});
+  assert.equal(res.status, 200);
+});
+
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
 console.log('\nall passed');

@@ -14,7 +14,7 @@ The Worker imports it; wrangler bundles it, so there is nothing to copy by hand.
 ## Transport
 
 MCP Streamable HTTP, stateless, JSON responses only. `POST /mcp` takes JSON-RPC 2.0
-(single or batch). `GET /mcp` returns 405 because the server never pushes. No auth, no
+(single or batch). `GET /mcp` returns 405 because the server never pushes. No auth in production, no
 cookies, no KV, no logging of request bodies. Nothing is stored.
 
 ## Test
@@ -31,7 +31,39 @@ npx wrangler dev          # from this folder, serves http://localhost:8787/mcp
 npx @modelcontextprotocol/inspector
 ```
 
-## Deploy (not done yet)
+## Staging (private test copy)
+
+A second Worker, `spritz-mcp-staging`, runs the same code on a `workers.dev` URL with no
+route on the site. It is gated by a bearer token, so only you can call it.
+
+1. Pick a long random token, then store it as a secret (it stays out of git):
+
+   ```
+   npx wrangler secret put AUTH_TOKEN --env staging
+   ```
+
+2. Deploy it from this folder:
+
+   ```
+   npx wrangler deploy --env staging
+   ```
+
+   Wrangler prints the URL: `https://spritz-mcp-staging.<your-subdomain>.workers.dev`.
+
+3. In Claude add a custom connector with URL `<that URL>/mcp` and send the token in an
+   `Authorization: Bearer <token>` header if the connector form has an auth or header field.
+   The MCP inspector also accepts a custom header.
+
+4. Quick check from a terminal (PowerShell):
+
+   ```
+   curl.exe -s -X POST https://spritz-mcp-staging.<your-subdomain>.workers.dev/mcp -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"
+   ```
+
+Without the header the answer is `401`. Production has no `AUTH_TOKEN`, so it stays open.
+`workers_dev = false` at the top of `wrangler.toml` keeps the production Worker off `workers.dev`.
+
+## Deploy to production (not done yet)
 
 1. From this folder: `npx wrangler deploy`. The routes in `wrangler.toml` claim
    `spritzconsulting.com/mcp*` and `www.spritzconsulting.com/mcp*`.
