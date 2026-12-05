@@ -7,6 +7,7 @@ site's publishing calculators as tools so Claude and other MCP clients can call 
 | --- | --- |
 | `calculate_publishing_break_even` | `/resources/tools/publishing-break-even-calculator.html` |
 | `calculate_game_budget` | `/resources/tools/game-budget-calculator.html` |
+| `calculate_steam_wishlist_target` | `/resources/tools/steam-wishlist-target-calculator.html` |
 
 The maths is in `shared/calc/` (pure modules, tested in `shared/calc/calc.test.mjs`).
 The Worker imports it; wrangler bundles it, so there is nothing to copy by hand.
@@ -86,5 +87,5 @@ free of claims that have no source.
 
 - Pages still carry their own copy of each formula. The drift test in
   `shared/calc/calc.test.mjs` fails if the page and the module disagree.
-- Only the two publishing tools exist. The Steam calculators use models validated in
-  `scripts/validate-steam-models.mjs` and are a later phase.
+- The Steam sales forecast and launch outlook calculators are not tools yet. Their models are
+  validated in `scripts/validate-steam-models.mjs`; extract them the same way first.

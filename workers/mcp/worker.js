@@ -4,7 +4,7 @@
  * POST /mcp   JSON-RPC 2.0 over the MCP Streamable HTTP transport, JSON responses only.
  * GET  /mcp   405 (this server never opens a server-initiated stream).
  *
- * Tools: calculate_publishing_break_even, calculate_game_budget.
+ * Tools: calculate_publishing_break_even, calculate_game_budget, calculate_steam_wishlist_target.
  * The maths lives in shared/calc and is the same code path the site pages mirror.
  *
  * Privacy: no KV, no logging of request bodies, no cookies. Nothing is stored.
@@ -15,6 +15,7 @@
 
 import { breakEven } from '../../shared/calc/break-even.mjs';
 import { gameBudget } from '../../shared/calc/game-budget.mjs';
+import { wishlistTarget } from '../../shared/calc/wishlist-target.mjs';
 
 const SITE = 'https://spritzconsulting.com';
 const SERVER_INFO = {
@@ -96,6 +97,43 @@ const TOOLS = [
       `(development $${r.inputs.devBudget.toLocaleString('en-US')}, markup $${Math.round(r.markupAmount).toLocaleString('en-US')}, ` +
       `marketing $${r.inputs.marketing.toLocaleString('en-US')}, services $${r.inputs.services.toLocaleString('en-US')}).`,
   },
+  {
+    name: 'calculate_steam_wishlist_target',
+    title: 'Steam wishlist target calculator',
+    description:
+      'Works out how many Steam wishlists a game needs at launch to sell a target number of copies within a given ' +
+      'number of months, in three tiers: typical, strong and weak. Same model as ' +
+      'spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html. ' +
+      'Typical uses the copies-per-wishlist curve for 2023-25 launches from Chris Zukowski (How to Market a Game, ' +
+      'launch data that readers submitted for 160 games, Oct 2026): 0.22 copies per wishlist after 1 month, 0.43 after 6, 0.70 after 12, ' +
+      'straight lines in between and flat after month 12. Strong divides Typical by 1.68 and Weak multiplies by 1.68; ' +
+      '1.68 is the gap GameDiscoverCo measured between games with few and many wishlists per follower (May 2026). ' +
+      'Applying it in both directions is an assumption, not a measured result. Also returns the 2020-22 curve for comparison. ' +
+      'This is a planning target, not a sales forecast: quality, reviews, price, genre and timing are not modelled. ' +
+      'Pairs with calculate_publishing_break_even: its copies to recoup can be the unitsTarget here.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        unitsTarget: num('Copies the game must sell, for example the copies needed to recoup a budget.', 0, 1e8),
+        months: num('Months after launch by which the copies must be sold, 1 to 52. Default 5. The curve has data only up to 12.', 1, 52),
+        currentWishlists: num('Wishlists the game has today. Leave out if unknown.', 0, 1e9),
+        prelaunch: { type: 'boolean', description: 'True if the Steam page is not live yet, so the game starts from zero wishlists.' },
+      },
+      required: ['unitsTarget'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Steam wishlist target calculator', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (a) => wishlistTarget(a),
+    summarize: (r) => {
+      const f = (n) => n.toLocaleString('en-US');
+      const w = r.wishlistsNeeded;
+      let t = `To sell ${f(r.inputs.unitsTarget)} copies within ${r.inputs.months} months: ${f(w.typical)} launch wishlists (typical), ` +
+        `${f(w.strong)} (strong conversion), ${f(w.weak)} (weak conversion). Copies per wishlist used: ${r.copiesPerWishlist.toFixed(3)}.`;
+      if (r.gap) t += r.gap.reached ? ' The current wishlists already reach the typical target.' : ` ${f(r.gap.remaining)} more wishlists needed for the typical target.`;
+      if (r.beyondCurve) t += ' Past 12 months the curve is held flat, so treat the result with more caution.';
+      return t;
+    },
+  },
 ];
 
 const TOOL_BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
@@ -117,6 +155,10 @@ function validateArgs(schema, args) {
   for (const [key, spec] of Object.entries(schema.properties)) {
     const v = args[key];
     if (v === undefined) continue;
+    if (spec.type === 'boolean') {
+      if (typeof v !== 'boolean') return `"${key}" must be true or false.`;
+      continue;
+    }
     if (typeof v !== 'number' || !Number.isFinite(v)) return `"${key}" must be a number.`;
     if (v < spec.minimum || v > spec.maximum) return `"${key}" must be between ${spec.minimum} and ${spec.maximum}.`;
   }

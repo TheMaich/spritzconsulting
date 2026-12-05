@@ -44,7 +44,7 @@ await test('notification gets 202 and no body', async () => {
 });
 await test('tools/list returns both tools without internals', async () => {
   const r = await rpc('tools/list');
-  assert.deepEqual(r.result.tools.map((t) => t.name), ['calculate_publishing_break_even', 'calculate_game_budget']);
+  assert.deepEqual(r.result.tools.map((t) => t.name), ['calculate_publishing_break_even', 'calculate_game_budget', 'calculate_steam_wishlist_target']);
   for (const t of r.result.tools) {
     assert.equal(t.run, undefined);
     assert.equal(t.annotations.readOnlyHint, true);
@@ -122,6 +122,21 @@ await test('with AUTH_TOKEN set, POST needs the right bearer token', async () =>
 await test('without AUTH_TOKEN the endpoint is open', async () => {
   const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","id":1,"method":"ping"}' }), {});
   assert.equal(res.status, 200);
+});
+
+await test('wishlist target call matches the page model', async () => {
+  const r = await rpc('tools/call', { name: 'calculate_steam_wishlist_target', arguments: { unitsTarget: 10447, months: 5, currentWishlists: 8000 } });
+  const sc = r.result.structuredContent;
+  const rate = 0.22 + 0.21 * 4 / 5;
+  assert.equal(sc.wishlistsNeeded.typical, Math.ceil(10447 / rate));
+  assert.equal(sc.gap.remaining, Math.ceil(10447 / rate - 8000));
+  assert.match(r.result.content[0].text, /launch wishlists \(typical\)/);
+});
+await test('wishlist target rejects a non boolean prelaunch and months over 52', async () => {
+  for (const args of [{ unitsTarget: 1000, prelaunch: 'yes' }, { unitsTarget: 1000, months: 60 }]) {
+    const r = await rpc('tools/call', { name: 'calculate_steam_wishlist_target', arguments: args });
+    assert.equal(r.result.isError, true, JSON.stringify(args));
+  }
 });
 
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
