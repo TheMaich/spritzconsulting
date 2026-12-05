@@ -436,8 +436,10 @@ html{
 .res-connector h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
 .res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; }
 .res-connector-text{ flex: 1 1 360px; min-width: 0; }
-.res-connector .res-connector-actions{ flex: 0 1 auto; min-width: 0; flex-direction: column; align-items: flex-start; }
-@media (max-width: 520px){ .res-connector .res-connector-actions{ flex-basis: 100%; align-items: stretch; } }
+/* Address field and setup button form one column of equal width. */
+.res-connector .res-connector-actions{ flex: 0 1 auto; min-width: 0; flex-direction: column; align-items: stretch; gap: 12px; }
+.res-connector .res-setup-btn{ justify-content: center; }
+@media (max-width: 520px){ .res-connector .res-connector-actions{ flex-basis: 100%; } }
 .res-ai-row{ flex: 1 1 100%; }
 .res-connector-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .res-copy-field{ display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
