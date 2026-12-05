@@ -573,11 +573,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 .article-wrap{
-  max-width: 860px;
+  max-width: 1280px;
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px 32px 0;
+  padding: 64px clamp(20px, 4vw, 56px) 0;
 }
+/* Full width like the other non-article pages (DESIGN.md section 7); running text keeps a readable measure. */
+.article-wrap article p, .article-wrap article ul{ max-width: 72ch; }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
   font-family: var(--mono);
