@@ -498,6 +498,10 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations.
 20. **Dithering.** No dither or halftone patterns. Decision 1 Dec 2026: the 5% grain overlay stays; it is film noise, not dithering.
 
+### Page width
+
+Decision 5 Dec 2026: only the article pages in `/resources/` (the guides with a byline) use the narrow 860px reading column. Every other page is full width: the content box matches the header `.wrap`, `max-width: 1280px` with `padding-inline: clamp(20px, 4vw, 56px)`, so the left edge lines up with the logo. On a full width page, running text keeps a readable measure with `max-width: 72ch` on paragraphs and lists; headings, rules and meta rows span the full box.
+
 ### Known breaks
 
 Parts of the current site that break a principle and wait for a fix. Remove a line when it is fixed.
@@ -510,6 +514,7 @@ Smaller breaks (audit of the 26 live pages, 1 Dec 2026; the service titles, tool
 - Tip 4 and contrast: `ink-3` (`#5C6272`) is 3.2:1 on the dark paper, under the 4.5:1 WCAG AA minimum for small text. Fixed on `/about/` (dates, chip labels and breadcrumb now use `ink-2`), on `/privacy/` (meta lines and the "On this page" label, 5 Dec 2026) and on `/resources/ai-connector.html` (meta line and byline); the breadcrumb on every page uses `ink-2` since 5 Dec 2026 (`assets/css/breadcrumbs.css`); the same `ink-3` small text remains on the other pages (meta lines, labels, captions). Raising the token touches every page, so it needs Michele's OK.
 - Tip 8: most `<title>` tags are Title Case; change those only with Michele's OK, since they show in search results.
 - Slop 16: "Real All-In Cost" in the game budget calculator `<title>`; same OK needed.
+- Page width: the eight calculator pages in `/resources/tools/` use `max-width: 1180px`, 100px narrower than the header `.wrap`.
 - Not checked by script, check on the page when touched: tips 2, 10, 13, 15, 18 (button proportions, baselines, side padding, heading spacing, small gaps) and tip 20 (hero CTA size: the homepage uses `.btn-lg`; `/steam-analysis/` has no button in the hero at all; the first CTAs are the tier cards).
 - Exception, not a break: the homepage hero keeps its H1 "Ad-Hoc Production and Publishing support for the Game Industry" and the kicker "Production & Publishing Consultancy" above it (decision 1 Dec 2026).
 - Exception, not a break: the AI assistant logos on `/resources/` and the connector page show their own brand colour at all times (Claude, Gemini and Mistral have one; ChatGPT, GitHub Copilot, Cursor and Windsurf are black and white brands and use `ink`). Decision 5 Dec 2026: these are third-party logos, not a second site accent, so the One Mustard Rule does not apply to them.
