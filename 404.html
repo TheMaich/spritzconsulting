@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
 <link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261014">
+<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
 <script src="/assets/js/bg-shader.js" defer></script>
 
 <script>
@@ -560,11 +560,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 .article-wrap{
-  max-width: 860px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px 32px 0;
+  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
+/* Full width (DESIGN.md section 7, Page width): the box follows the header, which page-scale.js zooms by --kz,
+   so the content edges line up with the logo and the Book a call button. */
+.article-wrap article p, .article-wrap article ul{ max-width: 72ch; }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
   font-family: var(--mono);
@@ -934,7 +937,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
      first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
 <script>

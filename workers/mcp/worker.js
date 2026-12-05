@@ -91,16 +91,20 @@ const TOOLS = [
     name: 'calculate_game_budget',
     title: 'Game budget calculator',
     description:
-      'Adds up a game project budget: development, publisher markup on development, marketing and services. ' +
-      'Same sum as spritzconsulting.com/resources/tools/game-budget-calculator.html. Amounts are in USD. ' +
-      'The result includes a link that opens the break-even calculator with this total as the budget.',
+      'Builds a game project budget: development, publisher markup on development, marketing and services. ' +
+      'Marketing and services are usually set by the publisher, so leave them out when the user does not know them: ' +
+      'the tool then estimates each as a low, typical and high amount from the development budget ' +
+      '(marketing 20 to 50%, typically about a third; services 25 to 35%), from the author\'s experience as published on ' +
+      'spritzconsulting.com/resources/tools/game-budget-calculator.html. Pass 0 only when there is truly none. ' +
+      'Always tell the user these estimates are planning figures, not an offer: a publisher can put in more or less. ' +
+      'Amounts are in USD. The result includes a link that opens the break-even calculator with the total of the given amounts.',
     inputSchema: {
       type: 'object',
       properties: {
         devBudget: num('Development budget in USD.', 0, 1e9),
         markupPct: num('Publisher markup on the development budget, in percent, 0 to 15. Starting value 0.', 0, 15),
-        marketing: num('Marketing budget in USD. Default 0.', 0, 1e9),
-        services: num('Services budget (QA, localization, ports and similar) in USD. Default 0.', 0, 1e9),
+        marketing: num('Marketing budget in USD. Leave out to get an estimate from the development budget.', 0, 1e9),
+        services: num('Services budget (QA, localization, ports and similar) in USD. Leave out to get an estimate from the development budget.', 0, 1e9),
       },
       required: ['devBudget'],
       additionalProperties: false,
@@ -110,10 +114,24 @@ const TOOLS = [
       const r = gameBudget(a);
       return r.breakEvenLink ? { ...r, breakEvenLink: 'https://spritzconsulting.com' + r.breakEvenLink } : r;
     },
-    summarize: (r) =>
-      `Total budget: $${r.totalRounded.toLocaleString('en-US')} ` +
-      `(development $${r.inputs.devBudget.toLocaleString('en-US')}, markup $${Math.round(r.markupAmount).toLocaleString('en-US')}, ` +
-      `marketing $${r.inputs.marketing.toLocaleString('en-US')}, services $${r.inputs.services.toLocaleString('en-US')}).`,
+    summarize: (r) => {
+      const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const e = r.estimates;
+      if (!e) {
+        return `Total budget: ${usd(r.totalRounded)} ` +
+          `(development ${usd(r.inputs.devBudget)}, markup ${usd(r.markupAmount)}, ` +
+          `marketing ${usd(r.inputs.marketing)}, services ${usd(r.inputs.services)}).`;
+      }
+      const span = (x) => `${usd(x.low)} to ${usd(x.high)}, typically ${usd(x.typical)} ` +
+        `(${x.percentOfDevelopment.low} to ${x.percentOfDevelopment.high}% of development)`;
+      const parts = [`Development ${usd(r.inputs.devBudget)} plus markup ${usd(r.markupAmount)}.`];
+      parts.push(e.marketing ? `Estimated marketing: ${span(e.marketing)}.` : `Marketing: ${usd(r.inputs.marketing)}.`);
+      parts.push(e.services ? `Estimated services: ${span(e.services)}.` : `Services: ${usd(r.inputs.services)}.`);
+      const t = e.totalWithEstimates;
+      parts.push(`Estimated total budget: ${usd(t.low)} to ${usd(t.high)}, typically ${usd(t.typical)}.`);
+      parts.push(e.note);
+      return parts.join(' ');
+    },
   },
   {
     name: 'calculate_steam_wishlist_target',

@@ -255,33 +255,7 @@ html{
   box-shadow: inset 0 0 0 1px var(--clay);
   color: var(--clay);
 }
-.nav a.is-active .num{ color: var(--clay); }
 .nav a.is-active::after{ transform: scaleX(0); }
-.nav a .num{
-  color: var(--clay);
-  margin-right: 6px;
-  font-variant-numeric: tabular-nums;
-  transition: color .25s var(--ease);
-}
-
-.resources-arrow {
-  display: inline-block;
-  will-change: transform;
-  animation: resources-arrow-drift 2.4s ease-in-out infinite;
-  transition: transform .25s ease;
-}
-.resources-link:hover .resources-arrow {
-  animation: none;
-  transform: translate(3px, -3px);
-}
-@keyframes resources-arrow-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50%      { transform: translate(2px, -2px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .resources-arrow { animation: none; }
-  .resources-link:hover .resources-arrow { transform: none; }
-}
 
 .menu-toggle{
   display: none;
@@ -356,7 +330,6 @@ html{
   letter-spacing: -0.045em; line-height: 1;
 }
 .mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
-.mobile-menu nav a .num{ font-family: var(--mono); text-transform: uppercase; font-size: 13px; color: var(--clay); letter-spacing: 0.045em; }
 .mobile-menu .foot{
   margin-top: auto;
   font-family: var(--mono); font-size: 14px; color: var(--ink-2);
@@ -421,9 +394,6 @@ html{
   padding-top: clamp(48px, 6vw, 88px);
   padding-bottom: clamp(32px, 4vw, 56px);
 }
-.resources-hero .kicker{
-  margin-bottom: 22px;
-}
 .resources-h2{
   font-family: var(--serif);
   font-weight: 400;
@@ -439,17 +409,91 @@ html{
 .resources-deck{
   font-size: clamp(16px, 1.2vw, 19px);
   color: var(--ink-2);
-  max-width: 62ch;
   line-height: 1.55;
   margin: 0;
 }
 
 /* About these resources: short intro under the cards. */
-.resources-about{ margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.resources-about{ margin-top: 56px; padding-top: 28px; }
+/* The rule above the list and the about section stops at the content edges
+   (the logo and the Book a call button), not at the edge of the padded box. */
+.resources-list, .resources-about{ position: relative; }
+.resources-list::before, .resources-about::before{
+  content: ""; position: absolute; top: 0; height: 1px; background: var(--rule);
+  left: calc(clamp(20px, 4vw, 56px) * var(--kz, 1)); right: calc(clamp(20px, 4vw, 56px) * var(--kz, 1));
+}
 .resources-about h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); margin: 0 0 14px; }
 .resources-about p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; }
 .resources-about a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
 .resources-about a:hover{ color: var(--clay-deep); }
+
+/* AI connector block above the resource list. */
+.res-connector{ margin-bottom: 56px; }
+.res-connector-inner{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 22px clamp(32px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 36px); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 16px;
+}
+.res-connector h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
+.res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; }
+.res-connector-text{ flex: 1 1 360px; min-width: 0; }
+/* Address field and setup button form one column of equal width. */
+.res-connector .res-connector-actions{ flex: 0 1 auto; min-width: 0; flex-direction: column; align-items: stretch; gap: 12px; }
+.res-connector .res-setup-btn{ justify-content: center; }
+@media (max-width: 520px){ .res-connector .res-connector-actions{ flex-basis: 100%; } }
+.res-ai-row{ flex: 1 1 100%; }
+.res-connector-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.res-copy-field{ display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.res-copy-field code{ flex: 1 1 auto; min-width: 0; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 15px; color: var(--ink); }
+.res-copy-btn{
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--clay); background: var(--clay); color: var(--paper); cursor: pointer;
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.55), 0 2px 8px -2px rgba(229,180,21,0.22);
+  transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.res-copy-btn:hover{ background: var(--clay-deep); border-color: var(--clay-deep); }
+.res-copy-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
+/* Copy button states, same as on the connector page: idle (copy icon), copied
+   (check draws in), error (cross). Icons and labels crossfade in one grid cell. */
+.res-copy-btn{ transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1), transform .12s cubic-bezier(0.16, 1, 0.3, 1); touch-action: manipulation; user-select: none; }
+.res-copy-btn:active{ transform: translateY(1px); }
+.cb-icons, .cb-labels{ display: grid; }
+.cb-icons > *, .cb-labels > *{ grid-area: 1 / 1; }
+.cb-icon{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cb-icon, .cb-labels > span{ transition: opacity .32s cubic-bezier(0.23, 1, 0.32, 1), transform .32s cubic-bezier(0.23, 1, 0.32, 1), filter .32s cubic-bezier(0.23, 1, 0.32, 1); }
+.cb-icon{ opacity: 0; transform: scale(.92); }
+.cb-labels > span{ white-space: nowrap; opacity: 0; transform: translateY(3px); filter: blur(3px); }
+.res-copy-btn[data-status="idle"] .cb-copy,
+.res-copy-btn[data-status="copied"] .cb-check,
+.res-copy-btn[data-status="error"] .cb-x{ opacity: 1; transform: none; }
+.res-copy-btn[data-status="idle"] [data-for="idle"],
+.res-copy-btn[data-status="copied"] [data-for="copied"],
+.res-copy-btn[data-status="error"] [data-for="error"]{ opacity: 1; transform: none; filter: none; }
+.cb-check path{ stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .26s cubic-bezier(0.23, 1, 0.32, 1); }
+.res-copy-btn[data-status="copied"] .cb-check path{ stroke-dashoffset: 0; }
+.cb-status{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.res-setup-btn{
+  display: inline-flex; align-items: center; min-height: 40px; padding: 10px 20px; border-radius: 999px;
+  border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: transparent;
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
+  transition: color .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.res-setup-btn:hover, .res-setup-btn:focus-visible{ color: var(--clay); border-color: var(--clay); }
+.res-setup-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
+.res-ai-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.res-ai-label{ font-family: var(--mono); font-size: 13px; letter-spacing: 0.125em; text-transform: uppercase; color: var(--ink-2); }
+.res-ai-logos{ display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.res-ai-logos li{ display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--paper-3); border: 1px solid var(--rule); }
+/* Each logo in its own brand colour; black and white brands use ink (DESIGN.md section 7). */
+.res-ai-logos svg{ width: 20px; height: 20px; fill: var(--brand, var(--ink)); }
+.res-ai-more{ font-size: 15px; color: var(--ink-2); }
+@media (max-width: 520px){
+  .res-copy-field{ flex: 1 1 100%; min-width: 0; box-sizing: border-box; flex-direction: column; align-items: stretch; padding: 12px; }
+  .res-copy-field code{ white-space: normal; overflow-wrap: anywhere; font-size: 13px; text-align: center; }
+  .res-copy-btn{ justify-content: center; min-height: 44px; }
+}
+@media (max-width: 520px){ .res-setup-btn{ flex: 1 1 100%; justify-content: center; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce){ .res-copy-btn, .res-setup-btn, .cb-icon, .cb-labels > span, .cb-check path{ transition: none; } .res-copy-btn:active{ transform: none; } }
 
 .res-filters {
   display: flex;
@@ -467,7 +511,7 @@ html{
   background: transparent;
   font: inherit;
   color: var(--ink);
-  padding: 13px 48px;
+  padding: 12px 22px;
   border-radius: 999px;
   cursor: pointer;
   letter-spacing: -0.005em;
@@ -521,7 +565,6 @@ html{
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--rule);
 }
 .res-card{
   display: grid;
@@ -777,7 +820,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
      first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
 <script>
@@ -852,6 +895,35 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     <p class="resources-deck">Practical guides and calculators for publishing deals, production and platform delivery.</p>
   </section>
 
+  <section class="res-connector wrap" aria-labelledby="res-connector-h">
+    <div class="res-connector-inner">
+      <div class="res-connector-text">
+        <h2 id="res-connector-h">Use the calculators inside your AI assistant</h2>
+        <p>The game budget, publishing break-even and Steam wishlist target calculators also run inside Claude, ChatGPT and other assistants that support MCP. Add this address as a connector, then ask your question in plain words.</p>
+      </div>
+      <div class="res-connector-actions">
+        <div class="res-copy-field">
+          <code id="res-mcp-url">https://spritzconsulting.com/mcp</code>
+          <button type="button" class="res-copy-btn" data-copy="#res-mcp-url" data-status="idle" aria-label="Copy address"><span class="cb-icons" aria-hidden="true"><svg class="cb-icon cb-copy" viewBox="0 0 14 14"><path d="M9.6 5.1V3.7A1.7 1.7 0 0 0 7.9 2H3.7A1.7 1.7 0 0 0 2 3.7v4.2a1.7 1.7 0 0 0 1.7 1.7h1.4"/><rect x="5.1" y="5.1" width="6.9" height="6.9" rx="1.7"/></svg><svg class="cb-icon cb-check" viewBox="0 0 14 14"><path pathLength="1" d="M2.9 7.4 5.6 10.1 11.1 4"/></svg><svg class="cb-icon cb-x" viewBox="0 0 14 14"><path d="M3.6 3.6 10.4 10.4"/><path d="M10.4 3.6 3.6 10.4"/></svg></span><span class="cb-labels" aria-hidden="true"><span data-for="idle">Copy address</span><span data-for="copied">Copied</span><span data-for="error">Text selected</span></span><span class="cb-status" role="status" aria-live="polite"></span></button>
+        </div>
+        <a class="res-setup-btn" href="/resources/ai-connector.html">Set up the connector</a>
+      </div>
+      <div class="res-ai-row">
+        <span class="res-ai-label">Works with</span>
+        <ul class="res-ai-logos" aria-label="Assistants that can use the connector">
+          <li title="Claude" style="--brand:#D97757"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></li>
+          <li title="ChatGPT"><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></li>
+          <li title="Gemini CLI" style="--brand:#8E75B2"><svg viewBox="0 0 24 24" role="img" aria-label="Gemini CLI"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></li>
+          <li title="GitHub Copilot"><svg viewBox="0 0 24 24" role="img" aria-label="GitHub Copilot"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg></li>
+          <li title="Cursor"><svg viewBox="0 0 24 24" role="img" aria-label="Cursor"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></li>
+          <li title="Windsurf"><svg viewBox="0 0 24 24" role="img" aria-label="Windsurf"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg></li>
+          <li title="Le Chat by Mistral" style="--brand:#FA520F"><svg viewBox="0 0 24 24" role="img" aria-label="Le Chat by Mistral"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"/></svg></li>
+        </ul>
+        <span class="res-ai-more">and any assistant that supports MCP</span>
+      </div>
+    </div>
+  </section>
+
   <div class="res-filters" role="tablist" aria-label="Resource type">
     <button type="button" class="res-filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
     <button type="button" class="res-filter-btn" role="tab" aria-selected="false" data-filter="articles" tabindex="-1">Articles</button>
@@ -866,8 +938,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publisher's game budget calculator</h2>
-          <p class="res-desc">Build a realistic project budget from dev costs, publisher markup, marketing, and services. The starting point for any deal conversation.</p>
+          <h2 class="res-title">Publisher's game budget calculator</h2>
+          <p class="res-desc">Build a realistic project budget from dev costs, publisher markup, marketing, and services. It is the starting point for any deal conversation.</p>
         </div>
         <span class="res-cta">Open</span>
       </div>
@@ -878,7 +950,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publishing break-even calculator</h2>
+          <h2 class="res-title">Publishing break-even calculator</h2>
           <p class="res-desc">See how many units you need to sell to clear recoupment at 1x, 2x and 3x, after platform cut, regional pricing, tax and returns.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -890,7 +962,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam wishlist target calculator</h2>
+          <h2 class="res-title">Steam wishlist target calculator</h2>
           <p class="res-desc">Turn your unit target into the wishlist count you need by launch, with a gap from your current wishlists.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -904,7 +976,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Simship work-back schedule planner</h2>
+          <h2 class="res-title">Simship work-back schedule planner</h2>
           <p class="res-desc">Work back from your launch date to schedule cert, QA, content lock and submissions across every platform in your simship.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -921,7 +993,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Launch week planning helper</h2>
+          <h2 class="res-title">Launch week planning helper</h2>
           <p class="res-desc">Enter your release date and get a dated launch-week plan, from press keys and embargo to store checks and the day-zero social push.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -933,8 +1005,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam launch outlook calculator</h2>
-          <p class="res-desc">Project your Steam follower velocity from page open to launch and see if you are on track to hit your wishlist target with this free tool.</p>
+          <h2 class="res-title">Steam launch outlook calculator</h2>
+          <p class="res-desc">Project your Steam follower velocity from page open to launch and see if you are on track to hit your wishlist target.</p>
         </div>
         <span class="res-cta">Open</span>
       </div>
@@ -945,7 +1017,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Steam sales forecast calculator</h2>
+          <h2 class="res-title">Steam sales forecast calculator</h2>
           <p class="res-desc">Estimate your Steam launch sales from wishlists and followers. Then track post-launch performance against industry benchmarks.</p>
         </div>
         <span class="res-cta">Open</span>
@@ -953,11 +1025,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-pitch-deck-template.html" class="res-card is-unlocked" data-category="decks">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publisher pitch deck template</h2>
+          <h2 class="res-title">Publisher pitch deck template</h2>
           <p class="res-desc">This free deck for pitching your game to a publisher has fourteen slides, from elevator pitch to budget request. The download needs no email.</p>
         </div>
         <span class="res-cta">Download</span>
@@ -965,11 +1037,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-pitch-risks.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">What a publisher reads in your pitch deck</h2>
+          <h2 class="res-title">What a publisher reads in your pitch deck</h2>
           <p class="res-desc">A publisher reads your pitch as a risk model. These are the five risks they check.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -977,11 +1049,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/ip-ownership.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">You own the IP. What for?</h2>
+          <h2 class="res-title">You own the IP. What for?</h2>
           <p class="res-desc">'You keep your IP' sounds like the good news. But ownership and control are different things, and the gap between them is where most of the risk lives.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -989,11 +1061,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/what-5050-means.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">What '50/50' means</h2>
+          <h2 class="res-title">What '50/50' means</h2>
           <p class="res-desc">What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1001,11 +1073,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publisher-goes-quiet.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">When your publisher goes quiet</h2>
+          <h2 class="res-title">When your publisher goes quiet</h2>
           <p class="res-desc">Nobody negotiates for year three. That's usually when the contract structure starts to matter.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1013,11 +1085,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/marketing-invoice.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Marketing is part of the deal. So is the invoice.</h2>
+          <h2 class="res-title">Marketing is part of the deal. So is the invoice.</h2>
           <p class="res-desc">In a full-service publishing deal, the publisher handles your marketing. That bill usually comes out of your share.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1025,11 +1097,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/three-things-before-signing.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Three things to read before you sign</h2>
+          <h2 class="res-title">Three things to read before you sign</h2>
           <p class="res-desc">You've got the offer. You probably don't have a lawyer yet. Here's where to start reading.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1037,11 +1109,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     </a>
     <a href="/resources/publishing-contract-checklist.html" class="res-card is-unlocked" data-category="articles">
       <div class="res-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title" style="color:var(--ink);">Publishing contract checklist</h2>
+          <h2 class="res-title">Publishing contract checklist</h2>
           <p class="res-desc">Questions to ask before you sign a game publishing deal, in the order I'd read the contract.</p>
         </div>
         <span class="res-cta">Read</span>
@@ -1053,8 +1125,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
   <section class="resources-about wrap" aria-labelledby="res-about-h">
     <h2 id="res-about-h">What&rsquo;s here, and who it&rsquo;s for</h2>
     <p>Free guides and calculators for indie and mid-size game studios working with a publisher, or getting ready to pitch one. The tools follow the order a deal usually takes: <a href="/resources/tools/game-budget-calculator.html">build the budget</a>, <a href="/resources/tools/publishing-break-even-calculator.html">check how many copies it takes to recoup</a>, <a href="/resources/tools/steam-wishlist-target-calculator.html">turn that into a Steam wishlist target</a>, then plan <a href="/resources/tools/simship-calculator.html">certification and store submissions</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week</a>.</p>
-    <p>Everything here comes from ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from real projects, and each tool says where its numbers come from. No email or signup needed. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
-    <p>Have feedback, or an idea to improve one of these resources? Write to me at <a href="mailto:hello@spritzconsulting.com">hello@spritzconsulting.com</a>.</p>
+    <p>Everything here comes from ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from shipped projects, and each tool says where its numbers come from. You need no email or signup. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
+    <p>Have feedback, or an idea to improve one of these resources? Write to me at hello[at]spritzconsulting.com.</p>
   </section>
 </main>
 
@@ -1212,5 +1284,42 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 })();
 </script>
 
+<script>
+(function(){
+  // Copy, then show "Copied" for 2 s. Without clipboard access, try execCommand;
+  // if that fails too, select the text so a copy shortcut works.
+  function fallback(text){
+    var area = document.createElement('textarea');
+    area.value = text; area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(area); area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  function select(el){ var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var live = btn.querySelector('.cb-status');
+    var timer;
+    function set(status, el){
+      btn.setAttribute('data-status', status);
+      var msg = btn.querySelector('[data-for="' + status + '"]');
+      live.textContent = status === 'idle' ? '' : msg.textContent;
+      if (status === 'error') select(el);
+      clearTimeout(timer);
+      if (status !== 'idle') timer = setTimeout(function(){ set('idle'); }, 2000);
+    }
+    btn.addEventListener('click', function(){
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ set('copied'); }, function(){ set(fallback(text) ? 'copied' : 'error', el); });
+      } else { set(fallback(text) ? 'copied' : 'error', el); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

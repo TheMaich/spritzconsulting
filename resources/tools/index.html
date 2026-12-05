@@ -457,9 +457,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 /* Tools index */
 .tools-hero{
-  max-width: 1180px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
-  padding: 28px clamp(20px, 4vw, 56px) clamp(32px, 4vw, 56px);
+  padding: 28px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) clamp(32px, 4vw, 56px);
 }
 .tools-hero .meta-line{ margin: 0 0 14px; font-size: 14px; color: var(--ink-3); }
 .tools-hero h1{
@@ -481,6 +481,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 0;
 }
 .tools-deck-mcp{ margin-top: 14px; font-size: clamp(16px, 1.2vw, 18px); color: var(--ink-3); }
+.tools-deck-mcp a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+.tools-deck-mcp a:hover{ color: var(--clay-deep); }
 .tools-back{
   display: inline-flex; align-items: center; gap: 8px;
   margin-top: 24px;
@@ -492,9 +494,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .tools-back:hover{ color: var(--clay); }
 
 .tools-list{
-  max-width: 1180px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 56px);
+  padding: 0 calc(clamp(20px, 4vw, 56px) * var(--kz, 1));
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--rule);
@@ -665,7 +667,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
      first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
 <script>
@@ -739,7 +741,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h1>Tools</h1>
     <p class="meta-line">Updated <time datetime="2026-12-05">5 December 2026</time>.</p>
     <p class="tools-deck">Nine calculators for developers and publishers. Free to use. Built on working experience and public data.</p>
-    <p class="tools-deck tools-deck-mcp">The three publishing calculators also work inside Claude. Add https://spritzconsulting.com/mcp as a custom connector, then ask for a budget total, a break-even or a Steam wishlist target.</p>
+    <p class="tools-deck tools-deck-mcp">The three publishing calculators also work inside Claude and other AI assistants. <a href="/resources/ai-connector.html">Add the Spritz connector</a>, then ask for a budget total, a break-even or a Steam wishlist target.</p>
     <a href="/resources/" class="tools-back">← Back to Resources</a>
     <div class="tool-filter" role="group" aria-label="Filter tools by category">
       <button type="button" class="tool-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>

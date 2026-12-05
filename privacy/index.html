@@ -37,7 +37,7 @@
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
 <link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261014">
+<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
 <script src="/assets/js/bg-shader.js" defer></script>
 
 <script>
@@ -528,7 +528,7 @@ html{
   .footer-meta{ font-size: 12px; }
 }
 
-/* Aurora — drifting lime washes behind content */
+/* Aurora: drifting lime washes behind content */
 .bg-aurora{
   position: fixed;
   inset: 0;
@@ -573,10 +573,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 .article-wrap{
-  max-width: 860px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px 32px 0;
+  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+}
+/* Full width (DESIGN.md section 7, Page width): the box follows the header, which page-scale.js zooms by --kz,
+   so the content edges line up with the logo and the Book a call button. */
+.article-wrap article p, .article-wrap article ul{ max-width: 72ch; }
+/* Wide windows: each term or privacy heading sits in a left column next to its text. */
+@media (min-width: 900px){
+  .legal-section, .terms-list{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .legal-section > *, .terms-list{ grid-column: 1 / -1; }
+  .article-wrap .legal-section > h3, .article-wrap .terms-list > h3{ grid-column: 1; margin: 40px 0 0; }
+  .legal-section > p:not(.deck), .legal-section > ul, .terms-list > p{ grid-column: 2; max-width: none; }
+  .article-wrap .legal-section > h3 + p, .article-wrap .legal-section > h3 + ul, .article-wrap .terms-list > h3 + p{ margin-top: 40px; }
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
@@ -611,7 +622,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 0.065em;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
 .article-wrap .deck{
@@ -930,14 +941,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 </style>
 <style>
-/* Terms and privacy: index, section anchors and numbered terms. Tokens only. */
+/* Terms and privacy: index and section anchors. Tokens only. */
 .legal-index-label{
   display: block;
   font-family: var(--mono);
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 0.145em;
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-bottom: 18px;
 }
 .legal-index{
@@ -981,7 +992,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "name": "Terms and privacy | Spritz Consulting",
       "description": "The terms for Steam Analysis and how Spritz Consulting handles your data: forms, orders and payments, call bookings, analytics, and your rights under the GDPR.",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-11-16",
+      "dateModified": "2026-12-05",
       "breadcrumb": {
         "@id": "https://spritzconsulting.com/privacy/#breadcrumb"
       },
@@ -1021,7 +1032,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
 <!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
      first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
 <script>
@@ -1099,8 +1110,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </ol>
     </nav>
     <article>
-      <p class="category">Legal</p>
-      <h1>Terms <em>and privacy</em></h1>
+      <h1><em>Terms</em> and <em>privacy</em></h1>
       <p class="deck">This page holds the terms for Steam Analysis and the privacy information for this website.</p>
       <nav aria-label="On this page">
         <span class="legal-index-label">On this page</span>
@@ -1112,7 +1122,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <section class="legal-section" id="terms">
       <h2>Terms for Steam Analysis</h2>
       <div class="meta">
-        <div>Updated <b><time datetime="2026-11-23">23 November 2026</time></b></div>
+        <div>Updated <b><time datetime="2026-12-05">5 December 2026</time></b></div>
       </div>
       <div class="terms-list">
       <h3>What you buy</h3>
@@ -1136,8 +1146,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <!-- TODO (not printed on the page): tax wording waits for the accountant's answer. -->
       <p>Stripe processes the payment. The price and the currency appear at checkout.</p>
       <h3>Invoices</h3>
-      <p>I issue an invoice for orders of EUR 77.47 or more, on request. Write to <a href="mailto:hello@spritzconsulting.it">hello@spritzconsulting.it</a> after you pay and include your order email. I send the invoice by email. The invoice shows the amount you paid. The EUR 77.47 threshold also applies to orders paid in USD or GBP.</p>
-      <p>For orders under EUR 77.47 I issue an invoice only if you ask before you pay, or if we agree it in writing. Write to <a href="mailto:hello@spritzconsulting.it">hello@spritzconsulting.it</a> before you order.</p>
+      <p>I issue an invoice for orders of EUR 77.47 or more, on request. Write to hello[at]spritzconsulting.com after you pay and include your order email. I send the invoice by email. The invoice shows the amount you paid. The EUR 77.47 threshold also applies to orders paid in USD or GBP.</p>
+      <p>For orders under EUR 77.47 I issue an invoice only if you ask before you pay, or if we agree it in writing. Write to hello[at]spritzconsulting.com before you order.</p>
       <h3>Liability</h3>
       <!-- LEGAL REVIEW -->
       <p>My liability for an analysis is limited to the price you paid, except where the law does not allow this limit.</p>
@@ -1145,7 +1155,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <!-- LEGAL REVIEW -->
       <p>Italian law governs these terms. If you are a consumer, you keep the protection of the law of the country where you live and you can sue where you live.</p>
       <h3>Contact</h3>
-      <p>Write to <a href="mailto:michele@spritzconsulting.com">michele@spritzconsulting.com</a>.</p>
+      <p>Write to michele[at]spritzconsulting.com.</p>
       </div>
       </section>
       <section class="legal-section" id="privacy">
@@ -1156,7 +1166,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </div>
       <p class="deck">This part explains what personal data this website collects, why it collects it, who receives it and what you can ask me to do with it.</p>
       <h3>Who is responsible</h3>
-      <p>Michele Di Nardo is responsible for the personal data collected on this site. I work in Italy as a libero professionista with P.IVA 12745050018, and I run this site under the name Spritz Consulting. You can reach me at <a href="mailto:info@spritzconsulting.com">info@spritzconsulting.com</a>.</p>
+      <p>Michele Di Nardo is responsible for the personal data collected on this site. I work in Italy as a libero professionista with P.IVA 12745050018, and I run this site under the name Spritz Consulting. You can reach me at info[at]spritzconsulting.com.</p>
       <h3>What I collect and why</h3>
       <p><b>The contact form.</b> When you send the form, I receive your name, your company, your email address and your message. Name and company are optional. The form also records the page you sent it from, the page that brought you to the site, the time of sending, your IP address and the country Cloudflare associates with that address. I use this data to reply to you and to follow up on your enquiry. The legal bases are the steps you ask me to take before a contract (GDPR art. 6(1)(b)) and my legitimate interest in answering enquiries (GDPR art. 6(1)(f)). Your IP address also lets the form limit how many messages one connection can send in ten minutes, which protects it from abuse.</p>
       <p><b>Steam Analysis orders.</b> When you order a Steam Analysis, I receive your email address and the link to your Steam page. If you add them, I also receive your wishlists, planned price, release date and notes. I record your Express choice, your waiver choice and whether you ticked the newsletter box. The order form also records the page you ordered from, the page that brought you to the site, the time of the order, your IP address and the country Cloudflare associates with that address. Stripe collects your payment details at checkout. I email myself a notice of each order through Google. The notice contains the data you entered in the order form.</p>
@@ -1165,12 +1175,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <p><b>Newsletter.</b> I send news from Spritz Consulting only if you tick the newsletter box in the order form (consent, GDPR art. 6(1)(a)). The free Solo Dev PDF also includes one follow-up email with an offer. You can unsubscribe at any time.</p>
       <p><b>Booking a call.</b> The booking links open zcal.co, an external scheduling service. Anything you enter there is handled by zcal under <a href="https://zcal.co/privacy" target="_blank" rel="noopener">its own privacy policy</a>.</p>
       <p><b>Analytics.</b> The site uses Cloudflare Web Analytics. It counts page views and measures how fast pages load. It sets no cookies and builds no advertising profiles.</p>
-      <p><b>Events.</b> The site records these events through Cloudflare Zaraz: form_start, form_submit, form_error, booking_click, cta_click, resource_link_click, tool_used, order_form_open, order_form_submit and tier_deeplink. They tell me when someone opens or sends a form, clicks a booking link or uses a tool.</p>
-      <p><b>The MCP connector.</b> The publishing calculators are also available as an MCP connector at spritzconsulting.com/mcp, so an AI assistant can run them for you. A request carries only the numbers you or your assistant enter, such as a price or a budget. The connector sets no cookies, stores nothing and writes no request content to logs. Cloudflare processes your IP address to deliver each request and to limit how many one connection can send.</p>
+      <p><b>The MCP connector.</b> The publishing calculators are also available as an MCP connector at spritzconsulting.com/mcp, so an AI assistant can run them for you. A request carries only the numbers you or your assistant enter, such as a price or a budget. The connector sets no cookies, stores nothing and writes no request content to logs. Cloudflare processes your IP address to deliver each request and to limit how many one connection can send. The <a href="/resources/ai-connector.html">connector page</a> explains how to add it.</p>
       <p><b>Technical logs.</b> GitHub Pages and Cloudflare host and deliver this site. To do that, they process your IP address.</p>
       <h3>Who receives the data</h3>
       <ul>
-        <li><b>Cloudflare</b> runs the network in front of the site, the form backend and the storage that holds form submissions. It also provides the analytics and the event tracking.</li>
+        <li><b>Cloudflare</b> runs the network in front of the site, the form backend and the storage that holds form submissions. It also provides the analytics.</li>
         <li><b>GitHub</b> hosts the site files through GitHub Pages.</li>
         <li><b>Resend</b> sends me an email notification for each form submission.</li>
         <li><b>Google</b> hosts my email inbox, where those notifications and any email you send me arrive.</li>
@@ -1183,7 +1192,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <h3>How long I keep it</h3>
       <p>I keep contact form submissions for 24 months after our last contact, and then I delete them. The record of your IP address that the forms use to limit messages and orders expires after ten minutes. I delete the order record in my system after 30 days. To apply the free limits, I keep a one-way code of your email and the Steam app id for 12 months after your last free order. I cannot read your email from that code. Stripe and my accounting keep payment and tax records for as long as the law requires. I keep a copy of your analysis and of the figures you shared, without your email address, so that I can check my forecasts against real results.</p>
       <h3>Your rights</h3>
-      <p>You can ask me for access to your data. You can also ask me to correct it, erase it, restrict its use or send it to you in a portable format, and you can object to processing based on my legitimate interest. To do any of this, write to <a href="mailto:info@spritzconsulting.com">info@spritzconsulting.com</a>. You also have the right to complain to the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+      <p>You can ask me for access to your data. You can also ask me to correct it, erase it, restrict its use or send it to you in a portable format, and you can object to processing based on my legitimate interest. To do any of this, write to info[at]spritzconsulting.com. You also have the right to complain to the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
       <h3>Cookies and browser storage</h3>
       <p>This site sets no cookies. If you choose the light or dark theme, your browser remembers that choice in local storage under the name mdn-theme. While you browse, your browser also keeps one number for the current tab, the page zoom the homepage picked for your window, under the name ps-k in session storage. It clears when you close the tab. The site stores nothing else in your browser.</p>
       <h3>Changes</h3>
