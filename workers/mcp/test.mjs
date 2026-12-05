@@ -22,6 +22,17 @@ await test('initialize echoes a supported protocol version', async () => {
   assert.equal(r.result.protocolVersion, '2025-03-26');
   assert.ok(r.result.capabilities.tools);
 });
+await test('initialize advertises the Spritz icons', async () => {
+  const r = await rpc('initialize', { protocolVersion: '2025-06-18' });
+  const icons = r.result.serverInfo.icons;
+  assert.ok(icons.length >= 1);
+  for (const i of icons) assert.match(i.src, /^https:\/\/spritzconsulting\.com\/android-chrome-\d+x\d+\.png$/);
+});
+await test('/favicon.ico redirects to the site favicon', async () => {
+  const res = await worker.fetch(new Request('https://x.workers.dev/favicon.ico'));
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), 'https://spritzconsulting.com/favicon.ico');
+});
 await test('initialize falls back to latest for an unknown version', async () => {
   const r = await rpc('initialize', { protocolVersion: '1999-01-01' });
   assert.equal(r.result.protocolVersion, '2025-06-18');

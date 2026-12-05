@@ -16,7 +16,17 @@
 import { breakEven } from '../../shared/calc/break-even.mjs';
 import { gameBudget } from '../../shared/calc/game-budget.mjs';
 
-const SERVER_INFO = { name: 'spritz-consulting', title: 'Spritz Consulting publishing tools', version: '0.1.0' };
+const SITE = 'https://spritzconsulting.com';
+const SERVER_INFO = {
+  name: 'spritz-consulting',
+  title: 'Spritz Consulting publishing tools',
+  version: '0.1.0',
+  // Shown by clients that read serverInfo.icons. The files are the site's own app icons.
+  icons: [
+    { src: SITE + '/android-chrome-512x512.png', mimeType: 'image/png', sizes: ['512x512'] },
+    { src: SITE + '/android-chrome-192x192.png', mimeType: 'image/png', sizes: ['192x192'] },
+  ],
+};
 const SUPPORTED_PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_BATCH = 20;
@@ -184,6 +194,11 @@ function safeEqual(a, b) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Clients that look up a favicon on the Worker's own host (the workers.dev staging URL)
+    // get the site's favicon. On spritzconsulting.com the route is /mcp* only, so this never runs there.
+    if (url.pathname === '/favicon.ico') {
+      return new Response(null, { status: 302, headers: { Location: SITE + '/favicon.ico', 'Cache-Control': 'public, max-age=86400' } });
+    }
     if (url.pathname !== '/mcp' && url.pathname !== '/mcp/') return respond(404, { error: 'Not found' });
 
     if (request.method === 'OPTIONS') return respond(204);
