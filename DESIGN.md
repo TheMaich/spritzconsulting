@@ -500,7 +500,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 
 ### Page width
 
-Decision 5 Dec 2026: only the article pages in `/resources/` (the guides with a byline) use the narrow 860px reading column. Every other page is full width: the content box matches the header `.wrap`, `max-width: 1280px` with `padding-inline: clamp(20px, 4vw, 56px)`, so the left edge lines up with the logo. On a full width page, running text keeps a readable measure with `max-width: 72ch` on paragraphs and lists; headings, rules and meta rows span the full box.
+Decision 5 Dec 2026: only the article pages in `/resources/` (the guides with a byline) use the narrow 860px reading column. Every other page is full width: the content edges line up with the logo on the left and the Book a call button on the right. The header is zoomed by `--kz` (`assets/js/page-scale.js`), so the content box uses the same scale: `max-width: calc(1280px * var(--kz, 1))` and side padding `calc(clamp(20px, 4vw, 56px) * var(--kz, 1))`. Text never sits in a narrow column with empty space on its right: on wide windows long text pages split into two columns, the heading on the left (one third) and its text on the right (two thirds), as on `/privacy/`; headings, rules and meta rows span the full box. Below 900px everything stacks in one column.
 
 ### Known breaks
 

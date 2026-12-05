@@ -573,13 +573,22 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 .article-wrap{
-  max-width: 1280px;
+  max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px clamp(20px, 4vw, 56px) 0;
+  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
-/* Full width like the other non-article pages (DESIGN.md section 7); running text keeps a readable measure. */
+/* Full width (DESIGN.md section 7, Page width): the box follows the header, which page-scale.js zooms by --kz,
+   so the content edges line up with the logo and the Book a call button. */
 .article-wrap article p, .article-wrap article ul{ max-width: 72ch; }
+/* Wide windows: each term or privacy heading sits in a left column next to its text. */
+@media (min-width: 900px){
+  .legal-section, .terms-list{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .legal-section > *, .terms-list{ grid-column: 1 / -1; }
+  .article-wrap .legal-section > h3, .article-wrap .terms-list > h3{ grid-column: 1; margin: 40px 0 0; }
+  .legal-section > p:not(.deck), .legal-section > ul, .terms-list > p{ grid-column: 2; max-width: none; }
+  .article-wrap .legal-section > h3 + p, .article-wrap .legal-section > h3 + ul, .article-wrap .terms-list > h3 + p{ margin-top: 40px; }
+}
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
   font-family: var(--mono);
