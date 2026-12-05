@@ -2236,7 +2236,8 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
   function fmt(d) {
     return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
   }
-  function addDays(base, n) { return new Date(base.getTime() + n * DAY); }
+  // Calendar days, not 24-hour blocks, so a daylight saving change cannot move a date by one.
+  function addDays(base, n) { var d = new Date(base.getTime()); d.setDate(d.getDate() + n); return d; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function isWorkday(d) { var g = d.getDay(); return g !== 0 && g !== 6; }
   // Per-day cert progress weight. Weekends and the winter/holiday freeze are a hard 0
