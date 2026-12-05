@@ -1964,6 +1964,10 @@ html.lenis .wbs-table-wrap[data-lenis-prevent-horizontal]{ overscroll-behavior: 
         <div class="holiday-warn" id="switch-store-warn" hidden role="alert">
           <p><strong>Tight Switch store window.</strong> On Switch the eShop page can only be submitted after the build passes lot check, which leaves limited time before launch for Nintendo to review the store page. Verify the eShop page can be reviewed in time, or pull the Switch cert earlier, before locking this schedule.</p>
         </div>
+        <div class="holiday-warn" id="past-warn" hidden role="alert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <p><strong>Some deadlines have already passed.</strong> <span class="past-detail"></span> Submit these as soon as you can and ask each rating body for its current turnaround, or move the physical release later.</p>
+        </div>
         <div id="timeline-wrap">
           <div class="tl-empty">Pick a target release date to start your plan.</div>
         </div>
@@ -2114,6 +2118,7 @@ html.lenis .wbs-table-wrap[data-lenis-prevent-horizontal]{ overscroll-behavior: 
   var timelineWrap = document.getElementById('timeline-wrap');
   var holidayEl = document.getElementById('holiday-warn');
   var summerEl = document.getElementById('summer-warn');
+  var pastEl = document.getElementById('past-warn');
   var switchStoreEl = document.getElementById('switch-store-warn');
   var copyBtn = document.getElementById('wbs-copy-btn');
   var ganttWrap = document.getElementById('gantt-wrap');
@@ -2198,12 +2203,14 @@ html.lenis .wbs-table-wrap[data-lenis-prevent-horizontal]{ overscroll-behavior: 
 
     if (!release || isNaN(release.getTime())) {
       timelineWrap.innerHTML = '<div class="tl-empty">Pick a target release date to start your plan.</div>';
+      pastEl.hidden = true;
       clearExtras();
       return;
     }
     var midnightToday = new Date(); midnightToday.setHours(0, 0, 0, 0);
     if (release < midnightToday) {
       timelineWrap.innerHTML = '<div class="tl-empty">Pick a release date in the future.</div>';
+      pastEl.hidden = true;
       clearExtras();
       return;
     }
@@ -2259,6 +2266,13 @@ html.lenis .wbs-table-wrap[data-lenis-prevent-horizontal]{ overscroll-behavior: 
     rows.push({ date: certStart, dateText: fmt(certStart) + ' to ' + fmt(goldDate), label: 'Platform certification window', badge: 'ALL', kind: 'certwindow', note: 'Platform certification, up to three lot-check rounds plus padding. This assumes the longest case, a Nintendo Switch style chain.' });
 
     rows.sort(function(a, b) { return a.date - b.date; });
+
+    // Flag milestones whose latest date is already behind us (the release itself is in the future).
+    var past = rows.filter(function(r) { return r.date < midnightToday; });
+    pastEl.hidden = past.length === 0;
+    if (past.length) {
+      pastEl.querySelector('.past-detail').textContent = past.map(function(r) { return r.label + ' (' + fmt(r.date) + ')'; }).join(', ') + '.';
+    }
 
     var rowsHtml = '';
     rows.forEach(function(r) {
