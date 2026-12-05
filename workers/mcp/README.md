@@ -100,7 +100,3 @@ free of claims that have no source.
 
 - Pages still carry their own copy of each formula. The drift test in
   `shared/calc/calc.test.mjs` fails if the page and the module disagree.
-- The console physical release page adds days in milliseconds in local time, so a range that
-  crosses a clock change can land one day early (CERO for a 14 Oct 2027 release shows 25 Mar,
-  the tool gives 26 Mar). The simship page has the same `addDays`. The tools use UTC and are
-  not affected.

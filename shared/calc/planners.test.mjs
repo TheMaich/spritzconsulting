@@ -54,8 +54,8 @@ test('simship: refuses past dates and an empty platform list', () => {
 
 test('console physical: EU/UK, NA, JP match the page', () => {
   const r = physicalReleasePlan({ releaseDate: '2027-10-14', territories: ['eu-uk', 'na', 'jp'] }, T);
-  // The page shows CERO on Mar 25: it adds days in milliseconds in local time, and the
-  // 28 Mar 2027 clock change moves it back one day. Mar 26 is 49 calendar days before 14 May.
+  // Mar 26 is 49 calendar days before 14 May. Before PR 16 the page showed Mar 25 in
+  // time zones with a 28 Mar 2027 clock change.
   assert.deepEqual(rows(r), [
     'Mar 26, 2027 | CERO submission (JP)',
     'Apr 9, 2027 | ESRB submission (NA)',
