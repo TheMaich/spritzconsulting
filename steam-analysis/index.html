@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="canonical" href="https://spritzconsulting.com/steam-analysis/">
 <title>Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting</title>
-<meta name="description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer." />
+<meta name="description" content="Get Steam wishlist and sales forecasts for your game as a PDF. The Solo Dev tier is free; Indie and Publisher add a game producer&#39;s takeaways." />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/steam-analysis/">
 <meta property="og:title" content="Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting">
-<meta property="og:description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer.">
+<meta property="og:description" content="Get Steam wishlist and sales forecasts for your game as a PDF. The Solo Dev tier is free; Indie and Publisher add a game producer&#39;s takeaways.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting">
-<meta name="twitter:description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer.">
+<meta name="twitter:description" content="Get Steam wishlist and sales forecasts for your game as a PDF. The Solo Dev tier is free; Indie and Publisher add a game producer&#39;s takeaways.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=2">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -975,11 +975,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "Service",
       "name": "Steam Game Sales Analysis & Revenue Forecast for Developers and Publishers",
       "serviceType": "Steam game sales analysis",
-      "provider": {
-        "@type": "Person",
-        "name": "Michele Di Nardo",
-        "url": "https://spritzconsulting.com/about/"
-      },
+      "provider": { "@id": "https://spritzconsulting.com/#michele-di-nardo" },
+      "brand": { "@id": "https://spritzconsulting.com/#organization" },
+      "image": "https://spritzconsulting.com/assets/Steam-game-analysis.png?v=2",
       "areaServed": "Worldwide",
       "description": "A PDF analysis of a Steam game, built from public data: followers, wishlist scenarios or sales so far, estimated sales and gross revenue, and comparable games. The paid tiers add a scored Steam page review, market visibility and recommendations. Works before and after launch.",
       "url": "https://spritzconsulting.com/steam-analysis/",
@@ -988,19 +986,28 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "@type": "Offer",
           "name": "Solo Dev Tier",
           "price": "0",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "0", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         },
         {
           "@type": "Offer",
           "name": "Indie Tier",
           "price": "99",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "99", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         },
         {
           "@type": "Offer",
           "name": "Publisher Tier",
           "price": "299",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "299", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         }
       ]
     },
@@ -1037,7 +1044,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "name": "How do you estimate wishlists, and how accurate is it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Before launch, the estimate comes from your page’s own history. It looks at your followers, how fast they have grown, and what that pace implies up to your launch date. Wishlist estimates like this vary a lot. The same number of followers can hide very different wishlist counts, so treat any estimate as a rough guide. That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don’t, the figures may be skewed, and you might not be spending your money as cleverly as you could. The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it. After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it."
+            "text": "Before launch, the estimate comes from your page’s own history. It looks at your followers, how fast they have grown, and what that pace implies up to your launch date. Wishlist estimates like this vary a lot. The same number of followers can hide very different wishlist counts, so treat any estimate as a rough guide. That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don’t, the figures may be skewed, and you might not be spending your money as cleverly as you could. The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it. After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it. To try the numbers yourself, use the free Steam wishlist calculator or predict your Steam sales from your wishlists."
           }
         },
         {
@@ -1045,7 +1052,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "name": "What are the sources of the projections? How reliable are they?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by Industry professionals, and the review counts of comparable games. Nothing private is needed. The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page’s own growth trend. For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam’s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam’s cut. The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number."
+            "text": "The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by industry professionals, and the review counts of comparable games. Nothing private is needed. The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page’s own growth trend. For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam’s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam’s cut. The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number."
           }
         },
         {
@@ -1308,7 +1315,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="sa-intro">
       <div>
         <span class="kicker" data-reveal>Tiers</span>
-        <h2 class="sa-title blur-reveal" id="versions-h">Pick your <em>tier</em>.</h2>
+        <h2 class="sa-title blur-reveal" id="versions-h">Pick your Steam analysis <em>tier</em>.</h2>
       </div>
     </div>
     <!-- Wide screens: three cards side by side. Phone: a deck like the homepage testimonial cards (assets/js/steam-tier-deck.js). -->
@@ -1397,7 +1404,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="sa-intro">
       <div>
         <span class="kicker" data-reveal>Sample</span>
-        <h2 class="sa-title blur-reveal" id="sample-h">See a real <em>Analysis</em> sample.</h2>
+        <h2 class="sa-title blur-reveal" id="sample-h">See a real Steam <em>analysis</em> sample.</h2>
       </div>
       <p>This is a <span class="hl">Publisher Analysis</span> made for <a class="sa-link" href="https://store.steampowered.com/app/2244700/Glasshouse/" target="_blank" rel="noopener">Glasshouse</a> and shown with their permission.</p>
     </div>
@@ -1478,6 +1485,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <p>That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don&rsquo;t, the figures may be skewed, and you might not be spending your money as cleverly as you could.</p>
           <p>The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it.</p>
           <p>After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it.</p>
+          <p>To try the numbers yourself, use the free <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam wishlist calculator</a> or <a href="/resources/tools/steam-sales-forecast-calculator.html">predict your Steam sales from your wishlists</a>.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1486,7 +1494,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-5" aria-label="Show answer"><span class="toggle-icon">+</span></button>
         </div>
         <div class="faq-answer" id="faq-answer-5" hidden>
-          <p>The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by Industry professionals, and the review counts of comparable games. Nothing private is needed.</p>
+          <p>The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by industry professionals, and the review counts of comparable games. Nothing private is needed.</p>
           <p>The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page&rsquo;s own growth trend.</p>
           <p>For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam&rsquo;s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam&rsquo;s cut.</p>
           <p>The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number.</p>
