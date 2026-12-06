@@ -588,7 +588,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -1940,6 +1943,7 @@ html.lenis .gantt-scroll[data-lenis-prevent-horizontal]{ overscroll-behavior: au
     <article>
       <h1>Simship work-back schedule planner</h1>
       <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Simship means simultaneous release of the game on multiple platforms, on the same date. Enter your release date and the platforms you're shipping on, and the planner works <em>backwards</em> to the key milestone dates for your production calendar, including when to start console cert.</p>
       <p>Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. Console certification and store submissions are part of my <a href="/#svc-platform-release">Platform &amp; Release Management</a> service.</p>
     </article>

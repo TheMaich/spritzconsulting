@@ -591,7 +591,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -2090,6 +2093,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <article>
       <h1>Publishing break-even calculator</h1>
       <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Run the deal through the chain of deductions. See what lands as net per unit, and how many copies you need to sell to recoup.</p>
       <p>Publishers run the same math on your pitch: see <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a>. Deal milestone and schedule sanity checks are part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service.</p>
     </article>
