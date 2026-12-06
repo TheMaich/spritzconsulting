@@ -50,6 +50,10 @@
      location. /api/order/config overrides these when it answers. */
   var BASE = { standard: { eur: 99, usd: 109, gbp: 89 }, premium: { eur: 299, usd: 329, gbp: 249 } };
   var last = null;
+  function adSource() {                                  /* utm tags of the landing URL, saved with the order to count ad results */
+    var q = new URLSearchParams(location.search);
+    return ['utm_source', 'utm_medium', 'utm_campaign'].map(function (n) { return q.get(n) || ''; }).join('/').replace(/^\/+$/, '');
+  }
   function track(ev, extra) {                             /* Zaraz is injected by Cloudflare; guard every call */
     try {
       if (!window.zaraz) return;
@@ -386,7 +390,7 @@
     fetch('/api/order/free', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ steam: el.steam.value.trim(), email: el.email.value.trim(), page: location.pathname, referrer: document.referrer || '' })
+      body: JSON.stringify({ steam: el.steam.value.trim(), email: el.email.value.trim(), page: location.pathname, referrer: document.referrer || '', source: adSource() })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, body: j }; }, function () { return { status: r.status, body: {} }; });
     }).then(function (res) {
@@ -442,7 +446,8 @@
         express: express,
         promo: promoFor(v) ? promoFor(v).code : '',
         page: location.pathname,
-        referrer: document.referrer || ''
+        referrer: document.referrer || '',
+        source: adSource()
       })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, body: j }; }, function () { return { status: r.status, body: {} }; });

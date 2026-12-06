@@ -594,6 +594,7 @@ async function handleOrder(request, env) {
     news: body.news === true,
     page: clip(body.page, 500),
     referrer: clip(body.referrer, 500),
+    source: clip(body.source, 200),   // utm_source/medium/campaign of the landing URL, for ad tests
     ip,
     country: (request.cf && request.cf.country) || '',
   };
@@ -700,6 +701,7 @@ function mailHead(order, appId) {
     'App id: ' + mailValue(appId),
     'Page: ' + mailValue(order.page),
     'Referrer: ' + mailValue(order.referrer),
+    'Source: ' + mailValue(order.source),
     'Country: ' + mailValue(order.country),
   ];
 }
@@ -794,6 +796,7 @@ async function handleFreeOrder(request, env, ctx) {
     email,
     page: clip(body.page, 500),
     referrer: clip(body.referrer, 500),
+    source: clip(body.source, 200),   // utm_source/medium/campaign of the landing URL, for ad tests
     ip,
     country: (request.cf && request.cf.country) || '',
   };
