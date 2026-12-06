@@ -640,8 +640,30 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin: 44px 0 10px;
   scroll-margin-top: 120px;
 }
-.article-wrap .term-index{ display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 26px; padding: 0; list-style: none; font-size: 15px; }
-.article-wrap .term-index a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+/* Topic cards: four link cards, one per H2 group, that jump to the group (decision 6 Dec 2026). */
+.article-wrap .topic-cards{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 26px; padding: 0; list-style: none; }
+.article-wrap .topic-card{
+  display: flex; flex-direction: column; height: 100%;
+  padding: 22px 24px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.article-wrap .topic-card:hover{ border-color: color-mix(in srgb, var(--clay) 55%, var(--rule)); background: color-mix(in srgb, var(--clay) 4%, var(--paper-2)); box-shadow: var(--shadow-md); }
+.article-wrap .topic-card:hover .topic-card-title{ color: var(--clay); }
+.article-wrap .topic-card:focus-visible{ outline: 2px solid var(--clay); outline-offset: 4px; }
+.article-wrap .topic-card-title{ font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.article-wrap .topic-card-desc{ margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.article-wrap .topic-card-count{ margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.article-wrap article > ul.topic-cards li{ padding: 0; margin: 0; }
+.article-wrap article > ul.topic-cards li::before{ content: none; }
+.article-wrap h2[id]{ scroll-margin-top: 24px; }
+@media (max-width: 640px){ .article-wrap .topic-cards{ grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce){ .article-wrap .topic-card, .article-wrap .topic-card-title{ transition: none; } }
 .article-wrap .term-more{ font-size: 15px; }
 .article-wrap .note{
   font-family: var(--serif);
@@ -1449,8 +1471,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">The terms that decide what a game publishing deal pays you and what happens to your game, each explained in two or three sentences.</p>
     <p>Every definition here comes from a guide on this site that goes deeper, linked under it. It is general information, not legal advice. Get a games industry lawyer to review the contract before you sign.</p>
-    <ul class="term-index" aria-label="Terms on this page"><li><a href="#advance">Advance</a></li> <li><a href="#advance-markup">Advance markup</a></li> <li><a href="#gross-revenue">Gross revenue</a></li> <li><a href="#platform-fee">Platform fee</a></li> <li><a href="#net-revenue">Net Revenue</a></li> <li><a href="#recoupment">Recoupment</a></li> <li><a href="#recoup-pool">Recoup pool</a></li> <li><a href="#recoupable-costs">Recoupable costs</a></li> <li><a href="#revenue-split">Revenue split</a></li> <li><a href="#waterfall">Waterfall</a></li> <li><a href="#break-even">Break-even</a></li> <li><a href="#full-service-deal">Full-service publishing deal</a></li> <li><a href="#recoupable-marketing">Recoupable marketing</a></li> <li><a href="#marketing-cap">Marketing cap</a></li> <li><a href="#approval-right">Approval right</a></li> <li><a href="#ip-ownership">IP ownership</a></li> <li><a href="#licence">Licence</a></li> <li><a href="#licence-scope">Licence scope</a></li> <li><a href="#licence-duration">Licence duration</a></li> <li><a href="#reversion-clause">Reversion clause</a></li> <li><a href="#fixed-term">Fixed term</a></li> <li><a href="#publication-deadline">Publication deadline</a></li> <li><a href="#commercial-inactivity">Commercial inactivity clause</a></li> <li><a href="#insolvency-provision">Insolvency provision</a></li> <li><a href="#publisher-breach">Publisher breach</a></li> <li><a href="#cure-period">Cure period</a></li></ul>
-    <h2>Money: revenue and recoupment</h2>
+    <ul class="topic-cards" aria-label="Topics on this page">
+      <li><a class="topic-card" href="#money"><span class="topic-card-title">Money: revenue and recoupment</span><span class="topic-card-desc">How the advance, Net Revenue and the recoup pool decide when your share starts to arrive.</span><span class="topic-card-count">11 terms</span></a></li>
+      <li><a class="topic-card" href="#marketing"><span class="topic-card-title">Marketing spend</span><span class="topic-card-desc">How marketing spend comes back out of your share, and how a cap and an approval right limit it.</span><span class="topic-card-count">4 terms</span></a></li>
+      <li><a class="topic-card" href="#rights"><span class="topic-card-title">Rights: the licence and your IP</span><span class="topic-card-desc">What the licence lets the publisher do with your IP, for how long, and when the rights come back.</span><span class="topic-card-count">5 terms</span></a></li>
+      <li><a class="topic-card" href="#exit"><span class="topic-card-title">Exit, breach and the cure period</span><span class="topic-card-desc">How you get out of a deal that stalls, from publication deadlines to breach and the cure period.</span><span class="topic-card-count">6 terms</span></a></li>
+    </ul>
+    <h2 id="money">Money: revenue and recoupment</h2>
     <h3 id="advance">Advance</h3>
     <p>An advance is money the publisher pays you before release, usually in milestones during development. In most deals it is an advance against your revenue share, so it goes into the recoup pool and comes back out of your side before any split revenue reaches you.</p>
     <p class="term-more">Read more in <a href="/resources/what-5050-means.html">What a 50/50 revenue split means</a>.</p>
@@ -1484,7 +1511,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h3 id="break-even">Break-even</h3>
     <p>Break-even is the number of copies the game has to sell to clear the recoup pool, after the platform fee and other deductions on each copy. Below it, the developer receives no split revenue.</p>
     <p class="term-more">Read more in <a href="/resources/tools/publishing-break-even-calculator.html">Publishing break-even calculator</a>.</p>
-    <h2>Marketing and pricing</h2>
+    <h2 id="marketing">Marketing spend</h2>
     <h3 id="full-service-deal">Full-service publishing deal</h3>
     <p>In a full-service publishing deal, the publisher funds development and handles porting, QA, localisation and marketing. In most of these contracts, all of that spending comes back out of your revenue share before the split applies.</p>
     <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
@@ -1497,7 +1524,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h3 id="approval-right">Approval right</h3>
     <p>An approval right requires the publisher to consult you, in writing, before large individual expenditures above a set threshold. Without one, you see the spending only on the royalty statement.</p>
     <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
-    <h2>Rights: the licence and your IP</h2>
+    <h2 id="rights">Rights: the licence and your IP</h2>
     <h3 id="ip-ownership">IP ownership</h3>
     <p>IP ownership means the game's intellectual property stays legally yours. On its own it says little about what you can do with the game: the licence decides that.</p>
     <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
@@ -1513,7 +1540,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h3 id="reversion-clause">Reversion clause</h3>
     <p>A reversion clause returns the rights to you automatically in defined cases: the publisher does not release the game within 18 months of receiving the final build, the game is off sale for twelve months straight, or the publisher goes bankrupt.</p>
     <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
-    <h2>Exit, breach and the cure period</h2>
+    <h2 id="exit">Exit, breach and the cure period</h2>
     <h3 id="fixed-term">Fixed term</h3>
     <p>A fixed term gives the contract an end date, and the rights return when it expires. A renewable term makes both sides decide actively to continue. Either is better than a perpetual contract.</p>
     <p class="term-more">Read more in <a href="/resources/publisher-goes-quiet.html">When your publisher goes quiet</a>.</p>
