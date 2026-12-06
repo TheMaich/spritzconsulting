@@ -635,7 +635,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--ink);
   margin: 44px 0 10px;
   scroll-margin-top: 120px;
@@ -1144,16 +1144,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         },
         {
           "@type": "DefinedTerm",
-          "@id": "https://spritzconsulting.com/resources/publishing-deal-glossary.html#cross-collateralisation",
-          "name": "Cross-collateralisation",
-          "description": "Cross-collateralisation lets the publisher recoup costs from one title against the revenue of another title, a sequel or DLC under the same agreement. It can keep a successful game from paying you because an earlier one never recouped. Ask whether each title recoups on its own.",
-          "url": "https://spritzconsulting.com/resources/publishing-deal-glossary.html#cross-collateralisation",
-          "inDefinedTermSet": {
-            "@id": "https://spritzconsulting.com/resources/publishing-deal-glossary.html#glossary"
-          }
-        },
-        {
-          "@type": "DefinedTerm",
           "@id": "https://spritzconsulting.com/resources/publishing-deal-glossary.html#full-service-deal",
           "name": "Full-service publishing deal",
           "description": "In a full-service publishing deal, the publisher funds development and handles porting, QA, localisation and marketing. In most of these contracts, all of that spending comes back out of your revenue share before the split applies.",
@@ -1326,10 +1316,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         },
         {
           "@type": "Question",
-          "name": "What is cross-collateralisation in a game publishing deal?",
+          "name": "What is a reversion clause in a game publishing contract?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It lets the publisher recoup the costs of one title from the revenue of another title, a sequel or DLC under the same agreement. A successful game can then pay nothing to you because an earlier one never recouped. Ask whether each title recoups on its own."
+            "text": "A reversion clause returns the rights to you automatically in defined cases: the publisher does not release the game within 18 months of receiving the final build, the game is off sale for twelve months straight, or the publisher goes bankrupt. Without one, the rights can stay with a publisher that has stopped selling the game."
           }
         }
       ]
@@ -1459,7 +1449,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
     <p class="deck">The terms that decide what a game publishing deal pays you and what happens to your game, each explained in two or three sentences.</p>
     <p>Every definition here comes from a guide on this site that goes deeper, linked under it. It is general information, not legal advice. Get a games industry lawyer to review the contract before you sign.</p>
-    <ul class="term-index" aria-label="Terms on this page"><li><a href="#advance">Advance</a></li> <li><a href="#advance-markup">Advance markup</a></li> <li><a href="#gross-revenue">Gross revenue</a></li> <li><a href="#platform-fee">Platform fee</a></li> <li><a href="#net-revenue">Net Revenue</a></li> <li><a href="#recoupment">Recoupment</a></li> <li><a href="#recoup-pool">Recoup pool</a></li> <li><a href="#recoupable-costs">Recoupable costs</a></li> <li><a href="#revenue-split">Revenue split</a></li> <li><a href="#waterfall">Waterfall</a></li> <li><a href="#break-even">Break-even</a></li> <li><a href="#cross-collateralisation">Cross-collateralisation</a></li> <li><a href="#full-service-deal">Full-service publishing deal</a></li> <li><a href="#recoupable-marketing">Recoupable marketing</a></li> <li><a href="#marketing-cap">Marketing cap</a></li> <li><a href="#approval-right">Approval right</a></li> <li><a href="#ip-ownership">IP ownership</a></li> <li><a href="#licence">Licence</a></li> <li><a href="#licence-scope">Licence scope</a></li> <li><a href="#licence-duration">Licence duration</a></li> <li><a href="#reversion-clause">Reversion clause</a></li> <li><a href="#fixed-term">Fixed term</a></li> <li><a href="#publication-deadline">Publication deadline</a></li> <li><a href="#commercial-inactivity">Commercial inactivity clause</a></li> <li><a href="#insolvency-provision">Insolvency provision</a></li> <li><a href="#publisher-breach">Publisher breach</a></li> <li><a href="#cure-period">Cure period</a></li></ul>
+    <ul class="term-index" aria-label="Terms on this page"><li><a href="#advance">Advance</a></li> <li><a href="#advance-markup">Advance markup</a></li> <li><a href="#gross-revenue">Gross revenue</a></li> <li><a href="#platform-fee">Platform fee</a></li> <li><a href="#net-revenue">Net Revenue</a></li> <li><a href="#recoupment">Recoupment</a></li> <li><a href="#recoup-pool">Recoup pool</a></li> <li><a href="#recoupable-costs">Recoupable costs</a></li> <li><a href="#revenue-split">Revenue split</a></li> <li><a href="#waterfall">Waterfall</a></li> <li><a href="#break-even">Break-even</a></li> <li><a href="#full-service-deal">Full-service publishing deal</a></li> <li><a href="#recoupable-marketing">Recoupable marketing</a></li> <li><a href="#marketing-cap">Marketing cap</a></li> <li><a href="#approval-right">Approval right</a></li> <li><a href="#ip-ownership">IP ownership</a></li> <li><a href="#licence">Licence</a></li> <li><a href="#licence-scope">Licence scope</a></li> <li><a href="#licence-duration">Licence duration</a></li> <li><a href="#reversion-clause">Reversion clause</a></li> <li><a href="#fixed-term">Fixed term</a></li> <li><a href="#publication-deadline">Publication deadline</a></li> <li><a href="#commercial-inactivity">Commercial inactivity clause</a></li> <li><a href="#insolvency-provision">Insolvency provision</a></li> <li><a href="#publisher-breach">Publisher breach</a></li> <li><a href="#cure-period">Cure period</a></li></ul>
     <h2>Money: revenue and recoupment</h2>
     <h3 id="advance">Advance</h3>
     <p>An advance is money the publisher pays you before release, usually in milestones during development. In most deals it is an advance against your revenue share, so it goes into the recoup pool and comes back out of your side before any split revenue reaches you.</p>
@@ -1469,6 +1459,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <p class="term-more">Read more in <a href="/resources/what-5050-means.html">What a 50/50 revenue split means</a>.</p>
     <h3 id="gross-revenue">Gross revenue</h3>
     <p>Gross revenue is what players pay for the game before anything is taken off. It is the number on a sales dashboard, and it is not the number your split applies to.</p>
+    <p class="term-more">Read more in <a href="/resources/what-5050-means.html">What a 50/50 revenue split means</a>.</p>
     <h3 id="platform-fee">Platform fee</h3>
     <p>The platform fee is the share the store keeps. Steam takes 30%, and console stores take a similar cut. It comes off gross revenue together with taxes and refunds.</p>
     <p class="term-more">Read more in <a href="/resources/three-things-before-signing.html">Three things to read before you sign</a>.</p>
@@ -1493,37 +1484,35 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <h3 id="break-even">Break-even</h3>
     <p>Break-even is the number of copies the game has to sell to clear the recoup pool, after the platform fee and other deductions on each copy. Below it, the developer receives no split revenue.</p>
     <p class="term-more">Read more in <a href="/resources/tools/publishing-break-even-calculator.html">Publishing break-even calculator</a>.</p>
-    <h3 id="cross-collateralisation">Cross-collateralisation</h3>
-    <p>Cross-collateralisation lets the publisher recoup costs from one title against the revenue of another title, a sequel or DLC under the same agreement. It can keep a successful game from paying you because an earlier one never recouped. Ask whether each title recoups on its own.</p>
     <h2>Marketing and pricing</h2>
     <h3 id="full-service-deal">Full-service publishing deal</h3>
     <p>In a full-service publishing deal, the publisher funds development and handles porting, QA, localisation and marketing. In most of these contracts, all of that spending comes back out of your revenue share before the split applies.</p>
-    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
     <h3 id="recoupable-marketing">Recoupable marketing</h3>
     <p>Recoupable marketing is marketing spend the publisher recovers from your share. If the publisher spends 50,000 euro on your launch campaign, that 50,000 goes into the recoup pool next to the advance. Some publishers absorb part of the marketing risk instead of passing all of it back.</p>
-    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
     <h3 id="marketing-cap">Marketing cap</h3>
     <p>A marketing cap sets the marketing budget as a number rather than a category, so recoupable spend cannot grow without limit. It works best together with an approval right.</p>
-    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
     <h3 id="approval-right">Approval right</h3>
     <p>An approval right requires the publisher to consult you, in writing, before large individual expenditures above a set threshold. Without one, you see the spending only on the royalty statement.</p>
-    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/marketing-invoice.html">Marketing is part of the deal. So is the invoice.</a></p>
     <h2>Rights: the licence and your IP</h2>
     <h3 id="ip-ownership">IP ownership</h3>
     <p>IP ownership means the game's intellectual property stays legally yours. On its own it says little about what you can do with the game: the licence decides that.</p>
-    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
     <h3 id="licence">Licence</h3>
     <p>The licence defines what the publisher can do with your game, for how long and on what terms. You can own your IP entirely and still be unable to do anything commercially meaningful with it if the licence is too wide and has no exit conditions.</p>
-    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
     <h3 id="licence-scope">Licence scope</h3>
     <p>Licence scope is what the publisher is licensed to do: distribution only, or also porting, sequels, remasters, merchandise and adaptations. Watch for the phrase "the Game and all derivative works", which hands over most of the commercial future of your IP.</p>
-    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
     <h3 id="licence-duration">Licence duration</h3>
     <p>Licence duration is whether the licence has an end date. A ten-year licence from commercial release is a different thing from "in perpetuity", and first drafts from publishers often default to perpetual.</p>
-    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
     <h3 id="reversion-clause">Reversion clause</h3>
     <p>A reversion clause returns the rights to you automatically in defined cases: the publisher does not release the game within 18 months of receiving the final build, the game is off sale for twelve months straight, or the publisher goes bankrupt.</p>
-    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a>.</p>
+    <p class="term-more">Read more in <a href="/resources/ip-ownership.html">You own the IP. What for?</a></p>
     <h2>Exit, breach and the cure period</h2>
     <h3 id="fixed-term">Fixed term</h3>
     <p>A fixed term gives the contract an end date, and the rights return when it expires. A renewable term makes both sides decide actively to continue. Either is better than a perpetual contract.</p>
@@ -1551,8 +1540,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <p>Gross revenue is what players pay. Net Revenue is gross revenue minus platform fees, taxes, refunds and any other deductions the contract lists, and it is the base the revenue split applies to. Steam alone takes 30% before the split is even considered.</p>
       <h3>What is a recoup pool?</h3>
       <p>The recoup pool is the total a publisher must recover before split revenue reaches you: the advance, any markup on it, and recoupable costs such as porting, localisation and marketing. A 50,000 euro advance with a 1.15x markup plus 75,000 euro of services makes a pool of 132,500 euro.</p>
-      <h3>What is cross-collateralisation in a game publishing deal?</h3>
-      <p>It lets the publisher recoup the costs of one title from the revenue of another title, a sequel or DLC under the same agreement. A successful game can then pay nothing to you because an earlier one never recouped. Ask whether each title recoups on its own.</p>
+      <h3>What is a reversion clause in a game publishing contract?</h3>
+      <p>A reversion clause returns the rights to you automatically in defined cases: the publisher does not release the game within 18 months of receiving the final build, the game is off sale for twelve months straight, or the publisher goes bankrupt. Without one, the rights can stay with a publisher that has stopped selling the game.</p>
     </section>
 
   <div class="related">
