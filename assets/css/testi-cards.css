@@ -139,10 +139,13 @@ body.is-tab-hidden .tc-track{ animation-play-state: paused; }
 .tc-btn:hover{ border-color: var(--clay); color: var(--clay); }
 .tc-btn:active{ transform: scale(0.94); }
 .tc-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 3px; }
-.tc-dots{ display: flex; gap: 8px; }
-.tc-dot{ all: unset; cursor: pointer; width: 8px; height: 8px; border-radius: 999px; background: var(--rule); transition: width .3s var(--ease), background-color .3s var(--ease); }
-.tc-dot.is-active{ width: 22px; background: var(--clay); }
-.tc-dot:focus-visible{ outline: 2px solid var(--clay); outline-offset: 3px; }
+/* Each dot is a 24px tall button with 8px padding round the visible dot, so the tap area meets
+   the 24px WCAG 2.5.8 minimum while the dots keep their look. */
+.tc-dots{ display: flex; gap: 0; }
+.tc-dot{ all: unset; cursor: pointer; padding: 8px; border-radius: 999px; display: flex; align-items: center; }
+.tc-dot::before{ content: ""; display: block; width: 8px; height: 8px; border-radius: 999px; background: var(--rule); transition: width .3s var(--ease), background-color .3s var(--ease); }
+.tc-dot.is-active::before{ width: 22px; background: var(--clay); }
+.tc-dot:focus-visible{ outline: 2px solid var(--clay); outline-offset: -2px; }
 
 @media (prefers-reduced-motion: reduce){
   .tc, .tc-wrap[data-layout="deck"] .tc{ transition: none; }
