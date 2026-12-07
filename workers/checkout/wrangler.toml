@@ -24,8 +24,9 @@ id = "151a51cc4d7b4e0c827dce67a3b15813"
 #                            (signing secret of the webhook endpoint created in live mode).
 # PRICE_AMOUNTS and EXPRESS_AMOUNTS stay as they are as long as the live prices match the amounts there.
 # Express delivery is off until this is "true". With it off the page hides the Express row
-# and the Worker refuses express orders.
-EXPRESS_ENABLED = "false"
+# and the Worker refuses express orders. Keep it "true" here: wrangler deploy resets the live
+# variables to the values in this file.
+EXPRESS_ENABLED = "true"
 
 # Stripe price ids of the two tiers. These are the SANDBOX ids; replace them with the live ids
 # when the live products exist. Each price already carries its EUR, GBP and USD amounts.
