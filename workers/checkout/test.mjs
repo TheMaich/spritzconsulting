@@ -1250,5 +1250,30 @@ await test('worker.single.js has no import or named export left', async () => {
   assert.equal((src.match(/^export /gm) || []).length, 1);   // only "export default"
 });
 
+// LOCKED LIVE CONFIG. These are the values that work in live mode (checked 9 Dec 2026: every flow opens Stripe Checkout).
+// A deploy sets the live variables to wrangler.toml, so a changed id here breaks paid orders. This test fails on any change.
+// Change these lines only on Michele's explicit decision, then run node health.mjs right after the deploy.
+await test('wrangler.toml holds the locked live configuration', async () => {
+  const { readFileSync } = await import('node:fs');
+  const toml = readFileSync(new URL('./wrangler.toml', import.meta.url), 'utf8');
+  const line = (name) => {
+    const m = toml.match(new RegExp('^' + name + ' = (.*)$', 'm'));
+    assert.ok(m, name + ' missing from wrangler.toml');
+    return m[1].trim();
+  };
+  const locked = {
+    keep_vars: 'true',
+    EXPRESS_ENABLED: '"true"',
+    PRICES: '{ standard = "price_1UbfunJFkRG2ZYUJ8HGFKXJ7", premium = "price_1UcNVcJFkRG2ZYUJ0bkVgQRP" }',
+    EXPRESS_PRICES: '{ eur = { standard = "price_1Uf1hxJFkRG2ZYUJk3Tp7SAf", premium = "price_1Uf1i4JFkRG2ZYUJV5cGTlos" }, usd = { standard = "price_1Uf1hxJFkRG2ZYUJk3Tp7SAf", premium = "price_1Uf1i4JFkRG2ZYUJV5cGTlos" }, gbp = { standard = "price_1Uf1hxJFkRG2ZYUJk3Tp7SAf", premium = "price_1Uf1i4JFkRG2ZYUJV5cGTlos" } }',
+    PRICE_AMOUNTS: '{ eur = { standard = 99, premium = 299 }, usd = { standard = 109, premium = 329 }, gbp = { standard = 89, premium = 249 } }',
+    EXPRESS_AMOUNTS: '{ eur = { standard = 49, premium = 99 }, usd = { standard = 49, premium = 99 }, gbp = { standard = 49, premium = 99 } }',
+    PROMOS: '{ SOLODEV20 = { tier = "standard", coupon = "h0VfTp69", active = true, amounts = { eur = 79, usd = 87, gbp = 71 } }, SOLODEV10 = { tier = "premium", coupon = "uoLf1pw4", active = true, amounts = { eur = 269, usd = 296, gbp = 224 } } }',
+    INDIE_PUBLISHER_COUPON_ID: '"MiIhdJ7q"',
+    INDIE_PUBLISHER_AMOUNTS: '{ eur = 190, usd = 209, gbp = 158 }',
+  };
+  for (const [name, value] of Object.entries(locked)) assert.equal(line(name), value, name + ' differs from the locked live value');
+});
+
 console.log(failed ? '\n' + failed + ' failed' : '\nall passed');
 process.exit(failed ? 1 : 0);
