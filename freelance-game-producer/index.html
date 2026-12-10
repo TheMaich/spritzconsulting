@@ -1107,7 +1107,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </style>
 <style>
 /* Services section, copied from the homepage (index.html). No tab pulse: Slop 10. */
-#services{ padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 28px); position: relative; }
+#services{ padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(16px, 2vw, 28px); position: relative; }
+/* Tall windows: the cards stop at 640px, so the frame has room to spare. Keep it under the cards, not above the heading, so the list above runs straight into the section. */
+@media (min-width: 901px){ #services .svc-h-sticky{ justify-content: flex-start; } }
 /* Services */
 .services-intro{
   display: grid;
