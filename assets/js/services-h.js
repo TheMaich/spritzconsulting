@@ -23,7 +23,7 @@
  * Below 901px it restores the live tab state once and then does nothing.
  * C.drive 'hover' (other pages, set in window.__svcConfig): the section is not pinned and
  * takes only its own height; the page scrolls past it as usual, and a wheel or trackpad
- * gesture with the pointer over the cards slides them to the other half instead (one gesture,
+ * gesture that starts with the pointer on the section slides them to the other half instead (one gesture,
  * one half). At the last half a gesture further on scrolls the page. The homepage keeps
  * 'scroll'.
  * Prototype: Services lab artifact (claude.ai), 2026-10-08 to 2026-10-12.
@@ -369,7 +369,11 @@
   }
   if (C.drive === 'hover') {
     var view = box.querySelector('.svc-h-view');
-    view.addEventListener('wheel', function (e) {
+    // Window, capture phase: sees every wheel before Lenis (smooth-scroll.js) does. A gesture
+    // belongs to the cards only if it starts with the pointer on the section (heading to cards)
+    // while the cards are mostly on screen. One that starts elsewhere stays a page scroll to
+    // its end, even when the page carries the cards under a still pointer.
+    window.addEventListener('wheel', function (e) {
       if (!state.on || e.ctrlKey) return;
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!d) return;
@@ -378,11 +382,16 @@
       // where its start went.
       var fresh = now - g.last >= 160 || sign !== g.sign;
       g.last = now; g.sign = sign;
-      if (fresh) g.mine = sign > 0 ? hv.to < 1 : hv.to > 0;
-      if (!g.mine) return;                                  // nothing to slide that way: the page scrolls
-      e.preventDefault(); e.stopPropagation();              // keeps it from Lenis (smooth-scroll.js)
+      if (fresh) {
+        var r = view.getBoundingClientRect();
+        var shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        g.mine = box.contains(e.target) && shown >= 0.8 * r.height &&
+          (sign > 0 ? hv.to < 1 : hv.to > 0);
+      }
+      if (!g.mine) return;                                  // the page scrolls
+      e.preventDefault(); e.stopPropagation();              // keeps it from Lenis
       if (fresh) slide(sign > 0 ? 1 : 0);
-    }, { passive: false });
+    }, { passive: false, capture: true });
   }
 
   /* ---------- Titles, router links, keyboard ---------- */
