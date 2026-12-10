@@ -75,7 +75,8 @@
     lineGap: 32,           // space between the line and each title (page px)
     drive: 'scroll',       // 'scroll': the page scroll slides the track (homepage); 'hover': see above
     hoverDur: 550,         // hover: how long a slide takes (ms)
-    hoverFs: 1.2           // hover: card text scale, fixed; the cards grow to fit it
+    hoverFs: 1.2,          // hover: largest card text scale (the cards stay within the frame and C.cardMaxH)
+    hoverFsMin: 1          // hover: smallest; below it the cards grow taller than the screen instead
   };
   if (window.__svcConfig) Object.assign(C, window.__svcConfig);
   window.__svcConfig = C;
@@ -145,7 +146,7 @@
       var put = function (v) { ps.forEach(function (p) { p.style.setProperty('--svc-fs', v.toFixed(3)); }); };
       var over = function () { return els.some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
       var lo = C.fsMin, hi = Math.max(C.fsMin, C.fsMax), fs;
-      if (C.drive === 'hover') { lo = hi = C.hoverFs; }  // not pinned: the text keeps its size
+      if (C.drive === 'hover') { lo = C.hoverFsMin; hi = Math.max(lo, C.hoverFs); }
       put(hi);
       if (!over()) fs = hi;
       else {
@@ -157,15 +158,15 @@
       if (over()) state.overflow = true;
     });
     if (C.drive === 'hover') {
-      // Hover drive: the shortest card height at which no card overflows at C.hoverFs.
+      // Hover drive: text at C.hoverFsMin still overflows the screen-high cards: the cards
+      // grow to the shortest height that holds it.
       var tooSmall = function () { return cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
-      var cl = 200, ch = 1600;
-      set('--svc-card-h', px(ch));
-      if (!tooSmall()) {
+      if (tooSmall()) {
+        var cl = cardH, ch = 1600;
         for (var j = 0; j < 12; j++) { var cm = (cl + ch) / 2; set('--svc-card-h', px(cm)); if (tooSmall()) cl = cm; else ch = cm; }
+        set('--svc-card-h', px(Math.ceil(ch)));
+        state.cardH = Math.ceil(ch);
       }
-      set('--svc-card-h', px(Math.ceil(ch)));
-      state.cardH = Math.ceil(ch);
       state.overflow = false;
     }
     state.overflow = !!state.overflow && cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; });
