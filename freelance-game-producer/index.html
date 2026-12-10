@@ -1348,41 +1348,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     display: block;
   }
 }
-/* Related resources inside a service card: full-width chip row */
-.service-related{
-  grid-column: 1 / -1;
-  margin: 8px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.service-related .related-label{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.service-related a{
-  display: inline-flex;
-  align-items: center;
-  background: var(--paper-3);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color .2s var(--ease), color .2s var(--ease);
-}
-.service-related a:hover{
-  border-color: var(--clay);
-  color: var(--clay);
-}
-
 /* Reveal animation */
 [data-reveal]{
   opacity: 0;
@@ -1604,7 +1569,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <li>Project financial planning</li>
           <li>Ad hoc consultations &amp; peer review</li>
         </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
       </article>
 
       <article class="service service--icon-lead" id="svc-platform-release" data-reveal>
@@ -1628,7 +1592,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <li>PC, Nintendo, PlayStation, Xbox developer platforms</li>
           <li>Resubmission planning when a build comes back from cert</li>
         </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
       </article>
 
       <article class="service service--icon-lead" id="svc-publishing-support" data-reveal>
@@ -1651,7 +1614,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <li>Publisher demo prep and feedback</li>
           <li>Deal milestone &amp; schedule sanity check</li>
         </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/publisher-pitch-deck-template.html" data-resource-link="pitch_deck_template"><span class="related-text">Publisher Pitch Deck Template</span></a> <a href="/resources/tools/publishing-break-even-calculator.html" data-resource-link="break_even_calculator"><span class="related-text">Publishing Break-Even Calculator</span></a> <a href="/resources/publisher-pitch-risks.html" data-resource-link="pitch_deck_article"><span class="related-text">What a publisher reads in your pitch deck</span></a> <a href="/resources/tools/steam-sales-forecast-calculator.html" data-resource-link="sales_forecast"><span class="related-text">Steam Sales Predictor</span></a> <a href="/resources/tools/steam-launch-outlook-calculator.html" data-resource-link="launch_outlook"><span class="related-text">Steam followers to wishlist ratio calculator</span></a></p>
       </article>
 
       <article class="service service--icon-lead" id="svc-physical-editions" data-reveal>
@@ -1699,7 +1661,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <li>Vendor coordination: port, QA, audio, loc</li>
           <li>Cert &amp; launch oversight across platforms</li>
         </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
       </article>
 
       <article class="service service--icon-lead" id="svc-publisher-release" data-reveal>
@@ -1723,7 +1684,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <li>Release dates aligned with marketing beats &amp; platform holders</li>
           <li>One release calendar across every title and platform</li>
         </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a></p>
       </article>
 
       <article class="service service--icon-lead" data-reveal>
@@ -2104,7 +2064,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   }
 })();
 </script>
-<script>window.__svcConfig = { drive: 'hover' };</script>
-<script src="/assets/js/services-h.js?v=20261210d" defer></script>
+<script>window.__svcConfig = { drive: 'hover', hoverFs: 1.4 };</script>
+<script src="/assets/js/services-h.js?v=20261210e" defer></script>
 </body>
 </html>
