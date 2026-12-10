@@ -1108,8 +1108,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <style>
 /* Services section, copied from the homepage (index.html). No tab pulse: Slop 10. */
 #services{ padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(16px, 2vw, 28px); position: relative; }
-/* Tall windows: the cards stop at 640px, so the frame has room to spare. Keep it under the cards, not above the heading, so the list above runs straight into the section. */
-@media (min-width: 901px){ #services .svc-h-sticky{ justify-content: flex-start; } }
+/* This page drives the slide by hovering the cards (services-h.js, drive 'hover'): the section
+   is not pinned and takes only its own height, so there is no empty frame above or below it. */
+@media (min-width: 901px){
+  #services .svc-h{ height: auto; }
+  #services .svc-h-sticky{ position: relative; top: auto; height: auto; justify-content: flex-start; }
+}
 /* Services */
 .services-intro{
   display: grid;
@@ -2102,7 +2106,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   }
 })();
 </script>
-<script src="/assets/js/services-h.js?v=20261012k" defer></script>
-<script src="/assets/js/svc-snap.js?v=20261210" defer></script>
+<script>window.__svcConfig = { drive: 'hover' };</script>
+<script src="/assets/js/services-h.js?v=20261210" defer></script>
 </body>
 </html>
