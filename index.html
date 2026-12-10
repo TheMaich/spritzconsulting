@@ -2508,7 +2508,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; transition:border-color .2s var(--ease), color .2s var(--ease); }
 .svc-related a:hover{ border-color:var(--clay); color:var(--clay); }
 /* Price and button sit at the bottom of every card, so the three line up. */
-.svc-foot{ margin-top:auto; padding-top:24px; display:grid; gap:14px; justify-items:start; }
+/* The link to the full services page sits under the intro, outside the cards. */
+.services-producer-cta{ margin-top:22px; }
 
 
 /* Arrows: the round control from the pasted format, in the site's colours. They never sit
@@ -2573,6 +2574,9 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
       <p data-reveal>
         Studios bring me in to run production, to take a game through console certification or to get ready for a publisher call. Publishers bring me in to track the games they have signed. Pick the card closest to where your game is today.
       </p>
+      <div class="services-producer-cta" data-reveal>
+        <a class="btn btn-ghost" href="/freelance-game-producer/" data-cta="services_producer">Freelance game producer services</a>
+      </div>
       </div>
     </div>
 
@@ -2659,9 +2663,6 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
                   <span class="lbl">Made for</span>
                   <p>Studios and publishers that need <span class="hl">something else</span>: a boxed edition, a producer on the publisher side, scouting at events or <span class="hl">a design read</span>.</p>
                 </div>
-              </div>
-              <div class="svc-foot">
-                <a class="btn btn-ghost" href="/freelance-game-producer/" data-cta="services_producer">See all services</a>
               </div>
             </article>
           </li>
