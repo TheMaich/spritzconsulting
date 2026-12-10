@@ -1106,6 +1106,358 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-community span{ color: var(--ink-3); font-size: 15px; }
 </style>
 <style>
+/* Services section, copied from the homepage (index.html). No tab pulse: Slop 10. */
+#services{ padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 28px); position: relative; }
+/* Services */
+.services-intro{
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+.services-title{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 72px);
+  font-variation-settings: "opsz" 96;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  margin: 18px 0 0;
+  text-wrap: balance;
+}
+.services-title em{
+  font-style: normal;
+  color: var(--clay);
+  font-variation-settings: "opsz" 96;
+}
+.services-intro p{
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: calc(14px * 1.5 + 18px);
+}
+
+.service{
+  display: grid;
+  grid-template-columns: 80px minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(18px, 3vw, 48px);
+  padding: 56px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.services .service:first-of-type{ margin-top: 72px; }
+.services-tabs{
+  display: flex;
+  width: fit-content;
+  gap: 8px;
+  margin: 112px auto 56px;
+  padding: 5px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-3);
+}
+.services-tab{
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  padding: 13px 64px;
+  min-width: 300px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: -0.005em;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.services-tab:hover{ color: var(--ink); border-color: var(--ink-3); }
+.services-tab.is-active{
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.services-tab:focus-visible{
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+@media (max-width: 768px){
+  .services-tabs{
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .services-tab{
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .services-panel .service:first-of-type{
+    border-top: 0;
+    margin-top: 0;
+  }
+}
+@media (max-width: 480px){
+  .services-tab{
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+.services-panel[hidden]{ display: none; }
+.services-panel .service:first-of-type{ margin-top: 32px; }
+.service:last-child{ border-bottom: 1px solid var(--rule); }
+.service-num{
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0.085em;
+  color: var(--clay);
+}
+.service-icon{
+  width: 36px; height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--paper-3);
+  margin-top: 12px;
+}
+.service-icon svg{ width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.service-icon--lead{ width: 64px; height: 64px; border-radius: 14px; margin-top: 0; }
+.service-icon--lead svg{ width: 32px; height: 32px; }
+.service--icon-lead .service-head{ margin-top: -6px; }
+.service-head h3{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0;
+}
+.service-head p{
+  margin-top: 14px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  max-width: 36ch;
+}
+.service ul{
+  list-style: none; margin: 0; padding: 0;
+  columns: 2; column-gap: 28px;
+}
+.service ul li{
+  break-inside: avoid;
+  padding: 10px 0 10px 22px;
+  position: relative;
+  font-size: 15.5px;
+  color: var(--ink);
+  border-top: 1px solid var(--rule-soft);
+}
+.service ul li:first-child {
+  border-top: 0;
+}
+@media (min-width: 769px) {
+  .service ul li:nth-child(4){
+    border-top: 0;
+  }
+}
+.service ul li::before{
+  content: "";
+  position: absolute; left: 0; top: 18px;
+  width: 10px; height: 1px; background: var(--clay);
+}
+
+/* Service cards: mobile collapsible bullets with round mustard toggle */
+@media (max-width: 768px) {
+  .service {
+    padding: 16px 0;
+    gap: 12px;
+  }
+  .service-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .service-title {
+    margin: 0;
+    flex: 1;
+    cursor: default;
+  }
+  .service-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--clay);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--clay) 25%, transparent);
+  }
+  .service-toggle:hover,
+  .service-toggle:focus-visible {
+    background: var(--clay-deep);
+    transform: scale(1.05);
+    outline: none;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--clay) 40%, transparent);
+  }
+  .service-toggle:active {
+    transform: scale(0.95);
+  }
+  .service-toggle .toggle-icon {
+    color: var(--paper);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1;
+    display: block;
+    transform: translateY(-1px);
+  }
+  .service-intro {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+  .service-bullets:not([hidden]) {
+    animation: bullet-fade-in 0.25s ease-out;
+  }
+  @keyframes bullet-fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (min-width: 769px) {
+  .service-toggle {
+    display: none;
+  }
+  .service-header {
+    display: block;
+  }
+}
+/* Related resources inside a service card: full-width chip row */
+.service-related{
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.service-related .related-label{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.service-related a{
+  display: inline-flex;
+  align-items: center;
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.service-related a:hover{
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+/* Reveal animation */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in{
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1024px){
+  .service{ grid-template-columns: 60px minmax(0, 4fr) minmax(0, 6fr); }
+}
+@media (max-width: 900px){
+  .service{ grid-template-columns: 1fr; gap: 20px; }
+  .service-icon{ margin-top: 0; }
+  .service ul{ columns: 1; }
+}
+@media (max-width: 768px){
+  /* Phone: flat rows, no icon chip beside the title (desktop keeps the icons) */
+  .service{
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+  .service-icon--lead{
+    display: none;
+  }
+  .service-head{
+    display: contents;
+  }
+  .service-header{
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .service-intro{
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+    max-width: none;
+  }
+  .service-bullets{
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .service--icon-lead .service-head{
+    margin-top: 0;
+  }
+}
+/* Cursor-aware hover effects */
+.service{
+  --mx: 50%;
+  --my: 50%;
+}
+.service{ position: relative; }
+.service::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--clay) 22%, transparent) 0%,
+    transparent 60%);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  border-radius: inherit;
+  z-index: 0;
+}
+.service:hover::before{ opacity: 1; }
+.service > *{ position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce){
+  .service::before{ display: none; }
+}
+.article-wrap.fp-cont{ padding-top: 0; }
+.article-wrap .fp > h2:first-child{ margin-top: 32px; }
+</style>
+<link rel="stylesheet" href="/assets/css/services-h.css?v=20261013b">
+<style>
 /* Freelance producer page */
 .article-wrap .fp h3{ font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 34px 0 8px; }
 .article-wrap .fp p{ margin-bottom: 16px; }
@@ -1211,61 +1563,217 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <li>A boxed edition is promised and the timeline does not add up.</li>
         <li>The game is signed and the milestones are slipping.</li>
       </ul>
-      <h2>What I do</h2>
-      <h3>Production and project operations</h3>
-      <p>This suits studios that need someone to decide what gets built this month and what waits.</p>
-      <ul>
-        <li>End-to-end project management</li>
-        <li>GDD review and document management</li>
-        <li>Workflow audits and pipeline optimisation</li>
-        <li>Scope and risk assessment</li>
-        <li>Project financial planning</li>
-      </ul>
-      <h3>Platform and release management</h3>
-      <p>This suits teams shipping on console, especially for the first time. Approval is always the platform holder’s call.</p>
-      <ul>
-        <li>Console certification on PlayStation, Xbox and Switch</li>
-        <li>Digital store setup and submissions</li>
-        <li>Launch logistics for patches, brands and storefronts</li>
-        <li>External QA, localisation and TRC/TCR compliance</li>
-        <li>Resubmission planning when a build comes back from certification</li>
-      </ul>
-      <h3>Publishing support for developers</h3>
-      <p>This suits developers preparing to talk to publishers or funders. I do not become your publisher.</p>
-      <p>Before a publisher call, start with the free <a href="/resources/publisher-pitch-deck-template.html">publisher pitch deck template</a> and read <a href="/resources/publisher-pitch-risks.html">what publishers read in your pitch deck</a>.</p>
-      <ul>
-        <li>Roadmap and publishing strategy</li>
-        <li>Pitch deck shaping and review</li>
-        <li>Publisher demo preparation and feedback</li>
-        <li>Deal milestone and schedule sanity check</li>
-        <li>Introductions to co-development studios, porting houses and vendors</li>
-      </ul>
-      <h3>Publisher-side production</h3>
-      <p>This suits publishers with several signed titles, usually as a full-time retainer.</p>
-      <ul>
-        <li>Publisher-side line producing</li>
-        <li>Milestone and deliverable tracking</li>
-        <li>Written status on every title for leadership</li>
-        <li>Scope and schedule risk monitoring</li>
-        <li>Certification and launch oversight across platforms</li>
-      </ul>
-      <h3>Design reviews and mock press reviews</h3>
-      <p>This suits teams that want an outside read on a build before players and reviewers see it.</p>
-      <ul>
-        <li>Onboarding and first-session review</li>
-        <li>Core loop review</li>
-        <li>Playtest design, observation and analysis</li>
-        <li>Press-style mock review of the current build</li>
-      </ul>
-      <h3>Physical and boxed editions</h3>
-      <p>This suits teams that have committed to a boxed release.</p>
-      <ul>
-        <li>Distributor relationships in the US, EU and Japan</li>
-        <li>Replication and manufacturing coordination</li>
-        <li>Physical SKU planning</li>
-        <li>ESRB, PEGI, USK and CERO age rating submissions</li>
-        <li>Disc and cartridge deadlines</li>
-      </ul>
+    </article>
+  </div>
+
+  <section class="section wrap services" id="services" aria-label="Consulting services">
+    <div class="svc-h" id="svc-h">
+      <div class="svc-h-sticky">
+        <h2 class="svc-h-heading">The consulting services I can help you with</h2>
+    <div class="services-tabs" role="tablist" aria-label="Consulting services audience" data-reveal>
+      <button type="button" class="services-tab is-active" role="tab" aria-selected="true" aria-controls="tab-developers" id="tabbtn-developers" data-tab-target="tab-developers">For Developers</button>
+      <button type="button" class="services-tab" role="tab" aria-selected="false" aria-controls="tab-publishers" id="tabbtn-publishers" data-tab-target="tab-publishers" tabindex="-1">For Publishers</button>
+    </div>
+        <div class="svc-h-view">
+          <div class="svc-h-track">
+    <div class="services-panel" id="tab-developers" role="tabpanel" aria-labelledby="tabbtn-developers">
+      <article class="service service--icon-lead" id="svc-production-ops" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6h12"/><path d="M3 12h18"/><path d="M3 18h9"/><circle cx="18" cy="6" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Production &amp; project operations</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-2" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Deciding what gets built this month and what waits. Schedules, documentation, and budgets, from pre-production all the way to gold master. You come away with a plan, a risk list and a budget view the team can actually run from.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-2" hidden>
+          <li>End-to-end project management</li>
+          <li>GDD review &amp; docs management</li>
+          <li>Workflow audits &amp; pipeline optimisation</li>
+          <li>Scope &amp; risk assessment</li>
+          <li>Project financial planning</li>
+          <li>Ad hoc consultations &amp; peer review</li>
+        </ul>
+        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-platform-release" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Platform &amp; release management</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-3" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Clean releases on every platform you ship to. Certifications, stores, launch logistics, external QA, and localisation. Approval is always the platform holder&rsquo;s call. My job is to get you there with as few surprises as possible.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-3" hidden>
+          <li>Console certification (PS, Xbox, Switch)</li>
+          <li>Digital store setup &amp; submissions</li>
+          <li>Launch logistics: patches, brands, storefronts</li>
+          <li>External QA, localisation coordination &amp; TRC/TCR compliance</li>
+          <li>PC, Nintendo, PlayStation, Xbox developer platforms</li>
+          <li>Resubmission planning when a build comes back from cert</li>
+        </ul>
+        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-publishing-support" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 16 3-7 5-3-3 7z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Strategic publishing support</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-1" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Built my publishing chops at Raw Fury. I share the network and an honest read on how to reach the players. I don't become your publisher.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-1" hidden>
+          <li>Realistic roadmap &amp; publishing strategy</li>
+          <li>Network of co-dev studios, porting houses, vendors</li>
+          <li>Pitch deck shaping and review for funding &amp; deals</li>
+          <li>Publisher demo prep and feedback</li>
+          <li>Deal milestone &amp; schedule sanity check</li>
+        </ul>
+        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/publisher-pitch-deck-template.html" data-resource-link="pitch_deck_template"><span class="related-text">Publisher Pitch Deck Template</span></a> <a href="/resources/tools/publishing-break-even-calculator.html" data-resource-link="break_even_calculator"><span class="related-text">Publishing Break-Even Calculator</span></a> <a href="/resources/publisher-pitch-risks.html" data-resource-link="pitch_deck_article"><span class="related-text">What a publisher reads in your pitch deck</span></a> <a href="/resources/tools/steam-sales-forecast-calculator.html" data-resource-link="sales_forecast"><span class="related-text">Steam Sales Predictor</span></a> <a href="/resources/tools/steam-launch-outlook-calculator.html" data-resource-link="launch_outlook"><span class="related-text">Steam followers to wishlist ratio calculator</span></a></p>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-physical-editions" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Physical &amp; boxed editions</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-4" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Boxed editions are their own world. Distributors, replication, rating boards, all on different timelines. I&rsquo;ve run that pipeline before, including Switch boxed and PS/Xbox discs.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-4" hidden>
+          <li>Distributor relationships (US, EU, JP regions)</li>
+          <li>Replication &amp; manufacturing coordination</li>
+          <li>Physical SKU planning</li>
+          <li>ESRB / PEGI / USK / CERO age rating submissions</li>
+          <li>Production timeline &amp; disc/cart deadlines</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="services-panel" id="tab-publishers" role="tabpanel" aria-labelledby="tabbtn-publishers" hidden>
+      <article class="service service--icon-lead" id="svc-production-oversight" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><circle cx="8" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="11" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Fractional publishing production support</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-5" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">A producer on your side of the table. Milestones, scope, risk and burn tracked across signed studios so surprises surface early, before Portfolio Review meetings. Usually run as a full-time retainer.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-5" hidden>
+          <li>Publisher-side line producing</li>
+          <li>Milestone &amp; deliverable tracking</li>
+          <li>Written status on every title, ready for leadership</li>
+          <li>Scope &amp; schedule risk monitoring</li>
+          <li>Vendor coordination: port, QA, audio, loc</li>
+          <li>Cert &amp; launch oversight across platforms</li>
+        </ul>
+        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-publisher-release" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Release management for publishing</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-7" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Clean releases on every platform, run from the publisher&rsquo;s side of the table. I know what a publisher needs from a launch: certification, stores, logistics, external QA and localisation kept on track across every studio you&rsquo;ve signed.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-7" hidden>
+          <li>Console certification (PS, Xbox, Switch) across your signed titles</li>
+          <li>Store setup &amp; submissions on your publisher accounts</li>
+          <li>Launch logistics: patches, brands, storefronts</li>
+          <li>External QA, localisation &amp; TRC/TCR compliance</li>
+          <li>Release dates aligned with marketing beats &amp; platform holders</li>
+          <li>One release calendar across every title and platform</li>
+        </ul>
+        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a></p>
+      </article>
+
+      <article class="service service--icon-lead" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Scouting &amp; dev relationships help</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-8" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Freelance scouting on the ground when your team can&rsquo;t be present. Direct dev conversations, plus feedback on trends and projects worth watching.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-8" hidden>
+          <li>Event coverage when your scouts are double-booked</li>
+          <li>Booth walks, dev meetings &amp; pitch sessions on your behalf</li>
+          <li>Trend reports across genres &amp; regions</li>
+          <li>Studio feedback drawn from direct dev conversations</li>
+          <li>Heads-up on interesting projects before they make rounds</li>
+          <li>Festival &amp; showcase coverage (Gamescom, IAB, GDC)</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-design-reviews" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/><path d="m5 19 3-1"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Design consultancy &amp; mock reviews</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-6" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">I trained as a game designer, so I speak your designers&rsquo; language. A design read on signed and prospective titles, plus a press-style mock review of the current build: where the design holds, where it leaks players, and what reviewers will pick apart. It&rsquo;s one experienced opinion: it doesn&rsquo;t replace user research or predict a review score.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-6" hidden>
+          <li>Onboarding &amp; first-session effectiveness</li>
+          <li>Core loop review, plus a retention read when you can share player data</li>
+          <li>Design risk identification &amp; mitigation</li>
+          <li>Playtest design, observation &amp; analysis</li>
+          <li>Press-style mock review on the current build</li>
+          <li>The criticisms reviewers are most likely to raise, ranked by how fixable they are</li>
+        </ul>
+      </article>
+    </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap fp-cont">
+    <article class="fp">
       <h2>Experience</h2>
       <p>I have spent 10 years in games, shipping more than 15 titles on 8 platforms. I worked in QA at 34BigThings and Rebellion, in production at 34BigThings, in publishing production at Raw Fury and as Producer at Untold Games on City&nbsp;20. At 34BigThings I worked to deliver Redout&nbsp;2 with a simship on 7 platforms. The full history is on <a href="/about/">my About page</a>.</p>
       <h2>What clients say</h2>
@@ -1515,5 +2023,83 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   })();
 })();
 </script>
+<script>
+/* Services section (copied from the homepage): reveal, tabs, mobile bullets, card spotlight. */
+(function(){
+  const reveals = document.querySelectorAll('#services [data-reveal]');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = (i * 60) + 'ms';
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('is-in'));
+
+  const tabs = Array.from(document.querySelectorAll('.services-tab'));
+  const panels = new Map(tabs.map(t => [t.dataset.tabTarget, document.getElementById(t.dataset.tabTarget)]));
+  function activate(id){
+    tabs.forEach(t => {
+      const on = t.dataset.tabTarget === id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel, pid) => { if (panel) panel.toggleAttribute('hidden', pid !== id); });
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => activate(t.dataset.tabTarget));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = tabs.indexOf(t);
+      const n = tabs[e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length];
+      n.focus();
+      activate(n.dataset.tabTarget);
+    });
+  });
+
+  const mq = matchMedia('(max-width: 768px)');
+  function setBtn(btn, open){
+    const icon = btn.querySelector('.toggle-icon');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Hide details' : 'Show details');
+    if (icon) icon.textContent = open ? '\u2212' : '+';
+  }
+  document.querySelectorAll('.service-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      if (target) target.hidden = !open;
+      setBtn(btn, open);
+    });
+  });
+  function responsive(){
+    document.querySelectorAll('.service-bullets').forEach(ul => {
+      if (mq.matches){
+        ul.hidden = true;
+        const btn = document.querySelector('[aria-controls="' + ul.id + '"]');
+        if (btn) setBtn(btn, false);
+      } else ul.hidden = false;
+    });
+  }
+  responsive();
+  mq.addEventListener('change', responsive);
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.service').forEach(el => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+})();
+</script>
+<script src="/assets/js/services-h.js?v=20261012k" defer></script>
 </body>
 </html>
