@@ -74,7 +74,8 @@
     spread: 0,             // while the track slides, how far apart the cards fan out (page px, 0 = off)
     lineGap: 32,           // space between the line and each title (page px)
     drive: 'scroll',       // 'scroll': the page scroll slides the track (homepage); 'hover': see above
-    hoverDur: 550          // hover: how long a slide takes (ms)
+    hoverDur: 550,         // hover: how long a slide takes (ms)
+    hoverFs: 1.2           // hover: card text scale, fixed; the cards grow to fit it
   };
   if (window.__svcConfig) Object.assign(C, window.__svcConfig);
   window.__svcConfig = C;
@@ -144,6 +145,7 @@
       var put = function (v) { ps.forEach(function (p) { p.style.setProperty('--svc-fs', v.toFixed(3)); }); };
       var over = function () { return els.some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
       var lo = C.fsMin, hi = Math.max(C.fsMin, C.fsMax), fs;
+      if (C.drive === 'hover') { lo = hi = C.hoverFs; }  // not pinned: the text keeps its size
       put(hi);
       if (!over()) fs = hi;
       else {
@@ -154,6 +156,18 @@
       ps.forEach(function (p) { fsOf[p === panel('pub') ? 'pub' : 'dev'] = fs; });
       if (over()) state.overflow = true;
     });
+    if (C.drive === 'hover') {
+      // Hover drive: the shortest card height at which no card overflows at C.hoverFs.
+      var tooSmall = function () { return cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
+      var cl = 200, ch = 1600;
+      set('--svc-card-h', px(ch));
+      if (!tooSmall()) {
+        for (var j = 0; j < 12; j++) { var cm = (cl + ch) / 2; set('--svc-card-h', px(cm)); if (tooSmall()) cl = cm; else ch = cm; }
+      }
+      set('--svc-card-h', px(Math.ceil(ch)));
+      state.cardH = Math.ceil(ch);
+      state.overflow = false;
+    }
     state.overflow = !!state.overflow && cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; });
     state.fs = Math.min(fsOf.pub, fsOf.dev); state.fsPub = fsOf.pub; state.fsDev = fsOf.dev;
     placeLine();
@@ -370,9 +384,11 @@
   if (C.drive === 'hover') {
     var view = box.querySelector('.svc-h-view');
     // Window, capture phase: sees every wheel before Lenis (smooth-scroll.js) does. A gesture
-    // belongs to the cards only if it starts with the pointer on the section (heading to cards)
-    // while the cards are mostly on screen. One that starts elsewhere stays a page scroll to
-    // its end, even when the page carries the cards under a still pointer.
+    // belongs to the cards only if it starts with the pointer on the section (heading to cards),
+    // the bottom of the cards on screen and most of the screen (or of the cards) showing them,
+    // so a card taller than the screen is read to its end before the slide. A gesture that
+    // starts elsewhere stays a page scroll to its end, even when the page carries the cards
+    // under a still pointer.
     window.addEventListener('wheel', function (e) {
       if (!state.on || e.ctrlKey) return;
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -385,7 +401,7 @@
       if (fresh) {
         var r = view.getBoundingClientRect();
         var shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-        g.mine = box.contains(e.target) && shown >= 0.8 * r.height &&
+        g.mine = box.contains(e.target) && r.bottom <= innerHeight + 4 && shown >= 0.8 * Math.min(r.height, innerHeight - header.getBoundingClientRect().height) &&
           (sign > 0 ? hv.to < 1 : hv.to > 0);
       }
       if (!g.mine) return;                                  // the page scrolls
