@@ -2194,6 +2194,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
         <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="#faq"><span>FAQ</span></a>
         <a href="#testimonials"><span>Testimonials</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
@@ -2216,6 +2217,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   <nav aria-label="Mobile">
     <a href="/about/" data-menu-link><span>About</span></a>
     <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="#faq" data-menu-link><span>FAQ</span></a>
     <a href="#testimonials" data-menu-link><span>Testimonials</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
@@ -2805,6 +2807,434 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
       if ('ResizeObserver' in window) new ResizeObserver(sync).observe(vp);
       sync();
     
+    })();
+    </script>
+  </section>
+
+  <!-- STEAM ANALYSIS: slide wall from past analyses, links to /steam-analysis/ and the Solo Dev order modal -->
+  <section class="section wrap sas" id="steam-analysis" aria-labelledby="sas-h">
+    <!-- Order modal, used as is (the files are frozen, see CLAUDE.md): data-order="free"
+         on the button opens the Solo Dev form here instead of going to /steam-analysis/.
+         The href stays as the fallback when the script does not run. -->
+    <link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261201k">
+    <link rel="stylesheet" href="/assets/css/steam-order-modal.css?v=20261201">
+    <script src="/assets/js/steam-order-modal.js?v=20261206" defer></script>
+    <style>
+/* One full-bleed band: the slide wall fills it from edge to edge, and the copy and
+   two buttons sit over its left side, where the wall is dimmed so the text reads.
+    */
+#steam-analysis{
+  padding-top: clamp(24px, 3vw, 48px);
+  padding-bottom: clamp(16px, 2vw, 28px);
+}
+.sas-grid{
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  aspect-ratio: 1116 / 571;
+}
+.sas-copy{ position: relative; z-index: 1; }
+/* Dark backing behind the copy: it cuts the shader glow and the dimmed slides,
+   so the grey paragraph and the outline button keep their contrast. */
+.sas-copy::before{
+  content: "";
+  position: absolute;
+  inset: -34% -24% -34% -40%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--paper) 62%, color-mix(in srgb, var(--paper) 70%, transparent) 82%, transparent);
+  pointer-events: none;
+}
+.sas-copy h2{
+  font-family: var(--serif);
+  font-weight: 400;
+  /* 56px, not the 64px of the other section titles: the title has to break
+     in two lines ("Know where a game stands / with a Steam Analysis.")
+     inside the copy column. */
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 0;
+  text-wrap: balance;
+}
+.sas-copy h2 em{ font-style: normal; color: var(--clay); }
+.sas-copy p{
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 24px 0 0;
+  max-width: 32em;
+}
+/* Two buttons side by side, both as wide as the longer one. */
+.sas-ctas{
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 14px;
+  margin-top: 32px;
+}
+@media (max-width: 560px){
+  .sas-ctas{ grid-auto-flow: row; }
+}
+.sas-ctas .btn{ justify-content: center; }
+
+/* Slide wall. Columns of deck slides scroll up and down on a tilted plane.
+   Edges fade with mask-image (not a paper overlay) so the WebGL background
+   shows through. */
+.sas-stage{
+  --sas-w: clamp(200px, 16vw, 290px);
+  --sas-gap: 16px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  /* Full bleed: as wide as the window. The homepage zooms <main>, so the
+     script sets --sas-bleed to the window width in page units. */
+  width: var(--sas-bleed, 100vw);
+  margin-left: calc(var(--sas-bleed, 100vw) / -2);
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  perspective: 1400px;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
+    linear-gradient(to right, transparent, var(--paper) 6%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, var(--paper) 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
+    linear-gradient(to right, transparent, var(--paper) 6%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, var(--paper) 94%, transparent);
+  mask-composite: intersect;
+}
+.sas-plane{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: var(--sas-gap);
+  transform: translate(-50%, -50%) rotateX(22deg) rotateY(-8deg) rotateZ(18deg);
+  transform-style: preserve-3d;
+  width: max-content;
+}
+.sas-col{ flex: none; }
+.sas-track{
+  display: flex;
+  flex-direction: column;
+  animation: sas-scroll var(--sas-dur, 60s) linear infinite;
+  will-change: transform;
+}
+.sas-col:nth-child(even) .sas-track{ animation-direction: reverse; }
+.sas-group{
+  display: flex;
+  flex-direction: column;
+  gap: var(--sas-gap);
+  padding-bottom: var(--sas-gap);
+  margin: 0;
+  list-style: none;
+  padding-left: 0;
+}
+.sas-group img{
+  display: block;
+  width: var(--sas-w);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  background: var(--paper-2);
+  transition: border-color .35s var(--ease), transform .35s var(--ease);
+}
+.sas-group img:hover{
+  border-color: color-mix(in srgb, var(--clay) 55%, var(--rule));
+  transform: scale(1.04);
+}
+@keyframes sas-scroll{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(calc(-100% / 3)); }
+}
+/* No pause on hover: the band is full width, so the pointer is almost always over it.
+   It pauses only off screen and in a hidden tab. */
+.sas.is-paused .sas-track{ animation-play-state: paused; }
+
+@media (max-width: 900px){
+  .sas-grid{ grid-template-columns: 1fr; gap: 40px; aspect-ratio: auto; }
+  /* Stacked: the wall sits under the copy, so the backing is not needed, and its
+     negative inset would push the page wider than the window. */
+  .sas-copy::before{ display: none; }
+  .sas-stage{ --sas-w: 200px; --sas-gap: 12px; position: relative; inset: auto; width: auto; margin-left: 0; height: 440px; }
+  .sas-plane{ left: 50%; }
+  .sas-stage{
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
+      linear-gradient(to right, transparent, var(--paper) 14%, var(--paper) 86%, transparent);
+    mask-image:
+      linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
+      linear-gradient(to right, transparent, var(--paper) 14%, var(--paper) 86%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .sas-track{ animation: none; }
+  .sas-group img{ transition: none; }
+  .sas-group img:hover{ transform: none; }
+}
+    </style>
+
+    <div class="sas-grid">
+      <div class="sas-copy">
+        <h2 class="blur-reveal" id="sas-h" data-reveal>Know where a game stands with a <em>Steam Analysis</em>.</h2>
+        <p data-reveal>
+          Send me a Steam link and I turn the public page into an analysis with my suggestions. It works for your game before or after release, and for a competitor whose sales you want to estimate. You get the games it competes with, how many copies it could sell or has sold, what the page does well and what to fix first, plus suggestions on publishing fit, pricing, content strategy and more.
+        </p>
+        <div class="sas-ctas" data-reveal>
+          <a class="btn btn-primary" href="/steam-analysis/" data-cta="home_steam_analysis">See the Steam analysis tiers</a>
+          <a class="btn btn-ghost" href="/steam-analysis/?tier=free" data-cta="home_steam_free" data-order="free">Request a free analysis</a>
+        </div>
+      </div>
+
+      <!-- The wall is decoration only, not a link (decision 11 Dec 2026): it spans the
+           full width, so a link would catch clicks next to the text. The buttons lead on. -->
+      <div class="sas-stage" aria-hidden="true" data-reveal>
+        <div class="sas-plane">
+        <div class="sas-col" style="--sas-dur:62s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:54s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:70s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:58s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:66s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:60s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-06.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-06.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-06.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:74s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-03.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-03.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-03.webp?v=20261130b" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:56s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    (function () {
+      var sec = document.getElementById('steam-analysis');
+      if (!sec) return;
+      var onScreen = true;
+      function sync() { sec.classList.toggle('is-paused', !onScreen || document.hidden); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          onScreen = es[0].isIntersecting; sync();
+        }, { rootMargin: '200px 0px' }).observe(sec);
+      }
+      document.addEventListener('visibilitychange', sync);
+
+      // Full-bleed width in page units (the homepage zooms <main> by frame-fit's K).
+      function bleed() {
+        var k = (window.__frameFit && window.__frameFit.k) || 1;
+        sec.style.setProperty('--sas-bleed', (document.documentElement.clientWidth / k) + 'px');
+      }
+      bleed();
+      window.addEventListener('resize', bleed);
+      window.addEventListener('framefit', bleed);
+
+      // Closing the order modal opened from this section. The modal script is
+      // frozen (CLAUDE.md), and without a tier card to flip back into it closes
+      // at once. Here the close runs om-in in reverse: same 280ms, same --ease.
+      var fromHere = false, bypass = false;
+      var freeBtn = sec.querySelector('[data-order="free"]');
+      if (freeBtn) freeBtn.addEventListener('click', function () { fromHere = true; });
+      document.addEventListener('DOMContentLoaded', function () {
+        var dlg = document.getElementById('order-modal');
+        if (!dlg || !dlg.animate) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var leaving = false;
+        function animatedClose() {
+          if (leaving) return;
+          leaving = true;
+          var ease = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim() || 'cubic-bezier(0.16, 1, 0.3, 1)';
+          var opts = { duration: 280, easing: ease, fill: 'forwards' };
+          var box = dlg.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.98)' }], opts);
+          var back = dlg.animate([{ opacity: 1 }, { opacity: 0 }], Object.assign({ pseudoElement: '::backdrop' }, opts));
+          box.onfinish = function () {
+            bypass = true;
+            dlg.querySelector('[data-om-close]').click();   // the modal's own close
+            bypass = false;
+            box.cancel(); back.cancel();
+            leaving = false;
+          };
+        }
+        function ours(e) { return fromHere && !bypass && !reduce.matches; }
+        dlg.addEventListener('click', function (e) {
+          if (!ours(e)) return;
+          if (e.target === dlg || (e.target.closest && e.target.closest('[data-om-close]'))) {
+            e.preventDefault(); e.stopImmediatePropagation(); animatedClose();
+          }
+        }, true);
+        dlg.addEventListener('cancel', function (e) {   // Escape
+          if (!ours(e)) return;
+          e.preventDefault(); e.stopImmediatePropagation(); animatedClose();
+        }, true);
+        dlg.addEventListener('close', function () { fromHere = false; });
+      });
     })();
     </script>
   </section>
