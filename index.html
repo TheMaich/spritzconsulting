@@ -564,6 +564,14 @@ body.is-tab-hidden .dot{
   display: flex; flex-wrap: wrap; gap: 12px;
   margin-top: 8px;
 }
+/* Phones: every page button sits in the middle of the column (decision 11 Dec 2026).
+   Not the sticky discovery call bar, the carousel arrows or the FAQ toggles. */
+@media (max-width: 767px){
+  main .cta-row, main .form-foot{ justify-content: center; }
+  main .services-producer-cta{ text-align: center; }
+  main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
+  main .contact-booking .btn{ justify-self: center; }
+}
 .btn{
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 22px;
