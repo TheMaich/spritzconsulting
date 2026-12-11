@@ -2506,6 +2506,12 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .svc-cards > li:hover .svc-related, .svc-cards > li:focus-within .svc-related{ opacity:1; transform:none; pointer-events:auto; }
 @media (hover: none){ .svc-related{ opacity:1; transform:none; pointer-events:auto; } }
 @media (prefers-reduced-motion: reduce){ .svc-related{ transition:none; transform:none; } }
+/* Phones (one card and a slice, below 768px): no "Made for" panel and no related links,
+   so each card is only the title, the description and the list (decision 11 Dec 2026). */
+@media (max-width: 767px){
+  .svc-for, .svc-related{ display:none; }
+  .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
+}
 .svc-related .related-label{ font-family:var(--mono); font-size:12px; letter-spacing:.125em; text-transform:uppercase; color:var(--ink-2); margin:2px 0 0; }
 .svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; transition:border-color .2s var(--ease), color .2s var(--ease); }
 .svc-related a:hover{ border-color:var(--clay); color:var(--clay); }
