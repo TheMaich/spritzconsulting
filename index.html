@@ -1205,7 +1205,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .services-title{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles (11 Dec 2026) */
   font-variation-settings: "opsz" 96;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -2848,10 +2848,12 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-copy h2{
   font-family: var(--serif);
   font-weight: 400;
-  /* 56px, not the 64px of the other section titles: the title has to break
-     in two lines ("Know where a game stands / with a Steam Analysis.")
-     inside the copy column. */
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles */
+  font-variation-settings: "opsz" 96;
+  /* At 64px the title needs about 740px for two lines ("Know where a game
+     stands / with a Steam Analysis."); the column is 700, so the title runs
+     a little past it, over the dimmed part of the wall. */
+  width: 112%;
   line-height: 1;
   letter-spacing: -0.055em;
   margin: 0;
@@ -2960,6 +2962,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   /* Stacked: the wall sits under the copy, so the backing is not needed, and its
      negative inset would push the page wider than the window. */
   .sas-copy::before{ display: none; }
+  .sas-copy h2{ width: auto; }
   .sas-stage{ --sas-w: 200px; --sas-gap: 12px; position: relative; inset: auto; width: auto; margin-left: 0; height: 440px; }
   .sas-plane{ left: 50%; }
   .sas-stage{
