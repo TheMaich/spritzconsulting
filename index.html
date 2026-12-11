@@ -2527,6 +2527,12 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .svc-related{ position:relative; z-index:0; display:flex; flex-direction:column; align-items:stretch; gap:8px; margin:0; padding:0; align-self:start; text-align:center;
   opacity:0; transform:translateY(-14px); pointer-events:none; transition:opacity .35s var(--ease), transform .45s var(--ease); }
 .svc-card{ z-index:1; }
+/* Only the card and the links once shown take the pointer: the slide's empty area under a card
+   (the row is as tall as the longest list of links) must not reveal hidden links. A 12px strip
+   on top of the shown links bridges the row gap, so the pointer can still move down onto them. */
+.svc-cards > li{ pointer-events:none; }
+.svc-cards > li > .svc-card{ pointer-events:auto; }
+.svc-related::before{ content:""; position:absolute; left:0; right:0; bottom:100%; height:12px; }
 .svc-cards > li:hover .svc-related, .svc-cards > li:focus-within .svc-related{ opacity:1; transform:none; pointer-events:auto; }
 @media (hover: none){ .svc-related{ opacity:1; transform:none; pointer-events:auto; } }
 @media (prefers-reduced-motion: reduce){ .svc-related{ transition:none; transform:none; } }
