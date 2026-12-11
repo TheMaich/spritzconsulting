@@ -572,6 +572,13 @@ body.is-tab-hidden .dot{
   main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
   main .contact-booking .btn{ justify-self: center; }
 }
+/* Phones: "See all the consulting services I offer" and the contact "Book a 30-minute call"
+   take the yellow primary look (decision 11 Dec 2026). */
+@media (max-width: 767px){
+  main .services-producer-cta .btn-ghost, main .contact-booking .btn-ghost{ background: var(--clay); border-color: transparent; color: var(--paper); box-shadow: var(--shadow-sm); }
+  main .services-producer-cta .btn-ghost:hover, main .contact-booking .btn-ghost:hover{ background: var(--clay-deep); color: var(--paper); }
+  html[data-theme="dark"] main .services-producer-cta .btn-ghost, html[data-theme="dark"] main .contact-booking .btn-ghost{ color: var(--clay-soft); }
+}
 /* Phones: the hero buttons come after the status card (decision 11 Dec 2026). The left
    column dissolves into the grid so the button row can be reordered; row-gap 0 keeps the
    old spacing, which comes from the margins. */
