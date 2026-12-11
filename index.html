@@ -2997,6 +2997,10 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
       linear-gradient(to right, transparent, var(--paper) 14%, var(--paper) 86%, transparent);
   }
 }
+/* Phones: a shorter wall under the buttons (decision 11 Dec 2026). */
+@media (max-width: 767px){
+  .sas-stage{ height: 300px; }
+}
 @media (prefers-reduced-motion: reduce){
   .sas-track{ animation: none; }
   .sas-group img{ transition: none; }
