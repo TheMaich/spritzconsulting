@@ -100,24 +100,6 @@
   });
 })();
 </script>
-<script>
-/* Temporary timing log (12 Dec 2026), to see on a real visit when each entrance step runs.
-   In the console: copy(JSON.stringify(__revealLog)). Remove once the entrance is settled. */
-(function(){
-  var L = window.__revealLog = [], t = function(m){ L.push(Math.round(performance.now()) + ' ' + m); };
-  var html = document.documentElement;
-  t('head prerendering=' + !!document.prerendering + ' vis=' + document.visibilityState);
-  document.addEventListener('prerenderingchange', function(){ t('prerenderingchange'); });
-  document.addEventListener('visibilitychange', function(){ t('vis=' + document.visibilityState); });
-  var last = html.className;
-  new MutationObserver(function(){ var c = html.className; ['ff-wait','fp-wait','lanyard-pending','has-lanyard'].forEach(function(k){ var a = (' '+last+' ').indexOf(' '+k+' ') > -1, b = (' '+c+' ').indexOf(' '+k+' ') > -1; if (a !== b) t((b ? '+' : '-') + k); }); last = c; }).observe(html, { attributes: true, attributeFilter: ['class'] });
-  window.__firstPaint.then(function(p){ t('firstPaint=' + Math.round(p)); });
-  requestAnimationFrame(function(){ t('first rAF'); });
-  document.addEventListener('DOMContentLoaded', function(){ t('DCL'); var h = document.getElementById('hero-h1'); if (h) new MutationObserver(function(){ if (h.classList.contains('is-visible')) t('hero is-visible'); if (h.classList.contains('is-in')) t('hero is-in'); }).observe(h, { attributes: true, attributeFilter: ['class'] }); });
-  addEventListener('load', function(){ t('load'); });
-  try { new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){ t('paint ' + e.name + '@' + Math.round(e.startTime)); }); }).observe({ type: 'paint', buffered: true }); } catch (e) {}
-})();
-</script>
 <link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
 <script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
 <link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
