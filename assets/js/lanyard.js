@@ -595,6 +595,13 @@ async function start([THREE, RAPIERmod, CARDS]) {
   }
 
   await applySkin(false);
+  // Warm up the GPU before the drop: compile the shaders and upload the textures now. On a cold
+  // visit (coming from another site) the first frames otherwise stalled on that work, and the
+  // drop showed up already part way down.
+  try {
+    renderer.compile(scene, camera);
+    scene.traverse((o) => { [].concat(o.material || []).forEach((m) => { if (m.map) renderer.initTexture(m.map); }); });
+  } catch (e) {}
   // Two waits, side by side:
   // on phones, the hero reveal (the deck and the buttons slide up 18px as they fade in), so the
   // HTML card is in its final place before it is measured, at most 1.2 s. Desktop measures only
@@ -612,10 +619,15 @@ async function start([THREE, RAPIERmod, CARDS]) {
     let done = false;
     // t: when the page loaded (ms from navigation start), or ENTER.latest if it has not loaded by then.
     const go = (t) => { if (done) return; done = true; setTimeout(r, Math.max(0, t + ENTER.delay - performance.now())); };
+    // The drop also waits for the page's first paint: on a cold visit the browser can paint after
+    // the load event (measured 12 Dec 2026: load 843 ms, first paint 1068 ms), and the drop must
+    // start on screen. go2 runs go once both have happened.
+    let loadT = null;
+    const go2 = () => { if (loadT !== null) (window.__firstPaint || Promise.resolve(0)).then((p) => go(Math.max(loadT, p))); };
     const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (document.readyState === 'complete') go(nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now());
+    if (document.readyState === 'complete') { loadT = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now(); go2(); }
     else {
-      addEventListener('load', () => go(performance.now()), { once: true });
+      addEventListener('load', () => { loadT = performance.now(); go2(); }, { once: true });
       setTimeout(() => go(ENTER.latest), Math.max(0, ENTER.latest - performance.now()));
     }
   });
