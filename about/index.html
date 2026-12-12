@@ -1139,7 +1139,7 @@ html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
     transition: rotate .3s var(--ease), z-index 0s linear .3s;
   }
   .about-timeline .game-stack > li:only-child{ rotate: -2deg; } /* a single card gets a slight tilt too */
-  .about-timeline .game-stack > li:hover, .about-timeline .game-stack > li:focus-within{ z-index: 20; rotate: 0deg; transition: rotate .3s var(--ease), z-index 0s; }
+  .about-timeline .game-stack > li:hover, .about-timeline .game-stack > li:focus-within{ z-index: 20; transition: rotate .3s var(--ease), z-index 0s; } /* keeps its tilt on hover (Michele, 12 Dec 2026) */
   .game-stack > li:hover .game-card, .game-stack > li:focus-within .game-card{ transform: translateY(-10px) scale(1.05); }
 }
 @media (max-width: 900px){
