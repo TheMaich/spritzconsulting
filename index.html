@@ -68,11 +68,28 @@
   var html = document.documentElement; html.classList.add('fp-wait');
   window.__firstPaint = new Promise(function(res){
     var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
     var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
       try {
-        var e = performance.getEntriesByName('first-contentful-paint')[0];
-        if (e) return done(e.startTime);
-        new PerformanceObserver(function(l){ var x = l.getEntriesByName('first-contentful-paint')[0]; if (x) done(x.startTime); }).observe({ type: 'paint', buffered: true });
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
       } catch (err) {}
       setTimeout(function(){ done(performance.now()); }, 3000);
     };
