@@ -546,6 +546,10 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 
 Decision 12 Dec 2026: no page is zoomed, ever. The header is one size on every page (75px tall, the logo, the links and the Book a call button in the same place) and does not change when you move between pages or resize the window. The old page scale is gone: `assets/js/page-scale.js`, `page-scale-table.js`, `assets/css/page-scale.css`, the `data-scale` attribute, the hidden first paint on inner pages and the scripts that measured the homepage scale. `assets/js/frame-fit.js` keeps K at 1; it still fits the homepage hero and second screen to the window by its other steps (headline size, card size, padding). Do not bring back a zoom on `header`, `main` or the footer, or a per-window scale.
 
+### About: Teaching, juries and talks links
+
+Decision 12 Dec 2026: in the `/about/` "Teaching, juries and talks" list every link is clay and bold (Lato 700), with an underline on hover and keyboard focus, so what can be clicked stands out from the plain entries. A documented exception to tip 3.
+
 ### Gap under the header
 
 Decision 12 Dec 2026: on every inner page the H1 starts the same distance below the header as on `/steam-analysis/`: `clamp(16px, 2.4vw, 32px) + 16px` (48px on wide windows, 32px on phones). On the pages with `.article-wrap` the wrap carries that padding and the H1 has no top margin; on `/resources/` the hero carries it. Do not add a top margin to these H1s or extra padding above them.
