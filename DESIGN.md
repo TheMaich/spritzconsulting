@@ -257,7 +257,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 ### Hierarchy
 - **Display** (Familjen 400, `clamp(44px, 7.4vw, 112px)`, lh 0.94, ls -0.06em): hero H1. The emphasized phrase is set upright in clay.
 - **Headline** (Familjen 400, `clamp(40px, 5.4vw, 76px)`, lh 1.0, ls -0.055em): resources hero, calculator hero.
-- **Article H1** (Familjen 600, `clamp(48px, 8vw, 104px)`, lh 1.02, ls -0.065em): article title. Decision 12 Dec 2026: the H1 on every inner page uses it, `/steam-analysis/` included (600, lh 1.02, ls -0.04em as built); no page is zoomed since 12 Dec 2026, so the same size renders the same everywhere.
+- **Article H1** (Familjen 400, `clamp(48px, 8vw, 104px)`, lh 0.94, ls -0.06em): the H1 of every inner page, `/steam-analysis/` included. Decision 12 Dec 2026: every H1 uses the homepage hero style (Familjen 400, opsz 96, lh 0.94, ls -0.06em); only the size differs (the homepage hero fits the window, `/resources/` is 76px at most). This is the default for any new H1: never set an H1 to weight 600 or the old lh 1.02 again. No page is zoomed, so the same size renders the same everywhere.
 - **Article H2** (Familjen 600, `clamp(26px, 3.4vw, 40px)`, lh 1.12, ls -0.05em): top border-rule above, no number.
 - **Title** (Familjen 500, `clamp(22px, 2.4vw, 32px)`, lh 1.15, ls -0.04em): resource card title, calculator input label.
 - **Deck/Lede** (Familjen 500, `clamp(20px, 2.4vw, 28px)`, lh 1.5, ls -0.04em): article deck under H1, with bottom rule.
