@@ -22,6 +22,9 @@
  * that is later), the badge drops in from above the window. The strap's anchor falls with it
  * and stops at its place, so the strap catches the badge and it swings; then the damping comes
  * back up and the badge settles.
+ * Once per visit (decision 12 Dec 2026): the drop plays only the first time the homepage opens in
+ * a browser session (sessionStorage DROP_KEY). Coming back to the homepage from another page, or
+ * reloading it, shows the badge already hanging, with no wait. ?drop forces the drop for tuning.
  * Reduced motion: no drop-in, no idle sway, no tilt input. Drag still works.
  */
 const root = document.documentElement;
@@ -54,8 +57,12 @@ const PENDING_MAX = 6000;   // the longest the hero shows no card while the badg
 // brake: the anchor falls freely, then brakes to a stop at this many times gravity. Higher is a
 //   harder catch (a sudden stop makes the strap bounce the badge back up).
 // Try other values on any page with ?drop=delay,damp,swing,spin,brake (e.g. ?drop=600,0.6,-12,2.2,2.5).
+const DROP_KEY = 'sc-badge-dropped';
+let dropOnce = true;
+try { dropOnce = sessionStorage.getItem(DROP_KEY) !== '1'; } catch (e) {}
 const ENTER = { delay: 500, latest: 3000, damp: 0.6, settle: 500, ramp: 900, swing: -12, spin: 2.2, brake: 2.5 };
 if (params.has('drop')) {
+  dropOnce = true;
   const v = params.get('drop').split(',').map(parseFloat);
   ['delay', 'damp', 'swing', 'spin', 'brake'].forEach((k, i) => { if (Number.isFinite(v[i])) ENTER[k] = v[i]; });
 }
@@ -601,7 +608,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
       if (settled || performance.now() - t0 > 1200) r(); else requestAnimationFrame(check);
     })();
   });
-  const entrance = reduce.matches ? Promise.resolve() : new Promise((r) => {
+  const entrance = (reduce.matches || !dropOnce) ? Promise.resolve() : new Promise((r) => {
     let done = false;
     // t: when the page loaded (ms from navigation start), or ENTER.latest if it has not loaded by then.
     const go = (t) => { if (done) return; done = true; setTimeout(r, Math.max(0, t + ENTER.delay - performance.now())); };
@@ -616,7 +623,8 @@ async function start([THREE, RAPIERmod, CARDS]) {
   root.classList.add('has-lanyard');                 // CSS hides the HTML card and adds the phone strap room
   release();
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  rebuild(true);
+  rebuild(dropOnce);
+  try { sessionStorage.setItem(DROP_KEY, '1'); } catch (e) {}
   { const r = hero.getBoundingClientRect(); heroSize = Math.round(r.width) + 'x' + Math.round(r.height); }
   ro.observe(hero); io.observe(hero);
   // frame-fit.js changes the page scale and the hero frame: measure again.
