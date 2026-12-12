@@ -50,7 +50,7 @@
         r.rect.setAttribute('x', .5); r.rect.setAttribute('y', .5);
         r.rect.setAttribute('width', Math.max(w - 1, 0));
         r.rect.setAttribute('height', Math.max(h - 1, 0));
-        r.rect.setAttribute('rx', (h - 1) / 2);
+        r.rect.setAttribute('rx', Math.max(0, (h - 1) / 2));
         r.w = w; r.h = h;
       });
     }

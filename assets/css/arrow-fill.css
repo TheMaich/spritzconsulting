@@ -1,0 +1,87 @@
+/* Arrow fill button (decision 12 Dec 2026), after the "Arrow Fill Button" from Hyperiux Vault, rebuilt in
+   plain CSS for this static site. assets/js/arrow-fill.js adds the parts to every yellow button:
+     .af-fill   a paper circle at the right end that grows to fill the whole pill on hover
+     .af-clone  a copy of the label in clay, clipped to the circle, revealed with it
+     .af-icon   the arrow circle: the resting arrow slides out right, a new one slides in from the left
+     .af-ring   a 1px clay ring on top, so the pill keeps its edge once it turns paper
+   Curve and time match the original: cubic-bezier(.785, .135, .15, .86), 450ms.
+   --af-c (circle size) and the right padding are set by the script from each button's height. */
+.af{
+  --af-ease: cubic-bezier(.785, .135, .15, .86);
+  --af-t: .45s;
+  --af-r: 5px;
+  --af-c: 32px;
+  --af-y: calc((100% - var(--af-c)) / 2);
+  --af-fill: var(--paper);
+  --af-on-fill: var(--clay);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* The button's own arrow gives way to the circle arrow. */
+.af > svg, .af > .arrow{ display: none !important; }
+.af > :not(i){ position: relative; z-index: 0; }
+
+.af-fill, .af-clone, .af-icon, .af-ring{ font-style: normal; pointer-events: none; }
+.af-fill{
+  position: absolute;
+  z-index: 1;
+  inset: var(--af-y) var(--af-r) var(--af-y) calc(100% - var(--af-r) - var(--af-c));
+  border-radius: 999px;
+  background: var(--af-fill);
+  transition: inset var(--af-t) var(--af-ease);
+}
+.af-clone{
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: inherit;
+  padding: inherit;
+  color: var(--af-on-fill);
+  clip-path: inset(var(--af-y) var(--af-r) var(--af-y) calc(100% - var(--af-r) - var(--af-c)) round 999px);
+  transition: clip-path var(--af-t) var(--af-ease);
+}
+.af-icon{
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: var(--af-r);
+  width: var(--af-c);
+  height: var(--af-c);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--af-fill);
+  color: var(--af-on-fill);
+}
+.af-icon svg{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 46%;
+  transition: transform var(--af-t) var(--af-ease);
+}
+.af-icon svg:first-child{ transform: translate(-170%, -50%) scale(0); }
+.af-icon svg:last-child{ transform: translate(-50%, -50%); }
+.af-ring{
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--clay);
+}
+
+.af:hover .af-fill, .af:focus-visible .af-fill, .af[data-af-pressed] .af-fill{ inset: 0; }
+.af:hover .af-clone, .af:focus-visible .af-clone, .af[data-af-pressed] .af-clone{ clip-path: inset(0 round 999px); }
+.af:hover .af-icon svg:first-child, .af:focus-visible .af-icon svg:first-child, .af[data-af-pressed] .af-icon svg:first-child{ transform: translate(-50%, -50%) scale(1); }
+.af:hover .af-icon svg:last-child, .af:focus-visible .af-icon svg:last-child, .af[data-af-pressed] .af-icon svg:last-child{ transform: translate(70%, -50%) scale(0); }
+/* The buttons' own hover darkening and lift stay out of the way of the fill. */
+.af:hover, .af:focus-visible{ transform: none; }
+
+@media (prefers-reduced-motion: reduce){
+  .af-fill, .af-clone, .af-icon svg{ transition: none; }
+}

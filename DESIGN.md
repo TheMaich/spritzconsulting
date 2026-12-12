@@ -411,6 +411,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **List:** `.faq-list`, max 720px, rules between items. Each `.faq-item` has the question as an H3 and a 44px clay round `+` button (`aria-expanded`, `aria-controls`); the whole row toggles it. The answer is `hidden` until opened, then fades in over 0.25s.
 - **Schema:** each page keeps its FAQPage JSON-LD in step with the visible questions.
 
+### Arrow Fill Button
+- **Source:** `assets/css/arrow-fill.css` and `assets/js/arrow-fill.js`, linked after `nav-hover.js` on every page. Decision 12 Dec 2026, after the "Arrow Fill Button" from Hyperiux Vault, rebuilt in plain CSS and JS (no React here).
+- **Applies to every yellow button:** `.btn-primary`, the picked Steam tier button (`.sa-tier.pick .sa-buy`), the header "Book a call" (`.nav a.book-call-cta`), `.context-cta-btn`, `.cta-card-btn`, the forward calculator links (`.calc-nav-btn` without `.calc-nav-back`) and the break-even link on the budget calculator. Left out: the Steam order modal submit (checkout is frozen), copy buttons, back links.
+- **Rest:** the clay pill with a `paper` circle at its right end holding a clay arrow; the circle is 72% of the button's height, set by the script, which also widens the right padding.
+- **Hover, keyboard focus, tap:** the circle grows to fill the pill, the label turns clay (a clipped copy revealed with the fill), the arrow slides out right and a new one slides in from the left, all on `cubic-bezier(.785, .135, .15, .86)` over 450ms. A 1px clay ring keeps the pill's edge. On touch the fill holds for 450ms after the tap. No transitions under reduced motion.
+- **Labels:** the button's own children stay in place, so scripts that change a label keep working; a MutationObserver copies the new text into the clone. The button's own arrow (`svg`, `.arrow`, a typed arrow) is hidden.
+
 ### Page Transition
 - **Source:** `assets/css/page-transition.css`, linked right after `fonts.css` on every page. A new page must link it too, or moving to and from that page has no transition. Decision 12 Dec 2026.
 - **What it does:** a diagonal clip wipe between pages, after the one on estrela.studio. The new page draws down from the top with a slanted bottom edge: `clip-path` from `polygon(0 0, 100% 0, 100% 0, 0 -50%)` to the full page, 1s on `cubic-bezier(.496, .004, 0, 1)` (a slow start, then a long soft landing). The old page stays put and dims to 30% brightness on a linear 1s. The new page starts at brightness 1.18 and settles on `cubic-bezier(.11, 0, .5, 0)` over the same second.
