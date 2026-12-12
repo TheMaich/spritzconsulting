@@ -507,7 +507,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 
 1. **Arrows on every button.** No new arrow icons in buttons. Decision 1 Dec 2026: the existing `.arrow` spans are being retired.
 2. **Little dots between words.** No `·` separators in copy, meta lines or lists. Use a comma, a line break or a rule.
-3. **Overusing eyebrows.** A kicker only where it adds information the heading does not. Never one above every section.
+3. **Overusing eyebrows.** No eyebrows: decision 12 Dec 2026, no kicker or category label above any page or section heading, on any page. The logo strip label on the homepage is the section's only title, not an eyebrow, and stays. The "Order" kicker in the Steam order modal stays while checkout is frozen.
 4. **Cream backgrounds.** No cream or beige. The light theme paper stays the cool off-white `#F2F4F8`.
 5. **One italic word in the headline.** Covered by the Upright-Clay Rule: emphasis is upright clay. The tier name italic in the tier cards is the one documented exception.
 6. **Sparkle icons.** None, anywhere.
@@ -543,6 +543,6 @@ Smaller breaks (audit of the 26 live pages, 1 Dec 2026; the service titles, tool
 - Tip 8: most `<title>` tags are Title Case; change those only with Michele's OK, since they show in search results. The homepage, `/freelance-game-producer/`, `/resources/what-5050-means.html`, `/resources/tools/steam-sales-forecast-calculator.html` and `/resources/tools/steam-wishlist-target-calculator.html` titles are sentence case since 6 Dec 2026 (Michele's OK), and `/resources/tools/steam-launch-outlook-calculator.html` since 7 Dec 2026.
 - Slop 16: "Real All-In Cost" in the game budget calculator `<title>`; same OK needed.
 - Not checked by script, check on the page when touched: tips 2, 10, 13, 15, 18 (button proportions, baselines, side padding, heading spacing, small gaps) and tip 20 (hero CTA size: the homepage uses `.btn-lg`; `/steam-analysis/` has no button in the hero at all; the first CTAs are the tier cards).
-- Exception, not a break: the homepage hero keeps its H1 "Ad-Hoc Production and Publishing support for the Game Industry" and the kicker "Production & Publishing Consultancy" above it (decision 1 Dec 2026).
+- Exception, not a break: the homepage hero keeps its H1 "Ad-Hoc Production and Publishing support for the Game Industry" (decision 1 Dec 2026). Its kicker was removed with all other eyebrows on 12 Dec 2026.
 - Exception, not a break: the AI assistant logos on `/resources/` and the connector page show their own brand colour at all times (Claude, Gemini and Mistral have one; ChatGPT, GitHub Copilot, Cursor and Windsurf are black and white brands and use `ink`). Decision 5 Dec 2026: these are third-party logos, not a second site accent, so the One Mustard Rule does not apply to them.
 - Exception, not a break: the `/steam-analysis/` H1 "Steam Game Analysis for Developers and Publishers" stays as written (decision 30 Nov 2026).
