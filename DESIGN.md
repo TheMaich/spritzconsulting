@@ -401,7 +401,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 ### Career Timeline
 - **Source:** inline in `/about/` (`.about-timeline`). Decision 12 Dec 2026.
 - **Desktop (901px and up):** a 2px `rule` line down the middle; the jobs alternate left and right of it, one per row, each `50% - clamp(40px, 5vw, 72px)` wide. Text stays left-aligned on both sides (tip 1). A 12px clay dot with a 4px `paper` ring sits on the line, level with the centre of the job's logo.
-- **Each job:** logo (56px, 44px on phones) and title on one row, the date above the title; the description and chips run under both from the logo's edge. No rules between jobs, and the Career heading above has no top rule; it clears the floated portrait.
+- **Each job:** logo (56px, 44px on phones) and title on one row, the date above the title; the description and chips run under both from the logo's edge. No rules between jobs, and the Career heading above has no top rule. Since 12 Dec 2026 the page has no portrait: the H1 "I'm Michele, here's my experience" is followed by the intro paragraph, then Career.
 - **Phones (900px and narrower):** one column with the line on the left.
 - **Scroll animation:** see §7 slop 19.
 
