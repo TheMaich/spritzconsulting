@@ -85,3 +85,14 @@
 @media (prefers-reduced-motion: reduce){
   .af-fill, .af-clone, .af-icon svg{ transition: none; }
 }
+
+/* Header "Book a call": arrow-fill.js widens the button for its circle only once it runs, which on the
+   homepage came a beat after the first paint and made every nav link jump 35px left. Reserve the
+   width here (the same numbers the script sets for this 38px button: 14px pad + 27px circle + 6px
+   gap + 2px) and draw the circle until the script adds the real one. */
+.nav a.book-call-cta{ position: relative; padding-right: 49px; }
+.nav a.book-call-cta:not(.af)::after{
+  content: ""; position: absolute; right: 6px; top: 50%;
+  width: 27px; height: 27px; margin-top: -13.5px; border-radius: 50%;
+  background: var(--paper);
+}
