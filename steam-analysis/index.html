@@ -55,7 +55,6 @@
 </script>
 <script src="/assets/js/page-scale-table.js?v=20261126" defer></script>
 <script src="/assets/js/page-scale.js?v=20261202" defer></script>
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
 <script src="/assets/js/bg-shader.js" defer></script>
 
 <script>
@@ -1106,7 +1105,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 /* Hero (homepage .hero-h1 / .hero-intro) */
 .sa-hero{ padding-top: clamp(16px, 2.4vw, 32px); padding-bottom: clamp(8px, 1.5vw, 16px); }
-.sa-hero .crumbs{ margin-bottom: clamp(20px, 3vw, 36px); }
 /* Shown after Stripe sends the customer back with ?paid=1 */
 .sa-paid{ margin: 0 0 clamp(20px, 3vw, 36px); padding: 18px 22px; border: 1px solid var(--clay); border-radius: 16px; background: var(--paper-3); color: var(--ink); display: grid; gap: 6px; }
 .sa-paid[hidden]{ display: none; }
@@ -1304,12 +1302,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <main id="main">
 
   <section class="wrap sa-hero" id="top" aria-labelledby="hero-h1">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Steam analysis</li>
-      </ol>
-    </nav>
     <div class="sa-paid" id="sa-paid" role="status" hidden>
       <p class="sa-paid-title">Your payment went through.</p>
       <p id="sa-paid-line"></p>
