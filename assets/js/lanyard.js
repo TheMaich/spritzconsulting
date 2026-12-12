@@ -22,9 +22,9 @@
  * that is later), the badge drops in from above the window. The strap's anchor falls with it
  * and stops at its place, so the strap catches the badge and it swings; then the damping comes
  * back up and the badge settles.
- * Once per visit (decision 12 Dec 2026): the drop plays only the first time the homepage opens in
- * a browser session (sessionStorage DROP_KEY). Coming back to the homepage from another page, or
- * reloading it, shows the badge already hanging, with no wait. ?drop forces the drop for tuning.
+ * When (decision 12 Dec 2026): the drop plays on every arrival from outside the site. Coming to the
+ * homepage from another page of the site, or reloading it, shows the badge already hanging, faded
+ * in, with no wait. ?drop forces the drop for tuning.
  * Reduced motion: no drop-in, no idle sway, no tilt input. Drag still works.
  */
 const root = document.documentElement;
@@ -57,9 +57,16 @@ const PENDING_MAX = 6000;   // the longest the hero shows no card while the badg
 // brake: the anchor falls freely, then brakes to a stop at this many times gravity. Higher is a
 //   harder catch (a sudden stop makes the strap bounce the badge back up).
 // Try other values on any page with ?drop=delay,damp,swing,spin,brake (e.g. ?drop=600,0.6,-12,2.2,2.5).
-const DROP_KEY = 'sc-badge-dropped';
+// The drop plays on every arrival from outside the site (a link on another site, a bookmark, a
+// typed address), and not when the visitor comes from another page of the site or reloads.
+// (Decision 12 Dec 2026, replacing once per browser session: coming back from another tab's
+// site in the same session showed the badge already hanging, which read as broken.)
 let dropOnce = true;
-try { dropOnce = sessionStorage.getItem(DROP_KEY) !== '1'; } catch (e) {}
+try {
+  const nav = performance.getEntriesByType('navigation')[0];
+  const internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
+  dropOnce = !internal && !(nav && nav.type === 'reload');
+} catch (e) {}
 const ENTER = { delay: 500, latest: 3000, damp: 0.6, settle: 500, ramp: 900, swing: -12, spin: 2.2, brake: 2.5 };
 if (params.has('drop')) {
   dropOnce = true;
@@ -636,7 +643,8 @@ async function start([THREE, RAPIERmod, CARDS]) {
   release();
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   rebuild(dropOnce);
-  try { sessionStorage.setItem(DROP_KEY, '1'); } catch (e) {}
+  // No drop (internal page change or reload): the badge fades in where it hangs instead of popping in.
+  if (!dropOnce && !reduce.matches && cvs.animate) cvs.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
   { const r = hero.getBoundingClientRect(); heroSize = Math.round(r.width) + 'x' + Math.round(r.height); }
   ro.observe(hero); io.observe(hero);
   // frame-fit.js changes the page scale and the hero frame: measure again.
