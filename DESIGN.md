@@ -405,6 +405,12 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Phones (900px and narrower):** one column with the line on the left.
 - **Scroll animation:** see §7 slop 19.
 
+### FAQ
+- **Where:** the homepage, `/steam-analysis/` and `/freelance-game-producer/` (decision 12 Dec 2026: the same accordion on all three).
+- **Head:** `.faq-head`, a two-column grid: the H2 on the left (Familjen 400, clay on one word), a short intro on the right; one column below 900px.
+- **List:** `.faq-list`, max 720px, rules between items. Each `.faq-item` has the question as an H3 and a 44px clay round `+` button (`aria-expanded`, `aria-controls`); the whole row toggles it. The answer is `hidden` until opened, then fades in over 0.25s.
+- **Schema:** each page keeps its FAQPage JSON-LD in step with the visible questions.
+
 ### Page Transition
 - **Source:** `assets/css/page-transition.css`, linked right after `fonts.css` on every page. A new page must link it too, or moving to and from that page has no transition. Decision 12 Dec 2026.
 - **What it does:** a diagonal clip wipe between pages, after the one on estrela.studio. The new page draws down from the top with a slanted bottom edge: `clip-path` from `polygon(0 0, 100% 0, 100% 0, 0 -50%)` to the full page, 1s on `cubic-bezier(.496, .004, 0, 1)` (a slow start, then a long soft landing). The old page stays put and dims to 30% brightness on a linear 1s. The new page starts at brightness 1.18 and settles on `cubic-bezier(.11, 0, .5, 0)` over the same second.
