@@ -257,7 +257,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 ### Hierarchy
 - **Display** (Familjen 400, `clamp(44px, 7.4vw, 112px)`, lh 0.94, ls -0.06em): hero H1. The emphasized phrase is set upright in clay.
 - **Headline** (Familjen 400, `clamp(40px, 5.4vw, 76px)`, lh 1.0, ls -0.055em): resources hero, calculator hero.
-- **Article H1** (Familjen 600, `clamp(48px, 8vw, 104px)`, lh 1.02, ls -0.065em): article title.
+- **Article H1** (Familjen 600, `clamp(48px, 8vw, 104px)`, lh 1.02, ls -0.065em): article title. Decision 12 Dec 2026: the H1 on every inner page uses it, `/steam-analysis/` included (600, lh 1.02, ls -0.04em as built); that page divides the size by `--kz` because its main is zoomed.
 - **Article H2** (Familjen 600, `clamp(26px, 3.4vw, 40px)`, lh 1.12, ls -0.05em): top border-rule above, no number.
 - **Title** (Familjen 500, `clamp(22px, 2.4vw, 32px)`, lh 1.15, ls -0.04em): resource card title, calculator input label.
 - **Deck/Lede** (Familjen 500, `clamp(20px, 2.4vw, 28px)`, lh 1.5, ls -0.04em): article deck under H1, with bottom rule.

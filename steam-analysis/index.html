@@ -1110,7 +1110,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .sa-paid[hidden]{ display: none; }
 .sa-paid p{ margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
 .sa-paid .sa-paid-title{ font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); font-weight: 400; font-variation-settings: "opsz" 96; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); }
-.hero-h1{ font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 100px); font-variation-settings: "opsz" 96; line-height: 0.96; letter-spacing: -0.06em; color: var(--ink); text-wrap: balance; margin: 16px 0 0; }
+/* Same type as the H1 on About and Consulting services (DESIGN.md, Article H1). This page zooms its main by
+   --kz (page-scale.js) while those pages do not, so the size is divided by it to render at the same size. */
+.hero-h1{ font-family: var(--serif); font-weight: 600; font-size: calc(clamp(48px, 8vw, 104px) / var(--kz, 1)); font-variation-settings: "opsz" 96; line-height: 1.02; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; margin: 16px 0 0; }
 .hero-h1 em{ font-style: normal; font-variation-settings: "opsz" 96; color: var(--clay); }
 .hero-intro{ max-width: none; font-size: clamp(16px, 1.35vw, 20px); color: var(--ink-2); line-height: 1.6; margin: 28px 0 0; }
 .hero-intro b{ color: var(--ink); font-weight: 700; }
