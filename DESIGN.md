@@ -410,6 +410,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Head:** `.faq-head`, a two-column grid: the H2 on the left (Familjen 400, clay on one word), a short intro on the right; one column below 900px.
 - **List:** `.faq-list`, max 720px, rules between items. Each `.faq-item` has the question as an H3 and a 44px clay round `+` button (`aria-expanded`, `aria-controls`); the whole row toggles it. The answer is `hidden` until opened, then fades in over 0.25s.
 - **Schema:** each page keeps its FAQPage JSON-LD in step with the visible questions.
+- **Titles and split (decision 12 Dec 2026):** no "Questions, before..." titles. Home "The fine print" holds the general questions on working together (rate, NDA, IP, smallest engagement, how an engagement runs). Consulting services "Hiring a producer" holds the production questions (what a producer does, cost, team size, vendors, pre-funding studios, what I cannot promise, remote work). Steam Analysis "About the analysis" keeps its own. A question lives on one page only, apart from the rate, which the Consulting page restates in its cost answer.
 
 ### Arrow Fill Button
 - **Source:** `assets/css/arrow-fill.css` and `assets/js/arrow-fill.js`, linked after `nav-hover.js` on every page. Decision 12 Dec 2026, after the "Arrow Fill Button" from Hyperiux Vault, rebuilt in plain CSS and JS (no React here).
