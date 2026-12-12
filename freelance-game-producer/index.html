@@ -1436,8 +1436,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap .fp p{ margin-bottom: 16px; }
 .article-wrap .fp ul{ margin: 0 0 20px; padding-left: 1.1em; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
 .article-wrap .fp li{ margin-bottom: 4px; }
-/* The first H2 follows the meta row directly (no deck since 12 Dec 2026): the meta row's bottom rule is its only line. */
-.article-wrap .fp .meta + h2{ border-top: 0; padding-top: 0; margin-top: 0; }
+/* The first H2 follows the H1 directly (no deck or meta row since 12 Dec 2026), with no rule between them. */
+.article-wrap .fp h1 + h2{ border-top: 0; padding-top: 0; margin-top: clamp(24px, 3.2vw, 48px); }
 .fp-quote{ margin: 0 0 20px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); }
 .article-wrap .fp .fp-quote p{ color: var(--ink); margin: 0 0 10px; }
 .fp-quote blockquote{ margin: 0; }
@@ -1518,11 +1518,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="article-wrap">
     <article class="fp">
       <h1>Freelance <em>game producer</em> services</h1>
-      <div class="meta">
-        <div>Day rate <b>€300</b></div>
-        <div>Retainer <b>€3,500 a month</b></div>
-        <div>Based <b>Europe, CET</b></div>
-      </div>
       <h2>When to bring in a freelance producer</h2>
       <p>Studios usually call when one of these is true:</p>
       <ul>
