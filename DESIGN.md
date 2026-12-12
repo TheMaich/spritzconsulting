@@ -398,6 +398,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Edge light:** each link gets an SVG ring (`svg.nh-ring`, a `rect` with `rx` half the height and a 1px stroke) lit by a 70px clay radial gradient that trails the pointer, closing 10% of the gap each frame. A ring's strength comes from the light's distance to its link (full on it, gone at 80px, smoothstep) and eases in time by 9% per frame, about 0.4s, so it never pops. Do not draw this ring with CSS masks: Chrome renders masked 1px curves jagged inside the blurred, zoomed header.
 - **Accessibility:** screen readers read each label once. Link size is unchanged.
 
+### Career Timeline
+- **Source:** inline in `/about/` (`.about-timeline`). Decision 12 Dec 2026.
+- **Desktop (901px and up):** a 2px `rule` line down the middle; the jobs alternate left and right of it, one per row, each `50% - clamp(40px, 5vw, 72px)` wide. Text stays left-aligned on both sides (tip 1). A 12px clay dot with a 4px `paper` ring sits on the line, level with the centre of the job's logo.
+- **Each job:** logo (56px, 44px on phones) and title on one row, the date above the title; the description and chips run under both from the logo's edge. No rules between jobs, and the Career heading above has no top rule; it clears the floated portrait.
+- **Phones (900px and narrower):** one column with the line on the left.
+- **Scroll animation:** see §7 slop 19.
+
 ### Page Transition
 - **Source:** `assets/css/page-transition.css`, linked right after `fonts.css` on every page. A new page must link it too, or moving to and from that page has no transition. Decision 12 Dec 2026.
 - **What it does:** a diagonal clip wipe between pages, after the one on estrela.studio. The new page draws down from the top with a slanted bottom edge: `clip-path` from `polygon(0 0, 100% 0, 100% 0, 0 -50%)` to the full page, 1s on `cubic-bezier(.496, .004, 0, 1)` (a slow start, then a long soft landing). The old page stays put and dims to 30% brightness on a linear 1s. The new page starts at brightness 1.18 and settles on `cubic-bezier(.11, 0, .5, 0)` over the same second.
@@ -516,7 +523,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 16. **The word "real".** Not as an intensifier ("real results", "real insight"). Use it only where something is literally contrasted with a fake or an estimate, and prefer a precise word.
 17. **Made up stats.** Every number on the site has a source: client results, public data or the deck. No round invented figures.
 18. **Two word sentences.** No runs of short punchy fragments ("Fast. Simple. Done."). Same as the no verbless fragments rule.
-19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations. The page transition (Components, Page Transition) runs between pages, not on scroll, and is allowed by decision 12 Dec 2026.
+19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations. The page transition (Components, Page Transition) runs between pages, not on scroll, and is allowed by decision 12 Dec 2026. Second exception, decision 12 Dec 2026: the `/about/` Career timeline. Its clay line fills the grey centre line up to the middle of the window as the reader scrolls, each job slides in from its own side (up on phones) and fades in once, 0.9s on `--ease`, and its dot pops in 0.15s later with a small overshoot (`cubic-bezier(.34, 1.56, .64, 1)`). Off under reduced motion. No other scroll animations.
 20. **Dithering.** No dither or halftone patterns. Decision 1 Dec 2026: the 5% grain overlay stays; it is film noise, not dithering.
 
 ### Page width

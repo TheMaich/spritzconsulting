@@ -1087,7 +1087,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-portrait + .deck{ border-bottom: 0; padding-bottom: 0; margin-bottom: 24px; font-size: clamp(19px, 2vw, 22px); line-height: 1.6; letter-spacing: 0; }
 .about-portrait ~ .deck + h2{ border-top: 0; padding-top: 0; margin-top: 0; margin-bottom: 14px; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; }
 .about-portrait ~ .deck + h2 ~ p{ color: var(--ink-2); font-size: 18px; line-height: 1.7; }
-.about-timeline, .about-timeline + h2{ clear: both; }
+/* The Career heading clears the floated portrait too, so its top rule runs
+   below the photo and the title starts at the left edge, not beside it. */
+.about-timeline, .about-timeline + h2, h2:has(+ .about-timeline){ clear: both; }
 @media (max-width: 700px){
   .about-portrait{ float: none; width: 100%; max-width: 380px; margin: 0 0 28px; }
   .about-portrait + .deck{ margin-bottom: 36px; }
@@ -1119,6 +1121,99 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-community{ margin: 0 0 44px; padding-left: 1.1em; color: var(--ink-2); }
 .about-community li{ margin-bottom: 8px; }
 .about-community span{ display: block; color: var(--ink-2); font-size: 15px; }
+/* Career as a centre-line timeline (decision 12 Dec 2026): a vertical line
+   down the middle, one dot per job level with its logo, and the jobs
+   alternating left and right of the line. Text stays left-aligned on both
+   sides (tip 1). The heading above has no top rule. Phones: one column with
+   the line on the left. */
+h2:has(+ .about-timeline){ border-top: 0; padding-top: 0; }
+.about-timeline{ position: relative; --tl-gap: clamp(40px, 5vw, 72px); --tl-dot: 12px; }
+.about-timeline::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--rule);
+}
+.about-timeline > li{ position: relative; border-top: 0; padding: 0 0 56px; }
+.about-timeline > li:last-child{ padding-bottom: 8px; }
+/* Logo and title on one row; the text and chips run under both, from the logo's edge. */
+.about-timeline li.has-logo{ grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
+.about-timeline li.has-logo > .co-logo{ grid-row: 1 / span 2; align-self: start; }
+.about-timeline li.has-logo > .when{ grid-row: 1; align-self: end; margin-bottom: 4px; }
+.about-timeline li.has-logo > h3{ grid-row: 2; align-self: start; margin-bottom: 0; }
+.about-timeline li.has-logo > :not(.co-logo):not(.when):not(h3){ grid-column: 1 / -1; }
+.about-timeline li.has-logo > p{ margin-top: 20px; }
+/* The dot sits on the line, level with the middle of the logo. */
+.about-timeline > li::after{
+  content: "";
+  position: absolute;
+  top: calc(28px - var(--tl-dot) / 2);
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+@media (min-width: 901px){
+  .about-timeline > li{ width: calc(50% - var(--tl-gap)); }
+  .about-timeline > li:nth-child(even){ margin-left: calc(50% + var(--tl-gap)); }
+  .about-timeline > li:nth-child(odd)::after{ right: calc(-1 * var(--tl-gap) - var(--tl-dot) / 2); }
+  .about-timeline > li:nth-child(even)::after{ left: calc(-1 * var(--tl-gap) - var(--tl-dot) / 2); }
+}
+@media (max-width: 900px){
+  .about-timeline{ padding-left: 32px; }
+  .about-timeline::before{ left: 6px; }
+  .about-timeline > li::after{ left: calc(-32px + 6px - var(--tl-dot) / 2); }
+}
+@media (max-width: 600px){
+  .about-timeline > li::after{ top: calc(22px - var(--tl-dot) / 2); }
+}
+/* Scroll animation (decision 12 Dec 2026, an allowed exception to §7 slop 19).
+   Set up by the script at the end of the page,
+   which adds .tl-anim, so without the script everything shows.
+   - The clay line fills the grey track as the reader scrolls: it reaches the
+     middle of the window.
+   - Each job slides in from its own side and fades up, 0.9s on --ease, once,
+     when its top passes 85% of the window.
+   - Its dot pops in 0.15s later with a small overshoot.
+   Phones slide up instead of sideways. Off under reduced motion. */
+.about-timeline::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--clay);
+  transform-origin: top;
+  transform: scaleY(var(--tl-p, 1));
+}
+@media (max-width: 900px){ .about-timeline::after{ left: 6px; } }
+.about-timeline.tl-anim > li{
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.about-timeline.tl-anim > li:nth-child(even){ transform: translateX(48px); }
+.about-timeline.tl-anim > li::after{
+  transform: scale(0);
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .15s;
+}
+.about-timeline.tl-anim > li.is-in{ opacity: 1; transform: none; }
+.about-timeline.tl-anim > li.is-in::after{ transform: scale(1); }
+@media (max-width: 900px){
+  .about-timeline.tl-anim > li,
+  .about-timeline.tl-anim > li:nth-child(even){ transform: translateY(28px); }
+  .about-timeline.tl-anim > li.is-in{ transform: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .about-timeline::after{ display: none; }
+}
 .crumbs li[aria-current="page"]{ color: var(--ink-2); }
 </style>
 <link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
@@ -1508,6 +1603,37 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
     });
   })();
+})();
+</script>
+<script>
+/* Career timeline scroll animation (decision 12 Dec 2026). See the CSS above .about-timeline.tl-anim. */
+(function () {
+  var tl = document.querySelector('.about-timeline');
+  if (!tl || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Jobs already above the fold when the page opens show at once.
+  var items = Array.prototype.slice.call(tl.children);
+  tl.classList.add('tl-anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  items.forEach(function (li) { io.observe(li); });
+
+  // The clay line reaches the middle of the window.
+  var raf = 0;
+  function fill() {
+    raf = 0;
+    var r = tl.getBoundingClientRect();
+    var p = (window.innerHeight / 2 - r.top) / r.height;
+    tl.style.setProperty('--tl-p', Math.min(Math.max(p, 0), 1).toFixed(4));
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(fill); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  fill();
 })();
 </script>
 </body>
