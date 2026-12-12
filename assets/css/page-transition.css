@@ -1,0 +1,49 @@
+/* Page transition (STAGING, 12 Dec 2026, not live).
+   A diagonal clip wipe between pages, after the one on estrela.studio:
+   - the new page draws down from the top with a slanted bottom edge
+     (left corner trails 50% above the right one), over 1s on
+     cubic-bezier(.496, .004, 0, 1): a slow start, then a long soft landing;
+   - the old page stays put underneath and dims to 30% brightness on a
+     linear 1s (their black overlay at 0.7 opacity);
+   - the new page starts slightly bright and settles over the same 1s on
+     power1.in (cubic-bezier(.11, 0, .5, 0)), so the leading edge glows a little;
+   - the header has its own layer and does not move, so the wipe passes under it.
+
+   It uses the cross-document View Transitions API: no script and no change to
+   how links work. Both pages must load this file. Browsers without it
+   (Firefox for now) change page as before. Off under reduced motion. */
+
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{ navigation: auto; }
+
+  .site-header{ view-transition-name: site-header; }
+
+  ::view-transition-group(root){ animation-duration: 1s; }
+
+  ::view-transition-old(root){
+    animation: pt-dim 1s linear both;
+  }
+  ::view-transition-new(root){
+    animation:
+      pt-wipe 1s cubic-bezier(.496, .004, 0, 1) both,
+      pt-settle 1s cubic-bezier(.11, 0, .5, 0) both;
+  }
+
+  /* Header: show the new one at once, above the wipe, with no cross-fade. */
+  ::view-transition-group(site-header){ animation: none; z-index: 2; }
+  ::view-transition-old(site-header){ display: none; }
+  ::view-transition-new(site-header){ animation: none; }
+}
+
+@keyframes pt-wipe{
+  from{ clip-path: polygon(0 0, 100% 0, 100% 0, 0 -50%); }
+  to{   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes pt-dim{
+  from{ filter: brightness(1); }
+  to{   filter: brightness(.3); }
+}
+@keyframes pt-settle{
+  from{ filter: brightness(1.18); }
+  to{   filter: brightness(1); }
+}

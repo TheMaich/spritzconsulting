@@ -392,6 +392,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Value**: serif 600, `clamp(56px, 10vw, 104px)`, ls -0.045em, opsz 96, tabular-nums.
 - **Breakdown rows**: Sofia XCond 13px mono, ls 0.045em, tabular-nums, separated by 1px clay-tinted rule.
 
+### Page Transition
+- **Source:** `assets/css/page-transition.css`, linked right after `fonts.css` on every page. A new page must link it too, or moving to and from that page has no transition. Decision 12 Dec 2026.
+- **What it does:** a diagonal clip wipe between pages, after the one on estrela.studio. The new page draws down from the top with a slanted bottom edge: `clip-path` from `polygon(0 0, 100% 0, 100% 0, 0 -50%)` to the full page, 1s on `cubic-bezier(.496, .004, 0, 1)` (a slow start, then a long soft landing). The old page stays put and dims to 30% brightness on a linear 1s. The new page starts at brightness 1.18 and settles on `cubic-bezier(.11, 0, .5, 0)` over the same second.
+- **Header:** `.site-header` has its own layer (`view-transition-name: site-header`). It does not move or fade; the new header shows at once above the wipe.
+- **How:** cross-document View Transitions (`@view-transition { navigation: auto; }`), CSS only. Links work as before. Browsers without it (Firefox at the time of writing) change page with no transition. It does not run on reload or on anchor links within a page.
+- **Reduced motion:** off.
+
 ### Navigation
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
 - **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
@@ -503,7 +510,7 @@ Two lists adopted on 1 Dec 2026: 20 practical design tips (do these) and 20 AI d
 16. **The word "real".** Not as an intensifier ("real results", "real insight"). Use it only where something is literally contrasted with a fake or an estimate, and prefer a precise word.
 17. **Made up stats.** Every number on the site has a source: client results, public data or the deck. No round invented figures.
 18. **Two word sentences.** No runs of short punchy fragments ("Fast. Simple. Done."). Same as the no verbless fragments rule.
-19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations.
+19. **Sections fading on scroll.** Decision 1 Dec 2026: kept as a deliberate exception. `data-reveal` stays, off under reduced motion. Do not add other scroll animations. The page transition (Components, Page Transition) runs between pages, not on scroll, and is allowed by decision 12 Dec 2026.
 20. **Dithering.** No dither or halftone patterns. Decision 1 Dec 2026: the 5% grain overlay stays; it is film noise, not dithering.
 
 ### Page width
