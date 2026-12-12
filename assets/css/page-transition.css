@@ -47,3 +47,9 @@
   from{ filter: brightness(1.18); }
   to{   filter: brightness(1); }
 }
+
+/* First paint gate (12 Dec 2026): the entrance animations wait, paused on their first frame,
+   until the page has painted (html.fp-wait, removed by the inline script in each page's head).
+   Otherwise a cold visit from another site showed them already mostly played. */
+html.fp-wait .article-wrap article > *,
+html.fp-wait .blur-reveal.is-visible{ animation-play-state: paused; }

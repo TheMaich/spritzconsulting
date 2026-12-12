@@ -37,7 +37,26 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261212">
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261212b">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    try {
+      var e = performance.getEntriesByName('first-contentful-paint')[0];
+      if (e) return done(e.startTime);
+      new PerformanceObserver(function(l){ var x = l.getEntriesByName('first-contentful-paint')[0]; if (x) done(x.startTime); }).observe({ type: 'paint', buffered: true });
+    } catch (err) {}
+    setTimeout(function(){ done(performance.now()); }, 3000);
+  });
+})();
+</script>
 <link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
 <script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
 <link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
