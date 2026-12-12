@@ -53,3 +53,11 @@
    Otherwise a cold visit from another site showed them already mostly played. */
 html.fp-wait .article-wrap article > *,
 html.fp-wait .blur-reveal.is-visible{ animation-play-state: paused; }
+
+/* A blurred heading stays hidden until its own reveal starts. These headings also carry
+   data-reveal, whose .is-in sets opacity 1 and outranks .blur-reveal{ opacity: 0 }: without this
+   line the heading showed sharp, vanished when the blur animation began (its delay fills
+   backwards), then faded in again. Reduced motion shows the headings at once, as before. */
+@media (prefers-reduced-motion: no-preference){
+  .blur-reveal:not(.is-visible){ opacity: 0 !important; }
+}
