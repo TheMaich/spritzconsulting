@@ -1436,8 +1436,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap .fp p{ margin-bottom: 16px; }
 .article-wrap .fp ul{ margin: 0 0 20px; padding-left: 1.1em; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
 .article-wrap .fp li{ margin-bottom: 4px; }
-.article-wrap .fp .deck + h2{ border-top: 0; padding-top: 0; margin-top: 0; }
-.article-wrap .fp .deck + p::first-letter{ all: unset; }
+/* The first H2 follows the meta row directly (no deck since 12 Dec 2026): the meta row's bottom rule is its only line. */
+.article-wrap .fp .meta + h2{ border-top: 0; padding-top: 0; margin-top: 0; }
 .fp-quote{ margin: 0 0 20px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); }
 .article-wrap .fp .fp-quote p{ color: var(--ink); margin: 0 0 10px; }
 .fp-quote blockquote{ margin: 0; }
@@ -1523,7 +1523,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <div>Retainer <b>€3,500 a month</b></div>
         <div>Based <b>Europe, CET</b></div>
       </div>
-      <p class="deck">I’m Michele Di Nardo, a freelance game producer working with indie studios and publishers. I plan production, run releases and take games through console certification, as a single project, a monthly retainer or a one-off audit.</p>
       <h2>When to bring in a freelance producer</h2>
       <p>Studios usually call when one of these is true:</p>
       <ul>
