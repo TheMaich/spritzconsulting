@@ -1391,6 +1391,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 @media (prefers-reduced-motion: reduce){
   [data-reveal]{ opacity: 1; transform: none; transition: none; }
 }
+/* Cards wait hidden until their staggered entrance starts (script at the end of the page). */
+#svc-h .services-panel.svc-pre .service[data-reveal]{ opacity: 0; }
 @media (max-width: 1024px){
   .service{ grid-template-columns: 60px minmax(0, 4fr) minmax(0, 6fr); }
 }
@@ -2090,13 +2092,39 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => {
         if (!e.isIntersecting) return;
-        e.target.style.transitionDelay = (i * 60) + 'ms';
+        e.target.style.transitionDelay = (i * 100) + 'ms';
         e.target.classList.add('is-in');
         io.unobserve(e.target);
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => io.observe(el));
   } else reveals.forEach(el => el.classList.add('is-in'));
+
+  /* Staggered entrance of the cards on wide windows (decision 12 Dec 2026, an allowed
+     exception to DESIGN.md slop 19): there the cards skip the [data-reveal] fade, so the first
+     time the row comes into view its cards rise in one after another, 0.1s apart, once.
+     Off under reduced motion and when the row is already on screen at load. */
+  (function(){
+    const wide = matchMedia('(min-width: 901px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    // Watch the card window, not a panel: the track clips the panels sideways, so a panel can
+    // read as off screen while its cards show.
+    const view = document.querySelector('#svc-h .svc-h-view');
+    const panels = Array.from(document.querySelectorAll('#svc-h .services-panel'));
+    if (!view || !wide.matches || still.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    if (view.getBoundingClientRect().top < innerHeight * 0.85) return;
+    panels.forEach(p => p.classList.add('svc-pre'));
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      panels.forEach(p => p.querySelectorAll('.service').forEach((c, i) => {
+        const o = { duration: 900, delay: i * 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+        c.animate([{ translate: '0 32px' }, { translate: '0 0' }], Object.assign({ composite: 'add' }, o));
+        c.animate([{ opacity: 0 }, { opacity: 1 }], o);
+      }));
+      panels.forEach(p => p.classList.remove('svc-pre'));
+    }, { threshold: 0.15 });
+    io.observe(view);
+  })();
 
   const tabs = Array.from(document.querySelectorAll('.services-tab'));
   const panels = new Map(tabs.map(t => [t.dataset.tabTarget, document.getElementById(t.dataset.tabTarget)]));
