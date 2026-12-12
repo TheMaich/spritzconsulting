@@ -350,9 +350,9 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Price** (`.sa-price`): serif amounts in one line, `EUR / USD / GBP`, separated by a faint slash. A rule line closes the block. The amounts are information only. Stripe shows the buyer's currency at checkout.
 - **Hover and focus:** the card scales to 1.03 over 350ms, the border mixes 35% clay and a clay glow appears. The feature list blurs to 6% opacity and the "Made for" panel (`.sa-for`) fades in over it. Keyboard focus inside the card does the same.
 - **Touch screens** (`hover: none`): the panel is always visible above the list and the list does not blur.
-- **Highlighted tier:** `.sa-tier.pick` (Indie) keeps a constant clay border and glow, and its button is filled.
+- **Highlighted tier:** `.sa-tier.pick` (Indie) keeps a constant clay border and glow.
 - **Solo Dev:** `.sa-limit` shows the cap of three analyses.
-- **Button** (`.sa-buy`): clay outline. On hover and focus it fills with clay, lifts 2px and glows. `:active` returns it to the baseline. On touch screens (`hover: none`) there is no hover, so it is filled with clay by default.
+- **Button** (`.sa-tier .sa-buy`): decision 12 Dec 2026, the three tier buttons are the same: filled clay with the Arrow Fill hover (see Arrow Fill Button). The order popup's submit also has `.sa-buy` but sits outside the cards, so it keeps its own look (checkout is frozen).
 - **Order:** the button carries `data-order="free|standard|premium"` and opens the Order modal below, on any page that loads the modal files. The `href` is the fallback when the script does not run. On the homepage it points to `/steam-analysis/?tier=free|standard|premium`.
 - **Reveal:** the card sits inside an element with `data-reveal`, so it fades up on scroll like every other section.
 - **Reduced motion:** the scale, the fades and the button lift are removed. The panel still shows on hover and focus.
@@ -413,7 +413,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Arrow Fill Button
 - **Source:** `assets/css/arrow-fill.css` and `assets/js/arrow-fill.js`, linked after `nav-hover.js` on every page. Decision 12 Dec 2026, after the "Arrow Fill Button" from Hyperiux Vault, rebuilt in plain CSS and JS (no React here).
-- **Applies to every yellow button:** `.btn-primary`, the picked Steam tier button (`.sa-tier.pick .sa-buy`), the header "Book a call" (`.nav a.book-call-cta`), `.context-cta-btn`, `.cta-card-btn`, the forward calculator links (`.calc-nav-btn` without `.calc-nav-back`) and the break-even link on the budget calculator. Left out: the Steam order modal submit (checkout is frozen), copy buttons, back links.
+- **Applies to every yellow button:** `.btn-primary`, the three Steam tier buttons (`.sa-tier .sa-buy`), the header "Book a call" (`.nav a.book-call-cta`), `.context-cta-btn`, `.cta-card-btn`, the forward calculator links (`.calc-nav-btn` without `.calc-nav-back`) and the break-even link on the budget calculator. Left out: the Steam order modal submit (checkout is frozen), copy buttons, back links.
 - **Rest:** the clay pill with a `paper` circle at its right end holding a clay arrow; the circle is 72% of the button's height, set by the script, which also widens the right padding.
 - **Hover, keyboard focus, tap:** the circle grows to fill the pill, the label turns clay (a clipped copy revealed with the fill), the arrow slides out right and a new one slides in from the left, all on `cubic-bezier(.785, .135, .15, .86)` over 450ms. A 1px clay ring keeps the pill's edge. On touch the fill holds for 450ms after the tap. No transitions under reduced motion.
 - **Labels:** the button's own children stay in place, so scripts that change a label keep working; a MutationObserver copies the new text into the clone. The button's own arrow (`svg`, `.arrow`, a typed arrow) is hidden.

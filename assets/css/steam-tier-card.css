@@ -44,7 +44,8 @@
 .sa-buy{ align-self: stretch; border: 1px solid var(--clay); color: var(--clay); background: transparent; font-weight: 600; }
 .sa-buy:hover, .sa-buy:focus-visible{ background: var(--clay); color: var(--paper); border-color: var(--clay); transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay) 22%, transparent), 0 12px 28px -10px color-mix(in srgb, var(--clay) 60%, transparent); outline: none; }
 .sa-buy:active{ transform: translateY(0); }
-.sa-tier.pick .sa-buy{ background: var(--clay); color: var(--paper); }
+/* All three tier buttons are filled clay and get the Arrow Fill hover (assets/js/arrow-fill.js), decision 12 Dec 2026 */
+.sa-tier .sa-buy{ background: var(--clay); color: var(--paper); }
 @media (prefers-reduced-motion: reduce){ .sa-buy:hover, .sa-buy:focus-visible{ transform: none; } }
 .sa-tier ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 16px; line-height: 1.5; flex: 1; color: var(--ink); }
 .sa-amts .sep{ color: var(--ink-2); opacity: .5; font-style: normal; }

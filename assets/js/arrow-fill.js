@@ -6,7 +6,7 @@
 (function () {
   var SELECTOR = [
     '.btn-primary',
-    '.sa-tier.pick .sa-buy',
+    '.sa-tier .sa-buy',
     '.nav a.book-call-cta',
     '.context-cta-btn',
     '.cta-card-btn',
