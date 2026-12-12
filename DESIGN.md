@@ -550,6 +550,10 @@ Decision 12 Dec 2026: no page is zoomed, ever. The header is one size on every p
 
 Decision 12 Dec 2026: on every inner page the H1 starts the same distance below the header as on `/steam-analysis/`: `clamp(16px, 2.4vw, 32px) + 16px` (48px on wide windows, 32px on phones). On the pages with `.article-wrap` the wrap carries that padding and the H1 has no top margin; on `/resources/` the hero carries it. Do not add a top margin to these H1s or extra padding above them.
 
+### Space under the homepage Steam Analysis section
+
+Decision 12 Dec 2026: `#testimonials` on the homepage starts lower, `padding-top: clamp(64px, 11vw, 144px)` (was `clamp(24px, 3vw, 48px)`), so the testimonials and everything after them sit further down. The room is kept for a block under the Steam Analysis section that Michele has not chosen yet; nothing goes there until he does.
+
 ### Page width
 
 Decision 5 Dec 2026: only the article pages in `/resources/` (the guides with a byline) use the narrow 860px reading column. Every other page is full width: the content edges line up with the logo on the left and the Book a call button on the right. The content box is `max-width: 1280px` with side padding `clamp(20px, 4vw, 56px)`, the same box as the header, so the content edges match the logo and the Book a call button. (The `* var(--kz, 1)` left in some rules does nothing: `--kz` is no longer set.) Text never sits in a narrow column with empty space on its right: on wide windows long text pages split into two columns, the heading on the left (one third) and its text on the right (two thirds), as on `/privacy/`; headings, rules and meta rows span the full box. Below 900px everything stacks in one column. `/resources/ai-connector.html` has a byline but is a setup page, not a guide, so it is full width (decision 5 Dec 2026): the deck runs the full width, the intro puts the address and its explanation side by side when both fit (the address never wraps), two columns per section, and the quick answers and the related links in three columns.
