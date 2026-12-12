@@ -58,7 +58,7 @@
     requestAnimationFrame(function () {
       root.classList.remove('ff-wait');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      [$('#site-header'), $('main'), $('.site-footer')].forEach(function (el) {
+      [$('main'), $('.site-footer')].forEach(function (el) {
         if (el && el.animate) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
       });
     });
@@ -177,7 +177,9 @@
     state = { on: on, pair: false };
     if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops }; dispatchEvent(new Event('framefit')); return; }
 
-    setK(findK(vh));
+    // Fixed page scale (decision 12 Dec 2026): the page is never zoomed, so the header is the same size on every
+    // page and never changes as you move between them. The hero still fits the window with the steps below.
+    setK(1);
     var hdr = header.offsetHeight;                 // page units (on screen: x K)
     var avail = vh / K - hdr;
     var N = natural();
@@ -258,8 +260,6 @@
     exp.style.minHeight = px(expFrame);
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
-    // Subpages read this to zoom their header by exactly the same K (assets/js/page-scale.js).
-    try { sessionStorage.setItem('ps-k', JSON.stringify({ k: K, w: root.clientWidth, h: innerHeight })); } catch (e) {}
     window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops };
     dispatchEvent(new Event('framefit'));
   }

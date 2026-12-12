@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/about/">
@@ -1128,7 +1128,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
    sides (tip 1). The heading above has no top rule. Phones: one column with
    the line on the left. */
 h2:has(+ .about-timeline){ border-top: 0; padding-top: 0; }
-.about-timeline{ position: relative; --tl-gap: clamp(40px, 5vw, 72px); --tl-dot: 12px; }
+.about-timeline{ position: relative; --tl-gap: clamp(40px, 5vw, 72px); --tl-dot: 12px; overflow-x: clip; } /* entries slide in from the side; clip keeps them from widening the page */
 .about-timeline::before{
   content: "";
   position: absolute;
@@ -1216,21 +1216,6 @@ h2:has(+ .about-timeline){ border-top: 0; padding-top: 0; }
   .about-timeline::after{ display: none; }
 }
 </style>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
