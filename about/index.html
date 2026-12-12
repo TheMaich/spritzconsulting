@@ -580,7 +580,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
@@ -599,6 +599,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   letter-spacing: -0.04em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1155,7 +1156,6 @@ html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
   .game-card, .about-timeline .game-stack > li{ transition: none; }
   .game-stack > li:hover .game-card, .game-stack > li:focus-within .game-card{ transform: none; }
 }
-.game-cards-note{ margin: -24px 0 44px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .co-logo{ grid-column: 1; grid-row: 1 / span 3; box-sizing: border-box; display: grid; place-items: center; width: 56px; height: 56px; padding: 7px; overflow: hidden; border-radius: 24%; border: 1px solid var(--rule); background: var(--paper-3); }
 .co-logo img{ display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 600px){
@@ -1380,7 +1380,6 @@ h2:has(+ .about-timeline){ border-top: 0; padding-top: 0; }
           <ul class="game-stack" aria-label="Games" style="--n:3"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/ride.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Ride</span><span class="gc-meta">Mar 2015, $19.99</span><span class="gc-meta">2,116 reviews, 80% positive</span><span class="gc-num">~138K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$470K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:1"><a class="game-card" href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/mxgp3.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">MXGP3</span><span class="gc-meta">May 2017, $19.99</span><span class="gc-meta">1,051 reviews, 86% positive</span><span class="gc-num">~74K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$610K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:2"><a class="game-card" href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/valentino-rossi-the-game.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Valentino Rossi: The Game</span><span class="gc-meta">Jun 2016, $14.99</span><span class="gc-meta">329 reviews, 82% positive</span><span class="gc-num">~28K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$240K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
       </ol>
-      <p class="game-cards-note">Game cards, read on 12 Dec 2026. Copies are Gamalytic estimates. Gross is those copies times the average US price paid, weighted by the daily copies in the GameDiscoverCo price history. It leaves out regional prices, bundles and DLC, so it is a model and not revenue. For games released before 2020 that price history starts in 2020 or later. Release dates, prices and reviews (all languages) come from Steam.</p>
       <h2>Teaching, juries and talks</h2>
       <ul class="about-community">
         <li>Co-founder, <a href="https://scuolanash.it/spritz-consulting/" target="_blank" rel="noopener noreferrer">Scuola Nash</a> <span>game development school</span></li>
