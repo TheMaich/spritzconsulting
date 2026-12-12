@@ -392,6 +392,12 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Value**: serif 600, `clamp(56px, 10vw, 104px)`, ls -0.045em, opsz 96, tabular-nums.
 - **Breakdown rows**: Sofia XCond 13px mono, ls 0.045em, tabular-nums, separated by 1px clay-tinted rule.
 
+### Nav Hover
+- **Source:** `assets/css/nav-hover.css` and `assets/js/nav-hover.js`, linked right after `page-transition.css` on every page. Decision 12 Dec 2026, after the top nav on estrela.studio. Desktop nav only; the script does nothing on touch screens or under reduced motion.
+- **Text roll:** the script wraps each label in `.nh-roll` with an `aria-hidden` copy under it. On hover and keyboard focus the label slides up out of view (`translateY(-110%)`) and the copy slides into its place, 0.8s on `--ease`.
+- **Edge light:** each link gets an SVG ring (`svg.nh-ring`, a `rect` with `rx` half the height and a 1px stroke) lit by a 70px clay radial gradient that trails the pointer, closing 10% of the gap each frame. A ring's strength comes from the light's distance to its link (full on it, gone at 80px, smoothstep) and eases in time by 9% per frame, about 0.4s, so it never pops. Do not draw this ring with CSS masks: Chrome renders masked 1px curves jagged inside the blurred, zoomed header.
+- **Accessibility:** screen readers read each label once. Link size is unchanged.
+
 ### Page Transition
 - **Source:** `assets/css/page-transition.css`, linked right after `fonts.css` on every page. A new page must link it too, or moving to and from that page has no transition. Decision 12 Dec 2026.
 - **What it does:** a diagonal clip wipe between pages, after the one on estrela.studio. The new page draws down from the top with a slanted bottom edge: `clip-path` from `polygon(0 0, 100% 0, 100% 0, 0 -50%)` to the full page, 1s on `cubic-bezier(.496, .004, 0, 1)` (a slow start, then a long soft landing). The old page stays put and dims to 30% brightness on a linear 1s. The new page starts at brightness 1.18 and settles on `cubic-bezier(.11, 0, .5, 0)` over the same second.
