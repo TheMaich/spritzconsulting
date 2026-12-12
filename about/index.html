@@ -1138,6 +1138,7 @@ html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
     rotate: calc((var(--i) - (var(--n) - 1) / 2) * 3deg);
     transition: rotate .3s var(--ease), z-index 0s linear .3s;
   }
+  .about-timeline .game-stack > li:only-child{ rotate: -2deg; } /* a single card gets a slight tilt too */
   .about-timeline .game-stack > li:hover, .about-timeline .game-stack > li:focus-within{ z-index: 20; rotate: 0deg; transition: rotate .3s var(--ease), z-index 0s; }
   .game-stack > li:hover .game-card, .game-stack > li:focus-within .game-card{ transform: translateY(-10px) scale(1.05); }
 }
