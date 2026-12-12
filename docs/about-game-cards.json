@@ -251,6 +251,27 @@
   },
   "read_on": "2026-12-12"
  },
+ "859440": {
+  "name": "Mars or Die!",
+  "released": "2018-07-13",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 30,
+  "positive_pct": 40,
+  "gamalytic_copies": 2300.0,
+  "gamalytic_gross_base_game": null,
+  "avg_price_paid": 5.87,
+  "price_data_from": "2023-06-14",
+  "pre_price_share": 0.95,
+  "max_discount": 0.8,
+  "gross_shown": 13501,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/859440",
+   "price_history": "app.gamediscover.co/details/859440 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
  "345660": {
   "name": "Ride",
   "released": "2015-03-27",
