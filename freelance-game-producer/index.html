@@ -2139,7 +2139,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   /* Staggered entrance of the cards on wide windows (decision 12 Dec 2026, an allowed
      exception to DESIGN.md slop 19): there the cards skip the [data-reveal] fade, so the first
      time the row comes into view its cards rise in one after another, 0.1s apart, once.
-     Off under reduced motion and when the row is already on screen at load. */
+     When the row is on screen at load, the entrance plays on its own 900 ms after the page is
+     ready (the shared first-paint gate), as on /steam-analysis/ (Michele, 13 Dec 2026).
+     Off under reduced motion. */
   (function(){
     const wide = matchMedia('(min-width: 901px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
     // Watch the card window, not a panel: the track clips the panels sideways, so a panel can
@@ -2147,10 +2149,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     const view = document.querySelector('#svc-h .svc-h-view');
     const panels = Array.from(document.querySelectorAll('#svc-h .services-panel'));
     if (!view || !wide.matches || still.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-    if (view.getBoundingClientRect().top < innerHeight * 0.85) return;
     panels.forEach(p => p.classList.add('svc-pre'));
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some(e => e.isIntersecting)) return;
+    let inView = false, ready = false, played = false;
+    function play(){
+      if (played) return; played = true;
       io.disconnect();
       panels.forEach(p => p.querySelectorAll('.service').forEach((c, i) => {
         const o = { duration: 900, delay: i * 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
@@ -2158,8 +2160,16 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         c.animate([{ opacity: 0 }, { opacity: 1 }], o);
       }));
       panels.forEach(p => p.classList.remove('svc-pre'));
+    }
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+      if (inView && ready) play();
     }, { threshold: 0.15 });
     io.observe(view);
+    (window.__firstPaint || Promise.resolve()).then(() => {
+      setTimeout(() => { ready = true; if (inView) play(); }, 900);
+    });
+    setTimeout(play, 8000); // never leave the cards hidden
   })();
 
   const tabs = Array.from(document.querySelectorAll('.services-tab'));
