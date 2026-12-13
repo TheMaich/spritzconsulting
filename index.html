@@ -3082,14 +3082,14 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 }
 @media (max-width: 900px){ .sas-deck{ display: none; } }
 /* Entrance, like the sample gallery on /steam-analysis/: the first time the strip reaches the window, the slides rise
-   in from left to right, 50ms apart, and each tier label fades in once its slide is up (Michele, 13 Dec 2026).
+   in from left to right, 40ms apart (sped up 13 Dec 2026), and each tier label fades in once its slide is up (Michele, 13 Dec 2026).
    The script adds .sas-pre only when it can play the entrance, so without it the strip just shows. */
 .sas-deck.sas-pre:not(.is-in) .sas-deck-reel img, .sas-deck.sas-pre:not(.is-in) .sas-deck-tier{ opacity: 0; }
-.sas-deck.is-in .sas-deck-reel img{ animation: sas-rise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 50ms); }
-.sas-deck.is-in .sas-deck-tier{ animation: sas-fade .6s var(--ease) backwards; }
-.sas-deck.is-in .sas-deck-tier:nth-child(1){ animation-delay: .65s; }
-.sas-deck.is-in .sas-deck-tier:nth-child(2){ animation-delay: .95s; }
-.sas-deck.is-in .sas-deck-tier:nth-child(3){ animation-delay: 1.3s; }
+.sas-deck.is-in .sas-deck-reel img{ animation: sas-rise .4s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms); }
+.sas-deck.is-in .sas-deck-tier{ animation: sas-fade .5s var(--ease) backwards; }
+.sas-deck.is-in .sas-deck-tier:nth-child(1){ animation-delay: .52s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(2){ animation-delay: .76s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(3){ animation-delay: 1.04s; }
 @keyframes sas-rise{ from{ opacity: 0; transform: translateY(200px); } }
 @keyframes sas-fade{ from{ opacity: 0; } }
 @media (prefers-reduced-motion: reduce){ .sas-deck .sas-deck-reel img, .sas-deck .sas-deck-tier{ animation: none !important; opacity: 1 !important; } }
