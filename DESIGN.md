@@ -550,6 +550,8 @@ Decision 12 Dec 2026: no page is zoomed, ever. The header is one size on every p
 
 Decision 12 Dec 2026: in the `/about/` "Teaching, juries and talks" list every link is clay and bold (Lato 700), with an underline on hover and keyboard focus, so what can be clicked stands out from the plain entries. A documented exception to tip 3.
 
+Decision 13 Dec 2026: on `/freelance-game-producer/` every text link in the page copy (`.article-wrap .fp a`) is clay and underlined (1px, offset 3px; 2px on hover and keyboard focus). Regular weight. Buttons, nav and footer links keep their own styles.
+
 ### Gap under the header
 
 Decision 12 Dec 2026: on every inner page the H1 starts the same distance below the header as on `/steam-analysis/`: `clamp(16px, 2.4vw, 32px) + 16px` (48px on wide windows, 32px on phones). On the pages with `.article-wrap` the wrap carries that padding and the H1 has no top margin; on `/resources/` the hero carries it. Do not add a top margin to these H1s or extra padding above them.
