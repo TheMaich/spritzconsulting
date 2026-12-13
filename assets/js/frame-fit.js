@@ -16,7 +16,8 @@
  *    end together.
  * 4. Services: services-h.js lays the section out on desktop. This script only adds its
  *    stops (window.__svcH.group()) to the magnetic scroll.
- * 5. Magnetic scroll. Two groups of stops: hero, second screen, end of the second screen;
+ * 5. Magnetic scroll. Two groups of stops: hero, second screen, end of the second screen,
+ *    then (13 Dec 2026) the Steam Analysis section framed down to its deck strip's lower labels;
  *    then the two halves of Services. Inside a group one wheel gesture or key press moves
  *    one stop (Lenis). Between the groups, and from the second half of Services down to the
  *    FAQ, scrolling is free; going down, a scroll that brings the Services cards close
@@ -289,7 +290,30 @@
     var p1 = topOf(state.pair ? studios : exp), G = [[0, p1, p1 + frameV()]];
     var sg = window.__svcH && window.__svcH.group();
     if (sg) { var s = sg.slice(0, 2); s.openEnd = true; G.push(s); }
+    // Steam Analysis (decision 13 Dec 2026): its stop joins the first group, so one gesture moves on from
+    // Services to the section, like the stops above it.
+    var sa = sasStops();
+    if (sa) {
+      if (sg) { sa.openEnd = true; G.push(sa); }
+      else {
+        var g0 = G[0], from = g0[g0.length - 1], gap = sa[0] - from, f = frameV();
+        // Content between Services and the section is never skipped: a gap longer than a window
+        // (with 15% slack for padding) gets evenly spaced stops in between.
+        var n = gap > f * 1.15 ? Math.ceil(gap / f) : 1;
+        for (var k = 1; k < n; k++) g0.push(Math.round(from + gap * k / n));
+        sa.forEach(function (p) { g0.push(p); });
+        g0.openEnd = true;
+      }
+    }
     return G;
+  }
+  // Steam Analysis stop (decision 13 Dec 2026, Michele chose it over a stop on the title): the strip's
+  // lower feature labels sit 32px above the bottom of the window.
+  function sasStops() {
+    var lows = document.querySelectorAll('.sas-deck-low');
+    if (!lows.length || !lows[0].offsetParent) return null;
+    var low = 0; lows.forEach(function (e) { low = Math.max(low, e.getBoundingClientRect().bottom); });
+    return [Math.round(low + scrollY + 32 - innerHeight)];
   }
   function namedStops() {
     var G = groups(), S = window.__svcH, out = [['hero', G[0][0]], ['exp', G[0][1]], ['lead', G[0][2]]];

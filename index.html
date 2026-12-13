@@ -2949,7 +2949,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   --sas-gap: 16px;
   position: absolute;
   top: 0;
-  bottom: 0;
+  bottom: -100px;   /* runs 100px past the copy, closer to the deck strip (Michele, 13 Dec 2026) */
   left: 50%;
   /* Full bleed: as wide as the window. The homepage zooms <main>, so the
      script sets --sas-bleed to the window width in page units. */
@@ -3081,6 +3081,18 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   .sas-deck-feat, .sas-deck-feat::before, .sas-deck-feat:hover, .sas-deck-feat:hover::before, .sas-deck-reel img{ transition: none; }
 }
 @media (max-width: 900px){ .sas-deck{ display: none; } }
+/* Entrance, like the sample gallery on /steam-analysis/: the first time the strip reaches the window, the slides rise
+   in from left to right, 50ms apart, and each tier label fades in once its slide is up (Michele, 13 Dec 2026).
+   The script adds .sas-pre only when it can play the entrance, so without it the strip just shows. */
+.sas-deck.sas-pre:not(.is-in) .sas-deck-reel img, .sas-deck.sas-pre:not(.is-in) .sas-deck-tier{ opacity: 0; }
+.sas-deck.is-in .sas-deck-reel img{ animation: sas-rise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 50ms); }
+.sas-deck.is-in .sas-deck-tier{ animation: sas-fade .6s var(--ease) backwards; }
+.sas-deck.is-in .sas-deck-tier:nth-child(1){ animation-delay: .65s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(2){ animation-delay: .95s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(3){ animation-delay: 1.3s; }
+@keyframes sas-rise{ from{ opacity: 0; transform: translateY(200px); } }
+@keyframes sas-fade{ from{ opacity: 0; } }
+@media (prefers-reduced-motion: reduce){ .sas-deck .sas-deck-reel img, .sas-deck .sas-deck-tier{ animation: none !important; opacity: 1 !important; } }
     </style>
 
     <div class="sas-grid">
@@ -3326,6 +3338,17 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
         <li class="sas-deck-feat" style="--x:93.7%;--k:10">Executive<br>recap</li>
       </ul>
     </figure>
+    <script>
+    (function(){
+      var deck = document.querySelector('.sas-deck');
+      if (!deck || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      deck.classList.add('sas-pre');
+      function play(){ deck.classList.add('is-in'); io.disconnect(); }
+      var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting) play(); }, { threshold: 0.3 });
+      io.observe(deck);
+      setTimeout(function(){ if (!deck.classList.contains('is-in') && deck.getBoundingClientRect().top < innerHeight) play(); }, 8000);
+    })();
+    </script>
 
     <script>
     (function () {
@@ -3706,7 +3729,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="assets/js/smooth-scroll.js" defer></script>
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
-<script src="/assets/js/frame-fit.js?v=20261212" defer></script>
+<script src="/assets/js/frame-fit.js?v=20261213" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261014" defer></script>
 <script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
 <script>
