@@ -78,6 +78,7 @@
     headMax: 112,                       // tall left column: largest headline size (px), as the CSS clamp
     leftFill: 0.97,                     // the left column grows to this share of the badge height
     expPadMin: 24,                      // short windows: least My Experience padding (px, both together)
+    secMin: 0.6, secPad: 28,            // framed sections: smallest zoom, least room above and below (px)
     magDur: 0.75,                       // magnetic move duration (s)
     magDurSvc: 0.55,                    // the same for moves onto a Services stop (the sideways slide)
     magBusy: 0.85,                      // share of a move after which the page counts as arrived
@@ -109,6 +110,17 @@
   var exp = $('#consultancy'), aboutGrid = exp && exp.querySelector('.about-grid'), aboutPhoto = exp && exp.querySelector('.about-photo');
   if (!header || !main || !hero || !heroLeft || !deck || !h1 || !studios || !exp || !aboutGrid) { release(); return; }
   var zoomed = [header, main, footer].filter(Boolean);
+  // Sections framed like the first two screens (decision 13 Dec 2026): each is zoomed as a picture
+  // of itself until it fits the window under the header, keeping its width and left edge on screen.
+  // end(): the lowest thing that must show (the service cards with the links their hover slides
+  // out; the deck strip's lower labels, shown on hover).
+  var fitSecs = [
+    { el: $('#services'), end: function () { return [$('.svc-viewport'), $('#services')]; } },
+    { el: $('#steam-analysis'), end: function () { return [].slice.call(document.querySelectorAll('.sas-deck-low')).concat([$('#steam-analysis')]); },
+      // The band keeps its proportions from its width (aspect-ratio), which would grow as the width is
+      // divided by z; it keeps its natural height instead, so it shrinks with the rest.
+      part: $('#steam-analysis .sas-grid') }
+  ].filter(function (f) { return f.el; });
 
   var K = 1, state = { on: false, pair: false };
   var vis = function (el) { return el ? el.getBoundingClientRect().height : 0; };
@@ -125,6 +137,7 @@
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     aboutGrid.style.zoom = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
+    fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
 
   // Page scale: the largest K at which header + hero (natural height) fit the window.
@@ -260,10 +273,47 @@
       }
     }
     exp.style.minHeight = px(expFrame);
+    fitSecs.forEach(function (f) { fitSection(f, avail); });
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
     window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops, groups: function () { return groups(); } };
     dispatchEvent(new Event('framefit'));
+  }
+
+  // Zoom z (C.secMin to 1) and padding so the section, from its top to the lowest thing in
+  // f.end(), fills the frame exactly. The width is divided by z, so on screen the section keeps
+  // its width and left edge and its text reflows a little wider.
+  function fitSection(f, frame) {
+    var el = f.el, st = el.style, r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    var L = r.left + parseFloat(cs.paddingLeft), W = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var pad = C.secPad;                                  // screen px above and below the content
+    if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); }
+    function set(z) {
+      st.zoom = z === 1 ? '' : String(z);
+      st.maxWidth = 'none'; st.marginRight = '0';
+      st.paddingLeft = st.paddingRight = '0';
+      st.marginLeft = px(L / z); st.width = px(W / z);
+      st.paddingTop = px(pad / z); st.paddingBottom = '0'; st.minHeight = '';
+    }
+    function need() {                                    // screen px from the section top to its lowest part
+      var top = el.getBoundingClientRect().top, low = 0;
+      f.end().forEach(function (e) { if (e && e.offsetParent !== null) low = Math.max(low, e.getBoundingClientRect().bottom); });
+      return low - top + pad;
+    }
+    var z = 1;
+    set(1);
+    if (need() > frame) {
+      var lo = C.secMin, hi = 1;
+      set(lo);
+      if (need() <= frame) { for (var i = 0; i < 10; i++) { var m = (lo + hi) / 2; set(m); if (need() <= frame) lo = m; else hi = m; } }
+      z = Math.floor(lo * 1000) / 1000;
+      set(z);
+    }
+    // The space left over is shared above and below, so the content sits in the middle of the frame.
+    var spare = Math.max(0, frame - need());
+    st.paddingTop = px((pad + spare / 2) / z);
+    st.minHeight = px(frame / z);
+    f.z = z;
   }
 
   /* ---------- Magnetic scroll ---------- */
@@ -328,16 +378,8 @@
     var out = [], max = document.documentElement.scrollHeight - innerHeight;
     function add(stops) { stops.forEach(function (p) { out.push(Math.max(0, Math.min(max, p))); }); }
     var el;
-    // Services: one stop showing the whole cards and the related links their hover slides out.
-    var sh = $('#services-h'), cards = $('.svc-viewport') || $('.svc-cards');
-    if (sh && cards && sh.offsetParent) add(frameStops(pageY(sh), pageY(cards, 'bottom'), 'bottom'));
-    // Steam Analysis: one stop showing the whole strip down to its lower feature labels (shown on hover).
-    var ah = $('#sas-h'), lows = document.querySelectorAll('.sas-deck-low');
-    if (ah && ah.offsetParent) {
-      var low = 0; lows.forEach(function (e) { low = Math.max(low, pageY(e, 'bottom')); });
-      if (!low || !lows[0].offsetParent) low = pageY($('#steam-analysis'), 'bottom') - 40;
-      add(frameStops(pageY(ah), low, 'bottom'));
-    }
+    // Services and Steam Analysis fill the frame exactly (fitSection): one stop at the section top.
+    fitSecs.forEach(function (f) { if (f.el.offsetParent) out.push(Math.max(0, Math.min(max, Math.round(f.el.getBoundingClientRect().top + scrollY - vis(header))   /* a zoomed element reports offsetTop in its own units, so not pageY() */))); });
     // Testimonials: title down to the cards.
     var th = $('#testimonials-h'), tw = $('.tc-wrap') || $('#testimonials');
     if (th && th.offsetParent) add(frameStops(pageY(th), pageY(tw, 'bottom')));

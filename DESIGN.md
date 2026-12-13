@@ -576,7 +576,11 @@ Order (decision 13 Dec 2026): in each stack the games run in order of release, o
 
 ### Homepage magnetic scroll (decision 13 Dec 2026)
 
-On the homepage every section below the hero is framed by the magnetic scroll (`assets/js/frame-fit.js`), one section per wheel or swipe: hero, Experience, Services, Steam Analysis, Testimonials, FAQ and Contact, then free scrolling to the footer. A section that fits the window gets one stop. Services and Steam Analysis always get exactly one stop, with their end 32px above the window bottom: Services shows all four cards whole with the related links their hover slides out, Steam Analysis shows the whole strip down to the feature labels its hover shows. Their titles may be cut on short windows; Michele chose whole cards and strip over the title (13 Dec 2026). Any other taller section gets a stop with its title 40px under the header and a stop with its end 32px above the window bottom. A section taller than about two windows gets evenly spaced stops between. Stops are measured from layout offsets, so reveal transforms never move them. This replaced the earlier evenly spaced filler stops after Michele saw cut cards and a broken Steam Analysis frame on a 1920x1080 monitor.
+On the homepage every section below the hero is framed by the magnetic scroll (`assets/js/frame-fit.js`), one section per wheel or swipe: hero, Experience, Services, Steam Analysis, Testimonials, FAQ and Contact, then free scrolling to the footer.
+
+Services and Steam Analysis are fitted to the window the way the hero and Experience are: each section is zoomed as a picture of itself (down to 60%) until it fills the window under the header exactly, from its title down to the lowest thing its hover shows (the related links under the service cards, the strip's lower feature labels). Its width is divided by the zoom, so on screen it keeps the page width and left edge. Each has one stop, at its top. Michele asked for this after a title stop and then an end stop each cut part of the section (13 Dec 2026).
+
+Testimonials, FAQ and Contact keep their natural size: one stop when they fit the window, otherwise a stop with the title 40px under the header and a stop with the end 32px above the window bottom. Stops are measured from layout, so reveal transforms never move them.
 
 ### Polish rules (decision 13 Dec 2026)
 

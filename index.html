@@ -3370,7 +3370,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 
       // Full-bleed width in page units (the homepage zooms <main> by frame-fit's K).
       function bleed() {
-        var k = (window.__frameFit && window.__frameFit.k) || 1;
+        var k = ((window.__frameFit && window.__frameFit.k) || 1) * (parseFloat(sec.style.zoom) || 1);   // frame-fit may zoom the section to fit the window
         sec.style.setProperty('--sas-bleed', (document.documentElement.clientWidth / k) + 'px');
       }
       bleed();
@@ -3734,7 +3734,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="assets/js/smooth-scroll.js" defer></script>
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
-<script src="/assets/js/frame-fit.js?v=20261213c" defer></script>
+<script src="/assets/js/frame-fit.js?v=20261213f" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261014" defer></script>
 <script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
 <script>
