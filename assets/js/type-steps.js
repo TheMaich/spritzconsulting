@@ -30,6 +30,8 @@
     for (var e = el; e && e.style; e = e.parentElement) { var v = parseFloat(e.style.zoom); if (v) z *= v; }
     return z;
   }
+  // Dialogs (the Steam order modal, frozen with the checkout) and anything marked data-ts-skip keep their own sizes.
+  var SKIP = 'dialog, [data-ts-skip]';
   function hasText(e) {
     for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return true;
     return false;
@@ -43,12 +45,13 @@
     root = root || document.body;
     if (!root) return;
     var list = [];
+    if (root.nodeType === 1 && root.closest(SKIP)) return;
     if (root.nodeType === 1 && hasText(root) && !root.hasAttribute('data-ts-hold')) list.push(root);
     root.querySelectorAll('*').forEach(function (e) {
       if (e.namespaceURI !== 'http://www.w3.org/1999/xhtml') return;     // SVG text keeps its own size
       var t = e.tagName;
       if (t === 'SCRIPT' || t === 'STYLE' || t === 'NOSCRIPT' || t === 'TEMPLATE') return;
-      if (hasText(e) && !e.hasAttribute('data-ts-hold')) list.push(e);
+      if (hasText(e) && !e.hasAttribute('data-ts-hold') && !e.closest(SKIP)) list.push(e);
     });
     list.forEach(function (e) {
       if (!orig.has(e)) orig.set(e, e.style.fontSize);
