@@ -582,6 +582,12 @@ Services and Steam Analysis are fitted to the window the way the hero and Experi
 
 Every framed section puts its title 40px under the header (Michele, 13 Dec 2026, so the titles line up as you scroll). In Services and Steam Analysis the fit sets the top padding for that, and the Steam band's copy sits at the top of the band, not centred in it. Testimonials, FAQ and Contact keep their natural size: their first stop puts the title 40px under the header, and a second stop shows their end 32px above the window bottom when they run more than 48px past it. Stops are measured from layout, so reveal transforms never move them.
 
+### Homepage nav dot (decision 13 Dec 2026)
+
+On the homepage a 5px clay dot sits 4px under the nav link whose page matches the section crossing the line 45% down the frame: About for My Experience, Consulting services for Services, Steam Analysis for Steam Analysis. Sections without a page of their own (hero, Testimonials, FAQ, Contact) show no dot; Testimonials and FAQ keep their outline. The dot slides between links over 0.6s with `cubic-bezier(.65, 0, .35, 1)` (ease in and out), fades and grows in over 0.3s with `cubic-bezier(.16, 1, .3, 1)`, and appears in place, without sliding, when it comes back after no section. Reduced motion keeps only the fade.
+
+The Steam Analysis buttons sit 56px under the copy (was 32px) and are larger (17px text, 19px by 32px padding), to fill the band's free space.
+
 ### Polish rules (decision 13 Dec 2026)
 
 From an audit against a list of 17 polish tips, Michele asked to fix every clear-cut break. These rules now hold for new work:
