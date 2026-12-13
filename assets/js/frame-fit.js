@@ -16,8 +16,9 @@
  *    end together.
  * 4. Services: services-h.js lays the section out on desktop. This script only adds its
  *    stops (window.__svcH.group()) to the magnetic scroll.
- * 5. Magnetic scroll. Two groups of stops: hero, second screen, end of the second screen,
- *    then (13 Dec 2026) the Steam Analysis section framed down to its deck strip's lower labels;
+ * 5. Magnetic scroll. Two groups of stops: hero, second screen, then (13 Dec 2026) Services, Steam
+ *    Analysis (framed down to its deck strip's lower labels), Testimonials, FAQ and Contact, each framed
+ *    whole when it fits the window and by its title and its end when it does not;
  *    then the two halves of Services. Inside a group one wheel gesture or key press moves
  *    one stop (Lenis). Between the groups, and from the second half of Services down to the
  *    FAQ, scrolling is free; going down, a scroll that brings the Services cards close
@@ -176,7 +177,7 @@
     var vw = root.clientWidth, vh = innerHeight;
     var on = vw >= C.minW && vh >= C.minH;
     state = { on: on, pair: false };
-    if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops }; dispatchEvent(new Event('framefit')); return; }
+    if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops, groups: function () { return groups(); } }; dispatchEvent(new Event('framefit')); return; }
 
     // Fixed page scale (decision 12 Dec 2026): the page is never zoomed, so the header is the same size on every
     // page and never changes as you move between them. The hero still fits the window with the steps below.
@@ -261,7 +262,7 @@
     exp.style.minHeight = px(expFrame);
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
-    window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops };
+    window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops, groups: function () { return groups(); } };
     dispatchEvent(new Event('framefit'));
   }
 
@@ -290,30 +291,62 @@
     var p1 = topOf(state.pair ? studios : exp), G = [[0, p1, p1 + frameV()]];
     var sg = window.__svcH && window.__svcH.group();
     if (sg) { var s = sg.slice(0, 2); s.openEnd = true; G.push(s); }
-    // Steam Analysis (decision 13 Dec 2026): its stop joins the first group, so one gesture moves on from
-    // Services to the section, like the stops above it.
-    var sa = sasStops();
-    if (sa) {
-      if (sg) { sa.openEnd = true; G.push(sa); }
-      else {
-        var g0 = G[0], from = g0[g0.length - 1], gap = sa[0] - from, f = frameV();
-        // Content between Services and the section is never skipped: a gap longer than a window
-        // (with 15% slack for padding) gets evenly spaced stops in between.
-        var n = gap > f * 1.15 ? Math.ceil(gap / f) : 1;
-        for (var k = 1; k < n; k++) g0.push(Math.round(from + gap * k / n));
-        sa.forEach(function (p) { g0.push(p); });
+    // Sections below the second screen (decision 13 Dec 2026): Services, Steam Analysis, Testimonials,
+    // FAQ and Contact each get their own framing in the same chain, so one gesture moves one section.
+    // A section that fits the window gets one stop; a taller one gets a stop on its title and one on its end.
+    if (!sg) {
+      var g0 = G[0], rest = sectionStops();
+      if (rest.length) {
+        g0.length = 2;                                   // the end of the second screen is the top of Services: framed below instead
+        rest.forEach(function (p) { if (p > g0[g0.length - 1] + 8) g0.push(p); });
         g0.openEnd = true;
       }
     }
     return G;
   }
-  // Steam Analysis stop (decision 13 Dec 2026, Michele chose it over a stop on the title): the strip's
-  // lower feature labels sit 32px above the bottom of the window.
-  function sasStops() {
-    var lows = document.querySelectorAll('.sas-deck-low');
-    if (!lows.length || !lows[0].offsetParent) return null;
-    var low = 0; lows.forEach(function (e) { low = Math.max(low, e.getBoundingClientRect().bottom); });
-    return [Math.round(low + scrollY + 32 - innerHeight)];
+  // Page position of an element's top or bottom from layout offsets, so reveal transforms
+  // (a heading still shifted down before it blurs in) do not move the stops.
+  function pageY(el, edge) {
+    var y = edge === 'bottom' ? el.offsetHeight : 0, e = el;
+    while (e) { y += e.offsetTop; e = e.offsetParent; }
+    return y;
+  }
+  // Stops that frame content running from page position a to b. align: 'center' (default) or 'bottom'
+  // (b sits 32px above the window bottom, the Steam Analysis framing Michele picked on 13 Dec 2026).
+  function frameStops(a, b, align) {
+    var hv = vis(header), fv = frameV(), top = Math.round(a - hv - 40), end = Math.round(b + 32 - innerHeight);
+    if (end <= top) return [align === 'bottom' ? end : Math.round(top - (fv - (b - a + 72)) / 2)];
+    if (end - top < fv * 0.15) return [Math.round((top + end) / 2)];   // a few pixels too tall: one stop
+    // Taller than about two windows: evenly spaced stops between, so no move skips content.
+    var n = Math.ceil((end - top) / (fv * 0.9)), out = [], k;
+    for (k = 0; k <= n; k++) out.push(Math.round(top + (end - top) * k / n));
+    return out;
+  }
+  function sectionStops() {
+    var out = [], max = document.documentElement.scrollHeight - innerHeight;
+    function add(stops) { stops.forEach(function (p) { out.push(Math.max(0, Math.min(max, p))); }); }
+    var el;
+    // Services: title down to the bottom of the cards.
+    var sh = $('#services-h'), cards = $('.svc-viewport') || $('.svc-cards');
+    if (sh && cards && sh.offsetParent) add(frameStops(pageY(sh), pageY(cards, 'bottom')));
+    // Steam Analysis: title down to the strip's lower feature labels.
+    var ah = $('#sas-h'), lows = document.querySelectorAll('.sas-deck-low');
+    if (ah && ah.offsetParent) {
+      var low = 0; lows.forEach(function (e) { low = Math.max(low, pageY(e, 'bottom')); });
+      if (!low || !lows[0].offsetParent) low = pageY($('#steam-analysis'), 'bottom') - 40;
+      add(frameStops(pageY(ah), low, 'bottom'));
+    }
+    // Testimonials: title down to the cards.
+    var th = $('#testimonials-h'), tw = $('.tc-wrap') || $('#testimonials');
+    if (th && th.offsetParent) add(frameStops(pageY(th), pageY(tw, 'bottom')));
+    // FAQ: title down to the last question (answers open and close, so this is measured on every move).
+    var fq = $('#faq');
+    if (fq && (el = fq.querySelector('h2'))) add(frameStops(pageY(el), pageY(fq, 'bottom') - 40));
+    // Contact: the last section; its stop is clamped to the end of the page.
+    var ct = $('#contact');
+    if (ct && (el = ct.querySelector('h2'))) add(frameStops(pageY(el), pageY(ct, 'bottom') - 40));
+    out.sort(function (x, y) { return x - y; });
+    return out;
   }
   function namedStops() {
     var G = groups(), S = window.__svcH, out = [['hero', G[0][0]], ['exp', G[0][1]], ['lead', G[0][2]]];
