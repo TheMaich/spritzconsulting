@@ -554,6 +554,8 @@ body.is-tab-hidden .dot{
 #testimonials{ padding-top: calc(clamp(64px, 11vw, 144px) + 150px); padding-bottom: clamp(40px, 6vw, 72px); } /* pushed down under the Steam Analysis section (Michele, 12 Dec 2026): room kept for a block still to be decided */
 /* Wide windows: that block is now the deck strip, so the title sits 300px under the slides (Michele, 13 Dec 2026). */
 @media (min-width: 901px){ #testimonials{ padding-top: 40px; } }
+/* 900px and narrower (no strip): the title sits closer under the slide wall (Michele, 13 Dec 2026). */
+@media (max-width: 900px){ #testimonials{ padding-top: 0; } }
 #contact{ padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(64px, 9vw, 120px); }
 .kicker{
   display: inline-flex; align-items: center; gap: 10px;

@@ -560,7 +560,7 @@ Decision 12 Dec 2026: on every inner page the H1 starts the same distance below 
 
 ### Space under the homepage Steam Analysis section
 
-Decision 12 Dec 2026: `#testimonials` on the homepage starts lower, `padding-top: calc(clamp(64px, 11vw, 144px) + 150px)` (150px more added the same day; was `clamp(24px, 3vw, 48px)`), so the testimonials and everything after them sit further down. The room is kept for a block under the Steam Analysis section that Michele has not chosen yet; nothing goes there until he does. Decision 13 Dec 2026: that block is the deck strip; above 900px `#testimonials` has `padding-top: 40px`, so its title sits about 300px under the strip's slides (placed by Michele). At 900px and narrower, with no strip, the larger padding stays.
+Decision 12 Dec 2026: `#testimonials` on the homepage starts lower, `padding-top: calc(clamp(64px, 11vw, 144px) + 150px)` (150px more added the same day; was `clamp(24px, 3vw, 48px)`), so the testimonials and everything after them sit further down. The room is kept for a block under the Steam Analysis section that Michele has not chosen yet; nothing goes there until he does. Decision 13 Dec 2026: that block is the deck strip; above 900px `#testimonials` has `padding-top: 40px`, so its title sits about 300px under the strip's slides (placed by Michele). At 900px and narrower, with no strip, `padding-top: 0`, so the title sits right under the slide wall (placed by Michele, 13 Dec 2026).
 
 ### Page width
 
