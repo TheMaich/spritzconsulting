@@ -79,6 +79,7 @@
     leftFill: 0.97,                     // the left column grows to this share of the badge height
     expPadMin: 24,                      // short windows: least My Experience padding (px, both together)
     secMin: 0.6, secPad: 28,            // framed sections: smallest zoom, least room above and below (px)
+    secText: 12,                        // framed sections: smallest text size on screen (px)
     magDur: 0.75,                       // magnetic move duration (s)
     magDurSvc: 0.55,                    // the same for moves onto a Services stop (the sideways slide)
     magBusy: 0.85,                      // share of a move after which the page counts as arrived
@@ -137,7 +138,7 @@
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     aboutGrid.style.zoom = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
-    fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
+    fitSecs.forEach(function (f) { (f.texts || []).forEach(function (t) { t.el.style.fontSize = t.inline; }); f.texts = null; if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
 
   // Page scale: the largest K at which header + hero (natural height) fit the window.
@@ -287,6 +288,21 @@
     var el = f.el, st = el.style, r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     var L = r.left + parseFloat(cs.paddingLeft), W = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var pad = C.secPad;                                  // screen px above and below the content
+    // Text floor (Michele, 13 Dec 2026): no text in the section shows under C.secText px on screen.
+    // Every element with its own text is listed once with its natural size; set(z) raises the ones
+    // that the zoom would take under the floor, before the fit is measured, so the frame still fits.
+    if (!f.texts) {
+      f.texts = [];
+      el.querySelectorAll('*').forEach(function (e) {
+        if (e.closest('svg, script, style')) return;
+        for (var n = e.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 3 && n.textContent.trim()) {
+            f.texts.push({ el: e, inline: e.style.fontSize, fs: parseFloat(getComputedStyle(e).fontSize) });
+            break;
+          }
+        }
+      });
+    }
     if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); }
     function set(z) {
       st.zoom = z === 1 ? '' : String(z);
@@ -294,6 +310,7 @@
       st.paddingLeft = st.paddingRight = '0';
       st.marginLeft = px(L / z); st.width = px(W / z);
       st.paddingTop = px(pad / z); st.paddingBottom = '0'; st.minHeight = '';
+      f.texts.forEach(function (t) { t.el.style.fontSize = t.fs * z < C.secText ? (Math.ceil(C.secText / z * 10) / 10).toFixed(1) + 'px' : t.inline; /* rounded up, never a hair under */ });
     }
     function need() {                                    // screen px from the section top to its lowest part
       var top = el.getBoundingClientRect().top, low = 0;
@@ -379,7 +396,14 @@
     function add(stops) { stops.forEach(function (p) { out.push(Math.max(0, Math.min(max, p))); }); }
     var el;
     // Services and Steam Analysis fill the frame exactly (fitSection): one stop at the section top.
-    fitSecs.forEach(function (f) { if (f.el.offsetParent) out.push(Math.max(0, Math.min(max, Math.round(f.el.getBoundingClientRect().top + scrollY - vis(header))   /* a zoomed element reports offsetTop in its own units, so not pageY() */))); });
+    // On a window too short for the 12px text floor the section stays taller than the frame: a second stop shows its end.
+    fitSecs.forEach(function (f) {
+      if (!f.el.offsetParent) return;
+      var r = f.el.getBoundingClientRect(), top = Math.round(r.top + scrollY - vis(header));   /* a zoomed element reports offsetTop in its own units, so not pageY() */
+      var low = r.bottom; f.end().forEach(function (e) { if (e && e.offsetParent !== null) low = Math.max(low, e.getBoundingClientRect().bottom); });
+      add([top]);
+      if (low - r.top > frameV() + 2) add([Math.round(low + scrollY + C.secPad - innerHeight)]);
+    });
     // Testimonials: title down to the cards.
     var th = $('#testimonials-h'), tw = $('.tc-wrap') || $('#testimonials');
     if (th && th.offsetParent) add(frameStops(pageY(th), pageY(tw, 'bottom')));
