@@ -3061,21 +3061,21 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-deck-reel img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-shadow: -6px 0 14px -6px rgba(0,0,0,.55); filter: brightness(.82); transition: filter .35s var(--ease); }
 .sas-deck:hover .sas-deck-reel img{ filter: none; }
 .sas-deck-feats{ position: relative; z-index: 1; height: 200px; }
-.sas-deck-feat{ top: 0; padding-top: 30px; font-size: clamp(21px, 2vw, 28px); line-height: 1.1; pointer-events: none; color: transparent; transition: color .3s var(--ease); }
-.sas-deck-feat::before{ top: 6px; height: 18px; opacity: 0; transition: opacity .3s var(--ease); }
+.sas-deck-feat{ top: 0; padding-top: 30px; font-size: clamp(21px, 2vw, 28px); line-height: 1.1; pointer-events: none; color: transparent; transition: color .7s cubic-bezier(.4, 0, .2, 1) .08s; } /* fading out: slower and eased (Michele, 13 Dec 2026) */
+.sas-deck-feat::before{ top: 6px; height: 18px; opacity: 0; transition: opacity .7s cubic-bezier(.4, 0, .2, 1) .08s; }
 .sas-deck-low{ padding-top: 124px; }
 .sas-deck-low::before{ height: 112px; }
 .sas-deck-feat::after{ content: ""; position: absolute; left: 50%; width: 64px; margin-left: -32px; top: calc(-1 * var(--deck-h)); height: calc(var(--deck-h) + 24px); pointer-events: auto; }
 .sas-deck-low::after{ height: calc(var(--deck-h) + 118px); }
-.sas-deck-feat:hover{ color: var(--clay); }
-.sas-deck-feat:hover::before{ opacity: 1; }
+.sas-deck-feat:hover{ color: var(--clay); transition: color .3s var(--ease); }
+.sas-deck-feat:hover::before{ opacity: 1; transition: opacity .3s var(--ease); }
 @media (hover: none){
   .sas-deck-feat{ color: var(--clay); }
   .sas-deck-feat::before{ opacity: 1; }
   .sas-deck-reel img{ filter: none; }
 }
 @media (prefers-reduced-motion: reduce){
-  .sas-deck-feat, .sas-deck-feat::before, .sas-deck-reel img{ transition: none; }
+  .sas-deck-feat, .sas-deck-feat::before, .sas-deck-feat:hover, .sas-deck-feat:hover::before, .sas-deck-reel img{ transition: none; }
 }
 @media (max-width: 900px){ .sas-deck{ display: none; } }
     </style>
