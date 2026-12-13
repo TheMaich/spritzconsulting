@@ -276,6 +276,8 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **The Mono-For-Numbers Rule.** Any numeric value rendered in chrome (breakdown rows, calc result, prices) uses `font-variant-numeric: tabular-nums`.
 
+**The Five-Sizes Rule (homepage, 13 Dec 2026).** The homepage shows at most five text sizes on screen: 96px (hero headline, footer line), 48px (section titles), 28px (card titles, FAQ questions, numbers, names), 18px (body, intros, buttons) and 14px (nav, labels, small print; the smallest homepage text). New homepage text uses one of these steps; never add a sixth size. `assets/js/type-steps.js` snaps every text to its nearest step on screen, zoomed sections included, so a CSS size only picks the step. Dialogs and `data-ts-skip` elements are exempt. Details in §7 "Homepage text sizes".
+
 **The Label-Caps Rule.** Everything set in --mono is uppercase. Sofia Sans has lowercase glyphs (Bebas Neue had none), so every rule that sets font-family: var(--mono) also sets text-transform: uppercase; the form fields use --mono-data and keep the case the visitor types.
 
 ## 4. Elevation
@@ -608,7 +610,7 @@ From an audit against a list of 17 polish tips, Michele asked to fix every clear
 - **Fades are eased.** An edge fade (masks, marquee shades, carousel edges, the slide wall) uses eased stops (smoothstep in eight steps), never a straight two-stop ramp, so the fade has no visible end line.
 - **Shadows on clay are tinted.** A clay element's hairline shadow is `color-mix(in srgb, var(--clay) 45%, #000)` and its glow clay at 30%, not black. Dark cards keep the `--shadow-sm` and `--shadow-md` tokens.
 - **Quote marks hang.** The homepage testimonials hang the opening quote mark outside the text edge (`hanging-punctuation: first`, or a negative first-line indent where it is not supported).
-- **No text under 12px.** Labels, badges, table heads and chart labels are 12px or larger (51 rules raised from 10 to 11px on the homepage, About, Resources and the tool pages).
+- **No text under 12px.** Labels, badges, table heads and chart labels are 12px or larger (51 rules raised from 10 to 11px on the homepage, About, Resources and the tool pages). On the homepage the floor is 14px, the smallest of its five text sizes (§3 Five-Sizes Rule).
 - **Nothing scrolls sideways at 375px.** The game budget calculator's link row lost its extra 32px side padding on phones.
 
 ### Known breaks
