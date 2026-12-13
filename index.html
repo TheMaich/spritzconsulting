@@ -438,19 +438,15 @@ body.is-tab-hidden .dot{
 }
 .nav a.is-active::after{ transform: scaleX(0); }
 /* Homepage: a dot under the nav link whose page matches the section on screen (About for My
-   Experience, Consulting services, Steam Analysis). It slides between links with an ease in
-   and out, and fades in and out where no such section is on screen (Michele, 13 Dec 2026). */
+   Experience, Consulting services, Steam Analysis). Script-driven (Michele, 13 Dec 2026): it
+   stretches toward the next link, its tail follows and it settles round; it pops in and shrinks out. */
 .nav{ position: relative; }
 .nav-dot{
   position: absolute; left: 0; top: calc(100% + 4px);
-  width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
+  width: 5px; height: 5px; border-radius: 999px;
   background: var(--clay); pointer-events: none;
-  opacity: 0; transform: translateX(var(--dot-x, 0px)) scale(.4);
-  transition: transform .6s cubic-bezier(.65, 0, .35, 1), opacity .3s cubic-bezier(.16, 1, .3, 1);
+  transform-origin: 50% 50%; visibility: hidden;
 }
-.nav-dot.is-on{ opacity: 1; transform: translateX(var(--dot-x, 0px)) scale(1); }
-.nav-dot.is-jump{ transition: opacity .3s cubic-bezier(.16, 1, .3, 1); }
-@media (prefers-reduced-motion: reduce){ .nav-dot{ transition: opacity .2s linear; } }
 
 .resources-arrow {
   display: inline-block;
@@ -3822,8 +3818,12 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => spy.observe(s));
 
-  // Nav dot: under the link whose page belongs to the section crossing the line 45% down the
-  // frame. Only sections with a page of their own count (Testimonials and FAQ keep their outline).
+  // Nav dot: under the link whose page belongs to the section on screen. From the top of My
+  // Experience to the end of Steam Analysis the dot always belongs to the last of those sections
+  // whose top has crossed the line 45% down the frame, so the strip between them never drops it.
+  // Motion (animation principles): anticipation by its head leaving first, squash and stretch while
+  // it travels (it lengthens and thins, the volume stays), follow-through as the tail catches up
+  // and the head overshoots a hair and settles, slow in and slow out, and a pop with overshoot on entry.
   (() => {
     const nav = document.querySelector('.nav');
     const pairs = [['#consultancy', '/about/'], ['#services', '/freelance-game-producer/'], ['#steam-analysis', '/steam-analysis/']]
@@ -3833,27 +3833,76 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
     const dot = document.createElement('span');
     dot.className = 'nav-dot'; dot.setAttribute('aria-hidden', 'true');
     nav.appendChild(dot);
-    let cur = null, raf = 0;
     const header = document.getElementById('site-header');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const D = 5;                                   // dot size (px)
+    const bez = (x1, y1, x2, y2) => t => {         // cubic-bezier easing, solved for x by Newton steps
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      let u = t; for (let k = 0; k < 6; k++) { const xu = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(d) < 1e-6) break; u -= xu / d; }
+      u = Math.min(1, Math.max(0, u)); return ((ay * u + by) * u + cy) * u;
+    };
+    const head = bez(.3, 0, .1, 1.12);             // leaves fast, overshoots a hair, settles
+    const tail = bez(.65, 0, .25, 1);              // waits, then catches up
+    const pop = bez(.34, 1.56, .64, 1);            // entry with overshoot
+    const out = bez(.4, 0, 1, 1);                  // exit accelerates away
+    // State: the bar runs from L to R (centre line), scaled by S. Moving and popping run on their
+    // own frames, so one never cuts the other short.
+    let x = null, L = 0, R = 0, S = 0, shown = false, cur = null, raf = 0;
+    const loops = { move: 0, scale: 0 };
+    const render = () => {
+      const w = R - L + D, h = Math.max(2.5, D * Math.sqrt(D / w));            // longer is thinner: the area stays about the same
+      dot.style.width = w + 'px'; dot.style.height = h + 'px';
+      dot.style.transform = 'translate(' + (L - D / 2) + 'px,' + ((D - h) / 2) + 'px) scale(' + S + ')';
+      dot.style.visibility = S > 0.01 ? 'visible' : 'hidden';
+    };
+    const run = (key, dur, frame) => {
+      cancelAnimationFrame(loops[key]);
+      const t0 = performance.now();
+      const tick = now => { const t = Math.min(1, (now - t0) / dur); frame(t); render(); if (t < 1) loops[key] = requestAnimationFrame(tick); };
+      loops[key] = requestAnimationFrame(tick);
+    };
+    const place = (nx) => { cancelAnimationFrame(loops.move); x = L = R = nx; render(); };
+    const moveTo = (nx) => {
+      if (x === null || reduce.matches || !shown) { place(nx); return; }
+      const fromL = L, fromR = R, dist = Math.abs(nx - x); x = nx;
+      if (dist < 1) return;
+      const dur = Math.min(640, 400 + dist * 0.6), dir = nx > (fromL + fromR) / 2 ? 1 : -1;
+      // The leading edge goes first and overshoots a hair; the trailing edge waits a beat and catches up.
+      const lead = dir > 0 ? fromR : fromL, trail = dir > 0 ? fromL : fromR;
+      run('move', dur, t => {
+        const a = lead + (nx - lead) * head(t);
+        const b = trail + (nx - trail) * tail(Math.max(0, (t - 0.1) / 0.9));
+        L = Math.min(a, b); R = Math.max(a, b);
+      });
+    };
+    const show = (on) => {
+      if (on === shown) return;
+      shown = on;
+      if (reduce.matches) { S = on ? 1 : 0; render(); return; }
+      const s0 = S;
+      run('scale', on ? 440 : 200, t => { S = on ? s0 + (1 - s0) * pop(t) : s0 * (1 - out(t)); });
+    };
     const update = () => {
       raf = 0;
       if (getComputedStyle(nav).display === 'none') return;
       const hb = header ? header.getBoundingClientRect().bottom : 0;
       const line = hb + (innerHeight - hb) * 0.45;
-      const hit = pairs.find(p => { const r = p.sec.getBoundingClientRect(); return r.top <= line && r.bottom > line; }) || null;
-      if (hit) {
-        const x = hit.link.offsetLeft + hit.link.offsetWidth / 2;
-        // Coming from no dot, it appears in place instead of sliding in from the last link.
-        if (!cur) { dot.classList.add('is-jump'); dot.style.setProperty('--dot-x', x + 'px'); void dot.offsetWidth; dot.classList.remove('is-jump'); }
-        else dot.style.setProperty('--dot-x', x + 'px');
+      let hit = null;
+      pairs.forEach(p => { if (p.sec.getBoundingClientRect().top <= line) hit = p; });
+      if (hit && pairs[pairs.length - 1].sec.getBoundingClientRect().bottom <= line) hit = null;   // past Steam Analysis
+      if (hit !== cur) {
+        const nx = hit ? hit.link.offsetLeft + hit.link.offsetWidth / 2 : x;
+        if (hit && !cur) { place(nx); show(true); }                          // appears in place, then pops
+        else if (hit) moveTo(nx);
+        else show(false);
+        cur = hit;
       }
-      dot.classList.toggle('is-on', !!hit);
-      cur = hit;
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const relayout = () => { if (cur) place(cur.link.offsetLeft + cur.link.offsetWidth / 2); queue(); };
     addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    addEventListener('framefit', queue);
+    addEventListener('resize', relayout);
+    addEventListener('framefit', relayout);
     queue();
   })();
 
