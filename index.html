@@ -619,8 +619,9 @@ body.is-tab-hidden .dot{
   main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
   main .contact-booking .btn{ justify-self: center; }
 }
-/* Phones: "See all the consulting services I offer" and the contact "Book a 30-minute call"
-   take the yellow primary look (decision 11 Dec 2026). */
+/* Phones: the contact "Book a 30-minute call" takes the yellow primary look (decision 11 Dec 2026).
+   "See all the consulting services I offer" is a .btn-primary on every screen since 13 Dec 2026,
+   so it also gets the Arrow Fill hover. */
 @media (max-width: 767px){
   main .services-producer-cta .btn-ghost, main .contact-booking .btn-ghost{ background: var(--clay); border-color: transparent; color: var(--paper); box-shadow: var(--shadow-sm); }
   main .services-producer-cta .btn-ghost:hover, main .contact-booking .btn-ghost:hover{ background: var(--clay-deep); color: var(--paper); }
@@ -2632,7 +2633,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
         Studios bring me in to run production, to take a game through console certification or to get ready for a publisher call. Publishers bring me in to track the games they have signed. Pick the card closest to where your game is today.
       </p>
       <div class="services-producer-cta" data-reveal>
-        <a class="btn btn-ghost" href="/freelance-game-producer/" data-cta="services_producer">See all the consulting services I offer</a>
+        <a class="btn btn-primary" href="/freelance-game-producer/" data-cta="services_producer">See all the consulting services I offer</a>
       </div>
       </div>
     </div>
