@@ -80,6 +80,7 @@
     expPadMin: 24,                      // short windows: least My Experience padding (px, both together)
     secMin: 0.6, secPad: 28,            // framed sections: smallest zoom, least room above and below (px)
     secText: 12,                        // framed sections: smallest text size on screen (px)
+    secTitle: 40,                       // every framed section: gap from the header to its title (px)
     magDur: 0.75,                       // magnetic move duration (s)
     magDurSvc: 0.55,                    // the same for moves onto a Services stop (the sideways slide)
     magBusy: 0.85,                      // share of a move after which the page counts as arrived
@@ -116,8 +117,8 @@
   // end(): the lowest thing that must show (the service cards with the links their hover slides
   // out; the deck strip's lower labels, shown on hover).
   var fitSecs = [
-    { el: $('#services'), end: function () { return [$('.svc-viewport'), $('#services')]; } },
-    { el: $('#steam-analysis'), end: function () { return [].slice.call(document.querySelectorAll('.sas-deck-low')).concat([$('#steam-analysis')]); },
+    { el: $('#services'), title: $('#services-h'), end: function () { return [$('.svc-viewport'), $('#services')]; } },
+    { el: $('#steam-analysis'), title: $('#sas-h'), end: function () { return [].slice.call(document.querySelectorAll('.sas-deck-low')).concat([$('#steam-analysis')]); },
       // The band keeps its proportions from its width (aspect-ratio), which would grow as the width is
       // divided by z; it keeps its natural height instead, so it shrinks with the rest.
       part: $('#steam-analysis .sas-grid') }
@@ -138,7 +139,7 @@
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     aboutGrid.style.zoom = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
-    fitSecs.forEach(function (f) { (f.texts || []).forEach(function (t) { t.el.style.fontSize = t.inline; }); f.texts = null; if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
+    fitSecs.forEach(function (f) { (f.texts || []).forEach(function (t) { t.el.style.fontSize = t.inline; }); f.texts = null; if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
 
   // Page scale: the largest K at which header + hero (natural height) fit the window.
@@ -303,7 +304,8 @@
         }
       });
     }
-    if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); }
+    // The band's copy sits at the top of the band (not centred in it), so its title can take the common place under the header.
+    if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); f.part.style.alignItems = 'start'; }
     function set(z) {
       st.zoom = z === 1 ? '' : String(z);
       st.maxWidth = 'none'; st.marginRight = '0';
@@ -312,10 +314,17 @@
       st.paddingTop = px(pad / z); st.paddingBottom = '0'; st.minHeight = '';
       f.texts.forEach(function (t) { t.el.style.fontSize = t.fs * z < C.secText ? (Math.ceil(C.secText / z * 10) / 10).toFixed(1) + 'px' : t.inline; /* rounded up, never a hair under */ });
     }
-    function need() {                                    // screen px from the section top to its lowest part
-      var top = el.getBoundingClientRect().top, low = 0;
+    // Screen distance from the section's top edge to its title, from layout offsets (a reveal
+    // transform may still shift the title), in the section's zoomed units times z.
+    function titleOff(z) {
+      var y = 0, e = f.title;
+      while (e && e !== el) { y += e.offsetTop; e = e.offsetParent; }
+      return e === el ? y * z : 0;
+    }
+    function need() {                                    // screen px the frame must hold: title place, title down to the lowest part, room below
+      var z = parseFloat(st.zoom) || 1, top = el.getBoundingClientRect().top + titleOff(z), low = 0;
       f.end().forEach(function (e) { if (e && e.offsetParent !== null) low = Math.max(low, e.getBoundingClientRect().bottom); });
-      return low - top + pad;
+      return C.secTitle + (low - top) + pad;
     }
     var z = 1;
     set(1);
@@ -326,9 +335,10 @@
       z = Math.floor(lo * 1000) / 1000;
       set(z);
     }
-    // The space left over is shared above and below, so the content sits in the middle of the frame.
-    var spare = Math.max(0, frame - need());
-    st.paddingTop = px((pad + spare / 2) / z);
+    // The title sits C.secTitle px under the header, as in every framed section (Michele, 13 Dec 2026);
+    // any space left over stays below the content.
+    var above = titleOff(z) - pad;                       // content above the title, screen px
+    st.paddingTop = px(Math.max(0, C.secTitle - above) / z);
     st.minHeight = px(frame / z);
     f.z = z;
   }
@@ -382,10 +392,10 @@
   // one stop only, b 32px above the window bottom, so the cards or the strip and what their hover
   // shows are always whole, even when the title above them is cut (Michele, 13 Dec 2026).
   function frameStops(a, b, align) {
-    var hv = vis(header), fv = frameV(), top = Math.round(a - hv - 40), end = Math.round(b + 32 - innerHeight);
+    var hv = vis(header), fv = frameV(), top = Math.round(a - hv - C.secTitle), end = Math.round(b + 32 - innerHeight);
     if (align === 'bottom') return [end];
-    if (end <= top) return [align === 'bottom' ? end : Math.round(top - (fv - (b - a + 72)) / 2)];
-    if (end - top < fv * 0.15) return [Math.round((top + end) / 2)];   // a few pixels too tall: one stop
+    // The first stop always puts the title C.secTitle px under the header, like every framed section.
+    if (end <= top + 48) return [top];                    // within 48px (the padding under the cards): no extra stop for a nudge
     // Taller than about two windows: evenly spaced stops between, so no move skips content.
     var n = Math.ceil((end - top) / (fv * 0.9)), out = [], k;
     for (k = 0; k <= n; k++) out.push(Math.round(top + (end - top) * k / n));
