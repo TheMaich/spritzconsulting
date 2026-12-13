@@ -311,10 +311,12 @@
     while (e) { y += e.offsetTop; e = e.offsetParent; }
     return y;
   }
-  // Stops that frame content running from page position a to b. align: 'center' (default) or 'bottom'
-  // (b sits 32px above the window bottom, the Steam Analysis framing Michele picked on 13 Dec 2026).
+  // Stops that frame content running from page position a to b. align: 'center' (default) or 'bottom':
+  // one stop only, b 32px above the window bottom, so the cards or the strip and what their hover
+  // shows are always whole, even when the title above them is cut (Michele, 13 Dec 2026).
   function frameStops(a, b, align) {
     var hv = vis(header), fv = frameV(), top = Math.round(a - hv - 40), end = Math.round(b + 32 - innerHeight);
+    if (align === 'bottom') return [end];
     if (end <= top) return [align === 'bottom' ? end : Math.round(top - (fv - (b - a + 72)) / 2)];
     if (end - top < fv * 0.15) return [Math.round((top + end) / 2)];   // a few pixels too tall: one stop
     // Taller than about two windows: evenly spaced stops between, so no move skips content.
@@ -326,10 +328,10 @@
     var out = [], max = document.documentElement.scrollHeight - innerHeight;
     function add(stops) { stops.forEach(function (p) { out.push(Math.max(0, Math.min(max, p))); }); }
     var el;
-    // Services: title down to the bottom of the cards.
+    // Services: one stop showing the whole cards and the related links their hover slides out.
     var sh = $('#services-h'), cards = $('.svc-viewport') || $('.svc-cards');
-    if (sh && cards && sh.offsetParent) add(frameStops(pageY(sh), pageY(cards, 'bottom')));
-    // Steam Analysis: title down to the strip's lower feature labels.
+    if (sh && cards && sh.offsetParent) add(frameStops(pageY(sh), pageY(cards, 'bottom'), 'bottom'));
+    // Steam Analysis: one stop showing the whole strip down to its lower feature labels (shown on hover).
     var ah = $('#sas-h'), lows = document.querySelectorAll('.sas-deck-low');
     if (ah && ah.offsetParent) {
       var low = 0; lows.forEach(function (e) { low = Math.max(low, pageY(e, 'bottom')); });
