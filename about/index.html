@@ -1140,7 +1140,7 @@ article > h1 ~ p{ color: var(--ink-2); font-size: 18px; line-height: 1.7; }
    Hover or keyboard focus brings a card to the front with a clay glow; a
    click opens its Steam page. Phones and tablets: a row that scrolls
    sideways. The Spritz row shows the studios, logo in the image space. */
-.game-stack{ --gc-w: 200px; --step: 66px; list-style: none; margin: 0; padding: 0; }
+.game-stack{ --gc-w: 200px; --step: 88px; /* cards in a stack spread 88px apart (was 66px; Michele, 13 Dec 2026) */ list-style: none; margin: 0; padding: 0; }
 .about-timeline .game-stack li{ margin: 0; padding: 0; border: 0; }
 .game-card{ display: flex; flex-direction: column; width: var(--gc-w); height: var(--gc-h, 308px); box-sizing: border-box; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow-md); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
 .game-card > img{ display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; }
@@ -1168,7 +1168,10 @@ html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
   .about-timeline .game-stack > li{
     position: absolute;
     top: calc(var(--i) * 5px);
-    left: calc(50% - var(--gc-w) / 2 - (var(--n) - 1) * var(--step) / 2 + var(--i) * var(--step));
+    /* --sp: the spread, --step at most, less when the stack's half of the timeline is too narrow
+       for it (the % is the stack's width), so a stack never crosses the centre line. */
+    --sp: min(var(--step), (100% - var(--gc-w) - 24px) / max(var(--n) - 1, 1));
+    left: calc(50% - var(--gc-w) / 2 - (var(--n) - 1) * var(--sp) / 2 + var(--i) * var(--sp));
     z-index: calc(var(--n) - var(--i));
     rotate: calc((var(--i) - (var(--n) - 1) / 2) * 3deg);
     transition: rotate .3s var(--ease), z-index 0s linear .3s;
