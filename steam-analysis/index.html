@@ -1246,8 +1246,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 [data-reveal].is-in{ opacity: 1; transform: none; }
 /* Tier cards: a staggered entrance (decision 12 Dec 2026, an allowed exception to DESIGN.md
    slop 19). The row itself does not move; the script at the end of the page makes the three
-   cards rise in one after another, 0.12s apart, once, on the visitor's first scroll.
-   Until then they wait hidden (.sa-pre). */
+   cards rise in one after another, 0.12s apart, once, 900 ms after the page is ready
+   (or when the row scrolls into view, if it is below the fold). Until then they wait hidden (.sa-pre). */
 .sa-tiers[data-reveal]{ opacity: 1; transform: none; }
 .sa-tiers.sa-pre > .sa-tier{ opacity: 0; }
 .blur-reveal{ opacity: 0; }
@@ -1585,20 +1585,19 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     });
   });
 
-  /* Tier cards: staggered entrance (see the CSS note). It starts on the visitor's first scroll
-     (wheel, touch, keys or the scroll bar), once the row is on screen: started at page open it
-     played while the eye was still on the hero (Michele, 12 Dec 2026). A row further down plays
-     when it comes into view. If nobody scrolls, the cards come in after 5 s, so they never stay
-     hidden. */
+  /* Tier cards: staggered entrance (see the CSS note). It starts on its own 900 ms after the
+     page is ready (the shared first-paint gate), so the title has come in first (Michele,
+     13 Dec 2026; it used to wait for the first scroll). If the row is below the fold at that
+     moment, as on phones, it plays when it scrolls into view instead. */
   (function () {
     var row = document.querySelector('.sa-tiers');
     if (!row || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     row.classList.add('sa-pre');
-    var inView = false, scrolled = false, played = false, evs = ['scroll', 'wheel', 'touchmove', 'keydown'];
+    var inView = false, ready = false, played = false;
     function play() {
       if (played) return; played = true;
-      io.disconnect(); evs.forEach(function (e) { removeEventListener(e, onScroll); });
+      io.disconnect();
       row.querySelectorAll('.sa-tier').forEach(function (c, i) {
         var o = { duration: 900, delay: i * 120, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
         c.animate([{ translate: '0 32px' }, { translate: '0 0' }], Object.assign({ composite: 'add' }, o));
@@ -1606,14 +1605,15 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       });
       row.classList.remove('sa-pre');
     }
-    function onScroll() { scrolled = true; if (inView) play(); }
     var io = new IntersectionObserver(function (entries) {
       inView = entries.some(function (e) { return e.isIntersecting; });
-      if (inView && scrolled) play();
+      if (inView && ready) play();
     }, { threshold: 0.25 });
     io.observe(row);
-    evs.forEach(function (e) { addEventListener(e, onScroll, { passive: true }); });
-    setTimeout(play, 5000);
+    (window.__firstPaint || Promise.resolve()).then(function () {
+      setTimeout(function () { ready = true; if (inView) play(); }, 900);
+    });
+    setTimeout(play, 8000); /* never leave the cards hidden */
   })();
 
   /* Reveal on scroll and blurred headings, as on the homepage. */
