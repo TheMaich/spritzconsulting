@@ -3039,6 +3039,40 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   .sas-group img{ transition: none; }
   .sas-group img:hover{ transform: none; }
 }
+/* Deck strip under the band (decision 13 Dec 2026). The slides overlap left to right, the
+   first on top. Tier labels sit above with a clay tick down to the row and always show. The
+   feature labels below, each with a tick up to the row, fade in only while the pointer is on
+   the slides, left to right. Screens without hover show them all the time. Hidden at 900px
+   and narrower, where the band stacks. */
+.sas-deck{ --deck-h: clamp(96px, 9.4vw, 136px); --deck-w: calc(var(--deck-h) * 16 / 9); position: relative; z-index: 1; margin: 8px 0 0; padding: 0; }
+.sas-deck ul, .sas-deck ol{ list-style: none; margin: 0; padding: 0; }
+.sas-deck-tiers{ position: relative; height: 56px; }
+.sas-deck-tier, .sas-deck-feat{ position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; color: var(--clay); font-family: var(--sans); text-align: center; }
+.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: 15px; line-height: 1.2; }
+.sas-deck-tier::after, .sas-deck-feat::before{ content: ""; position: absolute; left: 50%; width: 1px; background: var(--clay); }
+.sas-deck-tier::after{ bottom: 6px; height: 22px; }
+.sas-deck-end{ transform: translateX(calc(-100% + 2.5em)); }
+.sas-deck-end::after{ left: auto; right: 2.5em; }
+.sas-deck-reel{ position: relative; height: var(--deck-h); }
+.sas-deck-reel li{ position: absolute; top: 0; left: calc(var(--i) * (100% - var(--deck-w)) / (var(--n) - 1)); z-index: calc(var(--n) - var(--i)); width: var(--deck-w); }
+.sas-deck-reel img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-shadow: -6px 0 14px -6px rgba(0,0,0,.55); filter: brightness(.82); transition: filter .35s var(--ease); }
+.sas-deck-reel:hover img{ filter: none; }
+.sas-deck-feats{ position: relative; height: 200px; }
+.sas-deck-feat{ top: 0; padding-top: 30px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.15; opacity: 0; translate: 0 -6px; transition: opacity .35s var(--ease), translate .35s var(--ease); }
+.sas-deck-feat::before{ top: 6px; height: 18px; transform: scaleY(0); transform-origin: top; transition: transform .3s var(--ease); }
+.sas-deck-low{ padding-top: 124px; }
+.sas-deck-low::before{ height: 112px; }
+.sas-deck:has(.sas-deck-reel:hover) .sas-deck-feat{ opacity: 1; translate: 0 0; transition-delay: calc(var(--k) * 40ms); }
+.sas-deck:has(.sas-deck-reel:hover) .sas-deck-feat::before{ transform: scaleY(1); transition-delay: calc(var(--k) * 40ms); }
+@media (hover: none){
+  .sas-deck-feat{ opacity: 1; translate: 0 0; }
+  .sas-deck-feat::before{ transform: none; }
+  .sas-deck-reel img{ filter: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .sas-deck-feat, .sas-deck-feat::before, .sas-deck-reel img{ transition: none; }
+}
+@media (max-width: 900px){ .sas-deck{ display: none; } }
     </style>
 
     <div class="sas-grid">
@@ -3236,6 +3270,52 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
         </div>
       </div>
     </div>
+
+
+    <!-- Deck strip (decision 13 Dec 2026, Michele's prototype): the sample deck as one row of
+         overlapping slides. The tier labels above always show; the features below appear when
+         the pointer is on the slides. Wide windows only. -->
+    <figure class="sas-deck" aria-label="What each Steam Analysis tier contains">
+      <ul class="sas-deck-tiers">
+        <li class="sas-deck-tier" style="--x:28.6%">Free Analysis, ~5 pages</li>
+        <li class="sas-deck-tier" style="--x:57.3%">Indie Analysis, ~10 pages</li>
+        <li class="sas-deck-tier sas-deck-end" style="--x:93.6%">Publisher Analysis, ~10 pages</li>
+      </ul>
+      <ol class="sas-deck-reel" style="--n:21" aria-hidden="true">
+        <li style="--i:0"><img src="/assets/steam-analysis/strip/slide-01.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:1"><img src="/assets/steam-analysis/strip/slide-02.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:2"><img src="/assets/steam-analysis/strip/slide-03.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:3"><img src="/assets/steam-analysis/strip/slide-04.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:4"><img src="/assets/steam-analysis/strip/slide-05.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:5"><img src="/assets/steam-analysis/strip/slide-06.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:6"><img src="/assets/steam-analysis/strip/slide-07.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:7"><img src="/assets/steam-analysis/strip/slide-08.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:8"><img src="/assets/steam-analysis/strip/slide-09.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:9"><img src="/assets/steam-analysis/strip/slide-10.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:10"><img src="/assets/steam-analysis/strip/slide-11.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:11"><img src="/assets/steam-analysis/strip/slide-12.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:12"><img src="/assets/steam-analysis/strip/slide-13.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:13"><img src="/assets/steam-analysis/strip/slide-14.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:14"><img src="/assets/steam-analysis/strip/slide-15.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:15"><img src="/assets/steam-analysis/strip/slide-16.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:16"><img src="/assets/steam-analysis/strip/slide-17.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:17"><img src="/assets/steam-analysis/strip/slide-18.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:18"><img src="/assets/steam-analysis/strip/slide-19.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:19"><img src="/assets/steam-analysis/strip/slide-20.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:20"><img src="/assets/steam-analysis/strip/slide-21.webp?v=20261213" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+      </ol>
+      <ul class="sas-deck-feats">
+        <li class="sas-deck-feat" style="--x:17.5%;--k:0">Current<br>numbers</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:24.7%;--k:1">Steam<br>competitors</li>
+        <li class="sas-deck-feat" style="--x:32.6%;--k:2">Launch<br>scenarios</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:40.0%;--k:3">Revenue and<br>pricing</li>
+        <li class="sas-deck-feat" style="--x:46.6%;--k:4">SWOT<br>analysis</li>
+        <li class="sas-deck-feat" style="--x:61.8%;--k:5">Steam page<br>review</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:69.6%;--k:6">Bundle<br>suggestions</li>
+        <li class="sas-deck-feat" style="--x:78.4%;--k:7">Publishing<br>evaluation</li>
+        <li class="sas-deck-feat" style="--x:93.7%;--k:8">Executive<br>recap</li>
+      </ul>
+    </figure>
 
     <script>
     (function () {
