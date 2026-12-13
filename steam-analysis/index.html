@@ -1608,7 +1608,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     var io = new IntersectionObserver(function (entries) {
       inView = entries.some(function (e) { return e.isIntersecting; });
       if (inView && ready) play();
-    }, { threshold: 0.25 });
+    }, { threshold: 0.15 });
     io.observe(row);
     (window.__firstPaint || Promise.resolve()).then(function () {
       setTimeout(function () { ready = true; if (inView) play(); }, 900);
