@@ -3041,7 +3041,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 }
 /* Deck strip under the band (decision 13 Dec 2026). The slides overlap left to right, the
    first on top. Tier labels sit above with a clay tick down to the row and always show. The
-   feature labels below, each under a tick that always shows (dimmed), appear one at a time: a label shows
+   feature labels below, each with its tick, appear one at a time: a label shows
    while the pointer is near its own tick, on the slides or on the tick itself (an invisible
    64px band, the ::after). Labels use the uppercase label font. Screens without hover show
    them all the time. Hidden at 900px and narrower, where the band stacks. */
@@ -3049,7 +3049,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-deck ul, .sas-deck ol{ list-style: none; margin: 0; padding: 0; }
 .sas-deck-tiers{ position: relative; height: 56px; }
 .sas-deck-tier, .sas-deck-feat{ position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; color: var(--clay); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
-.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: 17px; line-height: 1.2; }
+.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: 20px; line-height: 1.2; }
 .sas-deck-tier::after, .sas-deck-feat::before{ content: ""; position: absolute; left: 50%; width: 1px; background: var(--clay); }
 .sas-deck-tier::after{ bottom: 6px; height: 22px; }
 .sas-deck-end{ transform: translateX(calc(-100% + 2.5em)); }
@@ -3059,8 +3059,8 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-deck-reel img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-shadow: -6px 0 14px -6px rgba(0,0,0,.55); filter: brightness(.82); transition: filter .35s var(--ease); }
 .sas-deck:hover .sas-deck-reel img{ filter: none; }
 .sas-deck-feats{ position: relative; z-index: 1; height: 200px; }
-.sas-deck-feat{ top: 0; padding-top: 30px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.1; pointer-events: none; color: transparent; transition: color .3s var(--ease); }
-.sas-deck-feat::before{ top: 6px; height: 18px; opacity: .45; transition: opacity .3s var(--ease); }
+.sas-deck-feat{ top: 0; padding-top: 30px; font-size: clamp(21px, 2vw, 28px); line-height: 1.1; pointer-events: none; color: transparent; transition: color .3s var(--ease); }
+.sas-deck-feat::before{ top: 6px; height: 18px; opacity: 0; transition: opacity .3s var(--ease); }
 .sas-deck-low{ padding-top: 124px; }
 .sas-deck-low::before{ height: 112px; }
 .sas-deck-feat::after{ content: ""; position: absolute; left: 50%; width: 64px; margin-left: -32px; top: calc(-1 * var(--deck-h)); height: calc(var(--deck-h) + 24px); pointer-events: auto; }
