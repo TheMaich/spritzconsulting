@@ -79,7 +79,6 @@
     leftFill: 0.97,                     // the left column grows to this share of the badge height
     expPadMin: 24,                      // short windows: least My Experience padding (px, both together)
     secMin: 0.6, secPad: 28,            // framed sections: smallest zoom, least room above and below (px)
-    secText: 12,                        // framed sections: smallest text size on screen (px)
     secTitle: 40,                       // every framed section: gap from the header to its title (px)
     magDur: 0.75,                       // magnetic move duration (s)
     magDurSvc: 0.55,                    // the same for moves onto a Services stop (the sideways slide)
@@ -133,13 +132,13 @@
   function clearInline() {
     deck.style.transform = ''; deck.style.marginTop = ''; deck.style.transformOrigin = '';
     h1.style.fontSize = '';
-    hero.style.minHeight = ''; exp.style.minHeight = '';
+    hero.style.minHeight = ''; exp.style.minHeight = ''; hero.style.paddingTop = ''; hero.style.paddingBottom = '';
     exp.style.paddingTop = ''; exp.style.paddingBottom = '';
     studios.style.paddingTop = ''; studios.style.paddingBottom = '';
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     aboutGrid.style.zoom = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
-    fitSecs.forEach(function (f) { (f.texts || []).forEach(function (t) { t.el.style.fontSize = t.inline; }); f.texts = null; if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
+    fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
 
   // Page scale: the largest K at which header + hero (natural height) fit the window.
@@ -188,7 +187,10 @@
 
   function apply() {
     root.classList.remove('frame-fit', 'frame-pair');
+    h1.removeAttribute('data-ts-hold');
     clearInline(); setK(1);
+    var TS = window.__typeSteps;
+    if (TS) TS.reset(document.body);                     // natural sizes first; the five steps are applied once the layout is set
     var vw = root.clientWidth, vh = innerHeight;
     var on = vw >= C.minW && vh >= C.minH;
     state = { on: on, pair: false };
@@ -251,6 +253,7 @@
       h1.style.fontSize = lo2 > fs0 + 0.5 ? px(lo2) : '';
     }
     root.classList.remove('frame-measure');
+    if (TS) TS.snapDown(h1);                             // the fitted headline takes the nearest step at or under its size
     hero.style.minHeight = px(heroFrame);
 
     var expFrame = avail;
@@ -274,6 +277,39 @@
         exp.style.paddingTop = px(N.expPadT * kk); exp.style.paddingBottom = px(N.expPadB * kk);
       }
     }
+    // Five text sizes (type-steps.js), now that the zooms are set. Snapping moves each text to its
+    // nearest step, so the second screen is fitted again with the text at its final size: the
+    // My Experience zoom (photo and gaps; the text keeps its step) goes down until the three
+    // blocks fit at the least padding, then the padding takes what is left.
+    if (TS) {
+      TS.snap(document.body);
+      // A step can sit a few px over the fitted size: the hero's top and bottom padding give that back.
+      var over = heroLeft.parentElement.offsetHeight + N.pads - heroFrame;   // the hero grid, as laid out
+      if (over > 0 && N.pads > 0) {
+        var hc = getComputedStyle(hero), hk = Math.max(0, (N.pads - over) / N.pads);
+        hero.style.paddingTop = px(parseFloat(hc.paddingTop) * hk);
+        hero.style.paddingBottom = px(parseFloat(hc.paddingBottom) * hk);
+      }
+      if (pair) {
+        var setPads = function (k) {
+          studios.style.paddingTop = px(N.stPadT * k); studios.style.paddingBottom = px(N.stPadB * k);
+          exp.style.paddingTop = px(N.expPadT * k); exp.style.paddingBottom = px(N.expPadB * k);
+          if (games) { games.style.paddingTop = px(N.gaPadT * k); games.style.paddingBottom = px(N.gaPadB * k); }
+        };
+        var blocks = function () { return studios.offsetHeight + exp.offsetHeight + (games ? games.offsetHeight : 0); };
+        setPads(C.padMin);
+        var z0 = parseFloat(aboutGrid.style.zoom) || 1;
+        if (blocks() > avail) {
+          var fitsZ = function (z) { aboutGrid.style.zoom = String(z); TS.snap(aboutGrid); return blocks() <= avail; };
+          var lo4 = 0.5, hi4 = z0;
+          for (var w = 0; w < 10; w++) { var m4 = (lo4 + hi4) / 2; if (fitsZ(m4)) lo4 = m4; else hi4 = m4; }
+          fitsZ(Math.floor(lo4 * 1000) / 1000);
+        }
+        var bare = blocks() - pads * C.padMin;
+        setPads(Math.max(C.padMin, Math.min(C.padMax, (avail - bare) / pads)));
+        expFrame = avail - studios.offsetHeight - (games ? games.offsetHeight : 0);
+      }
+    }
     exp.style.minHeight = px(expFrame);
     fitSecs.forEach(function (f) { fitSection(f, avail); });
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
@@ -289,21 +325,9 @@
     var el = f.el, st = el.style, r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     var L = r.left + parseFloat(cs.paddingLeft), W = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var pad = C.secPad;                                  // screen px above and below the content
-    // Text floor (Michele, 13 Dec 2026): no text in the section shows under C.secText px on screen.
-    // Every element with its own text is listed once with its natural size; set(z) raises the ones
-    // that the zoom would take under the floor, before the fit is measured, so the frame still fits.
-    if (!f.texts) {
-      f.texts = [];
-      el.querySelectorAll('*').forEach(function (e) {
-        if (e.closest('svg, script, style')) return;
-        for (var n = e.firstChild; n; n = n.nextSibling) {
-          if (n.nodeType === 3 && n.textContent.trim()) {
-            f.texts.push({ el: e, inline: e.style.fontSize, fs: parseFloat(getComputedStyle(e).fontSize) });
-            break;
-          }
-        }
-      });
-    }
+    // Text: type-steps.js keeps every text on one of the five sizes on screen (12px the smallest),
+    // re-snapped at each zoom before the fit is measured, so the frame still fits.
+    var TS = window.__typeSteps;
     // The band's copy sits at the top of the band (not centred in it), so its title can take the common place under the header.
     if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); f.part.style.alignItems = 'start'; }
     function set(z) {
@@ -312,7 +336,7 @@
       st.paddingLeft = st.paddingRight = '0';
       st.marginLeft = px(L / z); st.width = px(W / z);
       st.paddingTop = px(pad / z); st.paddingBottom = '0'; st.minHeight = '';
-      f.texts.forEach(function (t) { t.el.style.fontSize = t.fs * z < C.secText ? (Math.ceil(C.secText / z * 10) / 10).toFixed(1) + 'px' : t.inline; /* rounded up, never a hair under */ });
+      if (TS) TS.snap(el);
     }
     // Screen distance from the section's top edge to its title, from layout offsets (a reveal
     // transform may still shift the title), in the section's zoomed units times z.

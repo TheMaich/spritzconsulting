@@ -578,9 +578,21 @@ Order (decision 13 Dec 2026): in each stack the games run in order of release, o
 
 On the homepage every section below the hero is framed by the magnetic scroll (`assets/js/frame-fit.js`), one section per wheel or swipe: hero, Experience, Services, Steam Analysis, Testimonials, FAQ and Contact, then free scrolling to the footer.
 
-Services and Steam Analysis are fitted to the window the way the hero and Experience are: each section is zoomed as a picture of itself (down to 60%) until it fills the window under the header exactly, from its title down to the lowest thing its hover shows (the related links under the service cards, the strip's lower feature labels). Its width is divided by the zoom, so on screen it keeps the page width and left edge. Each has one stop, at its top. Michele asked for this after a title stop and then an end stop each cut part of the section (13 Dec 2026). No text in these sections shows under 12px on screen: text the zoom would take below that is set larger before the fit is measured, so the frame still fits. On a window too short to fit the section with that floor (about 700px tall or less), the section gets a second stop that shows its end.
+Services and Steam Analysis are fitted to the window the way the hero and Experience are: each section is zoomed as a picture of itself (down to 60%) until it fills the window under the header exactly, from its title down to the lowest thing its hover shows (the related links under the service cards, the strip's lower feature labels). Its width is divided by the zoom, so on screen it keeps the page width and left edge. Each has one stop, at its top. Michele asked for this after a title stop and then an end stop each cut part of the section (13 Dec 2026). The zoom does not shrink the text: every text keeps its step from the five homepage text sizes below, so the zoom only shrinks images, cards and gaps, and the fit is measured with the text at its final size. On a window too short to fit the section at 60% (about 700px tall or less), the section gets a second stop that shows its end.
 
 Every framed section puts its title 40px under the header (Michele, 13 Dec 2026, so the titles line up as you scroll). In Services and Steam Analysis the fit sets the top padding for that, and the Steam band's copy sits at the top of the band, not centred in it. Testimonials, FAQ and Contact keep their natural size: their first stop puts the title 40px under the header, and a second stop shows their end 32px above the window bottom when they run more than 48px past it. Stops are measured from layout, so reveal transforms never move them.
+
+### Homepage text sizes (decision 13 Dec 2026)
+
+The homepage shows five text sizes on screen and no more (Michele asked for at most five after a count found 29 at 1755 by 918). The steps:
+
+- **96px:** hero headline, the footer line "Say Ciao, anytime."
+- **48px:** section titles (Experience, Services, Steam Analysis, Testimonials, FAQ, Contact).
+- **28px:** card titles, FAQ questions, Experience numbers, names.
+- **18px:** body text, intros, buttons, logo.
+- **14px:** nav, labels, small print. This is also the smallest text on the homepage.
+
+`assets/js/type-steps.js` moves every element with its own text to the step nearest (on a log scale) to the size its CSS gives it, on every page width. Inside a section that frame-fit.js zooms, the font size is the step divided by the zoom, so the text still shows at the step. The hero headline is fitted to the window first and then takes the largest step at or under that size (up to 4% over still counts as 96px; the hero padding gives the few px back). On short windows (about 700px tall) that is 48px, the same as the section titles. On the second screen the My Experience zoom goes down until the strips and Experience fit with the text at its step. The CSS sizes in `index.html` stay as they are: they choose the step, the script sets the size.
 
 ### Homepage nav dot (decision 13 Dec 2026)
 
