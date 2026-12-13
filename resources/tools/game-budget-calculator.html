@@ -1176,7 +1176,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
   }
   .calc-result-wrap .calc-result-label {
-    font-size: clamp(11px, 2.8vw, 13px);
+    font-size: clamp(12px, 2.8vw, 13px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1292,6 +1292,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 @media (max-width: 640px) {
   .recoup-calc-wrap {
     justify-content: center;
+    padding: 0; /* the page already has side padding; 32px more pushed the page 8px sideways on a 375px phone (audit fix, 13 Dec 2026) */
   }
 }
 
@@ -1316,7 +1317,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink-3);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calc-result-breakdown .row span:last-child{
   color: var(--ink);
@@ -1578,7 +1579,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 .calc-floating-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.125em;
   color: var(--clay);
   text-transform: uppercase;

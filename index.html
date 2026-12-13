@@ -127,7 +127,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/assets/css/frame-fit.css?v=20261212">
-<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261206">
+<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261213">
 <!-- Desktop: keep the page hidden until frame-fit.js has set the page scale, so the first frame
      shown is already at the right size (frame-fit.js removes the class and fades the page in). -->
 <script>
@@ -627,7 +627,7 @@ body.is-tab-hidden .dot{
    "See all the consulting services I offer" is a .btn-primary on every screen since 13 Dec 2026,
    so it also gets the Arrow Fill hover. */
 @media (max-width: 767px){
-  main .services-producer-cta .btn-ghost, main .contact-booking .btn-ghost{ background: var(--clay); border-color: transparent; color: var(--paper); box-shadow: var(--shadow-sm); }
+  main .services-producer-cta .btn-ghost, main .contact-booking .btn-ghost{ background: var(--clay); border-color: transparent; color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); }
   main .services-producer-cta .btn-ghost:hover, main .contact-booking .btn-ghost:hover{ background: var(--clay-deep); color: var(--paper); }
   html[data-theme="dark"] main .services-producer-cta .btn-ghost, html[data-theme="dark"] main .contact-booking .btn-ghost{ color: var(--clay-soft); }
 }
@@ -658,7 +658,7 @@ body.is-tab-hidden .dot{
 .btn-primary{
   background: var(--clay);
   color: var(--paper);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
 }
 .btn-primary:hover{ background: var(--clay-deep); color: var(--paper); }
 .btn-ghost{
@@ -783,7 +783,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   background: var(--portrait-bg);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.4), 0 20px 50px -18px color-mix(in srgb, var(--clay) 40%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 20px 50px -18px color-mix(in srgb, var(--clay) 40%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   animation: portrait-float 8s ease-in-out infinite;
   will-change: transform;
 }
@@ -893,7 +893,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   .speech-bubble{ right: -2%; bottom: 3%; max-width: 220px; }
   .bubble-title{ font-size: 13.5px; }
   .bubble-title .hola{ font-size: 16px; }
-  .bubble-sub{ font-size: 11.5px; }
+  .bubble-sub{ font-size: 12px; }
 }
 .capsule-meta{
   display: grid; gap: 14px;
@@ -926,8 +926,9 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   content:""; position: absolute; top:0; bottom:0; width: 120px; z-index: 2;
   pointer-events:none;
 }
-.marquee::before{ left: 0;  background: linear-gradient(to right, var(--paper-2), transparent); }
-.marquee::after{  right: 0; background: linear-gradient(to left,  var(--paper-2), transparent); }
+/* Eased fades, not straight ramps (audit fix, 13 Dec 2026). */
+.marquee::before{ left: 0;  background: linear-gradient(to right, color-mix(in srgb, var(--paper-2) 100%, transparent) 0.0%, color-mix(in srgb, var(--paper-2) 95.7%, transparent) 12.5%, color-mix(in srgb, var(--paper-2) 84.4%, transparent) 25.0%, color-mix(in srgb, var(--paper-2) 68.4%, transparent) 37.5%, color-mix(in srgb, var(--paper-2) 50.0%, transparent) 50.0%, color-mix(in srgb, var(--paper-2) 31.6%, transparent) 62.5%, color-mix(in srgb, var(--paper-2) 15.6%, transparent) 75.0%, color-mix(in srgb, var(--paper-2) 4.3%, transparent) 87.5%, color-mix(in srgb, var(--paper-2) 0%, transparent) 100.0%); }
+.marquee::after{  right: 0; background: linear-gradient(to left, color-mix(in srgb, var(--paper-2) 100%, transparent) 0.0%, color-mix(in srgb, var(--paper-2) 95.7%, transparent) 12.5%, color-mix(in srgb, var(--paper-2) 84.4%, transparent) 25.0%, color-mix(in srgb, var(--paper-2) 68.4%, transparent) 37.5%, color-mix(in srgb, var(--paper-2) 50.0%, transparent) 50.0%, color-mix(in srgb, var(--paper-2) 31.6%, transparent) 62.5%, color-mix(in srgb, var(--paper-2) 15.6%, transparent) 75.0%, color-mix(in srgb, var(--paper-2) 4.3%, transparent) 87.5%, color-mix(in srgb, var(--paper-2) 0%, transparent) 100.0%); }
 .marquee-kicker{
   display: flex; justify-content: space-between; align-items: center;
   font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.065em;
@@ -2608,8 +2609,8 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 /* Shade the card cut off at either edge, so it reads as the next one in line.
    The fade only shows on a side where there is more to scroll to. */
 .svc-viewport{ --fade-l:0px; --fade-r:0px;
-  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
-          mask-image:linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); }
+  -webkit-mask-image:linear-gradient(to right, rgba(0,0,0,0) calc(var(--fade-l) * 0.0), rgba(0,0,0,0.043) calc(var(--fade-l) * 0.125), rgba(0,0,0,0.156) calc(var(--fade-l) * 0.25), rgba(0,0,0,0.316) calc(var(--fade-l) * 0.375), rgba(0,0,0,0.5) calc(var(--fade-l) * 0.5), rgba(0,0,0,0.684) calc(var(--fade-l) * 0.625), rgba(0,0,0,0.844) calc(var(--fade-l) * 0.75), rgba(0,0,0,0.957) calc(var(--fade-l) * 0.875), rgba(0,0,0,1) calc(var(--fade-l) * 1.0), rgba(0,0,0,1) calc(100% - var(--fade-r) * 1.0), rgba(0,0,0,0.957) calc(100% - var(--fade-r) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--fade-r) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--fade-r) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--fade-r) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--fade-r) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--fade-r) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--fade-r) * 0.125), rgba(0,0,0,0) calc(100% - var(--fade-r) * 0.0));
+          mask-image:linear-gradient(to right, rgba(0,0,0,0) calc(var(--fade-l) * 0.0), rgba(0,0,0,0.043) calc(var(--fade-l) * 0.125), rgba(0,0,0,0.156) calc(var(--fade-l) * 0.25), rgba(0,0,0,0.316) calc(var(--fade-l) * 0.375), rgba(0,0,0,0.5) calc(var(--fade-l) * 0.5), rgba(0,0,0,0.684) calc(var(--fade-l) * 0.625), rgba(0,0,0,0.844) calc(var(--fade-l) * 0.75), rgba(0,0,0,0.957) calc(var(--fade-l) * 0.875), rgba(0,0,0,1) calc(var(--fade-l) * 1.0), rgba(0,0,0,1) calc(100% - var(--fade-r) * 1.0), rgba(0,0,0,0.957) calc(100% - var(--fade-r) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--fade-r) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--fade-r) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--fade-r) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--fade-r) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--fade-r) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--fade-r) * 0.125), rgba(0,0,0,0) calc(100% - var(--fade-r) * 0.0)); }
 /* --fade-l and --fade-r are set by script to the visible slice of the cut card, at most 120px. */
 .svc-next:focus-visible, .svc-prev:focus-visible{ outline:2px solid var(--clay); outline-offset:3px; }
 
@@ -2960,12 +2961,12 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   overflow: hidden;
   perspective: 1400px;
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
-    linear-gradient(to right, transparent, var(--paper) 6%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, var(--paper) 94%, transparent);
+    linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+    linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 0.75%, rgba(0,0,0,0.156) 1.5%, rgba(0,0,0,0.316) 2.25%, rgba(0,0,0,0.5) 3.0%, rgba(0,0,0,0.684) 3.75%, rgba(0,0,0,0.844) 4.5%, rgba(0,0,0,0.957) 5.25%, rgba(0,0,0,1) 6.0%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, rgba(0,0,0,1) 94.0%, rgba(0,0,0,0.957) 94.75%, rgba(0,0,0,0.844) 95.5%, rgba(0,0,0,0.684) 96.25%, rgba(0,0,0,0.5) 97.0%, rgba(0,0,0,0.316) 97.75%, rgba(0,0,0,0.156) 98.5%, rgba(0,0,0,0.043) 99.25%, rgba(0,0,0,0) 100.0%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
-    linear-gradient(to right, transparent, var(--paper) 6%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, var(--paper) 94%, transparent);
+    linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+    linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 0.75%, rgba(0,0,0,0.156) 1.5%, rgba(0,0,0,0.316) 2.25%, rgba(0,0,0,0.5) 3.0%, rgba(0,0,0,0.684) 3.75%, rgba(0,0,0,0.844) 4.5%, rgba(0,0,0,0.957) 5.25%, rgba(0,0,0,1) 6.0%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, rgba(0,0,0,1) 94.0%, rgba(0,0,0,0.957) 94.75%, rgba(0,0,0,0.844) 95.5%, rgba(0,0,0,0.684) 96.25%, rgba(0,0,0,0.5) 97.0%, rgba(0,0,0,0.316) 97.75%, rgba(0,0,0,0.156) 98.5%, rgba(0,0,0,0.043) 99.25%, rgba(0,0,0,0) 100.0%);
   mask-composite: intersect;
 }
 .sas-plane{
@@ -3028,11 +3029,11 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   .sas-plane{ left: 50%; }
   .sas-stage{
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
-      linear-gradient(to right, transparent, var(--paper) 14%, var(--paper) 86%, transparent);
+      linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+      linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 1.75%, rgba(0,0,0,0.156) 3.5%, rgba(0,0,0,0.316) 5.25%, rgba(0,0,0,0.5) 7.0%, rgba(0,0,0,0.684) 8.75%, rgba(0,0,0,0.844) 10.5%, rgba(0,0,0,0.957) 12.25%, rgba(0,0,0,1) 14.0%, rgba(0,0,0,1) 86.0%, rgba(0,0,0,0.957) 87.75%, rgba(0,0,0,0.844) 89.5%, rgba(0,0,0,0.684) 91.25%, rgba(0,0,0,0.5) 93.0%, rgba(0,0,0,0.316) 94.75%, rgba(0,0,0,0.156) 96.5%, rgba(0,0,0,0.043) 98.25%, rgba(0,0,0,0) 100.0%);
     mask-image:
-      linear-gradient(to bottom, transparent, var(--paper) 18%, var(--paper) 82%, transparent),
-      linear-gradient(to right, transparent, var(--paper) 14%, var(--paper) 86%, transparent);
+      linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+      linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 1.75%, rgba(0,0,0,0.156) 3.5%, rgba(0,0,0,0.316) 5.25%, rgba(0,0,0,0.5) 7.0%, rgba(0,0,0,0.684) 8.75%, rgba(0,0,0,0.844) 10.5%, rgba(0,0,0,0.957) 12.25%, rgba(0,0,0,1) 14.0%, rgba(0,0,0,1) 86.0%, rgba(0,0,0,0.957) 87.75%, rgba(0,0,0,0.844) 89.5%, rgba(0,0,0,0.684) 91.25%, rgba(0,0,0,0.5) 93.0%, rgba(0,0,0,0.316) 94.75%, rgba(0,0,0,0.156) 96.5%, rgba(0,0,0,0.043) 98.25%, rgba(0,0,0,0) 100.0%);
   }
 }
 /* Phones: a shorter wall under the buttons (decision 11 Dec 2026). */
@@ -3084,13 +3085,17 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 /* Entrance, like the sample gallery on /steam-analysis/: the first time the strip reaches the window, the slides rise
    in from left to right, 40ms apart (sped up 13 Dec 2026), and each tier label fades in once its slide is up (Michele, 13 Dec 2026).
    The script adds .sas-pre only when it can play the entrance, so without it the strip just shows. */
-.sas-deck.sas-pre:not(.is-in) .sas-deck-reel img, .sas-deck.sas-pre:not(.is-in) .sas-deck-tier{ opacity: 0; }
+.sas-deck.sas-pre:not(.is-in) .sas-deck-tier{ opacity: 0; }
+/* The slides overlap, so they never fade one by one (a back slide would show through the one in front):
+   the reel clips them and each slide slides up into it, fully opaque (audit fix, 13 Dec 2026). */
+.sas-deck.sas-pre .sas-deck-reel{ overflow: clip; overflow-clip-margin: 8px; }
+.sas-deck.sas-pre:not(.is-in) .sas-deck-reel img{ transform: translateY(calc(100% + 16px)); }
 .sas-deck.is-in .sas-deck-reel img{ animation: sas-rise .4s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms); }
 .sas-deck.is-in .sas-deck-tier{ animation: sas-fade .5s var(--ease) backwards; }
 .sas-deck.is-in .sas-deck-tier:nth-child(1){ animation-delay: .52s; }
 .sas-deck.is-in .sas-deck-tier:nth-child(2){ animation-delay: .76s; }
 .sas-deck.is-in .sas-deck-tier:nth-child(3){ animation-delay: 1.04s; }
-@keyframes sas-rise{ from{ opacity: 0; transform: translateY(200px); } }
+@keyframes sas-rise{ from{ transform: translateY(calc(100% + 16px)); } }
 @keyframes sas-fade{ from{ opacity: 0; } }
 @media (prefers-reduced-motion: reduce){ .sas-deck .sas-deck-reel img, .sas-deck .sas-deck-tier{ animation: none !important; opacity: 1 !important; } }
     </style>

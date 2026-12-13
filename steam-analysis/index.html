@@ -1152,7 +1152,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .btn .arrow{ transition: transform .3s var(--ease); }
 .btn:hover .arrow{ transform: translateX(3px); }
 .btn:active{ transform: translateY(1px); }
-.btn-primary{ background: var(--clay); color: var(--paper); box-shadow: var(--shadow-sm); }
+.btn-primary{ background: var(--clay); color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); } /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
 .btn-primary:hover{ background: var(--clay-deep); color: var(--paper); }
 .btn-ghost{ border-color: var(--rule); color: var(--ink); background: transparent; }
 .btn-ghost:hover{ border-color: var(--clay); color: var(--clay); }
@@ -1274,7 +1274,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 </style>
 <link rel="stylesheet" href="/assets/css/steam-order-modal.css?v=20261201">
-<link rel="stylesheet" href="/assets/css/steam-sample-gallery.css?v=20261118">
+<link rel="stylesheet" href="/assets/css/steam-sample-gallery.css?v=20261213">
 <style>
 /* The homepage defines --danger (signal magenta); this page only had --accent-2, which is the same colour per theme */
 :root{ --danger: var(--accent-2); }

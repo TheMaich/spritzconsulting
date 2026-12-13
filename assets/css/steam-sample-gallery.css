@@ -38,9 +38,12 @@
   .sa-slide{ transform: rotateY(var(--ry)) translate(var(--tx), var(--y)) scale(var(--s)); transition: transform .25s cubic-bezier(0.25, 0.1, 0.25, 1), border-color .3s var(--ease); }
   .sa-reel:has(.sa-slide-item:is(:hover, :focus-within)) .sa-slide-item{ --y: 0px; }
   .sa-slide-item:is(:hover, :focus-within){ --y: -130px !important; --s: var(--hs); --ry: 45deg; --tx: var(--sx); z-index: 60; }
+  .sa-gallery{ overflow: clip; overflow-clip-margin: 24px; }
   .sa-gallery.is-in .sa-slide{ animation: sa-rise .5s var(--ease) backwards; animation-delay: calc(var(--i) * 50ms); }
 }
-@keyframes sa-rise{ from{ opacity: 0; transform: translateY(200px); } }
+/* No opacity on each slide: the slides overlap, so one by one fades would show the slides behind through
+   the ones in front. The gallery clips them instead and they rise into view (audit fix, 13 Dec 2026). */
+@keyframes sa-rise{ from{ transform: translateY(240px); } }
 
 @media (prefers-reduced-motion: reduce){
   .sa-slide{ transition: none; }

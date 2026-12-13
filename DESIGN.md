@@ -574,6 +574,17 @@ Decision 12 Dec 2026: on `/about/` the games of each job are cards in the style 
 
 Order (decision 13 Dec 2026): in each stack the games run in order of release, oldest first, so the oldest is on the left and on top. The Spritz Consulting studio cards are the exception: most recent client first (Secret Sauce, then Goldpact Goblins). Height (decision 13 Dec 2026): every card, studio cards included, has the same height: 308px (330px on phones, where the cards are narrower). Game cards keep their text at the top; studio cards have a 140px logo band, then the name, the label and a bullet list of the services Michele did for that studio, with clay markers (decision 13 Dec 2026; before, the logo panel filled the rest of the card). The studio label ("Currently working with", "Worked with") and the Career job dates (`.when`) share one size: 14px `--mono` (decision 13 Dec 2026; were 10px and 12px). If a longer name or a new line ever overflows, raise `--gc-h`. Spread (decision 13 Dec 2026): cards in a stack sit up to 88px apart (`--step`, was 66px), less on narrower windows so a stack stays inside its half of the timeline.
 
+### Polish rules (decision 13 Dec 2026)
+
+From an audit against a list of 17 polish tips, Michele asked to fix every clear-cut break. These rules now hold for new work:
+
+- **Overlaps never fade one by one.** Elements that overlap (the homepage deck strip, the /steam-analysis/ sample fan) enter without per-item opacity: a clipping parent hides them and each slides in fully opaque, or the whole group fades as one.
+- **Fades are eased.** An edge fade (masks, marquee shades, carousel edges, the slide wall) uses eased stops (smoothstep in eight steps), never a straight two-stop ramp, so the fade has no visible end line.
+- **Shadows on clay are tinted.** A clay element's hairline shadow is `color-mix(in srgb, var(--clay) 45%, #000)` and its glow clay at 30%, not black. Dark cards keep the `--shadow-sm` and `--shadow-md` tokens.
+- **Quote marks hang.** The homepage testimonials hang the opening quote mark outside the text edge (`hanging-punctuation: first`, or a negative first-line indent where it is not supported).
+- **No text under 12px.** Labels, badges, table heads and chart labels are 12px or larger (51 rules raised from 10 to 11px on the homepage, About, Resources and the tool pages).
+- **Nothing scrolls sideways at 375px.** The game budget calculator's link row lost its extra 32px side padding on phones.
+
 ### Known breaks
 
 Parts of the current site that break a principle and wait for a fix. Remove a line when it is fixed.

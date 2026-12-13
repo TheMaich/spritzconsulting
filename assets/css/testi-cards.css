@@ -73,6 +73,10 @@ html[data-theme="light"]{ --logo-tile: var(--paper-3); }
   font-family: var(--serif); font-size: var(--tc-q); line-height: var(--tc-lh);
   color: var(--ink); text-align: left; text-wrap: pretty;
 }
+/* The opening quote mark hangs outside the text edge, so the words line up with the name above
+   (audit fix, 13 Dec 2026). Safari does it natively; elsewhere a negative first-line indent the width of the mark. */
+@supports (hanging-punctuation: first){ .tc-quote{ hanging-punctuation: first; } }
+@supports not (hanging-punctuation: first){ .tc-quote{ text-indent: var(--tc-hang, -0.42em); } }
 
 /* ---------- No script yet: a row the reader scrolls ---------- */
 .tc-track{ display: flex; gap: var(--tc-gap); align-items: flex-start; overflow-x: auto; scrollbar-width: none; padding-block: 18px 30px; }
