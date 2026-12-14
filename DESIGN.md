@@ -354,6 +354,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Touch screens** (`hover: none`): the panel is always visible above the list and the list does not blur.
 - **Highlighted tier:** `.sa-tier.pick` (Indie) keeps a constant clay border and glow.
 - **Solo Dev:** `.sa-limit` shows the cap of three analyses.
+- **Ladder (decision 14 Dec 2026):** the Indie and Publisher cards list only what they add over the tier before them, under a lead line (`.sa-lead`: "Everything in Solo Dev, plus:", "All the Indie's data and page review, plus:"). The lead is a plain sentence-case paragraph at the list size in `ink-2`, never an uppercase label or a pill. It dims with the list on hover and hides with it when the phone deck shows the "Made for" note. Never write "Everything in Indie" on the Publisher card: the Publisher deck has no SWOT.
 - **Button** (`.sa-tier .sa-buy`): decision 12 Dec 2026, the three tier buttons are the same: filled clay with the Arrow Fill hover (see Arrow Fill Button). The order popup's submit also has `.sa-buy` but sits outside the cards, so it keeps its own look (checkout is frozen).
 - **Order:** the button carries `data-order="free|standard|premium"` and opens the Order modal below, on any page that loads the modal files. The `href` is the fallback when the script does not run. On the homepage it points to `/steam-analysis/?tier=free|standard|premium`.
 - **Reveal:** the card sits inside an element with `data-reveal`, so it fades up on scroll like every other section.
