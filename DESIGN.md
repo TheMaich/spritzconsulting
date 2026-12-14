@@ -466,6 +466,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 **Theme toggle.** Segmented pill control. `aria-pressed="true"` button gets ink fill / paper text; inactive buttons hover to ink. Toggle persists to `localStorage` as `mdn-theme`; preload script applies before paint to avoid flash.
 
+**Homepage logo strips (decision 14 Dec 2026).** The two strips around My Experience are built the same way and stay the same height: a mono label ("Studios and orgs I've worked with" above the studio logos, "Games I helped to ship" above the game covers), then one row of 104px tiles, with the same padding. The games row has no extra top margin.
+
 **Pending cleanup.** `assets/logo-saber.png/.webp` kept only for cached pages, delete after 2026-10-09. Nothing references them; the marquee uses `logo-saber-v2`.
 
 ## 6. Do's and Don'ts
