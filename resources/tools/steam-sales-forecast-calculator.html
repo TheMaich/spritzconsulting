@@ -1234,7 +1234,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   height: 16px;
   flex-shrink: 0;
 }
-.article-wrap .answer-lead{ font-size: 17px; line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
+.calc-notes .answer-lead{ font-size: 16px; line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
+.calc-notes .answer-lead strong{ font-weight: 500; }
+.calc-notes > p:not(.answer-lead):not(.calc-notes-meta){ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+.calc-notes > p:not(.answer-lead):not(.calc-notes-meta) + ul{ margin-top: 28px; }
+.calc-notes .calc-step-link{ margin-top: 24px; text-decoration: none; color: var(--ink-2); }
 .bench-wrap{ margin: 6px 0 22px; overflow-x: auto; }
 .bench-table{ width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
 .bench-table caption{ text-align: left; font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); padding: 0 0 8px; }
@@ -1507,26 +1511,6 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         Experimental
       </div>
       <p class="deck">Predict Steam sales from your wishlist count with this free Steam sales and revenue calculator. Before launch: estimate Week 1, Month 1 and Year One copies sold from your wishlists. After launch: enter your actual Week 1 numbers and see how you track against benchmarks.</p>
-      <p class="answer-lead"><strong>A Steam wishlist turns into about 0.15 to 0.20 copies sold in the first week at the median, and about 0.70 copies by the end of year one.</strong> The rate falls as the wishlist count grows, and individual games land 10 to 20 times above or below it. Use the benchmarks below as a starting point, then enter your own numbers.</p>
-      <div class="bench-wrap">
-        <table class="bench-table">
-          <caption>Steam wishlist to sales benchmarks used by this calculator</caption>
-          <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Week 1 copies per wishlist, all games (used here under 10,000 wishlists)</th><td>0.20</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, all-game median</td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, over 10,000 wishlists (used here for 10,000 to 25,000)</th><td>0.17</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a></td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, over 25,000 wishlists</th><td>0.15</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a></td></tr>
-            <tr><th scope="row">Same, counting only games priced above $10</th><td>0.10</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>. The page does not say outright that this sits inside the 25,000+ group.</td></tr>
-            <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>This tool's base, inside the range. Low end from <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, April 2024</a> (27% against 22%). High end derived from <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>.</td></tr>
-            <tr><th scope="row">Year One revenue compared with Week 1 revenue (applied here to copies)</th><td>3.16x</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, 2020 to 2023 releases</td></tr>
-            <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>, 126 of 160 reader-submitted games. The figure is read from a chart.</td></tr>
-            <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>. The figures are read from a chart.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Source pages last checked on 30 November 2026. The method, limits and every constant are under Advanced settings.</p>
-      <p>Planning launch week too? Use the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
-      <a href="/resources/tools/steam-wishlist-target-calculator.html" class="calc-step-link">← Previous step: Steam Wishlist Target Calculator</a>
     </article>
   </div>
 
@@ -1780,6 +1764,25 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 
       <div class="calc-notes">
         <div class="calc-notes-label">Notes</div>
+        <p class="answer-lead"><strong>A Steam wishlist turns into about 0.15 to 0.20 copies sold in the first week at the median, and about 0.70 copies by the end of year one.</strong> The rate falls as the wishlist count grows, and individual games land 10 to 20 times above or below it. Use the benchmarks below as a starting point, then enter your own numbers.</p>
+        <div class="bench-wrap">
+          <table class="bench-table">
+            <caption>Steam wishlist to sales benchmarks used by this calculator</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Week 1 copies per wishlist, all games (used here under 10,000 wishlists)</th><td>0.20</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, all-game median</td></tr>
+              <tr><th scope="row">Week 1 copies per wishlist, over 10,000 wishlists (used here for 10,000 to 25,000)</th><td>0.17</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a></td></tr>
+              <tr><th scope="row">Week 1 copies per wishlist, over 25,000 wishlists</th><td>0.15</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a></td></tr>
+              <tr><th scope="row">Same, counting only games priced above $10</th><td>0.10</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>. The page does not say outright that this sits inside the 25,000+ group.</td></tr>
+              <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>This tool's base, inside the range. Low end from <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, April 2024</a> (27% against 22%). High end derived from <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>.</td></tr>
+              <tr><th scope="row">Year One revenue compared with Week 1 revenue (applied here to copies)</th><td>3.16x</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, 2020 to 2023 releases</td></tr>
+              <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>, 126 of 160 reader-submitted games. The figure is read from a chart.</td></tr>
+              <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>. The figures are read from a chart.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Source pages last checked on 30 November 2026. The method, limits and every constant are under Advanced settings.</p>
+        <p>Planning launch week too? Use the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
         <ul>
           <li><strong>Experimental tool.</strong> This calculator is based on publicly available industry data, but the underlying metrics are subject to significant variance, genre-specific differences, and market conditions that no dataset fully captures. Use it to explore possible scenarios and pressure-test assumptions. Don't use it as a basis for financial decisions without cross-referencing with your own data and professional advice.</li>
           <li><strong>Where the Week 1 conversion comes from.</strong> The calculator picks a median by wishlist tier: 0.20 copies per wishlist for under 10,000 wishlists (the all-games median, no tier-specific value exists), 0.17 for 10,000 to 25,000 (median for launches above 10,000 wishlists), and 0.15 for 25,000 and above. Sources: <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a> (100+ games) and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (partly paywalled; the points cited here are visible before the paywall)</a>. For games priced above $10 the October 2025 data gives 0.10 against 0.15 overall. No source gives a figure for cheaper games, so the sub-$10 value is unsourced, and the ease between $10 and $15 is this tool's own choice that avoids a jump at $10. Gamalytic found price effects confounded with wishlist count. The low case uses about 0.025, roughly one tenth of the median, from the 2024 poll range (about one tenth to ten times the median). Results between the worst and best performers still vary by 10 to 20x.</li>
@@ -1792,6 +1795,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           <li><strong>Estimation only.</strong> Both sections give directional indicators for exploring scenarios. The actual outcome depends on your game quality, review scores (higher review scores convert better in Gamalytic's data), price point, genre, timing, and marketing execution. This tool has not been validated against real launches yet. Cross-check the results with your own data before any financial decision.</li>
         </ul>
         <p class="calc-notes-meta">Last reviewed against the sources above: <time datetime="2026-11-30">30 Nov 2026</time></p>
+        <a href="/resources/tools/steam-wishlist-target-calculator.html" class="calc-step-link">← Previous step: Steam Wishlist Target Calculator</a>
       </div>
 
     </div>
