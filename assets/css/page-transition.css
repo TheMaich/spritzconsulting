@@ -9,6 +9,8 @@
      power1.in (cubic-bezier(.11, 0, .5, 0)), so the leading edge glows a little;
    - a 6px clay line runs along the slanted edge (15 Dec 2026): the old page is
      clipped 6px ahead of the new one, and the gap shows the clay behind both;
+     it lands on the bottom edge, holds 0.15s, then closes from both sides to the
+     centre in 0.35s;
    - the header has its own layer and does not move, so the wipe passes under it.
 
    It uses the cross-document View Transitions API: no script and no change to
@@ -20,12 +22,12 @@
 
   .site-header{ view-transition-name: site-header; }
 
-  ::view-transition-group(root){ animation-duration: 1s; }
+  ::view-transition-group(root){ animation-duration: 1.5s; }
 
   /* The clay seen in the gap between the two pages: the line on the leading edge. */
   ::view-transition-image-pair(root){ background: var(--clay); }
 
-  /* pt-edge must keep the same time and curve as pt-wipe, or the line changes thickness. */
+  /* pt-edge must keep the same time and curve as the first part of pt-wipe (1s), or the line changes thickness. */
   ::view-transition-old(root){
     animation:
       pt-dim 1s linear both,
@@ -33,7 +35,7 @@
   }
   ::view-transition-new(root){
     animation:
-      pt-wipe 1s cubic-bezier(.496, .004, 0, 1) both,
+      pt-wipe 1.5s linear both,   /* each part has its own curve, in the keyframes */
       pt-settle 1s cubic-bezier(.11, 0, .5, 0) both;
   }
 
@@ -45,12 +47,28 @@
 
 /* The shapes run 1% past the sides, so no clay shows along the window edges. */
 @keyframes pt-wipe{
-  from{ clip-path: polygon(-1% 0, 101% 0, 101% 0, -1% -50%); }
-  to{   clip-path: polygon(-1% 0, 101% 0, 101% 100%, -1% 100%); }
+  /* 0 to 1s: the wipe, landing 6px above the bottom, so the line rests on the bottom edge. */
+  0%{
+    clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% 0, -1% -50%, -1% 100%, -1% 100%);
+    animation-timing-function: cubic-bezier(.496, .004, 0, 1);
+  }
+  /* 1s to 1.15s: the line holds. */
+  66.667%{
+    clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(100% - 6px), -1% calc(100% - 6px), -1% 100%, -1% 100%);
+    animation-timing-function: linear;
+  }
+  /* 1.15s to 1.5s: the new page covers the line from both sides to the centre. */
+  76.667%{
+    clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(100% - 6px), -1% calc(100% - 6px), -1% 100%, -1% 100%);
+    animation-timing-function: cubic-bezier(.7, 0, .2, 1);
+  }
+  100%{
+    clip-path: polygon(-1% 0, 101% 0, 101% 100%, 50% 100%, 50% calc(100% - 6px), 50% calc(100% - 6px), 50% 100%, -1% 100%);
+  }
 }
 @keyframes pt-edge{
   from{ clip-path: polygon(-1% calc(-50% + 6px), 101% 6px, 101% calc(100% + 6px), -1% calc(100% + 6px)); }
-  to{   clip-path: polygon(-1% calc(100% + 6px), 101% calc(100% + 6px), 101% calc(100% + 6px), -1% calc(100% + 6px)); }
+  to{   clip-path: polygon(-1% 100%, 101% 100%, 101% calc(100% + 6px), -1% calc(100% + 6px)); }
 }
 @keyframes pt-dim{
   from{ filter: brightness(1); }
