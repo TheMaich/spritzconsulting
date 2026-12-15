@@ -136,6 +136,7 @@
     exp.style.paddingTop = ''; exp.style.paddingBottom = '';
     studios.style.paddingTop = ''; studios.style.paddingBottom = '';
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
+    [studios, games].forEach(function (s) { var k = s && s.querySelector('.marquee-kicker'); if (k) k.style.paddingBottom = ''; });
     aboutGrid.style.zoom = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
     fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
@@ -163,6 +164,25 @@
     }
     root.classList.remove('frame-k', 'frame-measure');
     return k;
+  }
+
+  // Logo strips: the same visible gap above the label, between the label and the tiles, and below
+  // the tiles. The three share the space the strip already has, so its height (and the framing of
+  // the second screen) does not change. The label is measured by its capitals, not its line box.
+  function evenStrip(strip) {
+    var kicker = strip && strip.querySelector('.marquee-kicker'), label = kicker && kicker.firstElementChild;
+    if (!label) return;
+    var cs = getComputedStyle(label), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = ctx.measureText('H'), lead = (label.offsetHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    var over = lead + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, under = lead + m.fontBoundingBoxDescent;
+    if (!(over >= 0 && under >= 0)) return;
+    var ss = getComputedStyle(strip), ks = getComputedStyle(kicker);
+    var total = parseFloat(ss.paddingTop) + parseFloat(ks.paddingBottom) + parseFloat(ss.paddingBottom);
+    var gap = (total + over + under) / 3;
+    if (gap < over || gap < under) return;
+    strip.style.paddingTop = px(gap - over); kicker.style.paddingBottom = px(gap - under);
+    strip.style.paddingBottom = px(total - parseFloat(strip.style.paddingTop) - parseFloat(kicker.style.paddingBottom));
   }
 
   function natural() {
@@ -311,6 +331,7 @@
       }
     }
     exp.style.minHeight = px(expFrame);
+    evenStrip(studios); evenStrip(games);
     fitSecs.forEach(function (f) { fitSection(f, avail); });
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
