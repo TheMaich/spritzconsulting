@@ -7,7 +7,7 @@
 .sa-sample{ padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(32px, 4vw, 56px); }
 
 .sa-sample .hl{ color: var(--clay); font-weight: 650; }
-.sa-gallery{ position: relative; overflow-x: clip; padding: clamp(16px, 3vw, 32px) 0; }   /* no frame and no fill: the slides sit on the page */
+.sa-gallery{ position: relative; isolation: isolate; /* keeps the slide z-indexes (up to 60) under the sticky header (40) */ overflow-x: clip; padding: clamp(16px, 3vw, 32px) 0; }   /* no frame and no fill: the slides sit on the page */
 .sa-track{ display: flex; }
 .sa-reel{ list-style: none; margin: 0; padding: 8px 16px 32px; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex: none; }
 .sa-reel::-webkit-scrollbar{ display: none; }
