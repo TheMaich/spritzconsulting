@@ -561,6 +561,8 @@ body.is-tab-hidden .dot{
 }
 #consultancy{ padding-top: clamp(28px, 3.5vw, 56px); padding-bottom: clamp(32px, 4vw, 64px); }
 #consultancy .about-title{ font-size: clamp(28px, 3.4vw, 44px); }
+/* Phones and tablets: the photo starts tilted 7deg, which reached past the window and made the page wider than the screen. */
+@media (max-width: 899px){ #consultancy, .hero{ overflow-x: clip; } }   /* .hero: the tilted card, on the narrowest phones */
 #services{ padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 28px); }
 #faq{ padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(40px, 6vw, 72px); }
 #testimonials{ padding-top: calc(clamp(64px, 11vw, 144px) + 150px); padding-bottom: clamp(40px, 6vw, 72px); } /* pushed down under the Steam Analysis section (Michele, 12 Dec 2026): room kept for a block still to be decided */
@@ -2973,6 +2975,8 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   .sas-ctas{ grid-auto-flow: row; }
 }
 .sas-ctas .btn{ justify-content: center; padding: 19px 32px; font-size: 17px; }
+@media (max-width: 389px){ .sas-ctas .btn{ padding-left: 24px; font-size: 14px; } }   /* narrow phones: the buttons stay inside the screen */
+@media (max-width: 359px){ main .services-producer-cta .btn{ max-width: 100%; white-space: normal; } }
 
 /* Slide wall. Columns of deck slides scroll up and down on a tilted plane.
    Edges fade with mask-image (not a paper overlay) so the WebGL background
