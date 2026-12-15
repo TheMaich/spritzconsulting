@@ -71,9 +71,10 @@
     fontWait: 300,                      // first paint: longest wait for the fonts (ms)
     kMin: 0.85, kMax: 1.6,              // page scale range
     padMin: 0.15, padMax: 2.5,          // second screen: padding range, as a share of the natural padding
-    stripGap: 20,                       // logo strips: largest gap around the label and the tiles (px)
-    expText: 560, expRoom: 20,          // tall windows: least text column width, least room above and below My Experience (px)
+    stripGap: 20, stripGapMin: 14, stripGapLow: 10,      // logo strips: largest gap around the label and the tiles (px), and the least when My Experience is tight
+    expText: 560, expRoom: 30,          // tall windows: least text column width, least room above and below My Experience (px)
     eMax: 1.3,                          // My Experience alone: largest growth of its content
+    expTight: 0.89,                     // smallest My Experience content scale used to win that room (the button label keeps its step)
     eMin: 0.85,                         // short windows: smallest My Experience content scale that lets the two strips in
     cardMin: 0.6,                       // short windows: smallest hero card scale
     headMin: 40,                        // short windows: smallest headline size (px)
@@ -172,7 +173,7 @@
   // the tiles. The three share the space the strip already has, up to C.stripGap each; My Experience
   // takes what is left over, so the second screen still fills the window. The label is measured by
   // its capitals, not its line box.
-  function evenStrip(strip) {
+  function evenStrip(strip, most) {
     var kicker = strip && strip.querySelector('.marquee-kicker'), label = kicker && kicker.firstElementChild;
     if (!label) return;
     var cs = getComputedStyle(label), ctx = document.createElement('canvas').getContext('2d');
@@ -182,10 +183,11 @@
     if (!(over >= 0 && under >= 0)) return;
     var ss = getComputedStyle(strip), ks = getComputedStyle(kicker);
     var total = parseFloat(ss.paddingTop) + parseFloat(ks.paddingBottom) + parseFloat(ss.paddingBottom);
-    var gap = Math.min(C.stripGap, (total + over + under) / 3);
+    var gap = Math.min(most || C.stripGap, (total + over + under) / 3);
     if (gap < over || gap < under) return;
     strip.style.paddingTop = px(gap - over); kicker.style.paddingBottom = px(gap - under);
     strip.style.paddingBottom = px(gap);
+    return gap;
   }
 
   // My Experience uses the height it has. The text keeps its size (five steps), so the photo takes
@@ -194,7 +196,7 @@
   function growExp(frame) {
     if (!aboutPhoto) return;
     var z = parseFloat(aboutGrid.style.zoom) || 1;
-    var room = Math.max(vis(aboutGrid) / K, frame - 2 * C.expRoom) + 0.5;
+    var room = Math.max(vis(aboutGrid.children[0]) / K, frame - 2 * C.expRoom) + 0.5;   // the photo and its caption never push past the text column
     var most = Math.floor(aboutGrid.clientWidth - parseFloat(getComputedStyle(aboutGrid).columnGap) - C.expText / z);
     var fits = function () { return vis(aboutGrid) / K <= room; };
     // The largest width from lo (which fits) to hi that still fits.
@@ -206,7 +208,7 @@
     var w0 = aboutPhoto.offsetWidth;
     aboutPhoto.style.maxWidth = '';                      // the cap from natural() was set before the text took its steps
     var w1 = aboutPhoto.offsetWidth;
-    if (!fits()) widest(function (w) { aboutPhoto.style.maxWidth = w + 'px'; }, w0, w1);
+    if (!fits()) widest(function (w) { aboutPhoto.style.maxWidth = w + 'px'; }, w0 * 0.75, w1);
     else if (most > w1) widest(function (w) { aboutGrid.style.gridTemplateColumns = 'minmax(0, 1fr) ' + w + 'px'; }, w1, most);
     exp.style.paddingTop = exp.style.paddingBottom = px(Math.max(0, Math.min(C.expRoom, (frame - vis(aboutGrid) / K) / 2)));
   }
@@ -356,7 +358,26 @@
         expFrame = avail - studios.offsetHeight - (games ? games.offsetHeight : 0);
       }
     }
-    evenStrip(studios); evenStrip(games);
+    var sGap = evenStrip(studios); evenStrip(games);
+    // My Experience tight against the strips: the strips' six gaps give it room, down to C.stripGapMin.
+    // Where that is not enough, the content shrinks a little too (C.expTight), and its paragraph takes the smaller step.
+    if (pair) {
+      var lackAt = function () { return vis(aboutGrid.children[0]) / K + 2 * C.expRoom - (avail - (vis(studios) + vis(games)) / K); };
+      var give = 6 * Math.max(0, sGap - C.stripGapMin), zE = parseFloat(aboutGrid.style.zoom) || 1;
+      if (TS && zE > C.expTight && lackAt() > give) {
+        var roomy = function (z) { aboutGrid.style.zoom = String(z); TS.snap(aboutGrid); return lackAt() <= give; };
+        // Step by step from the largest: the text height jumps where a text changes step, so halving would skip sizes.
+        for (var z5 = Math.floor(zE * 200) / 200; z5 > C.expTight && !roomy(z5); z5 = Math.round(z5 * 200 - 1) / 200) {}
+        if (z5 <= C.expTight) roomy(C.expTight);
+      }
+      var lack = lackAt();
+      if (lack > 0 && sGap > C.stripGapLow) {
+        // Shortest windows that still hold all three: the gaps go lower, only until the text has 20px above and below.
+        var tight = Math.max(Math.min(sGap, C.stripGapMin), sGap - lack / 6), still = lack - 6 * (sGap - tight) - 20;
+        if (still > 0) tight = Math.max(C.stripGapLow, tight - still / 6);
+        evenStrip(studios, tight); evenStrip(games, tight);
+      }
+    }
     if (pair) expFrame = avail - (vis(studios) + vis(games)) / K;
     if (pair) growExp(expFrame);
     exp.style.minHeight = px(expFrame);

@@ -1262,6 +1262,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 /* Centred under the counter, a step larger than the inline buttons (Michele, 15 Dec 2026). */
 .about-cta{ margin: 32px 0 0; text-align: center; }
 .about-cta .btn{ padding: 14px 26px; font-size: 18px; }
+/* Screens up to 1080p: a slightly smaller button, so the section keeps room around it. */
+@media (min-width: 901px) and (max-height: 1000px){
+  .about-cta .btn{ padding: 10px 22px; }
+}
 .about-prose strong{ color: var(--ink); font-weight: 600; }
 .about-prose em{ color: var(--clay); font-style: normal; }
 .about-prose a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
@@ -3760,7 +3764,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="assets/js/smooth-scroll.js" defer></script>
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
-<script src="/assets/js/frame-fit.js?v=20261215g" defer></script>
+<script src="/assets/js/frame-fit.js?v=20261215i" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261215" defer></script>
 <script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
 <script>
