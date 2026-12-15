@@ -71,6 +71,7 @@
     fontWait: 300,                      // first paint: longest wait for the fonts (ms)
     kMin: 0.85, kMax: 1.6,              // page scale range
     padMin: 0.15, padMax: 2.5,          // second screen: padding range, as a share of the natural padding
+    stripGap: 20,                       // logo strips: largest gap around the label and the tiles (px)
     eMax: 1.3,                          // My Experience alone: largest growth of its content
     eMin: 0.85,                         // short windows: smallest My Experience content scale that lets the two strips in
     cardMin: 0.6,                       // short windows: smallest hero card scale
@@ -167,8 +168,9 @@
   }
 
   // Logo strips: the same visible gap above the label, between the label and the tiles, and below
-  // the tiles. The three share the space the strip already has, so its height (and the framing of
-  // the second screen) does not change. The label is measured by its capitals, not its line box.
+  // the tiles. The three share the space the strip already has, up to C.stripGap each; My Experience
+  // takes what is left over, so the second screen still fills the window. The label is measured by
+  // its capitals, not its line box.
   function evenStrip(strip) {
     var kicker = strip && strip.querySelector('.marquee-kicker'), label = kicker && kicker.firstElementChild;
     if (!label) return;
@@ -179,10 +181,10 @@
     if (!(over >= 0 && under >= 0)) return;
     var ss = getComputedStyle(strip), ks = getComputedStyle(kicker);
     var total = parseFloat(ss.paddingTop) + parseFloat(ks.paddingBottom) + parseFloat(ss.paddingBottom);
-    var gap = (total + over + under) / 3;
+    var gap = Math.min(C.stripGap, (total + over + under) / 3);
     if (gap < over || gap < under) return;
     strip.style.paddingTop = px(gap - over); kicker.style.paddingBottom = px(gap - under);
-    strip.style.paddingBottom = px(total - parseFloat(strip.style.paddingTop) - parseFloat(kicker.style.paddingBottom));
+    strip.style.paddingBottom = px(gap);
   }
 
   function natural() {
@@ -330,8 +332,9 @@
         expFrame = avail - studios.offsetHeight - (games ? games.offsetHeight : 0);
       }
     }
-    exp.style.minHeight = px(expFrame);
     evenStrip(studios); evenStrip(games);
+    if (pair) expFrame = avail - (vis(studios) + vis(games)) / K;
+    exp.style.minHeight = px(expFrame);
     fitSecs.forEach(function (f) { fitSection(f, avail); });
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
