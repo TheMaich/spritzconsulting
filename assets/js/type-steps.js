@@ -80,6 +80,8 @@
   own();
   document.addEventListener('DOMContentLoaded', own);
   addEventListener('load', own);
-  var t = null;
-  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(own, 120); });
+  // On a phone the address bar hides and shows while scrolling, and each time fires a resize with the same
+  // width. Snapping the whole page then froze the scroll (15 Dec 2026), so there only a new width counts.
+  var t = null, w = innerWidth, touch = matchMedia('(hover: none) and (pointer: coarse)');
+  addEventListener('resize', function () { if (touch.matches && innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(own, 120); });
 })();

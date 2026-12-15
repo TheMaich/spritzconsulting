@@ -687,7 +687,7 @@
   /* ---------- Run ---------- */
   var rz, lastW = 0, lastH = 0;
   function onResize() {
-    if (innerWidth === lastW && innerHeight === lastH) return;
+    if (innerWidth === lastW && (innerHeight === lastH || touchOnly.matches)) return;   // touch: a new height is only the address bar
     lastW = innerWidth; lastH = innerHeight;
     clearTimeout(rz); rz = setTimeout(apply, 100);
   }
