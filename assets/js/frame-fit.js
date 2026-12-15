@@ -72,7 +72,7 @@
     kMin: 0.85, kMax: 1.6,              // page scale range
     padMin: 0.15, padMax: 2.5,          // second screen: padding range, as a share of the natural padding
     stripGap: 20,                       // logo strips: largest gap around the label and the tiles (px)
-    expText: 560, expRoom: 40,          // tall windows: least text column width, least room above and below My Experience (px)
+    expText: 560, expRoom: 20,          // tall windows: least text column width, least room above and below My Experience (px)
     eMax: 1.3,                          // My Experience alone: largest growth of its content
     eMin: 0.85,                         // short windows: smallest My Experience content scale that lets the two strips in
     cardMin: 0.6,                       // short windows: smallest hero card scale
@@ -139,7 +139,7 @@
     studios.style.paddingTop = ''; studios.style.paddingBottom = '';
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     [studios, games].forEach(function (s) { var k = s && s.querySelector('.marquee-kicker'); if (k) k.style.paddingBottom = ''; });
-    aboutGrid.style.zoom = ''; aboutGrid.style.gridTemplateColumns = ''; aboutGrid.classList.remove('is-tall');
+    aboutGrid.style.zoom = ''; aboutGrid.style.gridTemplateColumns = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
     fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
@@ -189,26 +189,26 @@
   }
 
   // My Experience uses the height it has. The text keeps its size (five steps), so the photo takes
-  // the room: its column widens while the text column keeps C.expText and the section keeps
-  // C.expRoom above and below (in shorter windows, while the photo is no taller than the text).
-  // The stats then stretch until the two columns end together.
+  // the room: it fills its column, then the column widens, while the text column keeps C.expText on
+  // screen and the section keeps C.expRoom above and below (or the photo is no taller than the text).
   function growExp(frame) {
     if (!aboutPhoto) return;
-    var h0 = aboutGrid.offsetHeight, cap = aboutPhoto.style.maxWidth;
+    var z = parseFloat(aboutGrid.style.zoom) || 1;
+    var room = Math.max(vis(aboutGrid) / K, frame - 2 * C.expRoom) + 0.5;
+    var most = Math.floor(aboutGrid.clientWidth - parseFloat(getComputedStyle(aboutGrid).columnGap) - C.expText / z);
+    var fits = function () { return vis(aboutGrid) / K <= room; };
+    // The largest width from lo (which fits) to hi that still fits.
+    var widest = function (set, lo, hi) {
+      set(hi); if (fits()) return;
+      for (var i = 0; i < 9; i++) { var m = (lo + hi) / 2; set(m); if (fits()) lo = m; else hi = m; }
+      set(Math.floor(lo));
+    };
+    var w0 = aboutPhoto.offsetWidth;
     aboutPhoto.style.maxWidth = '';                      // the cap from natural() was set before the text took its steps
-    if (aboutGrid.offsetHeight > h0) { aboutPhoto.style.maxWidth = cap; return; }
-    if ((parseFloat(aboutGrid.style.zoom) || 1) !== 1) return;
-    var room = Math.max(h0, frame - 2 * C.expRoom), w0 = aboutPhoto.offsetWidth;
-    var most = Math.floor(aboutGrid.clientWidth - parseFloat(getComputedStyle(aboutGrid).columnGap) - C.expText);
-    if (most <= w0) return;
-    var set = function (w) { aboutGrid.style.gridTemplateColumns = 'minmax(0, 1fr) ' + w + 'px'; return aboutGrid.offsetHeight <= room; };
-    if (!set(most)) {
-      var lo = w0, hi = most;
-      for (var i = 0; i < 8; i++) { var m = (lo + hi) / 2; if (set(m)) lo = m; else hi = m; }
-      if (!set(Math.floor(lo)) || lo < w0 + 1) { aboutGrid.style.gridTemplateColumns = ''; return; }
-    }
-    aboutGrid.classList.add('is-tall');
-    exp.style.paddingTop = exp.style.paddingBottom = px(Math.max(0, Math.min(C.expRoom, (frame - aboutGrid.offsetHeight) / 2)));
+    var w1 = aboutPhoto.offsetWidth;
+    if (!fits()) widest(function (w) { aboutPhoto.style.maxWidth = w + 'px'; }, w0, w1);
+    else if (most > w1) widest(function (w) { aboutGrid.style.gridTemplateColumns = 'minmax(0, 1fr) ' + w + 'px'; }, w1, most);
+    exp.style.paddingTop = exp.style.paddingBottom = px(Math.max(0, Math.min(C.expRoom, (frame - vis(aboutGrid) / K) / 2)));
   }
 
   function natural() {

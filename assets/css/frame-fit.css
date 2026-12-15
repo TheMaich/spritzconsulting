@@ -12,11 +12,6 @@ html.frame-k{ overflow-y: scroll !important; }   /* the scroll bar stays, so the
 .frame-fit .hero{ justify-content: center; }
 .frame-fit #consultancy{ display: flex; flex-direction: column; justify-content: center; }
 
-/* The photo has grown into the spare height (growExp in frame-fit.js), and the stats
-   stretch so the text column ends level with it. */
-.frame-fit #consultancy .about-grid.is-tall > :first-child{ align-self: stretch; display: flex; flex-direction: column; }
-.frame-fit #consultancy .about-grid.is-tall .process-rail{ flex: 1 1 auto; grid-auto-rows: 1fr; }
-
 /* Split strips: the games strip sits under My Experience, so its track needs no top gap. */
 .marquee--games .marquee-track--reverse{ margin-top: 0; }
 
