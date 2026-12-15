@@ -1326,7 +1326,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-15",
       "inLanguage": "en"
     },
     {
@@ -1371,7 +1371,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           "name": "How do I estimate Steam revenue from wishlists?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes and discounts."
+            "text": "Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes, regional pricing and discounts."
           }
         },
         {
@@ -1395,7 +1395,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           "name": "How much of the estimated Steam revenue do I keep?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You keep less than the figure shown, because it is gross revenue. Steam takes 30%, and refunds, taxes and discounts come out too. If a publisher funds the game, recoupment and their revenue share also apply, which the publishing break-even calculator works through."
+            "text": "You keep less than the figure shown, because this calculator gives gross revenue: copies times your launch price. It does not work out net revenue. Net revenue is what is left after Steam's 30% cut, taxes and refunds. Regional pricing and sale discounts lower it too, because players in some countries, and anyone who buys in a sale, pay less than your launch price. To estimate net revenue, enter your launch price in the publishing break-even calculator. It shows the average net per copy after the platform cut, regional pricing, taxes and refunds, and you can change each rate. Multiply that by the copies estimated here. If a publisher funds the game, recoupment and their revenue share also apply."
           }
         }
       ]
@@ -1504,13 +1504,14 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
   <div class="article-wrap">
     <article>
       <h1>Steam sales predictor: wishlist to sales and revenue calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-12-14">14 December 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2026-12-15">15 December 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <div class="experimental-badge">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Experimental
       </div>
       <p class="deck">Predict Steam sales from your wishlist count with this free Steam sales and revenue calculator. Before launch: estimate Week 1, Month 1 and Year One copies sold from your wishlists. After launch: enter your actual Week 1 numbers and see how you track against benchmarks.</p>
+      <p class="calc-hint">The current median wishlist to sales conversion on Steam is about 0.20 copies per wishlist in Week 1 across all games (<a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>). For games with over 25,000 wishlists at launch it is 0.15 (<a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>). The calculator uses both figures.</p>
     </article>
   </div>
 
@@ -1518,7 +1519,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
     <div class="calculator">
 
       <h2 class="calc-part-header">Pre-launch forecast</h2>
-      <p class="calc-part-sub">Estimate your launch sales from what you know today.</p>
+      <p class="calc-part-sub calc-hint">Estimate your launch sales from what you know today. If you start from a revenue goal, work backwards: the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> turns the net revenue you need into copies to sell, and the <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam wishlist target calculator</a> turns those copies into the wishlists you need at launch.</p>
 
       <div class="calc-group">
         <label class="calc-label" for="wishlists">Wishlists at launch</label>
@@ -1753,13 +1754,15 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <h2>How accurate is a Steam sales estimator?</h2>
         <p>Directional only. The best and worst performers differ by 10 to 20 times, and the games that outperform usually did so through things you can't model in advance, such as influencer virality, co-op word of mouth or being a major franchise. Check any estimate against your own Steamworks data before using it for a decision.</p>
         <h2>How do I estimate Steam revenue from wishlists?</h2>
-        <p>Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes and discounts.</p>
+        <p>Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes, regional pricing and discounts.</p>
         <h2>Can this Steam revenue calculator check a released game?</h2>
         <p>Only your own. Open After launch and enter your launch wishlists and Week 1 sales to see how you track against the benchmarks. You can add your Week 1 reviews as a rough cross-check. The tool does not look up what other games on Steam have earned.</p>
         <h2>What do I need to use this Steam sales calculator?</h2>
         <p>You need your wishlist count at launch, your launch price and your launch type. Your follower count is optional and works as a sanity check on the wishlist number. You do not have to sign up or leave an email address.</p>
         <h2>How much of the estimated Steam revenue do I keep?</h2>
-        <p>You keep less than the figure shown, because it is gross revenue. Steam takes 30%, and refunds, taxes and discounts come out too. If a publisher funds the game, recoupment and their revenue share also apply, which the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> works through.</p>
+        <p>You keep less than the figure shown, because this calculator gives gross revenue: copies times your launch price. It does not work out net revenue.</p>
+        <p>Net revenue is what is left after Steam's 30% cut, taxes and refunds. Regional pricing and sale discounts lower it too, because players in some countries, and anyone who buys in a sale, pay less than your launch price.</p>
+        <p>To estimate net revenue, enter your launch price in the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a>. It shows the average net per copy after the platform cut, regional pricing, taxes and refunds, and you can change each rate. Multiply that by the copies estimated here. If a publisher funds the game, recoupment and their revenue share also apply.</p>
       </section>
 
       <div class="calc-notes">
