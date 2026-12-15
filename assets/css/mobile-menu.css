@@ -1,0 +1,44 @@
+/* Mobile menu: round menu and close buttons, and the open and close animations of the Steam order window
+   (assets/css/steam-order-modal.css: om-in, om-fade and om-pop). Loaded by every page with the menu, after its own
+   styles. The page scripts only flip data-open and aria-expanded; assets/js/mobile-menu.js covers links that leave
+   the page. Decision 16 Dec 2026. */
+
+/* Round buttons, the look of .om-close. 44px, not 40, to stay an easy tap target. */
+.site-header .menu-toggle, .mobile-menu .menu-toggle{
+  border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s var(--ease), color .2s var(--ease), transform .5s cubic-bezier(0.34, 1.45, 0.64, 1), opacity .2s var(--ease);
+}
+.site-header .menu-toggle svg, .mobile-menu .menu-toggle svg{ width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; }
+@media (hover: hover){
+  .site-header .menu-toggle:hover, .mobile-menu .menu-toggle:hover{ border-color: var(--clay); color: var(--clay); }
+}
+.site-header .menu-toggle:focus-visible, .mobile-menu .menu-toggle:focus-visible{ border-color: var(--clay); color: var(--clay); outline: none; }
+
+/* The menu's top row sits exactly over the header, so the X takes the place of the menu button. */
+.mobile-menu{ padding-top: 18px; }
+
+/* Open: the sheet fades in, the links rise into place, the X pops in with a quarter turn. */
+.mobile-menu[data-open="true"]{ animation: mm-fade .28s var(--ease); }
+.mobile-menu[data-open="true"] :is(nav, .foot){ animation: mm-in .28s var(--ease); }
+.mobile-menu[data-open="true"] .menu-toggle{ animation: mm-pop .5s cubic-bezier(0.34, 1.45, 0.64, 1); }   /* no fill: it would block the closing transition */
+@keyframes mm-fade{ from{ opacity: 0; } to{ opacity: 1; } }
+@keyframes mm-in{ from{ opacity: 0; transform: translateY(12px) scale(.98); } to{ opacity: 1; transform: none; } }
+@keyframes mm-pop{ from{ transform: scale(.4) rotate(-90deg); opacity: 0; } to{ transform: none; opacity: 1; } }
+
+/* Close: the same, backwards. display waits for the fade (allow-discrete); a browser without it closes at once. */
+.mobile-menu{ transition: opacity .28s var(--ease), display .28s allow-discrete; }
+.mobile-menu :is(nav, .foot){ transition: opacity .28s var(--ease), transform .28s var(--ease); }
+.mobile-menu[data-open="false"]{ opacity: 0; pointer-events: none; }
+.mobile-menu[data-open="false"] :is(nav, .foot){ opacity: 0; transform: translateY(12px) scale(.98); }
+.mobile-menu[data-open="false"] .menu-toggle{ transform: scale(.4) rotate(-90deg); opacity: 0; transition-duration: .28s; transition-timing-function: var(--ease); }
+
+/* The menu button turns away while the menu is open and pops back when it closes. */
+.site-header .menu-toggle[aria-expanded="true"]{ transform: scale(.4) rotate(90deg); opacity: 0; transition-duration: .2s; transition-timing-function: var(--ease); }
+
+/* A link to another page: no closing animation, so the page transition never catches the menu half faded. */
+.mobile-menu.is-leaving, .mobile-menu.is-leaving *{ transition: none !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .mobile-menu, .mobile-menu :is(nav, .foot, .menu-toggle), .site-header .menu-toggle{ animation: none !important; transition: none !important; }
+}

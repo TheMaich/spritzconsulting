@@ -440,7 +440,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Phone bottom bar:** 768px and narrower (`assets/css/book-bar.css`, `assets/js/book-bar.js`): a floating card in the style of the calculators' sticky result panel (small uppercase label over a large figure, with the button on the right), inside the page gutters, 24px above the bottom edge. Homepage: "Book a call", shown between the hero and the contact section. Steam Analysis: "Pick your tier", jumps to `#versions`, shown once the tier cards have scrolled away and kept to the end of the page.
-- **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, no numbers.
+- **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, no numbers. The menu button and its X are round, like the X of the Steam order window (decision 16 Dec 2026): 44px, rule border, no fill, clay on hover and keyboard focus. The menu opens and closes with that window's animations, 280ms on `--ease`: the sheet fades, the links rise 12px, and the X pops in with a quarter turn while the menu button turns away; closing plays them backwards. The X sits exactly where the menu button was. A link to another page closes the menu at once, so the page transition starts clean. Source: `assets/css/mobile-menu.css` and `assets/js/mobile-menu.js`, on every page with the menu, after `book-call.css`. Off under reduced motion.
 
 ### Signature Components
 
