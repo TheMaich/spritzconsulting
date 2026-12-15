@@ -630,7 +630,7 @@ body.is-tab-hidden .dot{
    Not the sticky discovery call bar, the carousel arrows or the FAQ toggles. */
 @media (max-width: 767px){
   main .cta-row, main .form-foot{ justify-content: center; }
-  main .services-producer-cta, main .about-cta{ text-align: center; }
+  main .services-producer-cta{ text-align: center; }
   main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
   main .contact-booking .btn{ justify-self: center; }
 }
@@ -1260,7 +1260,9 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   color: var(--ink-2);
 }
 .about-prose p{ margin: 0; }
-.about-cta{ margin: 28px 0 0; }
+/* Centred under the counter, a step larger than the inline buttons (Michele, 15 Dec 2026). */
+.about-cta{ margin: 22px 0 0; text-align: center; }
+.about-cta .btn{ padding: 14px 26px; font-size: 18px; }
 .about-prose strong{ color: var(--ink); font-weight: 600; }
 .about-prose em{ color: var(--clay); font-style: normal; }
 .about-prose a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
@@ -2568,8 +2570,11 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 /* Related links: no card of their own. They slide out from under the service card when the
    slide is hovered or a link in it has keyboard focus. The slide spans the card and this row,
    so the pointer can move down onto the links without losing the hover. */
-.svc-related{ position:relative; z-index:0; display:flex; flex-direction:column; align-items:stretch; gap:8px; margin:0; padding:0; align-self:start; text-align:center;
-  opacity:0; transform:translateY(-14px); pointer-events:none; transition:opacity .35s var(--ease), transform .45s var(--ease); }
+.svc-related{ position:relative; z-index:0; display:flex; flex-direction:column; align-items:stretch; gap:8px; margin:0; padding:0; align-self:start; text-align:center; pointer-events:none; }
+/* The label and the links come out one after the other, 0.12s apart (--d is set only while the card
+   is hovered, so they leave together). The links' own colour change has no delay. */
+.svc-related > *{ --d:0s; opacity:0; transform:translateY(-14px);
+  transition:opacity .35s var(--ease) var(--d), transform .45s var(--ease) var(--d), border-color .2s var(--ease), color .2s var(--ease); }
 .svc-card{ z-index:1; }
 /* Only the card and the links once shown take the pointer: the slide's empty area under a card
    (the row is as tall as the longest list of links) must not reveal hidden links. A 12px strip
@@ -2577,9 +2582,13 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .svc-cards > li{ pointer-events:none; }
 .svc-cards > li > .svc-card{ pointer-events:auto; }
 .svc-related::before{ content:""; position:absolute; left:0; right:0; bottom:100%; height:12px; }
-.svc-cards > li:hover .svc-related, .svc-cards > li:focus-within .svc-related{ opacity:1; transform:none; pointer-events:auto; }
-@media (hover: none){ .svc-related{ opacity:1; transform:none; pointer-events:auto; } }
-@media (prefers-reduced-motion: reduce){ .svc-related{ transition:none; transform:none; } }
+.svc-cards > li:hover .svc-related, .svc-cards > li:focus-within .svc-related{ pointer-events:auto; }
+.svc-cards > li:hover .svc-related > *, .svc-cards > li:focus-within .svc-related > *{ opacity:1; transform:none; }
+.svc-cards > li:hover .svc-related > :nth-child(2), .svc-cards > li:focus-within .svc-related > :nth-child(2){ --d:.12s; }
+.svc-cards > li:hover .svc-related > :nth-child(3), .svc-cards > li:focus-within .svc-related > :nth-child(3){ --d:.24s; }
+.svc-cards > li:hover .svc-related > :nth-child(4), .svc-cards > li:focus-within .svc-related > :nth-child(4){ --d:.36s; }
+@media (hover: none){ .svc-related{ pointer-events:auto; } .svc-related > *{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .svc-related > *{ transition:none; transform:none; } }
 /* Phones (one card and a slice, below 768px): no "Made for" panel and no related links,
    so each card is only the title, the description and the list (decision 11 Dec 2026). */
 @media (max-width: 767px){
@@ -2587,7 +2596,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
 }
 .svc-related .related-label{ font-family:var(--mono); font-size:12px; letter-spacing:.125em; text-transform:uppercase; color:var(--ink-2); margin:2px 0 0; }
-.svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; transition:border-color .2s var(--ease), color .2s var(--ease); }
+.svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; }
 .svc-related a:hover{ border-color:var(--clay); color:var(--clay); }
 /* Price and button sit at the bottom of every card, so the three line up. */
 /* The link to the full services page sits under the intro, outside the cards. */
