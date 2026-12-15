@@ -1178,7 +1178,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 #consultancy .about-grid{ grid-template-columns: 1fr; }
 #consultancy .process-rail{ margin-top: 32px; }
-/* Number and label on one line, on the same baseline; the numbers share a width so the labels line up. */
+/* Number and label on one line, on the same baseline; the label sits right after its number. */
 #consultancy .step{
   padding: 16px 18px;
   gap: 10px;
@@ -1186,7 +1186,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   display: flex;
   align-items: baseline;
 }
-#consultancy .step-n{ font-size: 56px; flex: none; min-width: 1.08em; }
+#consultancy .step-n{ font-size: 56px; flex: none; }
 #consultancy .step h3, #consultancy .step .step-label{ font-size: 19px; }
 
 /* About photo — scroll-linked frame reveal */
@@ -4073,17 +4073,20 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (counters.length) {
     const targets = counters.map(el => parseInt(el.dataset.count, 10));
+    const suffixes = counters.map(el => el.dataset.count.replace(/^\d+/, ''));   // the plus in "15+"
+    const show = (i, n) => { counters[i].textContent = n + suffixes[i]; };
     if (reduceMotion) {
-      counters.forEach((el, i) => { el.textContent = targets[i]; });
+      counters.forEach((el, i) => show(i, targets[i]));
     } else {
       const locked = counters.map(() => false);
       let spinning = false;
       const randomFor = (target) => {
-        const digits = String(target).length;
-        const max = Math.pow(10, digits);
-        return Math.floor(Math.random() * max);
+        // Always as many digits as the final number, so the label beside it does not move.
+        const min = target > 9 ? Math.pow(10, String(target).length - 1) : 0;
+        const max = Math.pow(10, String(target).length);
+        return min + Math.floor(Math.random() * (max - min));
       };
-      counters.forEach((el, i) => { el.textContent = randomFor(targets[i]); });
+      counters.forEach((el, i) => show(i, randomFor(targets[i])));
       let lastFlip = 0;
       const flipInterval = 70;
       const tick = (now) => {
@@ -4091,7 +4094,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
         if (now - lastFlip >= flipInterval) {
           lastFlip = now;
           counters.forEach((el, i) => {
-            if (!locked[i]) el.textContent = randomFor(targets[i]);
+            if (!locked[i]) show(i, randomFor(targets[i]));
           });
         }
         requestAnimationFrame(tick);
@@ -4106,7 +4109,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
           const delay = i * 380;
           setTimeout(() => {
             locked[i] = true;
-            el.textContent = targets[i];
+            show(i, targets[i]);
             el.classList.add('is-locked');
             if (locked.every(Boolean)) spinning = false;
           }, delay);
