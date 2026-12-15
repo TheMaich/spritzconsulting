@@ -7,9 +7,9 @@
      linear 1s (their black overlay at 0.7 opacity);
    - the new page starts slightly bright and settles over the same 1s on
      power1.in (cubic-bezier(.11, 0, .5, 0)), so the leading edge glows a little;
-   - a 4px clay line runs along the slanted edge (15 Dec 2026): the old page is
-     clipped 4px ahead of the new one, and the gap shows the clay behind both;
-     it thins to 1px on the way down, lands on the bottom edge, holds 0.15s, then closes from both sides to the
+   - a clay line runs along the slanted edge (15 Dec 2026): the old page is
+     clipped a little ahead of the new one, and the gap shows the clay behind both;
+     it is thicker the faster it moves (8px at top speed, 1px when slow), lands on the bottom edge, holds 0.15s, then closes from both sides to the
      centre in 0.25s;
    - the header has its own layer and does not move, so the wipe passes under it.
 
@@ -27,12 +27,12 @@
   /* The clay seen in the gap between the two pages: the line on the leading edge. */
   ::view-transition-image-pair(root){ background: var(--clay); }
 
-  /* pt-edge must keep the same time and curve as the first part of pt-wipe (1s), or the line's thickness
-     jumps. It thins evenly from 4px at the top to 1px at the bottom. */
+  /* pt-edge must keep the same time, cuts and curves as the first part of pt-wipe (1s), or the line's
+     thickness jumps. The line follows the speed: 1px at rest, 8px at the fastest point. */
   ::view-transition-old(root){
     animation:
       pt-dim 1s linear both,
-      pt-edge 1s cubic-bezier(.496, .004, 0, 1) both;
+      pt-edge 1s linear both;     /* same cuts and curves as pt-wipe */
   }
   ::view-transition-new(root){
     animation:
@@ -48,11 +48,22 @@
 
 /* The shapes run 1% past the sides, so no clay shows along the window edges. */
 @keyframes pt-wipe{
-  /* 0 to 1s: the wipe, landing 1px above the bottom, so the line thins from 4px to 1px on the way and rests on the bottom edge. */
-  0%{
-    clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% 0, -1% -50%, -1% 100%, -1% 100%);
-    animation-timing-function: cubic-bezier(.496, .004, 0, 1);
-  }
+  /* 0 to 1s: the wipe. These steps are the one curve cubic-bezier(.496, .004, 0, 1) cut into pieces, so the
+     movement is the same as with the whole curve. pt-edge has the same cuts; the gap between the two is the line. */
+  0%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(0% + 0px), -1% calc(-50% + 0px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.408, 0.014, 0.735, 0.37); }
+  8.681%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(2.897% - 0.03px), -1% calc(-45.654% - 0.03px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.419, 0.238, 0.742, 0.58); }
+  14.176%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(10.554% - 0.11px), -1% calc(-34.17% - 0.11px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.403, 0.294, 0.725, 0.631); }
+  16.996%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(19.304% - 0.19px), -1% calc(-21.044% - 0.19px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.38, 0.312, 0.702, 0.648); }
+  18.78%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(28.352% - 0.28px), -1% calc(-7.471% - 0.28px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.347, 0.322, 0.671, 0.657); }
+  20.092%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(36.817% - 0.37px), -1% calc(5.226% - 0.37px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.333, 0.333, 0.666, 0.666); }
+  20.157%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(37.252% - 0.37px), -1% calc(5.879% - 0.37px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.322, 0.329, 0.65, 0.663); }
+  21.209%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(44.174% - 0.44px), -1% calc(16.261% - 0.44px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.261, 0.333, 0.566, 0.673); }
+  24.811%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(62.02% - 0.62px), -1% calc(43.031% - 0.62px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.286, 0.342, 0.615, 0.677); }
+  27.54%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(70.551% - 0.71px), -1% calc(55.826% - 0.71px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.288, 0.348, 0.617, 0.683); }
+  31.196%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(78.476% - 0.78px), -1% calc(67.713% - 0.78px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.284, 0.36, 0.614, 0.696); }
+  36.939%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(86.612% - 0.87px), -1% calc(79.918% - 0.87px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.283, 0.385, 0.613, 0.723); }
+  45.899%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(93.948% - 0.94px), -1% calc(90.922% - 0.94px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.288, 0.437, 0.619, 0.777); }
+  57.939%{ clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(98.604% - 0.99px), -1% calc(97.906% - 0.99px), -1% 100%, -1% 100%); animation-timing-function: cubic-bezier(0.298, 0.65, 0.629, 1); }
   /* 1s to 1.15s: the line holds. */
   71.429%{
     clip-path: polygon(-1% 0, 101% 0, 101% 100%, 101% 100%, 101% calc(100% - 1px), -1% calc(100% - 1px), -1% 100%, -1% 100%);
@@ -67,9 +78,23 @@
     clip-path: polygon(-1% 0, 101% 0, 101% 100%, 50% 100%, 50% calc(100% - 1px), 50% calc(100% - 1px), 50% 100%, -1% 100%);
   }
 }
+/* The old page's edge: the new page's edge plus the line, 1px + 7px x (speed now / top speed). */
 @keyframes pt-edge{
-  from{ clip-path: polygon(-1% calc(-50% + 4px), 101% 4px, 101% calc(100% + 4px), -1% calc(100% + 4px)); }
-  to{   clip-path: polygon(-1% 100%, 101% 100%, 101% calc(100% + 4px), -1% calc(100% + 4px)); }
+  0%{ clip-path: polygon(-1% calc(-50% + 1.01px), 101% calc(0% + 1.01px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.408, 0.014, 0.735, 0.37); }
+  12.153%{ clip-path: polygon(-1% calc(-45.654% + 1.8px), 101% calc(2.897% + 1.8px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.419, 0.238, 0.742, 0.58); }
+  19.846%{ clip-path: polygon(-1% calc(-34.17% + 3.25px), 101% calc(10.554% + 3.25px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.403, 0.294, 0.725, 0.631); }
+  23.794%{ clip-path: polygon(-1% calc(-21.044% + 5.15px), 101% calc(19.304% + 5.15px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.38, 0.312, 0.702, 0.648); }
+  26.291%{ clip-path: polygon(-1% calc(-7.471% + 6.96px), 101% calc(28.352% + 6.96px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.347, 0.322, 0.671, 0.657); }
+  28.129%{ clip-path: polygon(-1% calc(5.226% + 7.63px), 101% calc(36.817% + 7.63px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.333, 0.333, 0.666, 0.666); }
+  28.22%{ clip-path: polygon(-1% calc(5.879% + 7.63px), 101% calc(37.252% + 7.63px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.322, 0.329, 0.65, 0.663); }
+  29.693%{ clip-path: polygon(-1% calc(16.261% + 7.15px), 101% calc(44.174% + 7.15px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.261, 0.333, 0.566, 0.673); }
+  34.735%{ clip-path: polygon(-1% calc(43.031% + 4.27px), 101% calc(62.02% + 4.27px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.286, 0.342, 0.615, 0.677); }
+  38.556%{ clip-path: polygon(-1% calc(55.826% + 3.03px), 101% calc(70.551% + 3.03px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.288, 0.348, 0.617, 0.683); }
+  43.674%{ clip-path: polygon(-1% calc(67.713% + 2.09px), 101% calc(78.476% + 2.09px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.284, 0.36, 0.614, 0.696); }
+  51.714%{ clip-path: polygon(-1% calc(79.918% + 1.3px), 101% calc(86.612% + 1.3px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.283, 0.385, 0.613, 0.723); }
+  64.258%{ clip-path: polygon(-1% calc(90.922% + 0.67px), 101% calc(93.948% + 0.67px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.288, 0.437, 0.619, 0.777); }
+  81.114%{ clip-path: polygon(-1% calc(97.906% + 0.25px), 101% calc(98.604% + 0.25px), 101% calc(100% + 8px), -1% calc(100% + 8px)); animation-timing-function: cubic-bezier(0.298, 0.65, 0.629, 1); }
+  100%{ clip-path: polygon(-1% calc(100% + 0px), 101% calc(100% + 0px), 101% calc(100% + 8px), -1% calc(100% + 8px)); }
 }
 @keyframes pt-dim{
   from{ filter: brightness(1); }
