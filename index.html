@@ -630,7 +630,7 @@ body.is-tab-hidden .dot{
    Not the sticky discovery call bar, the carousel arrows or the FAQ toggles. */
 @media (max-width: 767px){
   main .cta-row, main .form-foot{ justify-content: center; }
-  main .services-producer-cta{ text-align: center; }
+  main .services-producer-cta, main .about-cta{ text-align: center; }
   main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
   main .contact-booking .btn{ justify-self: center; }
 }
@@ -1242,8 +1242,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 @media (min-width: 900px){
   #consultancy .about-grid{
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
+    align-items: start;
   }
+  /* The capitals of the title sit level with the photo's top corner (the photo is tilted, so the corner is above its box). */
+  #consultancy .about-title{ margin-top: -14px; }
   #consultancy .about-photo{ max-width: none; }
   #consultancy .process-rail{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1258,6 +1260,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   color: var(--ink-2);
 }
 .about-prose p{ margin: 0; }
+.about-cta{ margin: 28px 0 0; }
 .about-prose strong{ color: var(--ink); font-weight: 600; }
 .about-prose em{ color: var(--clay); font-style: normal; }
 .about-prose a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
@@ -2418,7 +2421,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
         <div class="about-prose" data-reveal>
           <p>QA at <strong>34BigThings</strong> and <strong>Rebellion</strong>. Production back at 34BigThings. Publishing Production at <strong>Raw Fury</strong>. Most recently Producer at <strong>Untold Games</strong> on <em>City&nbsp;20</em>. Now, Independent Producer, Co-founder of Scuola Nash and juror at Indie Arena Booth.</p>
           <p>The teams I worked with ranged from AAA studios to one-person indie developers.</p>
-          <p><a href="/about/">More about me</a></p>
         </div>
         <div class="process-rail" data-reveal>
           <div class="step">
@@ -2428,7 +2430,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
             </div>
           </div>
           <div class="step">
-            <div class="step-n" data-count="10">10</div>
+            <div class="step-n" data-count="10+">10+</div>
             <div>
               <p class="step-label">Years in games</p>
             </div>
@@ -2446,6 +2448,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
             </div>
           </div>
         </div>
+        <p class="about-cta" data-reveal><a class="btn btn-primary" href="/about/" data-cta="home_experience">See my experience</a></p>
       </div>
       <figure class="about-photo" data-scroll-frame>
         <div class="about-photo-rot">
