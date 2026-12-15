@@ -7,6 +7,8 @@
      linear 1s (their black overlay at 0.7 opacity);
    - the new page starts slightly bright and settles over the same 1s on
      power1.in (cubic-bezier(.11, 0, .5, 0)), so the leading edge glows a little;
+   - a 6px clay line runs along the slanted edge (15 Dec 2026): the old page is
+     clipped 6px ahead of the new one, and the gap shows the clay behind both;
    - the header has its own layer and does not move, so the wipe passes under it.
 
    It uses the cross-document View Transitions API: no script and no change to
@@ -20,8 +22,14 @@
 
   ::view-transition-group(root){ animation-duration: 1s; }
 
+  /* The clay seen in the gap between the two pages: the line on the leading edge. */
+  ::view-transition-image-pair(root){ background: var(--clay); }
+
+  /* pt-edge must keep the same time and curve as pt-wipe, or the line changes thickness. */
   ::view-transition-old(root){
-    animation: pt-dim 1s linear both;
+    animation:
+      pt-dim 1s linear both,
+      pt-edge 1s cubic-bezier(.496, .004, 0, 1) both;
   }
   ::view-transition-new(root){
     animation:
@@ -35,9 +43,14 @@
   ::view-transition-new(site-header){ animation: none; }
 }
 
+/* The shapes run 1% past the sides, so no clay shows along the window edges. */
 @keyframes pt-wipe{
-  from{ clip-path: polygon(0 0, 100% 0, 100% 0, 0 -50%); }
-  to{   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  from{ clip-path: polygon(-1% 0, 101% 0, 101% 0, -1% -50%); }
+  to{   clip-path: polygon(-1% 0, 101% 0, 101% 100%, -1% 100%); }
+}
+@keyframes pt-edge{
+  from{ clip-path: polygon(-1% calc(-50% + 6px), 101% 6px, 101% calc(100% + 6px), -1% calc(100% + 6px)); }
+  to{   clip-path: polygon(-1% calc(100% + 6px), 101% calc(100% + 6px), 101% calc(100% + 6px), -1% calc(100% + 6px)); }
 }
 @keyframes pt-dim{
   from{ filter: brightness(1); }
