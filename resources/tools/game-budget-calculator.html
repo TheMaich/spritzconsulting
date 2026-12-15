@@ -1519,6 +1519,24 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .calc-notes a:hover, .calc-hint a:hover{ color: var(--clay-deep); }
 
 /* Quick answers: short direct answers to the questions this tool is built for. */
+.cost-link{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--clay); }
+.cost-section{ margin: 20px 0 8px; }
+.cost-section p{ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+.cost-section h2{ margin-top: 0; }
+.cost-section a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cost-section a:hover{ color: var(--clay-deep); }
+.cost-table-wrap{ margin: 6px 0 22px; overflow-x: auto; }
+.cost-table{ width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.cost-table caption{ text-align: left; font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); padding: 0 0 8px; }
+.cost-table th, .cost-table td{ text-align: left; padding: 9px 24px 9px 0; border-top: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
+.cost-table th{ font-weight: 500; color: var(--ink); }
+.cost-table td:nth-child(2), .cost-table th:nth-child(2){ text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.cost-table td:last-child{ padding-right: 0; }
+@media (max-width: 640px){
+  .cost-table th, .cost-table td{ padding-right: 14px; }
+  .cost-table td:nth-child(2){ white-space: normal; }
+}
+.calc-faq a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
 .calc-faq p{ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 12px; }
@@ -1623,7 +1641,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "datePublished": "2026-05-24",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-15",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1682,6 +1700,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@id": "https://spritzconsulting.com/resources/tools/game-budget-calculator.html#faq",
       "url": "https://spritzconsulting.com/resources/tools/game-budget-calculator.html",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost to make an indie game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the postmortems cited here, totals run from about $1,000 for a part-time solo game with no wages counted (iZBOT postmortem, 2017) to $650,000 for a team of two to three over 40 months (Judgment postmortem, 2018). HushCrasher estimates that half of solo-scale games on Steam cost less than $65,000 (HushCrasher, November 2025), and the average for small and medium studios is about $885,000 (GameDev Reports on the HushCrasher study). With a publisher, the total also includes markup, marketing and services. Enter your own figures in the calculator on this page to add them up."
+          }
+        },
         {
           "@type": "Question",
           "name": "What goes into a game's budget in a publishing deal?",
@@ -1790,9 +1816,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="article-wrap">
     <article>
       <h1>Publisher's game budget calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2026-12-15">15 December 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Four inputs give you one total, built for the moment a publisher asks: <em>what's the all-in number</em>.</p>
+      <p>How much does it cost to make an indie game? Half of the solo-scale games on Steam cost less than $65,000, according to a model by <a class="cost-link" href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>, and published budgets for small teams reach $650,000. See the <a class="cost-link" href="#indie-game-cost">costs by team size</a>, or add up your own budget below.</p>
       <p>The total is the number for the ask slide in the <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a>. Publishers check it against what the game can realistically earn, as <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a> explains. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
     </article>
   </div>
@@ -1895,6 +1922,26 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <div class="calc-result-breakdown" id="breakdown"></div>
       <p class="calc-result-note"><strong>Recoupment.</strong> As a general rule, the developer doesn't see a revenue share until net sales clear this total, but this isn't written in stone. Some deals carve out marketing, tier the recoupment, or apply different rules to different cost buckets. Read the recoupment clause before assuming anything.</p>
 
+      <section class="cost-section" id="indie-game-cost" aria-labelledby="indie-game-cost-title">
+        <h2 class="calc-notes-label" id="indie-game-cost-title">Indie game development costs by team size</h2>
+        <p>Most of the cost is people's time, so the total depends on team size, on how long the work takes and on whether the founders count their own wages. The table shows what developers reported and what one large study estimated.</p>
+        <div class="cost-table-wrap">
+          <table class="cost-table">
+            <caption>Published indie game budgets</caption>
+            <thead><tr><th scope="col">Team</th><th scope="col">Cost</th><th scope="col">What it covers, and source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Solo developer, part time, about 18 months</th><td>About $1,000</td><td>Art, ads, licences and fees. The developer did not count their own time. <a href="https://www.gamedeveloper.com/business/izbot-indie-game-postmortem" target="_blank" rel="noopener noreferrer">iZBOT postmortem, 2017</a>.</td></tr>
+              <tr><th scope="row">Solo developer or a few friends</th><td>Half under $65,000</td><td>Estimates from a model, for Steam games released from 2022 to 2025 with at least 10 reviews. <a href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>.</td></tr>
+              <tr><th scope="row">3 people, about 12 months</th><td>€125,935</td><td>Includes wages. Marketing was paid by the publisher and is not included. <a href="https://www.gamedeveloper.com/business/dead-in-bermuda-post-mortem-in-numbers-part-2" target="_blank" rel="noopener noreferrer">Dead In Bermuda postmortem, 2016</a>.</td></tr>
+              <tr><th scope="row">2 to 3 people, 40 months</th><td>$650,000</td><td>Includes $94,000 of marketing and the wages the team gave up to make the game. <a href="https://www.gamedeveloper.com/business/judging-judgment-analyzing-early-access-finances-of-our-first-indie-game" target="_blank" rel="noopener noreferrer">Judgment postmortem, 2018</a>.</td></tr>
+              <tr><th scope="row">Small or medium studio</th><td>About $885,000</td><td>Average from the same model. HushCrasher puts the median at 14 times a solo game. <a href="https://gamedevreports.substack.com/p/hushcrasher-80-games-released-on" target="_blank" rel="noopener noreferrer">GameDev Reports on the HushCrasher study</a>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For comparison, the indie fund <a href="https://www.innersloth.com/outersloth/" target="_blank" rel="noopener noreferrer">Outersloth</a> says it will most likely fund games with budgets between $50,000 and $2 million.</p>
+        <p>These are mostly development costs. A publisher also counts its markup, marketing and services such as porting, QA and localisation, and recoups all of them from sales. That is why the total in a funding ask is higher than the cost of development alone. Put the total in the ask slide of the <a href="/resources/publisher-pitch-deck-template.html">publisher pitch deck template</a>, then use the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> to see how many copies would pay it back.</p>
+      </section>
+
       <div class="context-cta-shell">
         <div class="context-cta">
           <span class="cta-spotlight" aria-hidden="true"></span>
@@ -1922,6 +1969,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <section class="calc-faq" aria-label="Quick answers">
         <div class="calc-notes-label">Quick answers</div>
+        <h2>How much does it cost to make an indie game?</h2>
+        <p>In the postmortems cited here, totals run from about $1,000 for a part-time solo game with no wages counted (<a href="https://www.gamedeveloper.com/business/izbot-indie-game-postmortem" target="_blank" rel="noopener noreferrer">iZBOT postmortem, 2017</a>) to $650,000 for a team of two to three over 40 months (<a href="https://www.gamedeveloper.com/business/judging-judgment-analyzing-early-access-finances-of-our-first-indie-game" target="_blank" rel="noopener noreferrer">Judgment postmortem, 2018</a>). HushCrasher estimates that half of solo-scale games on Steam cost less than $65,000 (<a href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>), and the average for small and medium studios is about $885,000 (<a href="https://gamedevreports.substack.com/p/hushcrasher-80-games-released-on" target="_blank" rel="noopener noreferrer">GameDev Reports on the HushCrasher study</a>). With a publisher, the total also includes markup, marketing and services. Enter your own figures in the calculator on this page to add them up.</p>
         <h2>What goes into a game's budget in a publishing deal?</h2>
         <p>Development budget, publisher markup, marketing and services (porting, QA and localisation). Development is usually dev months &times; monthly burn rate, plus 20% for contingency. In most deals the developer sees no revenue share until net sales clear this total.</p>
         <h2>How much should marketing and services cost?</h2>
