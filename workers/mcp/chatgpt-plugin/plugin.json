@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spritz-game-publishing-tools",
+  "version": "1.0.0",
+  "description": "Seven calculators and planners for a game launch: budget, break-even, Steam wishlists and sales, release schedule and launch week.",
+  "author": {
+    "name": "Spritz Consulting",
+    "email": "info@spritzconsulting.com",
+    "url": "https://spritzconsulting.com"
+  },
+  "homepage": "https://spritzconsulting.com/resources/ai-connector.html",
+  "keywords": ["game development", "game publishing", "indie games", "game budget", "break-even", "steam wishlists", "sales forecast", "simship", "release schedule", "launch plan"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Game publishing tools - Spritz",
+        "shortDescription": "Plan a game launch in numbers",
+        "longDescription": "Seven calculators and planners for developers and publishers who are planning a game launch. They use the same models as the tools on spritzconsulting.com. Ask your question in plain words and the matching tool runs the numbers.\n\nGame budget: adds up development and the publisher markup, and estimates marketing and services when you don't know them yet.\n\nPublishing break-even: works out what a game keeps per copy after platform share, regional pricing, license fee, sales tax and refunds, and how many copies recoup a budget once, twice and three times.\n\nSteam wishlist target: works out how many wishlists a game needs at launch to sell a target number of copies, in typical, strong and weak cases.\n\nSteam launch outlook: projects followers and wishlists at launch from today's followers and recent pace.\n\nSteam sales forecast: estimates copies sold in the first week, month and year from the wishlists at launch.\n\nSimship schedule: works back from one release date on PC and consoles to localization, QA, certification and store page dates.\n\nLaunch week plan: lists the actions around release day, with a date and an owner for each.\n\nEvery tool is read only, needs no account and stores nothing. The tools work from the figures you enter and do not look up a game on Steam. The results are planning estimates, not guarantees or offers. Spritz Consulting is independent and is not affiliated with Valve, Nintendo, Sony or Microsoft.",
+        "developerName": "Spritz Consulting",
+        "category": "Productivity",
+        "capabilities": ["Estimate a game budget", "Calculate publishing break-even", "Set a Steam wishlist target", "Project wishlists at launch", "Forecast Steam sales", "Build a multi-platform release schedule", "Plan launch week"],
+        "websiteURL": "https://spritzconsulting.com/resources/ai-connector.html",
+        "supportURL": "https://spritzconsulting.com/#contact",
+        "privacyPolicyURL": "https://spritzconsulting.com/privacy/#privacy",
+        "termsOfServiceURL": "https://spritzconsulting.com/privacy/#terms",
+        "defaultPrompt": [
+          "My game costs $150,000 and sells for $19.99. How many copies do I need to break even?",
+          "I have 1,500 Steam followers. How many wishlists could I have at launch in September 2027?",
+          "Build a release schedule for PC and Nintendo Switch on September 16, 2027."
+        ],
+        "brandColor": "#0A0B0E",
+        "brandColorDark": "#E5B616",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Estimate a full budget when marketing and services are unknown",
+              "prompt": "My game costs $200,000 to develop and the publisher adds a 10% markup. I don't know marketing and services yet. What could the total budget be?",
+              "tools_triggered": "calculate_game_budget",
+              "expected_behavior": "Returns a $20,000 markup, estimated marketing of $40,000 to $100,000, estimated services of $50,000 to $70,000 and an estimated total of $310,000 to $390,000, typically $347,000. Says these are planning estimates and not an offer from a publisher."
+            },
+            {
+              "description": "Turn a budget into copies to sell, then into a wishlist target",
+              "prompt": "My game sells for $19.99 and I need to recoup $150,000. How many copies must I sell, and how many Steam wishlists do I need at launch to sell them within 12 months?",
+              "tools_triggered": "calculate_publishing_break_even, calculate_steam_wishlist_target",
+              "expected_behavior": "With the default factors, returns about $9.57 net per copy and 15,672 copies to recoup the budget once. Uses that number of copies as the wishlist target input and returns 22,389 wishlists in the typical case, with a strong and a weak case."
+            },
+            {
+              "description": "Project launch wishlists, then estimate sales",
+              "prompt": "My game has 1,500 Steam followers, 150 of them from the last 30 days. It launches on September 16, 2027 at $19.99. How many wishlists could I have at launch, and how many copies could I sell?",
+              "tools_triggered": "project_steam_launch_wishlists, forecast_steam_sales",
+              "expected_behavior": "Returns low, base and high wishlist projections for the launch date, then an estimate of copies sold in the first week, first month and first year. The wishlist numbers depend on the day the test is run, because the projection counts the days left to launch. Presents the results as estimates."
+            },
+            {
+              "description": "Build a work-back schedule for two platforms",
+              "prompt": "I want to release on PC and Nintendo Switch on September 16, 2027. When do I need localization, QA and certification done?",
+              "tools_triggered": "plan_simship_schedule",
+              "expected_behavior": "Returns a dated schedule that ends on September 16, 2027. It includes localization delivery on May 25, 2027, the first Nintendo Switch submission on June 22, 2027 and the Steam build submission on August 31, 2027. Mentions that part of the plan falls in the summer slowdown."
+            },
+            {
+              "description": "List the actions for launch week",
+              "prompt": "My game launches on Steam and Nintendo Switch on September 16, 2027. Give me a launch week plan with dates and owners.",
+              "tools_triggered": "plan_launch_week",
+              "expected_behavior": "Returns a list of dated actions, each with an owner. It includes the latest date to submit the Steam store page (August 24, 2027) and the Steam build (August 31, 2027), and the press release on launch day."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Look up private Steam data. The tools only work from figures the user enters and cannot read Steam or Steamworks.",
+              "prompt": "Log in to my Steamworks account and tell me how many wishlists my game has.",
+              "expected_behavior": "Does not call a tool. Explains that the plugin cannot access Steamworks and asks the user for the wishlist number if they want a calculation."
+            },
+            {
+              "description": "Take an action on a store. Every tool is read only and cannot submit or change anything.",
+              "prompt": "Submit my build to Nintendo for certification and publish my Steam page today.",
+              "expected_behavior": "Does not call a tool to carry out the request. Explains that the plugin only calculates and plans, and may offer to build a schedule."
+            },
+            {
+              "description": "Finance question outside games. The calculators only model the budget and sales of a video game.",
+              "prompt": "Calculate the monthly payments on a $300,000 mortgage over 25 years at 4% interest.",
+              "expected_behavior": "Does not call a tool from this plugin, because none of them covers mortgages."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release, with seven read only tools: game budget, publishing break-even, Steam wishlist target, Steam launch outlook, Steam sales forecast, simship schedule and launch week plan."
+      }
+    }
+  }
+}
