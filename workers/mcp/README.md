@@ -8,9 +8,23 @@ site's publishing calculators as tools so Claude and other MCP clients can call 
 | `calculate_publishing_break_even` | `/resources/tools/publishing-break-even-calculator.html` |
 | `calculate_game_budget` | `/resources/tools/game-budget-calculator.html` |
 | `calculate_steam_wishlist_target` | `/resources/tools/steam-wishlist-target-calculator.html` |
+| `plan_simship_schedule` | `/resources/tools/simship-calculator.html` |
+| `plan_console_physical_release` | `/resources/tools/console-physical-release-planner.html` |
+| `plan_launch_week` | `/resources/tools/launch-week-planner-helper.html` |
+| `project_steam_launch_wishlists` | `/resources/tools/steam-launch-outlook-calculator.html` |
+| `forecast_steam_sales` | `/resources/tools/steam-sales-forecast-calculator.html` |
 
-The maths is in `shared/calc/` (pure modules, tested in `shared/calc/calc.test.mjs`).
-The Worker imports it; wrangler bundles it, so there is nothing to copy by hand.
+The maths is in `shared/calc/` (pure modules, tested in `shared/calc/calc.test.mjs` and
+`shared/calc/planners.test.mjs`). The two Steam projection tools call `assets/js/steam-models.js`,
+the file the pages load, through `shared/calc/steam.mjs`. The Worker imports all of it; wrangler
+bundles it, so there is nothing to copy by hand.
+
+The three planners and the launch outlook depend on today's date. They work in UTC calendar
+days; the pages use the visitor's local calendar.
+
+Production serves all eight tools since 17 Dec 2026, after the Claude directory approved the
+connector with the first three. Tool changes need no new submission: deploy, then edit the tool
+names on the listing in the directory dashboard.
 
 ## Transport
 
@@ -22,7 +36,7 @@ cookies, no KV, no logging of request bodies. Nothing is stored.
 
 ```
 node workers/mcp/test.mjs
-node --test shared/calc/calc.test.mjs
+node --test shared/calc/calc.test.mjs shared/calc/planners.test.mjs
 ```
 
 Try it against a running Worker with the MCP inspector:
@@ -64,7 +78,7 @@ route on the site. It is gated by a bearer token, so only you can call it.
 Without the header the answer is `401`. Production has no `AUTH_TOKEN`, so it stays open.
 `workers_dev = false` at the top of `wrangler.toml` keeps the production Worker off `workers.dev`.
 
-## Deploy to production (not done yet)
+## Deploy to production
 
 1. From this folder: `npx wrangler deploy`. The routes in `wrangler.toml` claim
    `spritzconsulting.com/mcp*` and `www.spritzconsulting.com/mcp*`.
@@ -87,5 +101,3 @@ free of claims that have no source.
 
 - Pages still carry their own copy of each formula. The drift test in
   `shared/calc/calc.test.mjs` fails if the page and the module disagree.
-- The Steam sales forecast and launch outlook calculators are not tools yet. Their models are
-  validated in `scripts/validate-steam-models.mjs`; extract them the same way first.
