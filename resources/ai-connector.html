@@ -1032,6 +1032,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   transition: background .18s var(--ease), border-color .18s var(--ease);
 }
+.article-wrap a.dir-btn{ display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 44px; color: var(--paper); text-decoration: none; }
+.article-wrap a.dir-btn:hover{ color: var(--paper); }
 .copy-btn:hover{ background: var(--clay-deep); border-color: var(--clay-deep); }
 .copy-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
 .copy-btn.is-ghost{ background: transparent; color: var(--ink); border-color: var(--rule); box-shadow: none; }
@@ -1249,6 +1251,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <section class="conn-section">
       <h2>Add it to Claude</h2>
       <div class="conn-body">
+      <p>The connector is in the Claude directory under the name Game publishing tools - Spritz Consulting. Open its page there, add it and connect it. The tools need no extra account.</p>
+      <p class="dir-add"><a class="copy-btn dir-btn" href="https://claude.ai/directory/connectors/game-publishing-tools-spritz-consulting" target="_blank" rel="noopener">Add to Claude</a></p>
+      <p>You can also add it by hand with the address above:</p>
       <ol class="steps">
         <li>In Claude on the web or in the desktop app, open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Customize, then Connectors</a>.</li>
         <li>Select Add, then Add custom connector.</li>
