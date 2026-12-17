@@ -7,12 +7,15 @@
  * zooms, the font size is the step divided by the zoom, so the text still shows at the step.
  *
  * window.__typeSteps.snap(root) re-snaps the text under root (frame-fit calls it after each zoom
- * change, before measuring). snapDown(el) takes the step at or under the current size, for text
- * that must not grow (the hero headline after it is fitted to the window).
+ * change, before measuring). fitTop(el) is for the hero headline after it is fitted to the window:
+ * where 96px does not fit, the headline keeps its fitted size and that becomes the top step for the
+ * whole page (the footer line takes it too), so there are still five sizes (17 Dec 2026; before, the
+ * headline fell to 48px as soon as 96px did not fit).
  */
 (function () {
   'use strict';
   var STEPS = [14, 18, 28, 48, 96];
+  var top = 96;                               // the top step on this window: 96, or the fitted headline size
   var orig = new WeakMap();                   // inline font-size each element had before the first snap
 
   function nearest(px) {
@@ -56,24 +59,29 @@
     list.forEach(function (e) {
       if (!orig.has(e)) orig.set(e, e.style.fontSize);
       e.style.fontSize = orig.get(e);
+      if (e.parentElement && e.parentElement.closest('[data-ts-hold]')) return;   // the clay words of the headline follow it
       var z = zoomOf(e), fs = parseFloat(getComputedStyle(e).fontSize);
-      if (fs > 0) size(e, nearest(fs * z), z);
+      if (fs > 0) { var s = nearest(fs * z); size(e, s === 96 ? top : s, z); }
     });
   }
-  function snapDown(el) {
+  function fitTop(el) {
     if (!el) return;
-    var z = zoomOf(el), fs = parseFloat(getComputedStyle(el).fontSize);
-    if (fs > 0) size(el, below(fs * z), z);
+    var z = zoomOf(el), fs = parseFloat(getComputedStyle(el).fontSize), step = below(fs * z);
+    if (!(fs > 0)) return;
+    if (step === 48) step = Math.max(48, Math.floor(fs * z));
+    top = step > 48 ? step : 96;
+    size(el, step, z);
     el.setAttribute('data-ts-hold', '');            // snap() leaves it alone until its owner clears this
   }
 
   // Back to the sizes the CSS gives (before a layout pass measures natural sizes).
   function reset(root) {
+    top = 96;
     (root || document.body).querySelectorAll('[style*="font-size"]').forEach(function (e) {
       if (orig.has(e) && !e.hasAttribute('data-ts-hold')) e.style.fontSize = orig.get(e);
     });
   }
-  window.__typeSteps = { steps: STEPS, snap: snap, snapDown: snapDown, reset: reset, nearest: nearest };
+  window.__typeSteps = { steps: STEPS, snap: snap, fitTop: fitTop, reset: reset, nearest: nearest };
   // frame-fit.js also re-snaps on every layout pass (desktop). Snapping is zoom-aware and gives the
   // same result when repeated, so running it again here catches text added later by other scripts.
   function own() { snap(document.body); }

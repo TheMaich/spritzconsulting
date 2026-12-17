@@ -594,13 +594,13 @@ Every framed section puts its title 40px under the header (Michele, 13 Dec 2026,
 
 The homepage shows five text sizes on screen and no more (Michele asked for at most five after a count found 29 at 1755 by 918). The steps:
 
-- **96px:** hero headline, the footer line "Say Ciao, anytime."
+- **96px:** hero headline, the footer line "Say Ciao, anytime." On windows where a 96px headline does not fit, both take the fitted headline size instead (between 48 and 96px), so there are still five sizes.
 - **48px:** section titles (Experience, Services, Steam Analysis, Testimonials, FAQ, Contact).
 - **28px:** card titles, FAQ questions, Experience numbers, names.
 - **18px:** body text, intros, buttons, logo.
 - **14px:** nav, labels, small print. This is also the smallest text on the homepage.
 
-`assets/js/type-steps.js` moves every element with its own text to the step nearest (on a log scale) to the size its CSS gives it, on every page width. Inside a section that frame-fit.js zooms, the font size is the step divided by the zoom, so the text still shows at the step. The hero headline is fitted to the window first and then takes the largest step at or under that size (up to 4% over still counts as 96px; the hero padding gives the few px back). On short windows (about 700px tall) that is 48px, the same as the section titles. On the second screen the My Experience zoom goes down until the strips and Experience fit with the text at its step. The CSS sizes in `index.html` stay as they are: they choose the step, the script sets the size. Dialogs keep their own sizes (the Steam order modal is frozen with the checkout), and so does anything marked `data-ts-skip`. The lanyard badge in the hero is a picture of the card (screenshots used as its texture), so its text keeps the sizes it had when the screenshots were taken until they are captured again.
+`assets/js/type-steps.js` moves every element with its own text to the step nearest (on a log scale) to the size its CSS gives it, on every page width. Inside a section that frame-fit.js zooms, the font size is the step divided by the zoom, so the text still shows at the step. The hero headline is fitted to the window first and then takes 96px, or its fitted size where 96px does not fit (up to 4% over still counts as 96px; the hero padding gives the few px back). Fixed 17 Dec 2026: before, it fell straight to 48px on windows such as 1233 by 843, where about 87px fits. On the second screen the My Experience zoom goes down until the strips and Experience fit with the text at its step. The CSS sizes in `index.html` stay as they are: they choose the step, the script sets the size. Dialogs keep their own sizes (the Steam order modal is frozen with the checkout), and so does anything marked `data-ts-skip`. The lanyard badge in the hero is a picture of the card (screenshots used as its texture), so its text keeps the sizes it had when the screenshots were taken until they are captured again.
 
 ### Homepage nav dot (decision 13 Dec 2026)
 

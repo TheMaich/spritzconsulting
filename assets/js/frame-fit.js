@@ -301,7 +301,7 @@
       h1.style.fontSize = lo2 > fs0 + 0.5 ? px(lo2) : '';
     }
     root.classList.remove('frame-measure');
-    if (TS) TS.snapDown(h1);                             // the fitted headline takes the nearest step at or under its size
+    if (TS) TS.fitTop(h1);                               // 96px where it fits; otherwise the fitted size becomes the page's top step
     hero.style.minHeight = px(heroFrame);
 
     var expFrame = avail;
