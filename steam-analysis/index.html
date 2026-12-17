@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="canonical" href="https://spritzconsulting.com/steam-analysis/">
 <title>Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting</title>
-<meta name="description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer." />
+<meta name="description" content="Get Steam wishlist and sales forecasts for your game as a PDF. Start with the Free Analysis; Indie and Publisher add a game producer&#39;s takeaways." />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/steam-analysis/">
 <meta property="og:title" content="Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting">
-<meta property="og:description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer.">
-<meta property="og:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=2">
+<meta property="og:description" content="Get Steam wishlist and sales forecasts for your game as a PDF. Start with the Free Analysis; Indie and Publisher add a game producer&#39;s takeaways.">
+<meta property="og:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Steam Game Sales Analysis &amp; Revenue Forecast | Spritz Consulting">
-<meta name="twitter:description" content="Steam wishlist and sales forecasts for your game. In the Indie and Publisher analyses, I add takeaways and suggestions from my experience as a game producer.">
-<meta name="twitter:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=2">
+<meta name="twitter:description" content="Get Steam wishlist and sales forecasts for your game as a PDF. Start with the Free Analysis; Indie and Publisher add a game producer&#39;s takeaways.">
+<meta name="twitter:image" content="https://spritzconsulting.com/assets/Steam-game-analysis.png?v=3">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -36,24 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the page scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
 <script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
 </script>
-<script src="/assets/js/page-scale-table.js?v=20261126" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -607,9 +638,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
   color: var(--ink);
@@ -975,11 +1006,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "Service",
       "name": "Steam Game Sales Analysis & Revenue Forecast for Developers and Publishers",
       "serviceType": "Steam game sales analysis",
-      "provider": {
-        "@type": "Person",
-        "name": "Michele Di Nardo",
-        "url": "https://spritzconsulting.com/about/"
-      },
+      "provider": { "@id": "https://spritzconsulting.com/#michele-di-nardo" },
+      "brand": { "@id": "https://spritzconsulting.com/#organization" },
+      "image": "https://spritzconsulting.com/assets/Steam-game-analysis.png?v=3",
       "areaServed": "Worldwide",
       "description": "A PDF analysis of a Steam game, built from public data: followers, wishlist scenarios or sales so far, estimated sales and gross revenue, and comparable games. The paid tiers add a scored Steam page review, market visibility and recommendations. Works before and after launch.",
       "url": "https://spritzconsulting.com/steam-analysis/",
@@ -988,19 +1017,28 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "@type": "Offer",
           "name": "Solo Dev Tier",
           "price": "0",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "0", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         },
         {
           "@type": "Offer",
           "name": "Indie Tier",
           "price": "99",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "99", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         },
         {
           "@type": "Offer",
           "name": "Publisher Tier",
           "price": "299",
-          "priceCurrency": "EUR"
+          "priceCurrency": "EUR",
+          "url": "https://spritzconsulting.com/steam-analysis/",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "299", "priceCurrency": "EUR", "valueAddedTaxIncluded": true }
         }
       ]
     },
@@ -1008,6 +1046,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "FAQPage",
       "@id": "https://spritzconsulting.com/steam-analysis/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who can analyze my Steam game and tell me if it will sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I can. I am Michele Di Nardo, a game producer, and I run this Steam analysis service for indie developers and publishers. You get a PDF built from your game’s public Steam data. It estimates wishlists, copies and revenue at launch, or your sales so far if the game is already out, and compares your game with similar ones. These are estimates, so no analysis can promise that a game will sell. The Solo Dev Analysis is free and arrives within 1 day. It has three comparable games, one launch scenario or your sales so far, and a quick SWOT analysis. The Indie Analysis costs €99, $109 or £89 and arrives within 2 business days. It adds a fourth comparable game, more launch scenarios, a scored Steam page review and a market visibility section. The Publisher Analysis costs €299, $329 or £249 and arrives within 3 business days. It adds separate capsule, trailer and tag reviews, a sale and festival calendar with a discount plan, and an action plan."
+          }
+        },
         {
           "@type": "Question",
           "name": "Which tier is right for me?",
@@ -1029,7 +1075,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "name": "Is the Solo Dev Tier really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Solo Dev Tier is free. It is a lighter analysis of six slides, with no Steam page review and no market visibility section. Each email gets a maximum of 3 analyses, and each game gets one."
+            "text": "The Solo Dev Tier is free. It is a lighter analysis, with no Steam page review and no market visibility section. Each email gets a maximum of 3 analyses, and each game gets one."
           }
         },
         {
@@ -1037,7 +1083,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "name": "How do you estimate wishlists, and how accurate is it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Before launch, the estimate comes from your page’s own history. It looks at your followers, how fast they have grown, and what that pace implies up to your launch date. Wishlist estimates like this vary a lot. The same number of followers can hide very different wishlist counts, so treat any estimate as a rough guide. That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don’t, the figures may be skewed, and you might not be spending your money as cleverly as you could. The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it. After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it."
+            "text": "Before launch, the estimate comes from your page’s own history. It looks at your followers, how fast they have grown, and what that pace implies up to your launch date. Wishlist estimates like this vary a lot. The same number of followers can hide very different wishlist counts, so treat any estimate as a rough guide. That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don’t, the figures may be skewed, and you might not be spending your money as cleverly as you could. The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it. After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it. To try the numbers yourself, use the free Steam wishlist calculator or predict your Steam sales from your wishlists. You can also project your wishlists at launch with the free Steam launch outlook calculator, and see how wishlists turn into sales in the Steam wishlist conversion guide."
           }
         },
         {
@@ -1045,7 +1091,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           "name": "What are the sources of the projections? How reliable are they?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by Industry professionals, and the review counts of comparable games. Nothing private is needed. The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page’s own growth trend. For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam’s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam’s cut. The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number."
+            "text": "The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by industry professionals, and the review counts of comparable games. Nothing private is needed. The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page’s own growth trend. For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam’s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam’s cut. The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number."
           }
         },
         {
@@ -1081,6 +1127,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <link rel="stylesheet" href="/assets/css/book-bar.css?v=20261202">
 <style>
@@ -1096,13 +1144,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 /* Hero (homepage .hero-h1 / .hero-intro) */
 .sa-hero{ padding-top: clamp(16px, 2.4vw, 32px); padding-bottom: clamp(8px, 1.5vw, 16px); }
-.sa-hero .crumbs{ margin-bottom: clamp(20px, 3vw, 36px); }
 /* Shown after Stripe sends the customer back with ?paid=1 */
 .sa-paid{ margin: 0 0 clamp(20px, 3vw, 36px); padding: 18px 22px; border: 1px solid var(--clay); border-radius: 16px; background: var(--paper-3); color: var(--ink); display: grid; gap: 6px; }
 .sa-paid[hidden]{ display: none; }
 .sa-paid p{ margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
 .sa-paid .sa-paid-title{ font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); font-weight: 400; font-variation-settings: "opsz" 96; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); }
-.hero-h1{ font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 100px); font-variation-settings: "opsz" 96; line-height: 0.96; letter-spacing: -0.06em; color: var(--ink); text-wrap: balance; margin: 16px 0 0; }
+/* Same type as the H1 on About and Consulting services (DESIGN.md, Article H1). No page is zoomed since
+   12 Dec 2026, so --kz is unset and the division by it does nothing. */
+.hero-h1{ font-family: var(--serif); font-weight: 400; font-size: calc(clamp(48px, 8vw, 104px) / var(--kz, 1)); font-variation-settings: "opsz" 96; line-height: 0.94; letter-spacing: -0.06em; color: var(--ink); text-wrap: balance; margin: 16px 0 0; }
 .hero-h1 em{ font-style: normal; font-variation-settings: "opsz" 96; color: var(--clay); }
 .hero-intro{ max-width: none; font-size: clamp(16px, 1.35vw, 20px); color: var(--ink-2); line-height: 1.6; margin: 28px 0 0; }
 .hero-intro b{ color: var(--ink); font-weight: 700; }
@@ -1113,7 +1162,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .btn .arrow{ transition: transform .3s var(--ease); }
 .btn:hover .arrow{ transform: translateX(3px); }
 .btn:active{ transform: translateY(1px); }
-.btn-primary{ background: var(--clay); color: var(--paper); box-shadow: var(--shadow-sm); }
+.btn-primary{ background: var(--clay); color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); } /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
 .btn-primary:hover{ background: var(--clay-deep); color: var(--paper); }
 .btn-ghost{ border-color: var(--rule); color: var(--ink); background: transparent; }
 .btn-ghost:hover{ border-color: var(--clay); color: var(--clay); }
@@ -1122,14 +1171,17 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .sa-intro{ display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
 .sa-title, .faq-head h2{ font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 64px); font-variation-settings: "opsz" 96; line-height: 1; letter-spacing: -0.055em; margin: 18px 0 0; text-wrap: balance; color: var(--ink); }
 .sa-title em, .faq-head h2 em{ font-style: normal; color: var(--clay); font-variation-settings: "opsz" 96; }
+/* Tier heading: one column and one line at every width (Michele, 7 Dec 2026). */
+.sa-intro--solo{ grid-template-columns: 1fr; }
+#versions-h{ white-space: nowrap; font-size: min(clamp(34px, 4.6vw, 64px), 7.4vw); }
 .sa-intro p, .faq-head p{ color: var(--ink-2); font-size: 17px; line-height: 1.6; max-width: 52ch; margin: 0; }
 .sa-intro p b{ color: var(--ink); }
 
 /* Tiers */
 .sa-tiers{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 </style>
-<link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261201k">
-<link rel="stylesheet" href="/assets/css/steam-tier-deck.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261214b">
+<link rel="stylesheet" href="/assets/css/steam-tier-deck.css?v=20261216">
 <style>
 .sa-tiers-note{ margin: 22px 0 0; text-align: center; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .sa-fine{ font-size: 14px; color: var(--ink-2); margin: 16px 0 0; max-width: 70ch; }
@@ -1202,6 +1254,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 /* Reveal on scroll (homepage) */
 [data-reveal]{ opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 [data-reveal].is-in{ opacity: 1; transform: none; }
+/* Tier cards: a staggered entrance (decision 12 Dec 2026, an allowed exception to DESIGN.md
+   slop 19). The row itself does not move; the script at the end of the page makes the three
+   cards rise in one after another, 0.12s apart, once, 900 ms after the page is ready
+   (or when the row scrolls into view, if it is below the fold). Until then they wait hidden (.sa-pre). */
+.sa-tiers[data-reveal]{ opacity: 1; transform: none; }
+.sa-tiers.sa-pre > .sa-tier{ opacity: 0; }
 .blur-reveal{ opacity: 0; }
 .blur-reveal.is-visible{ opacity: 1; animation: blur-reveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes blur-reveal{ from{ opacity: 0; filter: blur(12px); transform: translateY(8px); } to{ opacity: 1; filter: blur(0); transform: translateY(0); } }
@@ -1226,7 +1284,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 </style>
 <link rel="stylesheet" href="/assets/css/steam-order-modal.css?v=20261201">
-<link rel="stylesheet" href="/assets/css/steam-sample-gallery.css?v=20261118">
+<link rel="stylesheet" href="/assets/css/steam-sample-gallery.css?v=20261215">
 <style>
 /* The homepage defines --danger (signal magenta); this page only had --accent-2, which is the same colour per theme */
 :root{ --danger: var(--accent-2); }
@@ -1253,9 +1311,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/" class="is-active" aria-current="page"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1268,16 +1327,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link aria-current="page"><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1289,26 +1350,19 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <main id="main">
 
   <section class="wrap sa-hero" id="top" aria-labelledby="hero-h1">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Steam analysis</li>
-      </ol>
-    </nav>
     <div class="sa-paid" id="sa-paid" role="status" hidden>
       <p class="sa-paid-title">Your payment went through.</p>
       <p id="sa-paid-line"></p>
       <p>A confirmation arrives from Stripe.</p>
     </div>
     <h1 class="hero-h1 blur-reveal" style="animation-delay: 0.15s" id="hero-h1">Steam Game <em>Analysis</em> for Developers and Publishers</h1>
-    <p class="hero-intro blur-reveal" style="animation-delay: 0.3s">Public Steam data becomes a PDF analysis with wishlist and sales forecasts. In the Indie and Publisher analyses, I review the numbers myself and write what I would do in your position, based on ten years in QA, production and publishing.</p>
+    <p class="hero-intro blur-reveal" style="animation-delay: 0.3s">How many copies will your game sell on Steam? A Steam analysis is a PDF report built from your game&#39;s public Steam data. It gives you a sales forecast with wishlists, copies and revenue at the price I suggest, or your sales so far if the game is already out, and a comparison with competitors found through your Steam tags. I am a game producer, so the paid analyses also include my takeaways on what to change before launch, or what to do next if your game is out.</p>
   </section>
 
   <section class="section wrap" id="versions" aria-labelledby="versions-h">
-    <div class="sa-intro">
+    <div class="sa-intro sa-intro--solo">
       <div>
-        <span class="kicker" data-reveal>Tiers</span>
-        <h2 class="sa-title blur-reveal" id="versions-h">Pick your <em>tier</em>.</h2>
+        <h2 class="sa-title blur-reveal" id="versions-h">Pick your Steam analysis <em>tier</em>.</h2>
       </div>
     </div>
     <!-- Wide screens: three cards side by side. Phone: a deck like the homepage testimonial cards (assets/js/steam-tier-deck.js). -->
@@ -1319,13 +1373,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <div class="sa-price"><span class="sa-amts"><span>Free</span></span><small>No strings attached</small></div>
         <div class="sa-body">
           <ul>
-            <li><span class="ic" aria-hidden="true">📄</span><span>A short PDF snapshot of a game&rsquo;s current situation</span></li>
-            <li><span class="ic" aria-hidden="true">📍</span><span>Followers, page age and pre-launch wishlist estimate</span></li>
-            <li><span class="ic" aria-hidden="true">🎮</span><span>Three comparable games, headline numbers only</span></li>
-            <li><span class="ic" aria-hidden="true">📈</span><span>One launch scenario, or your sales so far, in summary</span></li>
-            <li><span class="ic" aria-hidden="true">🧭</span><span>A quick SWOT analysis: one strength, one weakness, one opportunity, one threat</span></li>
-            <li class="no"><span class="ic" aria-hidden="true">❌</span><span>No Steam page review</span></li>
-            <li class="no"><span class="ic" aria-hidden="true">❌</span><span>No market visibility section</span></li>
+            <li><span class="ic" aria-hidden="true">📄</span><span>A short PDF snapshot<span class="sa-x"> of a game&rsquo;s current situation</span></span></li>
+            <li><span class="ic" aria-hidden="true">📍</span><span>Followers<span class="sa-x">, page age</span> and <span class="sa-x">pre-launch </span>wishlist estimate</span></li>
+            <li><span class="ic" aria-hidden="true">🎮</span><span>Three comparable games<span class="sa-x">, headline numbers only</span></span></li>
+            <li><span class="ic" aria-hidden="true">📈</span><span>One launch scenario, or <span class="sa-x">your </span>sales so far<span class="sa-x">, in summary</span></span></li>
+            <li><span class="ic" aria-hidden="true">🧭</span><span>A quick SWOT analysis<span class="sa-x">: one strength, one weakness, one opportunity, one threat</span></span></li>
+            <li class="no"><span class="ic" aria-hidden="true">❌</span><span>No Steam page review<span class="sa-x"> or market visibility section</span></span></li>
             <li><span class="ic" aria-hidden="true">⚡</span><span>Delivered within 1 day</span></li>
           </ul>
           <div class="sa-for">
@@ -1340,19 +1393,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <h3><em>Indie</em> <span class="an">Analysis</span></h3>
         <div class="sa-price is-plain"><span class="sa-amts"><span>&euro;99</span><span class="sep" aria-hidden="true">/</span><span>$109</span><span class="sep" aria-hidden="true">/</span><span>&pound;89</span></span></div>
         <div class="sa-body">
+          <p class="sa-lead">Everything in <em>Solo Dev</em>, plus:</p>
           <ul>
-            <li><span class="ic" aria-hidden="true">📄</span><span>A complete PDF analysis of the game&rsquo;s current situation</span></li>
-            <li><span class="ic" aria-hidden="true">📍</span><span>Followers, page age and pre-launch wishlist estimate</span></li>
-            <li><span class="ic" aria-hidden="true">🎮</span><span>Four comparable games: estimated copies and gross revenue</span></li>
-            <li><span class="ic" aria-hidden="true">📈</span><span>Two release dates with wishlists, sales and gross revenue, or sales history and long tail if the game is out</span></li>
-            <li><span class="ic" aria-hidden="true">✅</span><span>Scored Steam page review, from capsule and trailer to community</span></li>
-            <li><span class="ic" aria-hidden="true">📣</span><span>Market visibility slide: channels and creators to contact, with priority and timing</span></li>
-            <li><span class="ic" aria-hidden="true">🧭</span><span>A more exhaustive SWOT analysis, complete with takeaways and suggestions.</span></li>
-            <li><span class="ic" aria-hidden="true">📬</span><span>Delivered within 2 business days of payment</span></li>
+            <li><span class="ic" aria-hidden="true">🎮</span><span>A fourth comparable game<span class="sa-x">, with estimated copies and gross revenue</span></span></li>
+            <li><span class="ic" aria-hidden="true">📈</span><span>Two release dates<span class="sa-x">, each with a low, middle and high case</span>, or sales history<span class="sa-x"> if the game is out</span></span></li>
+            <li><span class="ic" aria-hidden="true">✅</span><span>Scored Steam page review<span class="sa-x">, from capsule and trailer to community</span></span></li>
+            <li><span class="ic" aria-hidden="true">📣</span><span>Market visibility: channels and creators to contact<span class="sa-x">, with priority and timing</span></span></li>
+            <li><span class="ic" aria-hidden="true">🧭</span><span>A full SWOT<span class="sa-x"> with three or four points per area and a suggestion for each</span></span></li>
+            <li><span class="ic" aria-hidden="true">📬</span><span>Delivered within 2 business days</span></li>
           </ul>
           <div class="sa-for">
             <span class="lbl">Made for</span>
-            <p><span class="hl">An indie studio or experienced solo developer</span> planning a launch checks whether its <span class="hl">wishlist growth supports the release date</span> before it commits the <span class="hl">marketing budget</span>. After launch, it checks whether sales keep pace with comparable games. Anyone can also use it to read a <span class="hl">competitor&rsquo;s game</span>.</p>
+            <p><span class="hl">An indie studio or experienced solo developer</span> planning a launch checks whether its <span class="hl">wishlist growth supports the release date</span> before it commits the <span class="hl">marketing budget</span>. After launch, it checks whether sales keep pace with comparable games.<span class="sa-x"> Anyone can also use it to read a <span class="hl">competitor&rsquo;s game</span>.</span></p>
           </div>
         </div>
         <a class="btn sa-buy" href="/#contact" data-order="standard"><span>Get Indie Analysis</span></a>
@@ -1361,20 +1413,20 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <h3><em>Publisher</em> <span class="an">Analysis</span></h3>
         <div class="sa-price is-plain"><span class="sa-amts"><span>&euro;299</span><span class="sep" aria-hidden="true">/</span><span>$329</span><span class="sep" aria-hidden="true">/</span><span>&pound;249</span></span></div>
         <div class="sa-body">
+          <p class="sa-lead">All the <em>Indie</em>&rsquo;s data<span class="sa-x"> and page review</span>, plus:</p>
           <ul>
-            <li><span class="ic" aria-hidden="true">📄</span><span>An in-depth analysis of the game&rsquo;s current situation</span></li>
-            <li><span class="ic" aria-hidden="true">📍</span><span>Followers, page age, momentum and pre-launch wishlist estimate</span></li>
-            <li><span class="ic" aria-hidden="true">🎮</span><span>Four comparable games, with a written reason for each</span></li>
-            <li><span class="ic" aria-hidden="true">📈</span><span>One or two release dates: wishlists, sales, gross revenue, range of outcomes</span></li>
-            <li><span class="ic" aria-hidden="true">🕹️</span><span>After launch: sales history, long tail, DLC, port and discount answers</span></li>
-            <li><span class="ic" aria-hidden="true">✅</span><span>Scored Steam page review, with separate capsule, trailer and tag slides</span></li>
-            <li><span class="ic" aria-hidden="true">📣</span><span>Market visibility: events, press, creators, similar-game bundles</span></li>
-            <li><span class="ic" aria-hidden="true">🗓️</span><span>Sale and festival calendar with a discount plan</span></li>
-            <li><span class="ic" aria-hidden="true">📬</span><span>Delivered within 3 business days of payment</span></li>
+            <li><span class="ic" aria-hidden="true">🔍</span><span><span class="sa-x">Momentum, and a written reason for each competitor</span><span class="sa-s">A reason for each competitor</span></span></li>
+            <li><span class="ic" aria-hidden="true">📈</span><span><span class="sa-x">A range of outcomes for each release date, and what moves it</span><span class="sa-s">A range of outcomes per date</span></span></li>
+            <li><span class="ic" aria-hidden="true">🖼️</span><span><span class="sa-x">Separate capsule, trailer and tag reviews</span><span class="sa-s">Capsule, trailer and tag reviews</span></span></li>
+            <li><span class="ic" aria-hidden="true">🤝</span><span>Publishers that fit the game<span class="sa-x">, with budget band and pitch route (for self-published games)</span></span></li>
+            <li><span class="ic" aria-hidden="true">🗓️</span><span>Sale and festival calendar<span class="sa-x"> with a discount plan</span></span></li>
+            <li><span class="ic" aria-hidden="true">🎯</span><span>Action plan, <span class="sa-x">three </span>threats and <span class="sa-x">an executive </span>recap</span></li>
+            <li><span class="ic" aria-hidden="true">🕹️</span><span><span class="sa-x">After launch: DLC, port and discount answers</span><span class="sa-s">After launch: DLC, port, discounts</span></span></li>
+            <li><span class="ic" aria-hidden="true">📬</span><span>Delivered within 3 business days</span></li>
           </ul>
           <div class="sa-for">
             <span class="lbl">Made for</span>
-            <p><span class="hl">A publisher or a studio</span> steering a game needs facts before it commits money. It has <span class="hl">the depth a publisher expects</span> before backing a game. Before launch, it tests the release date. After launch, it reads the sales and weighs <span class="hl">new content, a console port and discounts</span>. Both bring <span class="hl">the biggest threats</span> and how real a competitor&rsquo;s threat is.</p>
+            <p><span class="hl">A publisher or a studio</span> steering a game needs facts before it commits money.<span class="sa-x"> It has <span class="hl">the depth a publisher expects</span> before backing a game.</span> Before launch, it tests the release date. After launch, it reads the sales and weighs <span class="hl">new content, a console port and discounts</span>.<span class="sa-x"> Both bring <span class="hl">the biggest threats</span> and how real a competitor&rsquo;s threat is.</span></p>
           </div>
         </div>
         <a class="btn sa-buy" href="/#contact" data-order="premium"><span>Get Publisher Analysis</span></a>
@@ -1396,35 +1448,34 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <section class="section wrap sa-sample" id="sample" aria-labelledby="sample-h">
     <div class="sa-intro">
       <div>
-        <span class="kicker" data-reveal>Sample</span>
-        <h2 class="sa-title blur-reveal" id="sample-h">See a real <em>Analysis</em> sample.</h2>
+        <h2 class="sa-title blur-reveal" id="sample-h">See a Steam <em>analysis</em> sample.</h2>
       </div>
       <p>This is a <span class="hl">Publisher Analysis</span> made for <a class="sa-link" href="https://store.steampowered.com/app/2244700/Glasshouse/" target="_blank" rel="noopener">Glasshouse</a> and shown with their permission.</p>
     </div>
     <div class="sa-gallery" data-reveal style="--n:21">
       <div class="sa-track">
         <ol class="sa-reel" aria-label="Slides of a sample Publisher Analysis">
-          <li class="sa-slide-item" style="--i:0;--lift:0px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-01.webp?v=20261130b" alt="Slide 1 of 21: Cover: Glasshouse" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:1;--lift:15px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261130b" alt="Slide 2 of 21: Current Steam situation, by the public Steam numbers" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:2;--lift:30px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-03.webp?v=20261130b" alt="Slide 3 of 21: The main competitors of Glasshouse" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:3;--lift:45px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-04.webp?v=20261130b" alt="Slide 4 of 21: How the page performs on Steam" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:4;--lift:60px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-05.webp?v=20261130b" alt="Slide 5 of 21: What the page's trajectory says" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:5;--lift:75px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-06.webp?v=20261130b" alt="Slide 6 of 21: Scenario A: launch on 15 May 2027" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:6;--lift:90px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-07.webp?v=20261130b" alt="Slide 7 of 21: Scenario B: launch on 15 Sep 2027" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:7;--lift:105px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261130b" alt="Slide 8 of 21: From wishlists to actual sales numbers in year one" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:8;--lift:120px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261130b" alt="Slide 9 of 21: No upcoming genre festival fits: Next Fest is the only window" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:9;--lift:135px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261130b" alt="Slide 10 of 21: Steam capsule: the name reads, the faces fade" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:10;--lift:150px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261130b" alt="Slide 11 of 21: Steam trailer: at 10 seconds, a studio logo but no combat yet" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:11;--lift:135px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-12.webp?v=20261130b" alt="Slide 12 of 21: Steam page tags: strong CRPG tags, combat ranks low" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:12;--lift:120px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-13.webp?v=20261130b" alt="Slide 13 of 21: The Steam page review recap" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:13;--lift:105px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261130b" alt="Slide 14 of 21: Where the game can be seen" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:14;--lift:90px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-15.webp?v=20261130b" alt="Slide 15 of 21: My suggestions on publishing fit" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:15;--lift:75px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-16.webp?v=20261130b" alt="Slide 16 of 21: Similar games and bundle partners for the future" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:16;--lift:60px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-17.webp?v=20261130b" alt="Slide 17 of 21: Action plan: the next steps I would take" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:17;--lift:45px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-18.webp?v=20261130b" alt="Slide 18 of 21: Three threats that could endanger the launch" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:18;--lift:30px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-19.webp?v=20261130b" alt="Slide 19 of 21: Glasshouse: executive recap" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:19;--lift:15px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-20.webp?v=20261130b" alt="Slide 20 of 21: How the numbers were built" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
-          <li class="sa-slide-item" style="--i:20;--lift:0px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-21.webp?v=20261130b" alt="Slide 21 of 21: Thank you for your trust" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:0;--lift:0px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-01.webp?v=20261214" alt="Slide 1 of 21: Cover: Glasshouse" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:1;--lift:15px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261214" alt="Slide 2 of 21: The current situation, by the public numbers" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:2;--lift:30px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-03.webp?v=20261214" alt="Slide 3 of 21: Growth has doubled against the page's average" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:3;--lift:45px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-04.webp?v=20261214" alt="Slide 4 of 21: A November date adds about 15,000 wishlists" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:4;--lift:60px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-05.webp?v=20261214" alt="Slide 5 of 21: Scenario A: launch on 13 July 2027" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:5;--lift:75px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-06.webp?v=20261214" alt="Slide 6 of 21: Scenario B: launch on 2 November 2027" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:6;--lift:90px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-07.webp?v=20261214" alt="Slide 7 of 21: From wishlists to actual sales numbers in year one" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:7;--lift:105px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261214" alt="Slide 8 of 21: One bigger rival ships four months earlier" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:8;--lift:120px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261214" alt="Slide 9 of 21: Each launch lands 2 to 3 weeks after a Next Fest" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:9;--lift:135px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261214" alt="Slide 10 of 21: Steam capsule: the name reads, the faces fade" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:10;--lift:150px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261214" alt="Slide 11 of 21: Page material: at 10 seconds, a studio logo but no combat yet" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:11;--lift:135px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-12.webp?v=20261214" alt="Slide 12 of 21: Steam tags: strong CRPG tags, combat ranks low" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:12;--lift:120px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-13.webp?v=20261214" alt="Slide 13 of 21: Steam page recap: a solid page, with a trailer to replace" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:13;--lift:105px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261214" alt="Slide 14 of 21: Where the game can be seen" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:14;--lift:90px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-15.webp?v=20261214" alt="Slide 15 of 21: My suggestions on publishing fit" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:15;--lift:75px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-16.webp?v=20261214" alt="Slide 16 of 21: Similar games and bundle partners" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:16;--lift:60px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-17.webp?v=20261214" alt="Slide 17 of 21: Action plan: the next steps, in order" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:17;--lift:45px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-18.webp?v=20261214" alt="Slide 18 of 21: Three threats that could ruin the game" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:18;--lift:30px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-19.webp?v=20261214" alt="Slide 19 of 21: Glasshouse: executive recap" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:19;--lift:15px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-20.webp?v=20261214" alt="Slide 20 of 21: How the numbers were built" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
+          <li class="sa-slide-item" style="--i:20;--lift:0px"><div class="sa-slide"><img src="/assets/steam-analysis/sample/slide-21.webp?v=20261214" alt="Slide 21 of 21: Thank you for your trust" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></div></li>
         </ol>
       </div>
     </div>
@@ -1433,13 +1484,24 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <section class="section wrap" id="faq" aria-labelledby="faq-h">
     <div class="faq-head">
       <div>
-        <span class="kicker" data-reveal>Common questions</span>
-        <h2 class="blur-reveal" id="faq-h">Questions, <em>before</em> you order.</h2>
+        <h2 class="blur-reveal" id="faq-h">About the <em>analysis</em></h2>
       </div>
-      <p data-reveal>The questions I get most before an order. If yours isn&rsquo;t here, send it through the contact form and I will answer it.</p>
+      <p data-reveal>This is a Steam analysis service for indie developers and publishers, run by a game producer, not an automated page score. The questions I get most before an order are below. If yours isn&rsquo;t here, send it through the contact form and I will answer it.</p>
     </div>
 
     <div class="faq-list" data-reveal>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">Who can analyze my Steam game and tell me if it will sell?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-8" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-8" hidden>
+          <p>I can. I am Michele Di Nardo, a game producer, and I run this Steam analysis service for indie developers and publishers. You get a PDF built from your game&rsquo;s public Steam data. It estimates wishlists, copies and revenue at launch, or your sales so far if the game is already out, and compares your game with similar ones. These are estimates, so no analysis can promise that a game will sell.</p>
+          <p>The Solo Dev Analysis is free and arrives within 1 day. It has three comparable games, one launch scenario or your sales so far, and a quick SWOT analysis.</p>
+          <p>The Indie Analysis costs &euro;99, $109 or &pound;89 and arrives within 2 business days. It adds a fourth comparable game, more launch scenarios, a scored Steam page review and a market visibility section.</p>
+          <p>The Publisher Analysis costs &euro;299, $329 or &pound;249 and arrives within 3 business days. It adds separate capsule, trailer and tag reviews, a sale and festival calendar with a discount plan, and an action plan.</p>
+        </div>
+      </div>
       <div class="faq-item">
         <div class="faq-header">
           <h3 class="faq-question">Which tier is right for me?</h3>
@@ -1464,7 +1526,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-3" aria-label="Show answer"><span class="toggle-icon">+</span></button>
         </div>
         <div class="faq-answer" id="faq-answer-3" hidden>
-          <p>The Solo Dev Tier is free. It is a lighter analysis of six slides, with no Steam page review and no market visibility section. Each email gets a maximum of 3 analyses, and each game gets one.</p>
+          <p>The Solo Dev Tier is free. It is a lighter analysis, with no Steam page review and no market visibility section. Each email gets a maximum of 3 analyses, and each game gets one.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1478,6 +1540,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <p>That is why I ask for your real wishlist count in the paid tiers. It is optional, but if you share it, I start from it. If you don&rsquo;t, the figures may be skewed, and you might not be spending your money as cleverly as you could.</p>
           <p>The result is an estimate, shown as a cautious, central and optimistic outcome. The paid tiers write down the assumptions, so you can see what would change it.</p>
           <p>After launch, the number of outstanding wishlists is not public, so the analysis does not estimate it.</p>
+          <p>To try the numbers yourself, use the free <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam wishlist calculator</a> or <a href="/resources/tools/steam-sales-forecast-calculator.html">predict your Steam sales from your wishlists</a>. You can also project your wishlists at launch with the free <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam launch outlook calculator</a>, and see how wishlists turn into sales in the <a href="/resources/steam-wishlist-conversion.html">Steam wishlist conversion guide</a>.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1486,7 +1549,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-5" aria-label="Show answer"><span class="toggle-icon">+</span></button>
         </div>
         <div class="faq-answer" id="faq-answer-5" hidden>
-          <p>The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by Industry professionals, and the review counts of comparable games. Nothing private is needed.</p>
+          <p>The sources are public: your Steam store page, its follower count and growth history, public trackers used every day by industry professionals, and the review counts of comparable games. Nothing private is needed.</p>
           <p>The methods are widely used across the industry. The Boxleiter method estimates sales from review counts. Follower-to-wishlist ratios are applied to your page&rsquo;s own growth trend.</p>
           <p>For a released game, the paid tiers take the copies from a third-party estimate, checked against the review-based figure, and show one number. Gross revenue for a released game is copies times the price in force, adjusted for the discounts the game has had. It is modelled and stays before Steam&rsquo;s cut, refunds and taxes. For a game not yet out, gross revenue is an estimated maximum at list price, before discounts, regional prices and Steam&rsquo;s cut.</p>
           <p>The result tells you reliably where the game stands and how it compares with similar games. It is less exact on sales: marketing, timing and the game itself can move it well beyond any model. That is why the forecast comes as scenarios and not as one number.</p>
@@ -1543,6 +1606,37 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     });
   });
 
+  /* Tier cards: staggered entrance (see the CSS note). It starts on its own 900 ms after the
+     page is ready (the shared first-paint gate), so the title has come in first (Michele,
+     13 Dec 2026; it used to wait for the first scroll). If the row is below the fold at that
+     moment, as on phones, it plays when it scrolls into view instead. */
+  (function () {
+    var row = document.querySelector('.sa-tiers');
+    if (!row || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    row.classList.add('sa-pre');
+    var inView = false, ready = false, played = false;
+    function play() {
+      if (played) return; played = true;
+      io.disconnect();
+      row.querySelectorAll('.sa-tier').forEach(function (c, i) {
+        var o = { duration: 900, delay: i * 120, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+        c.animate([{ translate: '0 32px' }, { translate: '0 0' }], Object.assign({ composite: 'add' }, o));
+        c.animate([{ opacity: 0 }, { opacity: 1 }], o);
+      });
+      row.classList.remove('sa-pre');
+    }
+    var io = new IntersectionObserver(function (entries) {
+      inView = entries.some(function (e) { return e.isIntersecting; });
+      if (inView && ready) play();
+    }, { threshold: 0.15 });
+    io.observe(row);
+    (window.__firstPaint || Promise.resolve()).then(function () {
+      setTimeout(function () { ready = true; if (inView) play(); }, 900);
+    });
+    setTimeout(play, 8000); /* never leave the cards hidden */
+  })();
+
   /* Reveal on scroll and blurred headings, as on the homepage. */
   var reveals = document.querySelectorAll('[data-reveal]');
   var blurs = document.querySelectorAll('.blur-reveal');
@@ -1589,7 +1683,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 })();
 
 </script>
-<script src="/assets/js/steam-order-modal.js?v=20261117" defer></script>
+<script src="/assets/js/steam-order-modal.js?v=20261206" defer></script>
 <script src="/assets/js/steam-price-discount.js?v=20261201" defer></script>
 <script src="/assets/js/steam-tier-deck.js?v=20261201" defer></script>
 <script src="/assets/js/steam-sample-gallery.js?v=20261118" defer></script>
@@ -1612,7 +1706,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

@@ -1,0 +1,57 @@
+/* Nav hover (decision 12 Dec 2026), after the top nav on estrela.studio.
+   Two parts, both built by assets/js/nav-hover.js on the desktop nav only:
+   1. Text roll: each label has a copy under it. On hover the label slides up
+      out of view and the copy slides up into its place, 0.8s on --ease
+      (cubic-bezier(0.16, 1, 0.3, 1), the same curve estrela uses).
+   2. Edge light: a 1px clay ring on each link's pill, lit by a 70px radial
+      gradient that trails the pointer (it closes 10% of the gap each frame).
+      Each ring fades in as the light comes within 80px of its link, on a
+      smoothstep curve, and its strength eases in time (about 0.4s), so it
+      never pops, however fast the pointer moves.
+   Off on touch screens and under reduced motion: the labels then stay put. */
+
+.nh-roll{
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.nh-line{
+  display: block;
+  transition: transform .8s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.nh-line.nh-alt{
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(110%);
+}
+.nav a:hover .nh-line:not(.nh-alt),
+.nav a:focus-visible .nh-line:not(.nh-alt){ transform: translateY(-110%); }
+.nav a:hover .nh-line.nh-alt,
+.nav a:focus-visible .nh-line.nh-alt{ transform: translateY(0); }
+
+.nh-ring{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  /* An SVG rect stroke: vector curves, always antialiased. Two earlier
+     versions used CSS masks on a 1px border, and Chrome drew the pill's
+     curves jagged inside the blurred, zoomed header. No masks now. */
+  /* set every frame by the script from the light's distance to this link */
+  opacity: var(--go, 0);
+}
+.nh-ring rect{
+  fill: none;
+  stroke-width: 1;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce){
+  .nh-line{ transition: none; }
+  .nav a:hover .nh-line:not(.nh-alt),
+  .nav a:focus-visible .nh-line:not(.nh-alt){ transform: none; }
+  .nh-ring{ display: none; }
+}

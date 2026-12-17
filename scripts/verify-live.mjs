@@ -83,10 +83,10 @@ async function checkPage(path) {
   set('twitter', tw.length === 0, `missing ${tw.join(', ')}`);
   set('robots', !isNoindex(h), `robots=${meta(h, 'robots')}`);
 
-  const crumbVisible = /<nav[^>]*class="[^"]*\bcrumbs\b/i.test(h), crumbLd = /"BreadcrumbList"/.test(h);
+  // No visible breadcrumb since 12 Dec 2026 (no eyebrows above headings); the BreadcrumbList JSON-LD stays.
+  const crumbLd = /"BreadcrumbList"/.test(h);
   if (path === '/') set('crumbs', true);
-  else if (path === '/about/' || path === '/resources/') set('crumbs', crumbLd, 'no BreadcrumbList JSON-LD');
-  else set('crumbs', crumbVisible && crumbLd, `visible=${crumbVisible} json-ld=${crumbLd}`);
+  else set('crumbs', crumbLd, 'no BreadcrumbList JSON-LD');
 
   const chrome = (h.match(/<header[\s\S]*?<\/header>/i) || [''])[0] + (h.match(/<footer[\s\S]*?<\/footer>/i) || [''])[0];
   // The About page does not link to itself

@@ -14,3 +14,7 @@ Static site on GitHub Pages behind Cloudflare. The design system is `DESIGN.md`.
 - Plain English. No em dashes or en dashes.
 - No verbless fragments or runs of two word sentences; no "real" as an intensifier, no "quiet" as a mood word.
 - Every number on the site has a source.
+
+## Checkout is frozen
+
+The order flow works and is locked (9 Dec 2026). Do not edit `workers/checkout/` (worker.js, wrangler.toml, test.mjs), `assets/js/steam-order-modal.js`, or the checkout variables in the Cloudflare dashboard or Stripe, and do not run `wrangler deploy` for it, unless Michele asks for that exact change in chat. A related task (copy, design, SEO on the Steam Analysis page) is not permission. When he does ask: `node workers/checkout/test.mjs` must pass before the deploy (it pins the live Stripe ids), and `node workers/checkout/health.mjs` must pass right after it.

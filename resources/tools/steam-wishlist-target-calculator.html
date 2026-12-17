@@ -1,10 +1,10 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Steam Wishlist Calculator: How Many Do You Need? | Spritz</title>
+<title>Steam wishlist calculator: how many do you need? | Spritz</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -21,13 +21,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html">
-<meta property="og:title" content="Steam Wishlist Calculator: How Many Do You Need? | Spritz">
+<meta property="og:title" content="Steam wishlist calculator: how many do you need? | Spritz">
 <meta property="og:description" content="This Steam wishlist calculator works back from your recoup target to the wishlists you need, in Weak, Typical and Strong tiers. It is free and needs no signup.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/steam-wishlist-target-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Steam Wishlist Calculator: How Many Do You Need? | Spritz">
+<meta name="twitter:title" content="Steam wishlist calculator: how many do you need? | Spritz">
 <meta name="twitter:description" content="This Steam wishlist calculator works back from your recoup target to the wishlists you need, in Weak, Typical and Strong tiers. It is free and needs no signup.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/steam-wishlist-target-calculator.png">
 
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -577,21 +623,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 28px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -1182,7 +1232,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink-3);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calc-result-breakdown .row span:last-child{
   color: var(--ink);
@@ -1269,7 +1319,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     flex-direction: column;
   }
   .calc-result-wrap.is-sticky #scenario-card .calc-result-label {
-    font-size: clamp(11px, 2.8vw, 13px);
+    font-size: clamp(12px, 2.8vw, 13px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1568,12 +1618,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     {
       "@type": "WebApplication",
       "@id": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html#app",
-      "name": "Steam Wishlist Target Calculator",
+      "name": "Steam wishlist calculator: how many wishlists you need",
       "url": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html",
       "description": "Work out how many Steam wishlists you need, working back from your recoup target with a 2023-25 conversion curve in Weak, Typical and Strong tiers. The calculator is free and needs no signup.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
+      "featureList": ["Wishlists needed at launch from a unit recoup target", "Weak, Typical and Strong conversion tiers", "Recoup window from 1 to 12 months", "Comparison with the 2020-22 conversion curve"],
       "isAccessibleForFree": true,
       "datePublished": "2026-05-24",
       "offers": {
@@ -1603,7 +1654,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-06",
       "inLanguage": "en"
     },
     {
@@ -1625,7 +1676,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Steam Wishlist Target Calculator",
+          "name": "Steam wishlist calculator: how many wishlists you need",
           "item": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html"
         }
       ]
@@ -1650,6 +1701,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
             "@type": "Answer",
             "text": "No. Wishlists from engaged players convert better than ones driven by paid ads or broad calls to action. GameDiscoverCo found that the games with the fewest wishlists per Steam follower converted about 68% better at launch than the games with the most, so plan with a lower rate if you bought your wishlists."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How many copies do 10,000 Steam wishlists sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the 2023-25 curve, about 2,200 copies in the first month, 4,300 by month six and 7,000 by the end of year one. Games from 2020-22 sold about twice that from the same wishlists."
+          }
         }
       ],
       "isPartOf": {
@@ -1667,6 +1726,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 </script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
@@ -1682,21 +1743,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <link rel="stylesheet" href="/assets/vendor/lenis-1.3.26.css">
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1719,9 +1765,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1734,16 +1781,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1754,18 +1803,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">Steam Wishlist Target Calculator</li>
-      </ol>
-    </nav>
     <article>
-      <h1>Steam wishlist target calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <h1>Steam wishlist calculator: how many wishlists you need</h1>
+      <p class="meta-line">Updated <time datetime="2026-12-06">6 December 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Start from a unit recoup target and work back to the wishlist count you need on Steam. The calculator shows <em>Weak</em>, <em>Typical</em> and <em>Strong</em> tiers on a 2023-25 conversion curve.</p>
-      <p>Already have wishlists? <a href="/resources/tools/steam-sales-forecast-calculator.html">Predict your Steam sales from your wishlist count</a>. Still building wishlists? The <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a> projects where you will be at launch. Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
+      <p>Already have wishlists? <a href="/resources/tools/steam-sales-forecast-calculator.html">Predict your Steam sales from your wishlist count</a>. Still building wishlists? The <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a> projects where you will be at launch. Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
     </article>
   </div>
 
@@ -1773,7 +1816,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="calculator">
 
       <div class="calc-group">
-        <label class="calc-label" for="units">Units to Sell to Recoup</label>
+        <label class="calc-label" for="units">Units to sell to recoup</label>
         <div class="calc-hint">Paste the figure from the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>, or type a unit target by hand. This is the number of copies you need to move to clear recoupment.</div>
         <div class="calc-input-wrap">
           <input type="number" id="units" class="calc-input" placeholder="50000" min="0" step="1000">
@@ -1788,7 +1831,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </div>
 
       <div class="calc-group">
-        <label class="calc-label" for="months">Months to Recoup</label>
+        <label class="calc-label" for="months">Months to recoup</label>
         <div class="calc-hint">Enter how many months you give the launch window to clear the unit target. Default <strong>5 months</strong>. Month 1 holds about 57% of five-month sales for recent releases, and only about 31% of a full year.</div>
         <div class="calc-input-wrap">
           <input type="number" id="months" class="calc-input" placeholder="5" min="1" max="52" step="1" value="5">
@@ -1803,7 +1846,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </div>
 
       <div class="calc-group" id="current-wishlists-group">
-        <label class="calc-label" for="current-wishlists">Current Wishlists</label>
+        <label class="calc-label" for="current-wishlists">Current wishlists</label>
         <div class="calc-hint">How many wishlists you have right now. Optional. Leave empty if you just want the target.</div>
         <div class="calc-input-wrap">
           <input type="text" id="current-wishlists" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0">
@@ -1827,7 +1870,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <div class="calc-result-wrap is-sticky">
         <div class="calc-result calc-result-recoup" aria-live="polite" id="scenario-card">
-          <div class="calc-result-label">Wishlists Required at launch</div>
+          <div class="calc-result-label">Wishlists required at launch</div>
           <div class="recoup-grid scenario-grid">
             <div class="recoup-tier scenario-median">
               <div class="recoup-tier-label">Typical wishlist conversion</div>
@@ -1880,7 +1923,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <span class="cta-spotlight" aria-hidden="true"></span>
           <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
           <span class="context-cta-photo-mobile">
-            <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+            <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
           </span>
           <div class="context-cta-text">
             <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
@@ -1911,6 +1954,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         </table></div>
         <h2>Do all wishlists convert the same?</h2>
         <p>No. Wishlists from engaged players convert better than ones driven by paid ads or broad calls to action. GameDiscoverCo found that the games with the fewest wishlists per Steam follower converted about 68% better at launch than the games with the most, so plan with a lower rate if you bought your wishlists.</p>
+        <h2>How many copies do 10,000 Steam wishlists sell?</h2>
+        <p>On the 2023&ndash;25 curve, about 2,200 copies in the first month, 4,300 by month six and 7,000 by the end of year one. Games from 2020&ndash;22 sold about twice that from the same wishlists.</p>
       </section>
 
       <div class="calc-notes">
@@ -1952,7 +1997,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

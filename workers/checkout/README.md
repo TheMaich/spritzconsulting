@@ -28,13 +28,16 @@ From this folder:
    **Coupons: Read**. The last two are for the `INDIE-` code lookup. Without them Stripe answers 403, the lookup fails and every
    `INDIE-` code is silently ignored (the buyer pays the full price).
 2. `npx wrangler secret put STRIPE_WEBHOOK_SECRET`. The signing secret (`whsec_...`) of the endpoint in step 4.
-3. `npx wrangler deploy`
+3. `npx wrangler deploy`. **It sets the live variables to the values in `wrangler.toml`**, so that file must hold the live
+   Stripe ids. On 3 Dec 2026 a deploy with sandbox ids broke every Indie and Publisher order for six days (Stripe: "No such price").
+   `keep_vars = true` keeps any dashboard-only variable, but a variable listed in the file always wins.
+   Before every deploy run `node test.mjs`: it fails if a locked live value in `wrangler.toml` changed. Right after it run `node health.mjs`.
 4. In Stripe, add a webhook endpoint `https://spritzconsulting.com/api/order/webhook` listening to
    `checkout.session.completed`. Test mode and live mode each have their own endpoint and secret.
 
 ## Configuration (`wrangler.toml`, `[vars]`)
 
-- `PRICES`: the Stripe price ids of the two tiers. They are the **sandbox** ids today. Swap for the live ids.
+- `PRICES`: the Stripe price ids of the two tiers, **live** mode.
 - `EXPRESS_PRICES`: the Express add-on price ids per currency (`eur`, `usd`, `gbp`). A Stripe price can carry all
   three currencies, so the same id repeats under each key. A flat `{standard, premium}` object also works and applies
   to every currency. A tier with an empty or different entry in any currency has no Express.
@@ -52,10 +55,9 @@ From this folder:
   requested tier; a code for another tier, an unknown or an inactive code is ignored without an error. The coupons must be limited
   to the tier's own product in Stripe, so the Express line is never discounted. `SOLODEV20` is Indie (79 / 87 / 71 against 99 / 109 / 89),
   `SOLODEV10` is Publisher (269 / 296 / 224 against 299 / 329 / 249). Express is added at its list amount to the discounted base.
-- `INDIE_PUBLISHER_COUPON_ID`: the id of the Stripe coupon "Indie Publisher". The repo holds the placeholder `REPLACE_WITH_COUPON_ID`:
-  paste the real id from Stripe dashboard > Product catalogue > Coupons > Indie Publisher > Details > ID. While it starts with `REPLACE`,
-  every `INDIE-` code is ignored. Sandbox and live have different coupons, so the live id replaces it at go-live.
-- `EXPRESS_ENABLED`: `"false"` by default. With it off the page hides the Express row and the Worker refuses Express.
+- `INDIE_PUBLISHER_COUPON_ID`: the id of the Stripe coupon "Indie Publisher". Live coupon "Indie to Publisher".
+  While the value starts with `REPLACE`, every `INDIE-` code is ignored.
+- `EXPRESS_ENABLED`: `"true"`. With it off the page hides the Express row and the Worker refuses Express.
 
 To open Express: create the two Express products in Stripe, paste their price ids into `EXPRESS_PRICES.eur`,
 set `EXPRESS_ENABLED = "true"`, deploy.
@@ -288,6 +290,14 @@ Publisher 3 (2 with Express). The list ends with 2027: after that the helper ski
 Paste it into the dashboard editor. The dashboard does not read `wrangler.toml`, so there you also set by hand:
 the KV binding `CONTACT_SUBMISSIONS`, the variables `EXPRESS_ENABLED`, `PRICES`, `EXPRESS_PRICES`, `PRICE_AMOUNTS`, `EXPRESS_AMOUNTS`
 and `PROMOS` (all but `EXPRESS_ENABLED` as JSON), the plain text variable `INDIE_PUBLISHER_COUPON_ID`, the two Stripe secrets, the three notification variables (`NOTIFY_URL`, `NOTIFY_SECRET`, `NOTIFY_TO`), and the two routes. Edit `worker.js` or `business-days.js`, never the single file.
+
+## Health check
+
+`node health.mjs` (from the repo root: `node workers/checkout/health.mjs`) checks the live site the way a buyer uses it:
+`/api/order/config` has ordering on and every amount, and Indie + Express and Publisher + Express each open a Stripe Checkout
+session. The two orders use all four live price ids, so a wrong id fails here. The sessions are never paid and expire; no email
+is sent. It counts 2 of the 5 orders per 10 minutes the rate limit allows one IP. Run it after every deploy and after any
+change in Stripe or in the dashboard variables.
 
 ## Tests
 

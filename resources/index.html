@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/">
@@ -37,8 +37,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -391,21 +438,21 @@ html{
 
 /* Resources page */
 .resources-hero{
-  padding-top: clamp(48px, 6vw, 88px);
+  padding-top: calc(clamp(16px, 2.4vw, 32px) + 16px); /* same gap under the header as /steam-analysis/ (decision 12 Dec 2026) */
   padding-bottom: clamp(32px, 4vw, 56px);
 }
 .resources-h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 5.4vw, 76px);
-  font-variation-settings: "opsz" 80;
-  line-height: 1.0;
-  letter-spacing: -0.055em;
+  font-size: clamp(48px, 8vw, 104px); /* same size as the other page H1s (decision 13 Dec 2026) */
+  font-variation-settings: "opsz" 96;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   color: var(--ink);
   margin: 0 0 22px;
   text-wrap: balance;
-  max-width: 22ch;
 }
+.resources-h2 em{ font-style: normal; color: var(--clay); }
 .resources-deck{
   font-size: clamp(16px, 1.2vw, 19px);
   color: var(--ink-2);
@@ -448,7 +495,7 @@ html{
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
   border: 1px solid var(--clay); background: var(--clay); color: var(--paper); cursor: pointer;
   font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.55), 0 2px 8px -2px rgba(229,180,21,0.22);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .res-copy-btn:hover{ background: var(--clay-deep); border-color: var(--clay-deep); }
@@ -676,7 +723,7 @@ html{
   background: var(--clay);
   color: var(--paper);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -819,22 +866,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -856,9 +890,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link is-active" aria-current="page"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="nav_header"><span>Book a call</span></a>
       </nav>
@@ -871,16 +906,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link aria-current="page"><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="nav_header"><span>Book a call</span></a>
   </nav>
@@ -891,7 +928,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
 
 <main id="main">
   <section class="resources-hero wrap">
-    <h1 class="resources-h2">Guides from the production side.</h1>
+    <h1 class="resources-h2">Free publishing and production <em>resources</em></h1>
     <p class="resources-deck">Practical guides and calculators for publishing deals, production and platform delivery.</p>
   </section>
 
@@ -1065,8 +1102,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
       </div>
       <div class="res-body">
         <div class="res-text">
-          <h2 class="res-title">What '50/50' means</h2>
-          <p class="res-desc">What a 50/50 revenue split pays out. How recoupment, net revenue definitions and deductions decide your share of a publishing deal.</p>
+          <h2 class="res-title">What a 50/50 revenue split means</h2>
+          <p class="res-desc">A 50/50 revenue split pays less than it sounds. See how recoupment, net revenue definitions and deductions decide your share of a game publishing deal.</p>
         </div>
         <span class="res-cta">Read</span>
       </div>
@@ -1119,13 +1156,37 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
         <span class="res-cta">Read</span>
       </div>
     </a>
+    <a href="/resources/publishing-deal-glossary.html" class="res-card is-unlocked" data-category="articles">
+      <div class="res-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <div class="res-body">
+        <div class="res-text">
+          <h2 class="res-title">Game publishing deal glossary</h2>
+          <p class="res-desc">Recoupment, Net Revenue, reversion, the cure period and 22 other contract terms, each explained in two or three sentences.</p>
+        </div>
+        <span class="res-cta">Read</span>
+      </div>
+    </a>
+    <a href="/resources/steam-wishlist-conversion.html" class="res-card is-unlocked" data-category="articles">
+      <div class="res-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <div class="res-body">
+        <div class="res-text">
+          <h2 class="res-title">Steam wishlist conversion rate</h2>
+          <p class="res-desc">How many wishlists turn into sales, whether old ones still buy, and where the sources disagree.</p>
+        </div>
+        <span class="res-cta">Read</span>
+      </div>
+    </a>
     <p class="res-more" data-category="articles">More guides in production.</p>
   </section>
 
   <section class="resources-about wrap" aria-labelledby="res-about-h">
     <h2 id="res-about-h">What&rsquo;s here, and who it&rsquo;s for</h2>
-    <p>Free guides and calculators for indie and mid-size game studios working with a publisher, or getting ready to pitch one. The tools follow the order a deal usually takes: <a href="/resources/tools/game-budget-calculator.html">build the budget</a>, <a href="/resources/tools/publishing-break-even-calculator.html">check how many copies it takes to recoup</a>, <a href="/resources/tools/steam-wishlist-target-calculator.html">turn that into a Steam wishlist target</a>, then plan <a href="/resources/tools/simship-calculator.html">certification and store submissions</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week</a>.</p>
-    <p>Everything here comes from ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from shipped projects, and each tool says where its numbers come from. You need no email or signup. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
+    <p>Free guides and calculators for indie and mid-size game studios working with a publisher, or getting ready to pitch one. The tools follow the order a deal usually takes: <a href="/resources/tools/game-budget-calculator.html">build the budget</a>, <a href="/resources/tools/publishing-break-even-calculator.html">check how many copies it takes to recoup</a>, <a href="/resources/tools/steam-wishlist-target-calculator.html">turn that into a Steam wishlist target</a>, then plan <a href="/resources/tools/simship-calculator.html">certification and store submissions</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week</a>. If you want the numbers worked out for one game, I can do a <a href="/steam-analysis/">Steam game analysis</a> with wishlist and sales forecasts.</p>
+    <p>Everything here comes from more than ten years on both sides of the table, in QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. The figures are working estimates from shipped projects, and each tool says where its numbers come from. You need no email or signup. If a result doesn&rsquo;t match what you see on your own project, <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="resources_about">book a call</a> and we&rsquo;ll look at it together.</p>
     <p>Have feedback, or an idea to improve one of these resources? Write to me at hello[at]spritzconsulting.com.</p>
   </section>
 </main>
@@ -1137,7 +1198,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.28; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

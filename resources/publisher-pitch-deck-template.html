@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/publisher-pitch-deck-template.html">
@@ -35,9 +35,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -575,17 +621,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: 860px;
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px 32px 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) 32px 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
@@ -892,7 +939,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         }
       },
       "datePublished": "2026-06-19",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-12-15",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://spritzconsulting.com/resources/publisher-pitch-deck-template.html"
@@ -919,6 +966,30 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "FAQPage",
       "@id": "https://spritzconsulting.com/resources/publisher-pitch-deck-template.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many slides should a game pitch deck have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This template uses 14 slides. They cover the game, its market, the roadmap, what you have now, the budget, the services you need, the team and your contacts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do publishers want to see in a pitch deck?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publishers want to see how much risk sits between your deck and a shipped game. They look at creative risk, financial viability, commercial opportunity, technical risk, and team and execution. Comparable titles, a budget that fits what the game can earn and a prototype of the part that has to work all help. The guide to what a publisher reads in your pitch deck covers each risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the pitch deck template free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can download it without paying or leaving an email address. It is a PowerPoint file that also opens in Google Slides."
+          }
+        },
         {
           "@type": "Question",
           "name": "My pitch deck is ready. How do I send it to a publisher?",
@@ -1029,7 +1100,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   border-radius: 100px;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   transition: background .2s var(--ease), transform .2s var(--ease);
 }
 .btn-download:hover{
@@ -1124,20 +1195,33 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   padding-block: clamp(24px, 3vw, 40px);
 }
 .deck-info h2{ margin: 0 0 20px; padding-top: 0; border-top: 0; }
-.deck-slide-list{
-  margin: 0;
-  padding-left: 1.6em;
-  columns: 2 260px;
-  column-gap: 48px;
-  color: var(--ink-2);
-  font-size: 17px;
-  line-height: 1.9;
+.deck-table{ width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.deck-table th, .deck-table td{ text-align: left; vertical-align: baseline; padding: 14px 32px 14px 0; border-top: 1px solid var(--rule); color: var(--ink-2); font-weight: 400; }
+.deck-table th{ color: var(--ink); font-weight: 600; }
+.deck-table thead th{ border-top: 0; padding-top: 0; }
+.deck-table th:first-child{ width: 24%; }
+.deck-table td:nth-child(2){ width: 38%; }
+.deck-table td:last-child, .deck-table th:last-child{ padding-right: 0; }
+.deck-info a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.deck-info a:hover{ color: var(--clay-deep); }
+.deck-mistakes{ margin: 0; padding-left: 1.2em; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
+.deck-mistakes li{ margin: 0 0 12px; }
+.deck-mistakes strong{ color: var(--ink); font-weight: 600; }
+@media (max-width: 720px){
+  .deck-table thead{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .deck-table, .deck-table tbody, .deck-table tr, .deck-table tbody th, .deck-table td{ display: block; }
+  .deck-table tbody th:first-child, .deck-table td:nth-child(2){ width: auto; }
+  .deck-table tr{ padding: 16px 0; border-top: 1px solid var(--rule); }
+  .deck-table tbody th, .deck-table td{ border: 0; padding: 0; }
+  .deck-table td{ margin-top: 8px; }
 }
 .deck-faq{ max-width: 760px; margin-inline: auto; }
 .deck-faq h3{ margin: 28px 0 8px; font-size: 19px; color: var(--ink); }
 .deck-faq p{ margin: 0 0 12px; color: var(--ink-2); line-height: 1.7; }
 </style>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
@@ -1150,21 +1234,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <link rel="stylesheet" href="/assets/vendor/lenis-1.3.26.css">
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1187,9 +1256,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1202,16 +1272,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1221,17 +1293,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 </div>
 
 <main class="article-wrap deck-page" id="main">
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="/resources/">Resources</a></li>
-      <li aria-current="page">Publisher pitch deck template</li>
-    </ol>
-  </nav>
   <div class="deck-head">
     <h1>Publisher pitch deck template</h1>
     <p class="deck">A game pitch deck for a publisher needs 14 slides, from the elevator pitch to the budget request. This free template gives you all 14 as a PowerPoint file that opens in Google Slides, with no email required. Before you fill it in, read <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a>.</p>
-    <div class="deck-byline">By <a href="/about/">Michele Di Nardo</a>. Updated <time datetime="2026-10-28">28 October 2026</time></div>
+    <div class="deck-byline">By <a href="/about/">Michele Di Nardo</a>. Updated <time datetime="2026-12-15">15 December 2026</time></div>
   </div>
 
   <div class="deck-cols">
@@ -1264,27 +1329,48 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   </div>
 
   <section class="deck-info" aria-labelledby="slides-h">
-    <h2 id="slides-h">The 14 slides</h2>
-    <ol class="deck-slide-list">
-      <li>Title</li>
-      <li>Elevator pitch</li>
-      <li>Main mechanics</li>
-      <li>Minor mechanics</li>
-      <li>Game loop</li>
-      <li>Content and playtime</li>
-      <li>Look and feel</li>
-      <li>Market and comparables</li>
-      <li>Timing and roadmap</li>
-      <li>What you have now</li>
-      <li>Development budget and time</li>
-      <li>Services and publisher requests</li>
-      <li>Team and experience</li>
-      <li>Contacts</li>
-    </ol>
+    <h2 id="slides-h">What to put on each of the 14 slides</h2>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Slide</th><th scope="col">What to put on it</th><th scope="col">What a publisher looks for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Title</th><td>Put the game's title and a tagline that sets its tone.</td><td>The publisher should get the mood of the game before they read anything else.</td></tr>
+        <tr><th scope="row">2. Elevator pitch</th><td>Describe the game as a mix of titles the reader knows, then name the core feeling it creates and the type of gamer it is for.</td><td>Publishers want to know who the game is for. A genre name on its own does not answer that.</td></tr>
+        <tr><th scope="row">3. Main mechanics</th><td>Show the two mechanics that carry the game, each with a GIF and a short explanation.</td><td>Publishers check whether you know which parts of the game have to be exceptional.</td></tr>
+        <tr><th scope="row">4. Minor mechanics</th><td>Show up to three supporting mechanics with GIFs and a short label each.</td><td>Publishers should see how these support the main mechanics, not a full list of launch features.</td></tr>
+        <tr><th scope="row">5. Game loop</th><td>Draw how the mechanics feed into each other, and say why the game is fun and unique.</td><td>If the core loop has to carry your game, publishers look for signs that the first ten minutes already work.</td></tr>
+        <tr><th scope="row">6. Content and playtime</th><td>Say how much content the game offers for its budget, in hours of playtime and replayability.</td><td>Publishers compare the amount of content with the budget and the team that has to build it.</td></tr>
+        <tr><th scope="row">7. Look and feel</th><td>Add your art direction references, and shots from your beauty corner if you have one.</td><td>Publishers look for a clear visual identity, and your own shots show more than references do.</td></tr>
+        <tr><th scope="row">8. Market and comparables</th><td>Pick 3 to 5 games with a similar scope, genre and price. Add the approximate sales, the price and the review or wishlist numbers you know.</td><td>Publishers want to see why someone would buy your game instead of similar ones. Huge hits and outliers say nothing about your own opportunity.</td></tr>
+        <tr><th scope="row">9. Timing and roadmap</th><td>Show where the project is now, the target launch window and the main milestones in between.</td><td>Publishers look for a schedule that leaves room for problems and is honest about what is not done yet.</td></tr>
+        <tr><th scope="row">10. What you have now</th><td>Describe the prototype you are sending with the deck, or the game pillars you are working on.</td><td>A prototype or vertical slice is most useful when it shows the part of the game that has to work.</td></tr>
+        <tr><th scope="row">11. Development budget and time</th><td>State the amount you need and the number of months, with the monthly burn and the total. The template suggests a buffer of 15 to 20%. The <a href="/resources/tools/game-budget-calculator.html">game budget calculator</a> adds up the full cost.</td><td>Publishers compare the cost with what the game can realistically earn. The <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> shows how many copies would pay it back.</td></tr>
+        <tr><th scope="row">12. Services and publisher requests</th><td>List what you want besides development money, such as platforms, QA, marketing or influencer contacts.</td><td>Publishers add the cost of these services to your development budget and judge the total.</td></tr>
+        <tr><th scope="row">13. Team and experience</th><td>Say who is on the team and what they have shipped. If you work alone, name one or two freelancers you have in mind for the key roles.</td><td>Publishers want to know whether the team has shipped something of similar scope, whether it has worked together before and who makes the decisions.</td></tr>
+        <tr><th scope="row">14. Contacts</th><td>Close with a thank you and your contact details.</td><td>Publishers need to know who to reply to.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="deck-info" aria-labelledby="mistakes-h">
+    <h2 id="mistakes-h">Common mistakes in a publisher pitch deck</h2>
+    <p>A publisher reads your deck to work out what can go wrong. These mistakes make that job harder, and <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a> explains the risk behind each one.</p>
+    <ul class="deck-mistakes">
+      <li><strong>Starting from what the game costs.</strong> A publisher starts from what the game can earn and works back, so check your budget in that order too.</li>
+      <li><strong>Relying on the game being good.</strong> Comparable titles and their sales give the publisher something to check.</li>
+      <li><strong>Answering "who is this for" with a genre name.</strong> Say who the players are and where they go to find new games.</li>
+      <li><strong>Leaving out the hard parts.</strong> Name the technical challenges and how you are approaching them. It is more credible than saying nothing.</li>
+      <li><strong>Telling half of the team's story.</strong> Say what people have shipped and whether they have worked together before.</li>
+    </ul>
   </section>
 
   <section class="deck-info deck-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Quick answers</h2>
+    <h3>How many slides should a game pitch deck have?</h3>
+    <p>This template uses 14 slides. They cover the game, its market, the roadmap, what you have now, the budget, the services you need, the team and your contacts.</p>
+    <h3>What do publishers want to see in a pitch deck?</h3>
+    <p>Publishers want to see how much risk sits between your deck and a shipped game. They look at creative risk, financial viability, commercial opportunity, technical risk, and team and execution. Comparable titles, a budget that fits what the game can earn and a prototype of the part that has to work all help. The guide to <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a> covers each risk.</p>
+    <h3>Is the pitch deck template free?</h3>
+    <p>Yes. You can download it without paying or leaving an email address. It is a PowerPoint file that also opens in Google Slides.</p>
     <h3>My pitch deck is ready. How do I send it to a publisher?</h3>
     <p>Check whether the publisher has a submissions page or form first, and use it if they do. If not, send a short email: one line on the game, the genre and platforms, and the deck as a link or a PDF. Don&rsquo;t make them open five attachments to understand what you&rsquo;re asking.</p>
     <h3>Should I send a PDF, a link or a build?</h3>
@@ -1314,7 +1400,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <span class="cta-spotlight" aria-hidden="true"></span>
       <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
       <span class="context-cta-photo-mobile">
-        <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+        <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
       </span>
       <div class="context-cta-text">
         <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
@@ -1335,7 +1421,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

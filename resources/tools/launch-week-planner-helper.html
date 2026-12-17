@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/tools/launch-week-planner-helper.html">
@@ -38,9 +38,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -579,21 +625,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 28px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -1090,7 +1140,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink-3);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calc-result-breakdown .row span:last-child{
   color: var(--ink);
@@ -1167,7 +1217,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     flex-direction: column;
   }
   .calc-result-wrap.is-sticky #scenario-card .calc-result-label {
-    font-size: clamp(11px, 2.8vw, 13px);
+    font-size: clamp(12px, 2.8vw, 13px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1460,7 +1510,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .calc-group-primary .calc-input-wrap{ max-width: none; }
 .calc-badge{
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.125em;
   text-transform: uppercase;
   color: var(--clay);
@@ -1547,7 +1597,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
   font-family: var(--mono-data);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1799,7 +1849,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .lwt-timeline tr.is-holiday-risk .lwt-date-cell{ color: var(--accent-2); }
 .lwt-holiday-tag{
   display:inline-block; margin-left:8px;
-  font-family:var(--mono); font-size:10px; letter-spacing:0.045em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:0.045em; text-transform:uppercase;
   color:var(--accent-2);
   border:1px solid color-mix(in srgb, var(--accent-2) 50%, transparent);
   border-radius:100px; padding:2px 7px; vertical-align:middle;
@@ -1946,6 +1996,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 </script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
@@ -1960,21 +2012,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <link rel="stylesheet" href="/assets/vendor/lenis-1.3.26.css">
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1997,9 +2034,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -2012,16 +2050,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -2032,18 +2072,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">Launch Week Planning Helper</li>
-      </ol>
-    </nav>
     <article>
       <h1>Launch week planning helper</h1>
       <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Enter your release date and tell the tool who's running what. It works <em>backwards</em> from launch and surfaces the things worth planning early, so the important ones don't slip. Use it as a starting point and adapt it to your game.</p>
-      <p>Checking your wishlist pace before launch? Use the <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a>. Working back from certification and store dates first? Start with the <a href="/resources/tools/simship-calculator.html">Simship Work-Back Schedule Planner</a>. Launch logistics are part of my <a href="/#svc-platform-release">Platform &amp; Release Management</a> service.</p>
+      <p>Checking your wishlist pace before launch? Use the <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam followers to wishlist ratio calculator</a>. Working back from certification and store dates first? Start with the <a href="/resources/tools/simship-calculator.html">Simship Work-Back Schedule Planner</a>. Launch logistics are part of my <a href="/#svc-platform-release">Platform &amp; Release Management</a> service.</p>
     </article>
   </div>
 
@@ -2163,7 +2197,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <span class="cta-spotlight" aria-hidden="true"></span>
           <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
           <span class="context-cta-photo-mobile">
-            <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+            <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
           </span>
           <div class="context-cta-text">
             <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
@@ -2225,7 +2259,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

@@ -17,7 +17,7 @@
   } catch (e) {}
 })();
 </script>
-<title>Game Production &amp; Publishing Consultant | Spritz Consulting</title>
+<title>Game production and publishing consultant | Spritz Consulting</title>
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -28,14 +28,14 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#E5B415" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#8A6600" media="(prefers-color-scheme: light)">
-<meta name="description" content="Freelance game producer for studios and publishers: console certification, release planning and pitch reviews. 10 years at Raw Fury and Rebellion." />
+<meta name="description" content="Production and publishing consultant for game studios and publishers: console certification, release planning and pitch reviews, from 10+ years in games." />
 <meta name="author" content="Michele Di Nardo" />
 <meta name="robots" content="index, follow" />
 
 <meta name="color-scheme" content="dark light" />
 
-<meta property="og:title" content="Game Production & Publishing Consultant | Spritz Consulting" />
-<meta property="og:description" content="Freelance game producer for studios and publishers: console certification, release planning and pitch reviews. 10 years at Raw Fury and Rebellion." />
+<meta property="og:title" content="Game production and publishing consultant | Spritz Consulting" />
+<meta property="og:description" content="Production and publishing consultant for game studios and publishers: console certification, release planning and pitch reviews, from 10+ years in games." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://spritzconsulting.com/" />
 <meta property="og:site_name" content="Spritz Consulting" />
@@ -46,8 +46,8 @@
 <meta property="og:image:height" content="630" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Game Production & Publishing Consultant | Spritz Consulting" />
-<meta name="twitter:description" content="Freelance game producer for studios and publishers: console certification, release planning and pitch reviews. 10 years at Raw Fury and Rebellion." />
+<meta name="twitter:title" content="Game production and publishing consultant | Spritz Consulting" />
+<meta name="twitter:description" content="Production and publishing consultant for game studios and publishers: console certification, release planning and pitch reviews, from 10+ years in games." />
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5" />
 
 <link rel="preload" as="image" href="/assets/miki-portrait.webp" type="image/webp" fetchpriority="high" />
@@ -57,8 +57,56 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/type-steps.js?v=20261215" defer></script>
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
 <link rel="stylesheet" href="assets/vendor/lenis-1.3.26.css">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
 <link rel="stylesheet" href="/assets/css/lanyard.css?v=20261028">
 <!-- Lanyard badge, desktop only: fetch the 3D modules early, and keep the HTML card hidden until the badge is ready (assets/js/lanyard.js removes the class). Phones never run the badge, so they never fetch the modules. -->
 <script>
@@ -79,9 +127,8 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/assets/css/frame-fit.css?v=20261023">
-<link rel="stylesheet" href="/assets/css/services-h.css?v=20261013b">
-<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261014">
+<link rel="stylesheet" href="/assets/css/frame-fit.css?v=20261215b">
+<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261213">
 <!-- Desktop: keep the page hidden until frame-fit.js has set the page scale, so the first frame
      shown is already at the right size (frame-fit.js removes the class and fades the page in). -->
 <script>
@@ -95,7 +142,7 @@
     } catch (e) {}
   })();
 </script>
-<script src="/assets/js/bg-shader.js" defer></script>
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 
 <script>
@@ -286,6 +333,7 @@ html[data-theme="light"] .kicker .bar{ background: var(--accent-2); }
 body.is-tab-hidden .grain,
 body.is-tab-hidden .bg-aurora .blob,
 body.is-tab-hidden .marquee-track,
+.marquee.is-offscreen .marquee-track,
 body.is-tab-hidden .testimonials-track,
 body.is-tab-hidden .portrait,
 body.is-tab-hidden .speech-bubble,
@@ -391,6 +439,16 @@ body.is-tab-hidden .dot{
   color: var(--clay);
 }
 .nav a.is-active::after{ transform: scaleX(0); }
+/* Homepage: a dot under the nav link whose page matches the section on screen (About for My
+   Experience, Consulting services, Steam Analysis). Script-driven (Michele, 13 Dec 2026): it
+   stretches toward the next link, its tail follows and it settles round; it pops in and shrinks out. */
+.nav{ position: relative; }
+.nav-dot{
+  position: absolute; left: 0; top: calc(100% + 4px);
+  width: 5px; height: 5px; border-radius: 999px;
+  background: var(--clay); pointer-events: none;
+  transform-origin: 50% 50%; visibility: hidden;
+}
 
 .resources-arrow {
   display: inline-block;
@@ -503,9 +561,15 @@ body.is-tab-hidden .dot{
 }
 #consultancy{ padding-top: clamp(28px, 3.5vw, 56px); padding-bottom: clamp(32px, 4vw, 64px); }
 #consultancy .about-title{ font-size: clamp(28px, 3.4vw, 44px); }
+/* Phones and tablets: the photo starts tilted 7deg, which reached past the window and made the page wider than the screen. */
+@media (max-width: 899px){ #consultancy, .hero{ overflow-x: clip; } }   /* .hero: the tilted card, on the narrowest phones */
 #services{ padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 28px); }
 #faq{ padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(40px, 6vw, 72px); }
-#testimonials{ padding-top: clamp(24px, 3vw, 48px); padding-bottom: clamp(40px, 6vw, 72px); }
+#testimonials{ padding-top: calc(clamp(64px, 11vw, 144px) + 150px); padding-bottom: clamp(40px, 6vw, 72px); } /* pushed down under the Steam Analysis section (Michele, 12 Dec 2026): room kept for a block still to be decided */
+/* Wide windows: that block is now the deck strip, so the title sits 300px under the slides (Michele, 13 Dec 2026). */
+@media (min-width: 901px){ #testimonials{ padding-top: 40px; } }
+/* 900px and narrower (no strip): the title sits closer under the slide wall (Michele, 13 Dec 2026). */
+@media (max-width: 900px){ #testimonials{ padding-top: 0; } }
 #contact{ padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(64px, 9vw, 120px); }
 .kicker{
   display: inline-flex; align-items: center; gap: 10px;
@@ -565,6 +629,31 @@ body.is-tab-hidden .dot{
   display: flex; flex-wrap: wrap; gap: 12px;
   margin-top: 8px;
 }
+/* Phones: every page button sits in the middle of the column (decision 11 Dec 2026).
+   Not the sticky discovery call bar, the carousel arrows or the FAQ toggles. */
+@media (max-width: 767px){
+  main .cta-row, main .form-foot{ justify-content: center; }
+  main .services-producer-cta{ text-align: center; }
+  main .sas-ctas{ display: grid; grid-auto-columns: max-content; justify-content: center; }
+  main .contact-booking .btn{ justify-self: center; }
+}
+/* Phones: the contact "Book a 30-minute call" takes the yellow primary look (decision 11 Dec 2026).
+   "See all the consulting services I offer" is a .btn-primary on every screen since 13 Dec 2026,
+   so it also gets the Arrow Fill hover. */
+@media (max-width: 767px){
+  main .services-producer-cta .btn-ghost, main .contact-booking .btn-ghost{ background: var(--clay); border-color: transparent; color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); }
+  main .services-producer-cta .btn-ghost:hover, main .contact-booking .btn-ghost:hover{ background: var(--clay-deep); color: var(--paper); }
+  html[data-theme="dark"] main .services-producer-cta .btn-ghost, html[data-theme="dark"] main .contact-booking .btn-ghost{ color: var(--clay-soft); }
+}
+/* Phones: the hero buttons come after the status card (decision 11 Dec 2026). The left
+   column dissolves into the grid so the button row can be reordered; row-gap 0 keeps the
+   old spacing, which comes from the margins. */
+@media (max-width: 767px){
+  .hero-grid{ row-gap: 0; }
+  .hero-left{ display: contents; }
+  .hero-deck{ margin-top: 24px; }
+  .hero-left .cta-row{ order: 1; margin-top: 24px; padding-top: 0; }
+}
 .btn{
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 22px;
@@ -583,7 +672,7 @@ body.is-tab-hidden .dot{
 .btn-primary{
   background: var(--clay);
   color: var(--paper);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
 }
 .btn-primary:hover{ background: var(--clay-deep); color: var(--paper); }
 .btn-ghost{
@@ -598,8 +687,6 @@ body.is-tab-hidden .dot{
 html[data-theme="dark"] .btn-primary,
 html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 
-.services-producer-cta{ margin-top: 22px; }
-@media (max-width: 720px){ .services-producer-cta{ margin-bottom: 28px; } }
 .hero-right{
   border: 1px solid var(--rule);
   background: var(--paper-3);
@@ -710,7 +797,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   background: var(--portrait-bg);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.4), 0 20px 50px -18px color-mix(in srgb, var(--clay) 40%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 20px 50px -18px color-mix(in srgb, var(--clay) 40%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   animation: portrait-float 8s ease-in-out infinite;
   will-change: transform;
 }
@@ -820,7 +907,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   .speech-bubble{ right: -2%; bottom: 3%; max-width: 220px; }
   .bubble-title{ font-size: 13.5px; }
   .bubble-title .hola{ font-size: 16px; }
-  .bubble-sub{ font-size: 11.5px; }
+  .bubble-sub{ font-size: 12px; }
 }
 .capsule-meta{
   display: grid; gap: 14px;
@@ -843,7 +930,8 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 
 /* Marquee */
 .marquee{
-  padding-block: clamp(32px, 4vw, 56px);
+  padding-top: clamp(12px, 1.4vw, 20px);
+  padding-bottom: clamp(20px, 2.4vw, 32px);
   border-block: 1px solid var(--rule);
   background: var(--paper-2);
   overflow: hidden;
@@ -853,8 +941,9 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   content:""; position: absolute; top:0; bottom:0; width: 120px; z-index: 2;
   pointer-events:none;
 }
-.marquee::before{ left: 0;  background: linear-gradient(to right, var(--paper-2), transparent); }
-.marquee::after{  right: 0; background: linear-gradient(to left,  var(--paper-2), transparent); }
+/* Eased fades, not straight ramps (audit fix, 13 Dec 2026). */
+.marquee::before{ left: 0;  background: linear-gradient(to right, color-mix(in srgb, var(--paper-2) 100%, transparent) 0.0%, color-mix(in srgb, var(--paper-2) 95.7%, transparent) 12.5%, color-mix(in srgb, var(--paper-2) 84.4%, transparent) 25.0%, color-mix(in srgb, var(--paper-2) 68.4%, transparent) 37.5%, color-mix(in srgb, var(--paper-2) 50.0%, transparent) 50.0%, color-mix(in srgb, var(--paper-2) 31.6%, transparent) 62.5%, color-mix(in srgb, var(--paper-2) 15.6%, transparent) 75.0%, color-mix(in srgb, var(--paper-2) 4.3%, transparent) 87.5%, color-mix(in srgb, var(--paper-2) 0%, transparent) 100.0%); }
+.marquee::after{  right: 0; background: linear-gradient(to left, color-mix(in srgb, var(--paper-2) 100%, transparent) 0.0%, color-mix(in srgb, var(--paper-2) 95.7%, transparent) 12.5%, color-mix(in srgb, var(--paper-2) 84.4%, transparent) 25.0%, color-mix(in srgb, var(--paper-2) 68.4%, transparent) 37.5%, color-mix(in srgb, var(--paper-2) 50.0%, transparent) 50.0%, color-mix(in srgb, var(--paper-2) 31.6%, transparent) 62.5%, color-mix(in srgb, var(--paper-2) 15.6%, transparent) 75.0%, color-mix(in srgb, var(--paper-2) 4.3%, transparent) 87.5%, color-mix(in srgb, var(--paper-2) 0%, transparent) 100.0%); }
 .marquee-kicker{
   display: flex; justify-content: space-between; align-items: center;
   font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.065em;
@@ -893,7 +982,6 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 .marquee-track--reverse{
   animation-direction: reverse;
   animation-duration: 64s;
-  margin-top: 18px;
 }
 .marquee-track--reverse .logo-tile{
   background: transparent;
@@ -959,8 +1047,6 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   border: 1px solid var(--rule);
   border-radius: 14px;
   transition: transform .3s var(--ease), border-color .3s var(--ease);
-  content-visibility: auto;
-  contain-intrinsic-size: 184px 104px;
 }
 .logo-tile:hover{ border-color: var(--clay); transform: translateY(-2px); }
 .logo-tile img{
@@ -1093,15 +1179,16 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 #consultancy .about-grid{ grid-template-columns: 1fr; }
 #consultancy .process-rail{ margin-top: 32px; }
+/* Number and label on one line, on the same baseline; the label sits right after its number. */
 #consultancy .step{
-  padding: 22px 24px;
-  gap: 12px;
+  padding: 16px 18px;
+  gap: 10px;
   min-height: 0;
-  grid-template-rows: auto auto;
-  align-content: center;
+  display: flex;
+  align-items: baseline;
 }
-#consultancy .step-n{ font-size: 56px; }
-#consultancy .step h3{ font-size: 19px; }
+#consultancy .step-n{ font-size: 56px; flex: none; }
+#consultancy .step h3, #consultancy .step .step-label{ font-size: 19px; }
 
 /* About photo — scroll-linked frame reveal */
 .about-photo{
@@ -1156,8 +1243,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 @media (min-width: 900px){
   #consultancy .about-grid{
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
+    align-items: start;
   }
+  /* The capitals of the title sit level with the photo's top corner (the photo is tilted, so the corner is above its box). */
+  #consultancy .about-title{ margin-top: -14px; }
   #consultancy .about-photo{ max-width: none; }
   #consultancy .process-rail{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1172,6 +1261,13 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   color: var(--ink-2);
 }
 .about-prose p{ margin: 0; }
+/* Centred under the counter, a step larger than the inline buttons (Michele, 15 Dec 2026). */
+.about-cta{ margin: 32px 0 0; text-align: center; }
+.about-cta .btn{ padding: 14px 26px; font-size: 18px; }
+/* Screens up to 1080p: a slightly smaller button, so the section keeps room around it. */
+@media (min-width: 901px) and (max-height: 1000px){
+  .about-cta .btn{ padding: 10px 22px; }
+}
 .about-prose strong{ color: var(--ink); font-weight: 600; }
 .about-prose em{ color: var(--clay); font-style: normal; }
 .about-prose a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
@@ -1208,7 +1304,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .services-title{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles (11 Dec 2026) */
   font-variation-settings: "opsz" 96;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -1228,221 +1324,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   margin-top: calc(14px * 1.5 + 18px);
 }
 
-.service{
-  display: grid;
-  grid-template-columns: 80px minmax(0, 4fr) minmax(0, 6fr);
-  gap: clamp(18px, 3vw, 48px);
-  padding: 56px 0;
-  border-top: 1px solid var(--rule);
-  align-items: start;
-}
-.services .service:first-of-type{ margin-top: 72px; }
-.services-tabs{
-  display: flex;
-  width: fit-content;
-  gap: 8px;
-  margin: 112px auto 56px;
-  padding: 5px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--paper-3);
-}
-.services-tab{
-  appearance: none;
-  background: transparent;
-  font: inherit;
-  color: var(--ink);
-  padding: 13px 64px;
-  min-width: 300px;
-  border-radius: 999px;
-  cursor: pointer;
-  letter-spacing: -0.005em;
-  font-size: 16px;
-  font-weight: 600;
-  border: 1px solid var(--rule);
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-.services-tab:hover{ color: var(--ink); border-color: var(--ink-3); }
-.services-tab.is-active{
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.services-tab:focus-visible{
-  outline: 2px solid var(--clay);
-  outline-offset: 2px;
-}
-@keyframes services-tab-pulse{
-  0%   { box-shadow: 0 0 0 0   color-mix(in srgb, var(--clay) 45%, transparent); }
-  50%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--clay) 0%, transparent); }
-  100% { box-shadow: 0 0 0 0   color-mix(in srgb, var(--clay) 0%, transparent); }
-}
-.services-tab.is-pulsing:not(.is-active){
-  animation: services-tab-pulse 1s ease-out 3;
-}
-@media (prefers-reduced-motion: reduce){
-  .services-tab.is-pulsing:not(.is-active){ animation: none; }
-}
-@media (max-width: 768px){
-  .services-tabs{
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin-top: 40px;
-    margin-bottom: 24px;
-  }
-  .services-tab{
-    flex: 1 1 50%;
-    min-width: 0;
-    padding: 12px 16px;
-    font-size: 14px;
-    text-align: center;
-    white-space: nowrap;
-  }
-  .services-panel .service:first-of-type{
-    border-top: 0;
-    margin-top: 0;
-  }
-}
-@media (max-width: 480px){
-  .services-tab{
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-}
-.services-panel[hidden]{ display: none; }
-.services-panel .service:first-of-type{ margin-top: 32px; }
-.service:last-child{ border-bottom: 1px solid var(--rule); }
-.service-num{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: 14px; letter-spacing: 0.085em;
-  color: var(--clay);
-}
-.service-icon{
-  width: 36px; height: 36px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  display: grid; place-items: center;
-  background: var(--paper-3);
-  margin-top: 12px;
-}
-.service-icon svg{ width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.service-icon--lead{ width: 64px; height: 64px; border-radius: 14px; margin-top: 0; }
-.service-icon--lead svg{ width: 32px; height: 32px; }
-.service--icon-lead .service-head{ margin-top: -6px; }
-.service-head h3{
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(24px, 2.6vw, 34px);
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  margin: 0;
-}
-.service-head p{
-  margin-top: 14px;
-  color: var(--ink-2);
-  line-height: 1.6;
-  max-width: 36ch;
-}
-.service ul{
-  list-style: none; margin: 0; padding: 0;
-  columns: 2; column-gap: 28px;
-}
-.service ul li{
-  break-inside: avoid;
-  padding: 10px 0 10px 22px;
-  position: relative;
-  font-size: 15.5px;
-  color: var(--ink);
-  border-top: 1px solid var(--rule-soft);
-}
-.service ul li:first-child {
-  border-top: 0;
-}
-@media (min-width: 769px) {
-  .service ul li:nth-child(4){
-    border-top: 0;
-  }
-}
-.service ul li::before{
-  content: "";
-  position: absolute; left: 0; top: 18px;
-  width: 10px; height: 1px; background: var(--clay);
-}
-
-/* Service cards: mobile collapsible bullets with round mustard toggle */
-@media (max-width: 768px) {
-  .service {
-    padding: 16px 0;
-    gap: 12px;
-  }
-  .service-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .service-title {
-    margin: 0;
-    flex: 1;
-    cursor: default;
-  }
-  .service-toggle {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: 50%;
-    background: var(--clay);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--clay) 25%, transparent);
-  }
-  .service-toggle:hover,
-  .service-toggle:focus-visible {
-    background: var(--clay-deep);
-    transform: scale(1.05);
-    outline: none;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--clay) 40%, transparent);
-  }
-  .service-toggle:active {
-    transform: scale(0.95);
-  }
-  .service-toggle .toggle-icon {
-    color: var(--paper);
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1;
-    display: block;
-    transform: translateY(-1px);
-  }
-  .service-intro {
-    margin-top: 8px;
-    margin-bottom: 0;
-  }
-  .service-bullets:not([hidden]) {
-    animation: bullet-fade-in 0.25s ease-out;
-  }
-  @keyframes bullet-fade-in {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
-
-@media (min-width: 769px) {
-  .service-toggle {
-    display: none;
-  }
-  .service-header {
-    display: block;
-  }
-}
 
 /* Process rail (used by stats only) */
 .process-rail{
@@ -1489,7 +1370,9 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 @media (prefers-reduced-motion: reduce){
   .step-n[data-count].is-locked{ animation: none; }
 }
-.step h3{
+/* .step-label: the stat labels are paragraphs, not headings */
+.step h3, .step .step-label{
+  color: inherit;
   font-family: var(--serif);
   font-weight: 500;
   font-size: 22px;
@@ -1530,7 +1413,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .process-rail--compact .step-n{
   font-size: 52px;
 }
-.process-rail--compact .step h3{
+.process-rail--compact .step h3, .process-rail--compact .step .step-label{
   font-size: 17px;
 }
 @media (max-width: 760px){
@@ -1901,85 +1784,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .capsule-note a{ color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
 
-/* Services situation router */
-.services-router{
-  margin: 0 0 26px;
-}
-.services-router-intro{
-  margin: 0 0 12px;
-  font-family: var(--sans);
-  font-size: 15px;
-  color: var(--ink-2);
-}
-.services-router ul{
-  list-style: none;
-  margin: 0; padding: 0;
-  display: grid;
-  gap: 0;
-}
-.services-router li{ border-top: 1px solid var(--rule-soft); }
-.services-router li:last-child{ border-bottom: 1px solid var(--rule-soft); }
-.services-router a{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 12px 10px;
-  text-decoration: none;
-  font-family: var(--sans);
-  font-size: 14.5px;
-  color: var(--ink-2);
-  transition: background .2s var(--ease), color .2s var(--ease);
-}
-.services-router a:hover{
-  background: color-mix(in srgb, var(--clay) 6%, transparent);
-  color: var(--ink);
-}
-.services-router .router-svc{
-  font-family: var(--mono);
-  font-size: 13.5px;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--clay);
-  white-space: nowrap;
-}
-
-/* Related resources inside a service card: full-width chip row */
-.service-related{
-  grid-column: 1 / -1;
-  margin: 8px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.service-related .related-label{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.service-related a{
-  display: inline-flex;
-  align-items: center;
-  background: var(--paper-3);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color .2s var(--ease), color .2s var(--ease);
-}
-.service-related a:hover{
-  border-color: var(--clay);
-  color: var(--clay);
-}
-
 /* Footer */
 .site-footer{
   background: var(--paper);
@@ -2342,7 +2146,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       "@type": "WebPage",
       "@id": "https://spritzconsulting.com/#webpage",
       "url": "https://spritzconsulting.com/",
-      "name": "Game Production & Publishing Consultant | Spritz Consulting",
+      "name": "Game production and publishing consultant | Spritz Consulting",
       "isPartOf": {
         "@id": "https://spritzconsulting.com/#website"
       },
@@ -2365,6 +2169,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       "image": "https://spritzconsulting.com/assets/miki-portrait.webp",
       "sameAs": [
         "https://www.linkedin.com/in/michele-dinardo/",
+        "https://www.wikidata.org/wiki/Q142394936",
         "https://www.mobygames.com/person/878901/michele-di-nardo/",
         "https://firstplayable.it/team/michele-di-nardo/",
         "https://www.aiv01.it/docenti/michele-di-nardo/",
@@ -2420,34 +2225,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
         },
         {
           "@type": "Question",
-          "name": "Can you co-source vendors? Porting, external QA, audio, localisation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ten years in the industry built a network of trusted studios, porting houses, QA partners, audio teams, and loc vendors. I introduce, brief, and coordinate them as part of the engagement. No referral fees on either side."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "We’re pre-funding or pre-publisher. Will you still talk?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The discovery call doesn’t care what stage you’re in. If pitch deck shaping or publisher demo prep is what you need, that’s its own service. If you genuinely can’t afford anything yet, I’ll point you at the right reading or the right people, no strings."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "What does an engagement look like, start to finish?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It starts with a free 30-minute call about the game and the problem. If there's a fit, I send a short written scope: what I will look at, what you get at the end, how many days it takes, and what I need from you, such as builds, schedules, budgets or platform access. Once you agree it, the work starts. An audit ends with a written summary of the risks I found and what I would do about each one. Project and retainer work runs on a check-in rhythm we set at the start."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What can’t you promise?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A first-time cert pass, a publishing deal, funding or a review score. Platform holders, publishers, investors and players make those calls, and anyone who promises them is guessing. What I can do is find the problems early, tell you plainly how big they are, and do the work to get them out of the way."
           }
         }
       ]
@@ -2464,6 +2245,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 </style>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <link rel="stylesheet" href="/assets/css/book-bar.css?v=20261202">
 </head>
@@ -2487,9 +2270,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="#services"><span>Consulting services</span></a>
-        <a href="#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="#testimonials"><span>Testimonials</span></a>
+        <a href="#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="nav_header"><span>Book a call</span></a>
       </nav>
@@ -2502,16 +2286,18 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="#top" data-menu-link aria-current="page"><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="#services" data-menu-link><span>Consulting services</span></a>
-    <a href="#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="nav_header"><span>Book a call</span></a>
   </nav>
@@ -2526,7 +2312,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   <section class="hero wrap" id="top" aria-labelledby="hero-h1">
     <div class="hero-grid">
       <div class="hero-left">
-        <span class="kicker blur-reveal" style="animation-delay: 0s" data-reveal><span>Production &amp; Publishing Consultancy</span></span>
         <h1 class="hero-h1 blur-reveal" style="animation-delay: 0.15s" id="hero-h1" data-reveal>
           Ad-Hoc <em>Production</em><br />
           and <em>Publishing</em> <em>support</em> for the Game Industry
@@ -2538,9 +2323,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
           <a class="btn btn-primary btn-lg" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="hero">
             <span>Book a 30-minute call</span>
             <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#services" data-cta="hero_services">
-            <span>See consulting services</span>
           </a>
         </div>
       </div>
@@ -2569,7 +2351,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
               </div>
               <div class="meta-row">
                 <dt>Also</dt>
-                <dd>10 yrs across Raw Fury, Rebellion &amp; 34BigThings</dd>
+                <dd>10+ yrs across Raw Fury, Rebellion &amp; 34BigThings</dd>
               </div>
               <div class="meta-row">
                 <dt>Latest</dt>
@@ -2643,39 +2425,39 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     <div class="about-grid">
       <div>
         <h2 class="about-title blur-reveal" id="about-h" data-reveal>
-          Studio side, publisher side, and everything in between.
+          My experience across the game development industry.
         </h2>
         <div class="about-prose" data-reveal>
           <p>QA at <strong>34BigThings</strong> and <strong>Rebellion</strong>. Production back at 34BigThings. Publishing Production at <strong>Raw Fury</strong>. Most recently Producer at <strong>Untold Games</strong> on <em>City&nbsp;20</em>. Now, Independent Producer, Co-founder of Scuola Nash and juror at Indie Arena Booth.</p>
           <p>The teams I worked with ranged from AAA studios to one-person indie developers.</p>
-          <p><a href="/about/">More about me</a></p>
         </div>
         <div class="process-rail" data-reveal>
           <div class="step">
             <div class="step-n" data-count="15+">15+</div>
             <div>
-              <h3>Games shipped</h3>
+              <p class="step-label">Games shipped</p>
             </div>
           </div>
           <div class="step">
-            <div class="step-n" data-count="10">10</div>
+            <div class="step-n" data-count="10+">10+</div>
             <div>
-              <h3>Years in games</h3>
+              <p class="step-label">Years in games</p>
             </div>
           </div>
           <div class="step">
             <div class="step-n" data-count="8">8</div>
             <div>
-              <h3>Platforms shipped on</h3>
+              <p class="step-label">Platforms shipped on</p>
             </div>
           </div>
           <div class="step">
-            <div class="step-n" data-count="3">3</div>
+            <div class="step-n" data-count="4">4</div>
             <div>
-              <h3>Publishers worked with</h3>
+              <p class="step-label">Publishers worked with</p>
             </div>
           </div>
         </div>
+        <p class="about-cta" data-reveal><a class="btn btn-primary" href="/about/" data-cta="home_experience">See my experience</a></p>
       </div>
       <figure class="about-photo" data-scroll-frame>
         <div class="about-photo-rot">
@@ -2692,7 +2474,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   </section>
 
   <!-- Marquee / Games -->
-  <section class="marquee marquee--games" aria-label="Games I&rsquo;ve worked on">
+  <section class="marquee marquee--games" aria-labelledby="marquee-games-h">
+    <div class="wrap marquee-kicker">
+      <span id="marquee-games-h">Games I helped to ship</span>
+    </div>
     <div class="marquee-track marquee-track--reverse">
       <div class="logo-tile"><a href="https://store.steampowered.com/app/1637320/Dome_Keeper/" target="_blank" rel="noopener noreferrer" aria-label="Dome Keeper"><picture><source srcset="assets-2/logo-01.webp" type="image/webp" /><img src="assets-2/logo-01.png" alt="Dome Keeper logo, Bippinbits / Raw Fury" title="Dome Keeper, Bippinbits / Raw Fury" width="417" height="239" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile"><a href="https://store.steampowered.com/app/1658150/Moonstone_Island/" target="_blank" rel="noopener noreferrer" aria-label="Moonstone Island"><picture><source srcset="assets-2/logo-02.webp" type="image/webp" /><img src="assets-2/logo-02.jpg" alt="Moonstone Island logo" title="Moonstone Island, Studio Supersoft / Raw Fury" width="616" height="353" loading="lazy" decoding="async" /></picture></a></div>
@@ -2707,7 +2492,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       <div class="logo-tile"><a href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer" aria-label="RIDE"><picture><source srcset="assets-2/ride.webp" type="image/webp" /><img src="assets-2/ride.jpg" alt="Ride key art" title="Ride, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile"><a href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer" aria-label="MXGP3"><picture><source srcset="assets-2/mxgp3.webp" type="image/webp" /><img src="assets-2/mxgp3.jpg" alt="MXGP3 key art" title="MXGP3, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile"><a href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer" aria-label="Valentino Rossi: The Game"><picture><source srcset="assets-2/valentino-rossi.webp" type="image/webp" /><img src="assets-2/valentino-rossi.jpg" alt="Valentino Rossi: The Game key art" title="Valentino Rossi: The Game, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
-      <div class="logo-tile"><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer" aria-label="Ereban: Shadow Legacy"><picture><source srcset="assets-2/ereban.webp" type="image/webp" /><img src="assets-2/ereban.jpg" alt="Ereban key art" title="Ereban, Baby Robot Games" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
+      <div class="logo-tile"><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer" aria-label="Ereban: Shadow Legacy"><picture><source srcset="assets-2/ereban.webp" type="image/webp" /><img src="assets-2/ereban.jpg" alt="Ereban key art" title="Ereban, Baby Robot Games" width="297" height="170" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile"><a href="https://store.steampowered.com/app/1597980/City_20/" target="_blank" rel="noopener noreferrer" aria-label="City 20"><picture><source srcset="assets-2/city20.webp" type="image/webp" /><img src="assets-2/city20.jpg" alt="City 20 key art" title="City 20, Untold Games" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/1637320/Dome_Keeper/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/logo-01.webp" type="image/webp" /><img src="assets-2/logo-01.png" alt="" title="Dome Keeper, Bippinbits / Raw Fury" width="417" height="239" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/1658150/Moonstone_Island/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/logo-02.webp" type="image/webp" /><img src="assets-2/logo-02.jpg" alt="" title="Moonstone Island, Studio Supersoft / Raw Fury" width="616" height="353" loading="lazy" decoding="async" /></picture></a></div>
@@ -2722,254 +2507,1043 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/ride.webp" type="image/webp" /><img src="assets-2/ride.jpg" alt="" title="Ride, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/mxgp3.webp" type="image/webp" /><img src="assets-2/mxgp3.jpg" alt="" title="MXGP3, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/valentino-rossi.webp" type="image/webp" /><img src="assets-2/valentino-rossi.jpg" alt="" title="Valentino Rossi: The Game, Milestone" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
-      <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/ereban.webp" type="image/webp" /><img src="assets-2/ereban.jpg" alt="" title="Ereban, Baby Robot Games" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
+      <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/ereban.webp" type="image/webp" /><img src="assets-2/ereban.jpg" alt="" title="Ereban, Baby Robot Games" width="297" height="170" loading="lazy" decoding="async" /></picture></a></div>
       <div class="logo-tile" aria-hidden="true"><a href="https://store.steampowered.com/app/1597980/City_20/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><picture><source srcset="assets-2/city20.webp" type="image/webp" /><img src="assets-2/city20.jpg" alt="" title="City 20, Untold Games" width="460" height="215" loading="lazy" decoding="async" /></picture></a></div>
     </div>
   </section>
 
   <!-- Services -->
   <section class="section wrap services" id="services" aria-labelledby="services-h">
+    <style>
+/* Clay words in the card titles: upright clay, as in the section title. */
+.svc-card h3 em{ font-style:normal; color:var(--clay); }
+
+/* Carousel */
+.svc-carousel{ position:relative; margin-top:clamp(40px, 5vw, 64px); }
+.svc-viewport{
+  overflow-x:auto; overflow-y:visible; scroll-snap-type:x mandatory; scrollbar-width:none;
+  /* Room so the card shadow and hover scale are not clipped. */
+  padding:12px 4px 36px; margin:-12px -4px -36px; scroll-padding-inline:4px;
+}
+.svc-viewport::-webkit-scrollbar{ display:none; }
+/* Two rows: the service cards, then the small Related cards under them. Each slide spans both
+   rows through subgrid, so every service card has the same height and the Related cards line up. */
+.svc-cards{ display:grid; grid-auto-flow:column; grid-template-rows:auto auto; grid-auto-columns:86%; column-gap:16px; row-gap:12px; list-style:none; margin:0; padding:0; }
+.svc-cards > li{ display:grid; grid-row:span 2; grid-template-rows:subgrid; min-width:0; scroll-snap-align:start; }
+@media (min-width: 768px){ .svc-cards{ grid-auto-columns:calc((100% - 32px) / 2.25); } }
+/* Three cards and a slice of the next one, so it is clear there is more to scroll to. */
+@media (min-width: 1024px){ .svc-cards{ grid-auto-columns:calc((100% - 48px) / 3.25); } }
+
+/* Card: the Tier Card surface. */
+.svc-card{
+  position:relative; width:100%; display:flex; flex-direction:column;
+  min-height:450px; padding:28px 26px 26px; border-radius:18px; overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--clay) 12%, transparent), transparent 60%),
+    var(--paper-3);
+  border:1px solid var(--rule); box-shadow:var(--shadow-md);
+  transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+  scroll-margin-top:calc(var(--header-h) + 24px);
+}
+.svc-cards > li:hover .svc-card, .svc-cards > li:focus-within .svc-card{
+  transform:scale(1.015);
+  border-color:color-mix(in srgb, var(--clay) 35%, var(--rule));
+  box-shadow:var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--clay) 18%, transparent), 0 12px 40px -16px color-mix(in srgb, var(--clay) 30%, transparent);
+}
+.svc-card h3{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(26px, 2.4vw, 32px); line-height:1.1; letter-spacing:-0.04em; text-wrap:balance; }
+.svc-lede{ margin:14px 0 0; color:var(--ink-2); font-size:15.5px; line-height:1.55; }
+/* Situations on hover, as the "Made for" panel of the Steam Analysis tier cards
+   (assets/css/steam-tier-card.css): the list fades and blurs, the panel rises over it. */
+.svc-body{ position:relative; margin-top:20px; }
+.svc-list{ list-style:none; margin:0; padding:0; }
+.svc-for{ position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; padding-top:4px; opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .35s var(--ease), transform .35s var(--ease); }
+.svc-for .lbl{ font-family:var(--mono); font-size:12px; line-height:1; letter-spacing:.065em; text-transform:uppercase; color:var(--clay); }
+.svc-for p{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(16px, 1.25vw, 18px); letter-spacing:-0.03em; line-height:1.25; color:var(--ink); }
+.svc-for .hl{ color:var(--clay); }
+.svc-cards > li:hover .svc-for, .svc-cards > li:focus-within .svc-for{ opacity:1; transform:none; }
+/* Everything under the description fades: the list, the boxed edition note and the related links. */
+.svc-body > :not(.svc-for){ transition:opacity .35s var(--ease), filter .35s var(--ease); }
+.svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:.06; filter:blur(2px); pointer-events:none; }
+/* Touch screens have no hover: the situations sit above the list, always visible. */
+@media (hover: none){
+  .svc-for{ position:static; opacity:1; transform:none; padding:0 0 14px; margin-bottom:14px; border-bottom:1px solid var(--rule); }
+  .svc-body{ display:flex; flex-direction:column; }
+  .svc-body .svc-for{ order:-1; }
+  .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
+}
+@media (prefers-reduced-motion: reduce){ .svc-for, .svc-body > *{ transition:none; } .svc-for{ transform:none; } }
+.svc-list li{ padding:8px 0; border-top:1px solid var(--rule); font-size:14.5px; line-height:1.4; color:var(--ink); }
+.svc-list li:last-child{ border-bottom:1px solid var(--rule); }
+/* Related links: no card of their own. They slide out from under the service card when the
+   slide is hovered or a link in it has keyboard focus. The slide spans the card and this row,
+   so the pointer can move down onto the links without losing the hover. */
+.svc-related{ position:relative; z-index:0; display:flex; flex-direction:column; align-items:stretch; gap:8px; margin:0; padding:0; align-self:start; text-align:center; pointer-events:none; }
+/* The label and the links come out one after the other, 0.12s apart (--d is set only while the card
+   is hovered, so they leave together). The links' own colour change has no delay. */
+.svc-related > *{ --d:0s; opacity:0; transform:translateY(-14px);
+  transition:opacity .35s var(--ease) var(--d), transform .45s var(--ease) var(--d), border-color .2s var(--ease), color .2s var(--ease); }
+.svc-card{ z-index:1; }
+/* Only the card and the links once shown take the pointer: the slide's empty area under a card
+   (the row is as tall as the longest list of links) must not reveal hidden links. A 12px strip
+   on top of the shown links bridges the row gap, so the pointer can still move down onto them. */
+.svc-cards > li{ pointer-events:none; }
+.svc-cards > li > .svc-card{ pointer-events:auto; }
+.svc-related::before{ content:""; position:absolute; left:0; right:0; bottom:100%; height:12px; }
+.svc-cards > li:hover .svc-related, .svc-cards > li:focus-within .svc-related{ pointer-events:auto; }
+.svc-cards > li:hover .svc-related > *, .svc-cards > li:focus-within .svc-related > *{ opacity:1; transform:none; }
+.svc-cards > li:hover .svc-related > :nth-child(2), .svc-cards > li:focus-within .svc-related > :nth-child(2){ --d:.12s; }
+.svc-cards > li:hover .svc-related > :nth-child(3), .svc-cards > li:focus-within .svc-related > :nth-child(3){ --d:.24s; }
+.svc-cards > li:hover .svc-related > :nth-child(4), .svc-cards > li:focus-within .svc-related > :nth-child(4){ --d:.36s; }
+@media (hover: none){ .svc-related{ pointer-events:auto; } .svc-related > *{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .svc-related > *{ transition:none; transform:none; } }
+/* Phones (one card and a slice, below 768px): no "Made for" panel and no related links,
+   so each card is only the title, the description and the list (decision 11 Dec 2026). */
+@media (max-width: 767px){
+  .svc-for, .svc-related{ display:none; }
+  .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
+}
+.svc-related .related-label{ font-family:var(--mono); font-size:12px; letter-spacing:.125em; text-transform:uppercase; color:var(--ink-2); margin:2px 0 0; }
+.svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; }
+.svc-related a:hover{ border-color:var(--clay); color:var(--clay); }
+/* Price and button sit at the bottom of every card, so the three line up. */
+/* The link to the full services page sits under the intro, outside the cards. */
+.services-producer-cta{ margin-top:22px; }
+
+
+/* Arrows: the round control from the pasted format, in the site's colours. They never sit
+   on a card. Next hides on the last card, Back hides on the first, both hide when every card fits.
+   Phones and tablets: a row under the cards, Back on the left and Next on the right. */
+.svc-next, .svc-prev{
+  position:absolute; bottom:0; z-index:3;
+  width:44px; height:44px; border-radius:999px; display:grid; place-items:center; cursor:pointer;
+  border:1px solid var(--rule); color:var(--ink);
+  background:color-mix(in srgb, var(--paper-2) 88%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:var(--shadow-sm);
+  transition:border-color .25s var(--ease), color .25s var(--ease), transform .2s var(--ease);
+}
+.svc-next{ right:0; }
+.svc-prev{ left:0; }
+.svc-carousel.has-arrows{ padding-bottom:80px; }
+.svc-next:hover, .svc-prev:hover{ border-color:var(--clay); color:var(--clay); }
+.svc-next:active, .svc-prev:active{ transform:scale(.94); }
+.svc-next svg, .svc-prev svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.svc-next[hidden], .svc-prev[hidden]{ display:none; }
+/* Wide screens: the strip keeps a 68px lane on each side and each arrow sits in its lane,
+   level with the middle of the cards, with a 24px gap to the nearest card. */
+@media (min-width: 1024px){
+  .svc-carousel, .svc-carousel.has-arrows{ padding-inline:68px; padding-bottom:0; }
+  .svc-next, .svc-prev{ bottom:auto; transform:translateY(-50%); }
+  .svc-next:active, .svc-prev:active{ transform:translateY(-50%) scale(.94); }
+}
+/* Lenis leaves the strip alone (data-lenis-prevent-horizontal); keep native wheel chaining (DESIGN.md, Scrolling). */
+html.lenis .svc-viewport{ overscroll-behavior:auto; }
+/* While the strip glides back to the first card, snapping would fight the animation. */
+.svc-viewport.is-anim{ scroll-snap-type:none; scroll-behavior:auto; }
+
+/* Shade the card cut off at either edge, so it reads as the next one in line.
+   The fade only shows on a side where there is more to scroll to. */
+.svc-viewport{ --fade-l:0px; --fade-r:0px;
+  -webkit-mask-image:linear-gradient(to right, rgba(0,0,0,0) calc(var(--fade-l) * 0.0), rgba(0,0,0,0.043) calc(var(--fade-l) * 0.125), rgba(0,0,0,0.156) calc(var(--fade-l) * 0.25), rgba(0,0,0,0.316) calc(var(--fade-l) * 0.375), rgba(0,0,0,0.5) calc(var(--fade-l) * 0.5), rgba(0,0,0,0.684) calc(var(--fade-l) * 0.625), rgba(0,0,0,0.844) calc(var(--fade-l) * 0.75), rgba(0,0,0,0.957) calc(var(--fade-l) * 0.875), rgba(0,0,0,1) calc(var(--fade-l) * 1.0), rgba(0,0,0,1) calc(100% - var(--fade-r) * 1.0), rgba(0,0,0,0.957) calc(100% - var(--fade-r) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--fade-r) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--fade-r) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--fade-r) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--fade-r) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--fade-r) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--fade-r) * 0.125), rgba(0,0,0,0) calc(100% - var(--fade-r) * 0.0));
+          mask-image:linear-gradient(to right, rgba(0,0,0,0) calc(var(--fade-l) * 0.0), rgba(0,0,0,0.043) calc(var(--fade-l) * 0.125), rgba(0,0,0,0.156) calc(var(--fade-l) * 0.25), rgba(0,0,0,0.316) calc(var(--fade-l) * 0.375), rgba(0,0,0,0.5) calc(var(--fade-l) * 0.5), rgba(0,0,0,0.684) calc(var(--fade-l) * 0.625), rgba(0,0,0,0.844) calc(var(--fade-l) * 0.75), rgba(0,0,0,0.957) calc(var(--fade-l) * 0.875), rgba(0,0,0,1) calc(var(--fade-l) * 1.0), rgba(0,0,0,1) calc(100% - var(--fade-r) * 1.0), rgba(0,0,0,0.957) calc(100% - var(--fade-r) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--fade-r) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--fade-r) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--fade-r) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--fade-r) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--fade-r) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--fade-r) * 0.125), rgba(0,0,0,0) calc(100% - var(--fade-r) * 0.0)); }
+/* --fade-l and --fade-r are set by script to the visible slice of the cut card, at most 120px. */
+.svc-next:focus-visible, .svc-prev:focus-visible{ outline:2px solid var(--clay); outline-offset:3px; }
+
+.svc-related a:focus-visible{ outline:2px solid var(--clay); outline-offset:3px; }
+.svc-viewport:focus-visible{ outline:2px solid var(--clay); outline-offset:6px; border-radius:18px; }
+
+/* Arrival: the cards fade up once, 100ms apart, as the site's data-reveal does (slop 19 exception). */
+@media (prefers-reduced-motion: no-preference){
+  .svc-carousel.svc-anim .svc-cards > li{ opacity:0; transform:translateY(18px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i, 0) * 100ms); }
+  .svc-carousel.svc-anim.is-in .svc-cards > li{ opacity:1; transform:none; }
+  .svc-viewport{ scroll-behavior:smooth; }
+}
+@media (prefers-reduced-motion: reduce){
+  .svc-card, .svc-next, .svc-prev{ transition:none; }
+  .svc-cards > li:hover .svc-card, .svc-cards > li:focus-within .svc-card{ transform:none; }
+}
+    </style>
     <div class="services-intro">
       <div>
         <h2 class="services-title blur-reveal" id="services-h" data-reveal>
-          How I <em>plug in</em>.
+          How I can <em>help</em> with consulting.
         </h2>
       </div>
       <div>
       <p data-reveal>
-        Three ways to work together. An <strong>audit</strong> when you need an outside read on a schedule, a budget, a pitch or a cert plan. A <strong>project</strong> when one milestone or release needs a producer. Both are billed by the day against a written scope. A <strong>retainer</strong> when you need a producer on the team full time for three months or more. Below, two toolkits depending on which side of the deal you&rsquo;re on.
+        Studios bring me in to run production, to take a game through console certification or to get ready for a publisher call. Publishers bring me in to track the games they have signed. Pick the card closest to where your game is today.
       </p>
       <div class="services-producer-cta" data-reveal>
-        <a class="btn btn-ghost" href="/freelance-game-producer/" data-cta="services_producer">
-          <span>Freelance game producer</span>
-        </a>
+        <a class="btn btn-primary" href="/freelance-game-producer/" data-cta="services_producer">See all the consulting services I offer</a>
       </div>
       </div>
     </div>
 
-    <nav class="services-router" data-reveal aria-label="Jump to a service">
-      <p class="services-router-intro">Sound familiar? Jump straight to the right service.</p>
-      <ul>
-        <li><a href="#svc-platform-release" data-router-link data-router-tab="tab-developers">
-          <span>We're three months from console cert and nobody on the team has done one.</span>
-          <span class="router-svc">Platform &amp; Release Management</span>
-        </a></li>
-        <li><a href="#svc-publishing-support" data-router-link data-router-tab="tab-developers">
-          <span>We've got a publisher call coming and a pitch deck we don't trust.</span>
-          <span class="router-svc">Strategic Publishing Support</span>
-        </a></li>
-        <li><a href="#svc-physical-editions" data-router-link data-router-tab="tab-developers">
-          <span>We committed to a boxed edition and the timeline doesn't add up.</span>
-          <span class="router-svc">Physical &amp; Boxed Editions</span>
-        </a></li>
-        <li><a href="#svc-production-oversight" data-router-link data-router-tab="tab-publishers">
-          <span>We're signed and the milestones are slipping.</span>
-          <span class="router-svc">Fractional Publishing Production Support</span>
-        </a></li>
+    <!-- data-lenis-prevent-horizontal: on the homepage Lenis must leave this strip alone (DESIGN.md, Scrolling). -->
+    <div class="svc-carousel" id="svcCarousel" role="region" aria-roledescription="carousel" aria-label="Consulting services">
+      <div class="svc-viewport" id="svcViewport" tabindex="0" data-lenis-prevent-horizontal>
+        <ul class="svc-cards">
+
+          <li style="--i:0" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <article class="svc-card" id="svc-production-oversight">
+              <h3>Production &amp; <em>project management</em></h3>
+              <p class="svc-lede">I run production so the people making the game can keep making it. Studios get a producer inside the team; publishers get one on their side of the table, tracking milestones, scope, risk and burn across signed studios.</p>
+              <div class="svc-body">
+                <ul class="svc-list">
+                  <li>End-to-end project management</li>
+                  <li>Scope &amp; risk assessment</li>
+                  <li>Milestone &amp; deliverable tracking</li>
+                  <li>Project financial planning</li>
+                  <li>Vendor coordination: port, QA, audio, loc</li>
+                </ul>
+                <div class="svc-for">
+                  <span class="lbl">Made for</span>
+                  <p><span class="hl">Studios with a signed game</span> whose milestones are slipping, and <span class="hl">publishers</span> that want a producer tracking scope, risk and burn across their signed titles.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li style="--i:1" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <article class="svc-card" id="svc-platform-release">
+              <h3>Release <em>management</em></h3>
+              <p class="svc-lede">I take your game through certification and onto every store you ship to. I have done it on PlayStation, Xbox, Nintendo and PC, so your team does not have to learn it three months before launch.</p>
+              <div class="svc-body">
+                <ul class="svc-list">
+                  <li>Console certification (PS, Xbox, Switch)</li>
+                  <li>Digital store setup &amp; submissions</li>
+                  <li>Launch logistics: patches, brands, storefronts</li>
+                  <li>External QA, localisation coordination &amp; TRC/TCR compliance</li>
+                  <li>PC, Nintendo, PlayStation, Xbox developer platforms</li>
+                </ul>
+                <div class="svc-for">
+                  <span class="lbl">Made for</span>
+                  <p>Teams that are interested in a <span class="hl">future console port</span>, but that have <span class="hl">no time or experience</span> in managing the process. I plan the submissions, deal with the platform holders and keep the cert dates in sight, so the team can stay on the game.</p>
+                </div>
+              </div>
+            </article>
+            <aside class="svc-related" aria-label="Useful stuff I wrote on Release management"><span class="related-label">Useful stuff I wrote</span><a href="/resources/tools/simship-calculator.html">Simship Work-Back Schedule Planner</a></aside>
+          </li>
+
+          <li style="--i:2" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <article class="svc-card" id="svc-publishing-support">
+              <h3>Game publishing &amp; <em>pitch reviews</em></h3>
+              <p class="svc-lede">I built my publishing experience in 5 years working in different publishing situations. I can help you shape the deck, rehearse the meeting, and check the deal with you before you sign it.</p>
+              <div class="svc-body">
+                <ul class="svc-list">
+                  <li>Pitch deck shaping and review for funding &amp; deals</li>
+                  <li>Mock publisher meeting, 30 minutes</li>
+                  <li>Publisher demo prep and feedback</li>
+                  <li>Deal milestone &amp; schedule sanity check</li>
+                  <li>Realistic roadmap &amp; publishing strategy</li>
+                  <li>Network of co-dev studios, porting houses, vendors</li>
+                </ul>
+                <div class="svc-for">
+                  <span class="lbl">Made for</span>
+                  <p>Developers trying to get in contact with <span class="hl">publishers to fund their project</span>, who would like to improve their <span class="hl">pitch deck, demo or terms of the deals</span>. I can give you an honest opinion on your publishing possibilities, and help you increase your chances to land a publishing agreement by making you understand how a publisher evaluates a project.</p>
+                </div>
+              </div>
+            </article>
+            <aside class="svc-related" aria-label="Useful stuff I wrote on game publishing and pitch reviews"><span class="related-label">Useful stuff I wrote</span><a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a><a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a><a href="/resources/publisher-pitch-risks.html">What a publisher reads in your pitch deck</a></aside>
+          </li>
+
+          <li style="--i:3" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <article class="svc-card svc-card--more" id="svc-freelance-producer">
+              <h3>Other <em>services</em></h3>
+              <p class="svc-lede">Some work does not fit the three cards before this one. These four come up often, and the freelance game producer services page lists all of them with the rates.</p>
+              <div class="svc-body">
+                <ul class="svc-list">
+                  <li>Physical and boxed editions</li>
+                  <li>Fractional production for publishers</li>
+                  <li>Scouting at events and dev relationships</li>
+                  <li>Design consultancy and mock press reviews</li>
+                </ul>
+                <div class="svc-for">
+                  <span class="lbl">Made for</span>
+                  <p>Studios and publishers that need <span class="hl">something else</span>: a boxed edition, a producer on the publisher side, scouting at events or <span class="hl">a design read</span>.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+      <button type="button" class="svc-prev" id="svcPrev" aria-controls="svcViewport" aria-label="Back to the first service" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="svc-next" id="svcNext" aria-controls="svcViewport" aria-label="Next service" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <script>
+    /* Services carousel. No library: a native scroll-snap strip (swipe, trackpad and
+       keyboard work without script), plus Next and Back arrows that hide at either end. */
+    (function () {
+      var box = document.getElementById('svcCarousel');
+      var vp = document.getElementById('svcViewport');
+      var next = document.getElementById('svcNext');
+      var prev = document.getElementById('svcPrev');
+      var items = Array.prototype.slice.call(vp.querySelectorAll('.svc-cards > li'));
+      box.classList.add('svc-anim');
+    
+      function step() { return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : vp.clientWidth; }
+      function maxLeft() { return vp.scrollWidth - vp.clientWidth; }
+    
+      function atEnd() { return vp.scrollLeft >= maxLeft() - 4; }
+    
+      // Shown only when a card is off screen; centred on the service cards, not on the Related row under them.
+      // Fade only a card that is cut by an edge, and only over its visible slice,
+      // so a card that is fully in view (one per screen on phones) is never shaded.
+      var cardEls = Array.prototype.slice.call(vp.querySelectorAll('.svc-card'));
+      function edges() {
+        var v = vp.getBoundingClientRect(), l = 0, r = 0, z = (v.width / vp.offsetWidth) || 1;
+        cardEls.forEach(function (c) {
+          var b = c.getBoundingClientRect();
+          if (b.left < v.left - 1 && b.right > v.left + 1) l = Math.max(l, b.right - v.left);
+          if (b.right > v.right + 1 && b.left < v.right - 1) r = Math.max(r, v.right - b.left);
+        });
+        vp.style.setProperty('--fade-l', Math.min(120, Math.round(l / z)) + 'px');
+        vp.style.setProperty('--fade-r', Math.min(120, Math.round(r / z)) + 'px');
+        arrows();
+      }
+      var wide = window.matchMedia('(min-width: 1024px)');
+      function arrows() {
+        var scrolls = maxLeft() > 4;
+        box.classList.toggle('has-arrows', scrolls);
+        prev.hidden = !scrolls || vp.scrollLeft <= 4;
+        next.hidden = !scrolls || atEnd();
+      }
+      var edgeTick = 0;
+      vp.addEventListener('scroll', function () {
+        if (edgeTick) return;
+        edgeTick = requestAnimationFrame(function () { edgeTick = 0; edges(); });
+      }, { passive: true });
+    
+      function sync() {
+        edges();
+        var c = vp.querySelector('.svc-card');
+        // Measured from the strip, not the card: the cards may still be moving in (arrival fade).
+        // Rects are in zoomed pixels (frame-fit.js zooms main) and top is a CSS length, so divide by the zoom.
+        var bb = box.getBoundingClientRect(), z = (bb.width / box.offsetWidth) || 1;
+        var cardTop = (vp.getBoundingClientRect().top - bb.top) / z + parseFloat(getComputedStyle(vp).paddingTop);
+        next.style.top = prev.style.top = (c && wide.matches) ? (cardTop + c.offsetHeight / 2) + 'px' : '';
+      }
+      // After about 10 seconds without any input, glide back to the first card (ease-out).
+      var IDLE_MS = 10000, idleTimer = 0, anim = 0;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+      function stopAnim() {
+        if (anim) { cancelAnimationFrame(anim); anim = 0; vp.classList.remove('is-anim'); }
+      }
+      function glideHome() {
+        var from = vp.scrollLeft;
+        if (from <= 1) return;
+        if (reduce.matches) { vp.scrollTo({ left: 0, behavior: 'auto' }); return; }
+        var start = performance.now(), dur = Math.min(1400, 700 + from * 0.6);
+        vp.classList.add('is-anim');
+        (function frame(now) {
+          var t = Math.min(1, (now - start) / dur);
+          vp.scrollLeft = from * (1 - easeOut(t));
+          if (t < 1) anim = requestAnimationFrame(frame);
+          else { anim = 0; vp.classList.remove('is-anim'); }
+        })(start);
+      }
+      function armIdle() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(glideHome, IDLE_MS);
+      }
+      // Any input on the strip cancels a glide in progress and restarts the countdown.
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (type) {
+        box.addEventListener(type, function () { stopAnim(); armIdle(); }, { passive: true });
+      });
+      vp.addEventListener('scroll', function () { if (!anim) armIdle(); }, { passive: true });
+    
+      next.addEventListener('click', function () {
+        vp.scrollBy({ left: step() });
+      });
+    
+      prev.addEventListener('click', function () { vp.scrollTo({ left: 0 }); });
+    
+      vp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); vp.scrollBy({ left: step() }); }
+        if (ev.key === 'ArrowLeft')  { ev.preventDefault(); vp.scrollBy({ left: -step() }); }
+      });
+    
+      // Router links and #hash: bring the section into view, then that card.
+      // Old ids that other pages still link to (/#svc-physical-editions and the rest).
+      var OLD = { 'svc-physical-editions': 'svc-freelance-producer', 'svc-production-ops': 'svc-production-oversight', 'svc-publisher-release': 'svc-platform-release', 'svc-design-reviews': 'svc-freelance-producer' };
+      function show(id, smooth) {
+        var card = document.getElementById(OLD[id] || id);
+        if (!card || !vp.contains(card)) return false;
+        var li = card.closest('li');
+        if (window.__lenis) window.__lenis.scrollTo(box, { offset: -120, immediate: !smooth });
+        else box.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+        vp.scrollTo({ left: Math.min(li.offsetLeft - items[0].offsetLeft, maxLeft()), behavior: smooth ? 'smooth' : 'auto' });
+        return true;
+      }
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href^="#svc-"]');
+        if (a && show(a.getAttribute('href').slice(1), true)) { ev.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+      });
+      // On arrival with a #hash, and again after frame-fit.js rescales the page in the first seconds
+      // (the zoom moves everything, so an earlier jump would land in the wrong place).
+      var t0 = Date.now();
+      function fromHash() { if (location.hash && Date.now() - t0 < 5000) show(location.hash.slice(1), false); }
+      window.addEventListener('load', function () { setTimeout(fromHash, 0); });
+      window.addEventListener('framefit', function () { setTimeout(fromHash, 0); });
+    
+      // Cards fade up once when the strip comes into view.
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { box.classList.add('is-in'); io.disconnect(); }
+        }, { threshold: 0.2 });
+        io.observe(box);
+      } else { box.classList.add('is-in'); }
+    
+      window.addEventListener('resize', sync);
+      if ('ResizeObserver' in window) new ResizeObserver(sync).observe(vp);
+      sync();
+    
+    })();
+    </script>
+  </section>
+
+  <!-- STEAM ANALYSIS: slide wall from past analyses, links to /steam-analysis/ and the Solo Dev order modal -->
+  <section class="section wrap sas" id="steam-analysis" aria-labelledby="sas-h">
+    <!-- Order modal, used as is (the files are frozen, see CLAUDE.md): data-order="free"
+         on the button opens the Solo Dev form here instead of going to /steam-analysis/.
+         The href stays as the fallback when the script does not run. -->
+    <link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/steam-order-modal.css?v=20261201">
+    <script src="/assets/js/steam-order-modal.js?v=20261206" defer></script>
+    <style>
+/* One full-bleed band: the slide wall fills it from edge to edge, and the copy and
+   two buttons sit over its left side, where the wall is dimmed so the text reads.
+    */
+#steam-analysis{
+  padding-top: clamp(24px, 3vw, 48px);
+  padding-bottom: clamp(16px, 2vw, 28px);
+}
+.sas-grid{
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  aspect-ratio: 1116 / 571;
+}
+.sas-copy{ position: relative; z-index: 1; }
+/* Dark backing behind the copy: it cuts the shader glow and the dimmed slides,
+   so the grey paragraph and the outline button keep their contrast. */
+.sas-copy::before{
+  content: "";
+  position: absolute;
+  inset: -34% -24% -34% -40%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--paper) 62%, color-mix(in srgb, var(--paper) 70%, transparent) 82%, transparent);
+  pointer-events: none;
+}
+.sas-copy h2{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles */
+  font-variation-settings: "opsz" 96;
+  /* At 64px the title needs about 740px for two lines ("Know where a game
+     stands / with a Steam Analysis."); the column is 700, so the title runs
+     a little past it, over the dimmed part of the wall. */
+  width: 112%;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 0;
+  text-wrap: balance;
+}
+.sas-copy h2 em{ font-style: normal; color: var(--clay); }
+.sas-copy p{
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 24px 0 0;
+  max-width: 32em;
+}
+/* Two buttons side by side, both as wide as the longer one. */
+.sas-ctas{
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+  margin-top: 56px;   /* lower and larger buttons fill the band's free space (Michele, 13 Dec 2026) */
+}
+@media (max-width: 560px){
+  .sas-ctas{ grid-auto-flow: row; }
+}
+.sas-ctas .btn{ justify-content: center; padding: 19px 32px; font-size: 17px; }
+@media (max-width: 389px){ .sas-ctas .btn{ padding-left: 24px; font-size: 14px; } }   /* narrow phones: the buttons stay inside the screen */
+@media (max-width: 359px){ main .services-producer-cta .btn{ max-width: 100%; white-space: normal; } }
+
+/* Slide wall. Columns of deck slides scroll up and down on a tilted plane.
+   Edges fade with mask-image (not a paper overlay) so the WebGL background
+   shows through. */
+.sas-stage{
+  --sas-w: clamp(200px, 16vw, 290px);
+  --sas-gap: 16px;
+  position: absolute;
+  top: 0;
+  bottom: -100px;   /* runs 100px past the copy, closer to the deck strip (Michele, 13 Dec 2026) */
+  left: 50%;
+  /* Full bleed: as wide as the window. The homepage zooms <main>, so the
+     script sets --sas-bleed to the window width in page units. */
+  width: var(--sas-bleed, 100vw);
+  margin-left: calc(var(--sas-bleed, 100vw) / -2);
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  perspective: 1400px;
+  -webkit-mask-image:
+    linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+    linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 0.75%, rgba(0,0,0,0.156) 1.5%, rgba(0,0,0,0.316) 2.25%, rgba(0,0,0,0.5) 3.0%, rgba(0,0,0,0.684) 3.75%, rgba(0,0,0,0.844) 4.5%, rgba(0,0,0,0.957) 5.25%, rgba(0,0,0,1) 6.0%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, rgba(0,0,0,1) 94.0%, rgba(0,0,0,0.957) 94.75%, rgba(0,0,0,0.844) 95.5%, rgba(0,0,0,0.684) 96.25%, rgba(0,0,0,0.5) 97.0%, rgba(0,0,0,0.316) 97.75%, rgba(0,0,0,0.156) 98.5%, rgba(0,0,0,0.043) 99.25%, rgba(0,0,0,0) 100.0%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+    linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 0.75%, rgba(0,0,0,0.156) 1.5%, rgba(0,0,0,0.316) 2.25%, rgba(0,0,0,0.5) 3.0%, rgba(0,0,0,0.684) 3.75%, rgba(0,0,0,0.844) 4.5%, rgba(0,0,0,0.957) 5.25%, rgba(0,0,0,1) 6.0%, var(--paper) 15%, color-mix(in srgb, var(--paper) 8%, transparent) 20%, color-mix(in srgb, var(--paper) 8%, transparent) 54%, var(--paper) 66%, rgba(0,0,0,1) 94.0%, rgba(0,0,0,0.957) 94.75%, rgba(0,0,0,0.844) 95.5%, rgba(0,0,0,0.684) 96.25%, rgba(0,0,0,0.5) 97.0%, rgba(0,0,0,0.316) 97.75%, rgba(0,0,0,0.156) 98.5%, rgba(0,0,0,0.043) 99.25%, rgba(0,0,0,0) 100.0%);
+  mask-composite: intersect;
+}
+.sas-plane{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: var(--sas-gap);
+  transform: translate(-50%, -50%) rotateX(22deg) rotateY(-8deg) rotateZ(18deg);
+  transform-style: preserve-3d;
+  width: max-content;
+}
+.sas-col{ flex: none; }
+.sas-track{
+  display: flex;
+  flex-direction: column;
+  animation: sas-scroll var(--sas-dur, 60s) linear infinite;
+  will-change: transform;
+}
+.sas-col:nth-child(even) .sas-track{ animation-direction: reverse; }
+.sas-group{
+  display: flex;
+  flex-direction: column;
+  gap: var(--sas-gap);
+  padding-bottom: var(--sas-gap);
+  margin: 0;
+  list-style: none;
+  padding-left: 0;
+}
+.sas-group img{
+  display: block;
+  width: var(--sas-w);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  background: var(--paper-2);
+  transition: border-color .35s var(--ease), transform .35s var(--ease);
+}
+.sas-group img:hover{
+  border-color: color-mix(in srgb, var(--clay) 55%, var(--rule));
+  transform: scale(1.04);
+}
+@keyframes sas-scroll{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(calc(-100% / 3)); }
+}
+/* No pause on hover: the band is full width, so the pointer is almost always over it.
+   It pauses only off screen and in a hidden tab. */
+.sas.is-paused .sas-track{ animation-play-state: paused; }
+
+@media (max-width: 900px){
+  .sas-grid{ grid-template-columns: 1fr; gap: 40px; aspect-ratio: auto; }
+  /* Stacked: the wall sits under the copy, so the backing is not needed, and its
+     negative inset would push the page wider than the window. */
+  .sas-copy::before{ display: none; }
+  .sas-copy h2{ width: auto; }
+  .sas-stage{ --sas-w: 200px; --sas-gap: 12px; position: relative; inset: auto; width: auto; margin-left: 0; height: 440px; }
+  .sas-plane{ left: 50%; }
+  .sas-stage{
+    -webkit-mask-image:
+      linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+      linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 1.75%, rgba(0,0,0,0.156) 3.5%, rgba(0,0,0,0.316) 5.25%, rgba(0,0,0,0.5) 7.0%, rgba(0,0,0,0.684) 8.75%, rgba(0,0,0,0.844) 10.5%, rgba(0,0,0,0.957) 12.25%, rgba(0,0,0,1) 14.0%, rgba(0,0,0,1) 86.0%, rgba(0,0,0,0.957) 87.75%, rgba(0,0,0,0.844) 89.5%, rgba(0,0,0,0.684) 91.25%, rgba(0,0,0,0.5) 93.0%, rgba(0,0,0,0.316) 94.75%, rgba(0,0,0,0.156) 96.5%, rgba(0,0,0,0.043) 98.25%, rgba(0,0,0,0) 100.0%);
+    mask-image:
+      linear-gradient(to bottom, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 2.25%, rgba(0,0,0,0.156) 4.5%, rgba(0,0,0,0.316) 6.75%, rgba(0,0,0,0.5) 9.0%, rgba(0,0,0,0.684) 11.25%, rgba(0,0,0,0.844) 13.5%, rgba(0,0,0,0.957) 15.75%, rgba(0,0,0,1) 18.0%, rgba(0,0,0,1) 82.0%, rgba(0,0,0,0.957) 84.25%, rgba(0,0,0,0.844) 86.5%, rgba(0,0,0,0.684) 88.75%, rgba(0,0,0,0.5) 91.0%, rgba(0,0,0,0.316) 93.25%, rgba(0,0,0,0.156) 95.5%, rgba(0,0,0,0.043) 97.75%, rgba(0,0,0,0) 100.0%),
+      linear-gradient(to right, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.043) 1.75%, rgba(0,0,0,0.156) 3.5%, rgba(0,0,0,0.316) 5.25%, rgba(0,0,0,0.5) 7.0%, rgba(0,0,0,0.684) 8.75%, rgba(0,0,0,0.844) 10.5%, rgba(0,0,0,0.957) 12.25%, rgba(0,0,0,1) 14.0%, rgba(0,0,0,1) 86.0%, rgba(0,0,0,0.957) 87.75%, rgba(0,0,0,0.844) 89.5%, rgba(0,0,0,0.684) 91.25%, rgba(0,0,0,0.5) 93.0%, rgba(0,0,0,0.316) 94.75%, rgba(0,0,0,0.156) 96.5%, rgba(0,0,0,0.043) 98.25%, rgba(0,0,0,0) 100.0%);
+  }
+}
+/* Phones: a shorter wall under the buttons (decision 11 Dec 2026). */
+@media (max-width: 767px){
+  .sas-stage{ height: 300px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .sas-track{ animation: none; }
+  .sas-group img{ transition: none; }
+  .sas-group img:hover{ transform: none; }
+}
+/* Deck strip under the band (decision 13 Dec 2026). The slides overlap left to right, the
+   first on top. Tier labels sit above with a clay tick down to the row and always show. The
+   feature labels below, each with its tick, appear one at a time: a label shows
+   while the pointer is near its own tick, on the slides or on the tick itself (an invisible
+   64px band, the ::after). Labels use the uppercase label font. Screens without hover show
+   them all the time. Hidden at 900px and narrower, where the band stacks. */
+.sas-deck{ --deck-h: clamp(96px, 9.4vw, 136px); --deck-w: calc(var(--deck-h) * 16 / 9); position: relative; z-index: 1; margin: 156px 0 0; padding: 0; }
+.sas-deck ul, .sas-deck ol{ list-style: none; margin: 0; padding: 0; }
+.sas-deck-tiers{ position: relative; height: 56px; }
+.sas-deck-tier, .sas-deck-feat{ position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; color: var(--clay); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
+.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: 20px; line-height: 1.2; }
+.sas-deck-tier::after, .sas-deck-feat::before{ content: ""; position: absolute; left: 50%; width: 1px; background: var(--clay); }
+.sas-deck-tier::after{ bottom: 6px; height: 22px; }
+.sas-deck-end{ transform: translateX(calc(-100% + 2.5em)); }
+.sas-deck-end::after{ left: auto; right: 2.5em; }
+.sas-deck-reel{ position: relative; z-index: 0; height: var(--deck-h); }
+.sas-deck-reel li{ position: absolute; top: 0; left: calc(var(--i) * (100% - var(--deck-w)) / (var(--n) - 1)); z-index: calc(var(--n) - var(--i)); width: var(--deck-w); }
+.sas-deck-reel img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-shadow: -6px 0 14px -6px rgba(0,0,0,.55); filter: brightness(.82); transition: filter .35s var(--ease); }
+.sas-deck:hover .sas-deck-reel img{ filter: none; }
+.sas-deck-feats{ position: relative; z-index: 1; height: 200px; }
+.sas-deck-feat{ top: 0; padding-top: 30px; font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 36; text-transform: none; letter-spacing: -0.03em; font-size: clamp(21px, 2vw, 28px); line-height: 1.05; pointer-events: none; color: transparent; transition: color .7s cubic-bezier(.4, 0, .2, 1) .08s; } /* fading out: slower and eased (Michele, 13 Dec 2026) */
+.sas-deck-feat::before{ top: 6px; height: 18px; opacity: 0; transition: opacity .7s cubic-bezier(.4, 0, .2, 1) .08s; }
+.sas-deck-low{ padding-top: 124px; }
+.sas-deck-low::before{ height: 112px; }
+.sas-deck-feat::after{ content: ""; position: absolute; left: 50%; width: 64px; margin-left: -32px; top: calc(-1 * var(--deck-h)); height: calc(var(--deck-h) + 24px); pointer-events: auto; }
+.sas-deck-low::after{ height: calc(var(--deck-h) + 118px); }
+.sas-deck-feat:hover{ color: var(--clay); transition: color .3s var(--ease); }
+.sas-deck-feat:hover::before{ opacity: 1; transition: opacity .3s var(--ease); }
+@media (hover: none){
+  .sas-deck-feat{ color: var(--clay); }
+  .sas-deck-feat::before{ opacity: 1; }
+  .sas-deck-reel img{ filter: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .sas-deck-feat, .sas-deck-feat::before, .sas-deck-feat:hover, .sas-deck-feat:hover::before, .sas-deck-reel img{ transition: none; }
+}
+@media (max-width: 900px){ .sas-deck{ display: none; } }
+/* Entrance, like the sample gallery on /steam-analysis/: the first time the strip reaches the window, the slides rise
+   in from left to right, 40ms apart (sped up 13 Dec 2026), and each tier label fades in once its slide is up (Michele, 13 Dec 2026).
+   The script adds .sas-pre only when it can play the entrance, so without it the strip just shows. */
+.sas-deck.sas-pre:not(.is-in) .sas-deck-tier{ opacity: 0; }
+/* The slides overlap, so they never fade one by one (a back slide would show through the one in front):
+   the reel clips them and each slide slides up into it, fully opaque (audit fix, 13 Dec 2026). */
+.sas-deck.sas-pre .sas-deck-reel{ overflow: clip; overflow-clip-margin: 8px; }
+.sas-deck.sas-pre:not(.is-in) .sas-deck-reel img{ transform: translateY(calc(100% + 16px)); }
+.sas-deck.is-in .sas-deck-reel img{ animation: sas-rise .4s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms); }
+.sas-deck.is-in .sas-deck-tier{ animation: sas-fade .5s var(--ease) backwards; }
+.sas-deck.is-in .sas-deck-tier:nth-child(1){ animation-delay: .52s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(2){ animation-delay: .76s; }
+.sas-deck.is-in .sas-deck-tier:nth-child(3){ animation-delay: 1.04s; }
+@keyframes sas-rise{ from{ transform: translateY(calc(100% + 16px)); } }
+@keyframes sas-fade{ from{ opacity: 0; } }
+@media (prefers-reduced-motion: reduce){ .sas-deck .sas-deck-reel img, .sas-deck .sas-deck-tier{ animation: none !important; opacity: 1 !important; } }
+    </style>
+
+    <div class="sas-grid">
+      <div class="sas-copy">
+        <h2 class="blur-reveal" id="sas-h" data-reveal>Know where a game stands with a <em>Steam Analysis</em>.</h2>
+        <p data-reveal>
+          Send me a Steam link and I turn the public page into an analysis with my suggestions. It works for your game before or after release, and for a competitor whose sales you want to estimate. You get the games it competes with, how many copies it could sell or has sold, what the page does well and what to fix first, plus suggestions on publishing fit, pricing, content strategy and more.
+        </p>
+        <div class="sas-ctas" data-reveal>
+          <a class="btn btn-primary" href="/steam-analysis/" data-cta="home_steam_analysis">See the Steam analysis tiers</a>
+          <a class="btn btn-ghost" href="/steam-analysis/?tier=free" data-cta="home_steam_free" data-order="free">Request a free analysis</a>
+        </div>
+      </div>
+
+      <!-- The wall is decoration only, not a link (decision 11 Dec 2026): it spans the
+           full width, so a link would catch clicks next to the text. The buttons lead on. -->
+      <div class="sas-stage" aria-hidden="true" data-reveal>
+        <div class="sas-plane">
+        <div class="sas-col" style="--sas-dur:62s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-02.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-05.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:54s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/sample/slide-07.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-07.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-07.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-09.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:70s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-07.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-10.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:58s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/sample/slide-11.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-15.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-14.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:66s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-03.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-08.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-16.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:60s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-05.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-05.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-10.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-04.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-05.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:74s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/bm-06.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-09.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/sample/slide-08.webp?v=20261214" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sas-col" style="--sas-dur:56s">
+          <div class="sas-track">
+            <ul class="sas-group">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+            <ul class="sas-group" aria-hidden="true">
+              <li><img src="/assets/steam-analysis/marquee/lg-11.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-12.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/lg-17.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+              <li><img src="/assets/steam-analysis/marquee/bm-02.webp?v=20261211" alt="" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low"></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Deck strip (decision 13 Dec 2026, Michele's prototype): the sample deck as one row of
+         overlapping slides. The tier labels above always show; the features below appear when
+         the pointer is on the slides. Wide windows only. -->
+    <figure class="sas-deck" aria-label="What each Steam Analysis tier contains">
+      <ul class="sas-deck-tiers">
+        <li class="sas-deck-tier" style="--x:28.6%">Free Analysis, ~5 pages</li>
+        <li class="sas-deck-tier" style="--x:57.3%">Indie Analysis, ~10 pages</li>
+        <li class="sas-deck-tier sas-deck-end" style="--x:93.6%">Publisher Analysis, ~20 pages</li>
       </ul>
-    </nav>
+      <ol class="sas-deck-reel" style="--n:21" aria-hidden="true">
+        <li style="--i:0"><img src="/assets/steam-analysis/strip/slide-01.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:1"><img src="/assets/steam-analysis/strip/slide-02.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:2"><img src="/assets/steam-analysis/strip/slide-03.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:3"><img src="/assets/steam-analysis/strip/slide-04.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:4"><img src="/assets/steam-analysis/strip/slide-05.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:5"><img src="/assets/steam-analysis/strip/slide-06.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:6"><img src="/assets/steam-analysis/strip/slide-07.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:7"><img src="/assets/steam-analysis/strip/slide-08.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:8"><img src="/assets/steam-analysis/strip/slide-09.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:9"><img src="/assets/steam-analysis/strip/slide-10.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:10"><img src="/assets/steam-analysis/strip/slide-11.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:11"><img src="/assets/steam-analysis/strip/slide-12.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:12"><img src="/assets/steam-analysis/strip/slide-13.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:13"><img src="/assets/steam-analysis/strip/slide-14.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:14"><img src="/assets/steam-analysis/strip/slide-15.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:15"><img src="/assets/steam-analysis/strip/slide-16.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:16"><img src="/assets/steam-analysis/strip/slide-17.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:17"><img src="/assets/steam-analysis/strip/slide-18.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:18"><img src="/assets/steam-analysis/strip/slide-19.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:19"><img src="/assets/steam-analysis/strip/slide-20.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+        <li style="--i:20"><img src="/assets/steam-analysis/strip/slide-21.webp?v=20261214" alt="" width="480" height="270" loading="lazy" decoding="async"></li>
+      </ol>
+      <ul class="sas-deck-feats">
+        <li class="sas-deck-feat" style="--x:17.5%;--k:0">Current<br>numbers</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:24.7%;--k:1">Steam<br>competitors</li>
+        <li class="sas-deck-feat" style="--x:32.6%;--k:2">Launch<br>scenarios</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:40.0%;--k:3">Revenue and<br>pricing</li>
+        <li class="sas-deck-feat" style="--x:46.6%;--k:4">SWOT<br>analysis</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:54.2%;--k:5">Festival<br>calendar</li>
+        <li class="sas-deck-feat" style="--x:61.8%;--k:6">Steam page<br>review</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:69.6%;--k:7">Bundle<br>suggestions</li>
+        <li class="sas-deck-feat" style="--x:78.4%;--k:8">Publishing<br>evaluation</li>
+        <li class="sas-deck-feat sas-deck-low" style="--x:86.0%;--k:9">Action<br>plan</li>
+        <li class="sas-deck-feat" style="--x:93.7%;--k:10">Executive<br>recap</li>
+      </ul>
+    </figure>
+    <script>
+    (function(){
+      var deck = document.querySelector('.sas-deck');
+      if (!deck || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      deck.classList.add('sas-pre');
+      function play(){ deck.classList.add('is-in'); io.disconnect(); }
+      var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting) play(); }, { threshold: 0.3 });
+      io.observe(deck);
+      setTimeout(function(){ if (!deck.classList.contains('is-in') && deck.getBoundingClientRect().top < innerHeight) play(); }, 8000);
+    })();
+    </script>
 
-    <div class="svc-h" id="svc-h">
-      <div class="svc-h-sticky">
-        <h3 class="svc-h-heading">The consulting services I can help you with</h3>
-    <div class="services-tabs" role="tablist" aria-label="Consulting services audience" data-reveal>
-      <button type="button" class="services-tab is-active" role="tab" aria-selected="true" aria-controls="tab-developers" id="tabbtn-developers" data-tab-target="tab-developers">For Developers</button>
-      <button type="button" class="services-tab" role="tab" aria-selected="false" aria-controls="tab-publishers" id="tabbtn-publishers" data-tab-target="tab-publishers" tabindex="-1">For Publishers</button>
+    <script>
+    (function () {
+      var sec = document.getElementById('steam-analysis');
+      if (!sec) return;
+      var onScreen = true;
+      function sync() { sec.classList.toggle('is-paused', !onScreen || document.hidden); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          onScreen = es[0].isIntersecting; sync();
+        }, { rootMargin: '200px 0px' }).observe(sec);
+      }
+      document.addEventListener('visibilitychange', sync);
+
+      // Full-bleed width in page units (the homepage zooms <main> by frame-fit's K).
+      function bleed() {
+        var k = ((window.__frameFit && window.__frameFit.k) || 1) * (parseFloat(sec.style.zoom) || 1);   // frame-fit may zoom the section to fit the window
+        sec.style.setProperty('--sas-bleed', (document.documentElement.clientWidth / k) + 'px');
+      }
+      bleed();
+      window.addEventListener('resize', bleed);
+      window.addEventListener('framefit', bleed);
+
+      // Closing the order modal opened from this section. The modal script is
+      // frozen (CLAUDE.md), and without a tier card to flip back into it closes
+      // at once. Here the close runs om-in in reverse: same 280ms, same --ease.
+      var fromHere = false, bypass = false;
+      var freeBtn = sec.querySelector('[data-order="free"]');
+      if (freeBtn) freeBtn.addEventListener('click', function () { fromHere = true; });
+      document.addEventListener('DOMContentLoaded', function () {
+        var dlg = document.getElementById('order-modal');
+        if (!dlg || !dlg.animate) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var leaving = false;
+        function animatedClose() {
+          if (leaving) return;
+          leaving = true;
+          var ease = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim() || 'cubic-bezier(0.16, 1, 0.3, 1)';
+          var opts = { duration: 280, easing: ease, fill: 'forwards' };
+          var box = dlg.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.98)' }], opts);
+          var back = dlg.animate([{ opacity: 1 }, { opacity: 0 }], Object.assign({ pseudoElement: '::backdrop' }, opts));
+          box.onfinish = function () {
+            bypass = true;
+            dlg.querySelector('[data-om-close]').click();   // the modal's own close
+            bypass = false;
+            box.cancel(); back.cancel();
+            leaving = false;
+          };
+        }
+        function ours(e) { return fromHere && !bypass && !reduce.matches; }
+        dlg.addEventListener('click', function (e) {
+          if (!ours(e)) return;
+          if (e.target === dlg || (e.target.closest && e.target.closest('[data-om-close]'))) {
+            e.preventDefault(); e.stopImmediatePropagation(); animatedClose();
+          }
+        }, true);
+        dlg.addEventListener('cancel', function (e) {   // Escape
+          if (!ours(e)) return;
+          e.preventDefault(); e.stopImmediatePropagation(); animatedClose();
+        }, true);
+        dlg.addEventListener('close', function () { fromHere = false; });
+      });
+    })();
+    </script>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section wrap" id="testimonials" aria-labelledby="testimonials-h">
+    <div class="testi-head">
+      <h2 class="blur-reveal" id="testimonials-h" data-reveal>What it&rsquo;s like to <em>work with me</em>.</h2>
+      <p data-reveal>Clients and people I have shipped games with tell it better than I can.</p>
     </div>
-        <div class="svc-h-view">
-          <div class="svc-h-track">
-    <div class="services-panel" id="tab-developers" role="tabpanel" aria-labelledby="tabbtn-developers">
-      <article class="service service--icon-lead" id="svc-production-ops" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 6h12"/><path d="M3 12h18"/><path d="M3 18h9"/><circle cx="18" cy="6" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Production &amp; project operations</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-2" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
-          </div>
-          <p class="service-intro">Deciding what gets built this month and what waits. Schedules, documentation, and budgets, from pre-production all the way to gold master. You come away with a plan, a risk list and a budget view the team can actually run from.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-2" hidden>
-          <li>End-to-end project management</li>
-          <li>GDD review &amp; docs management</li>
-          <li>Workflow audits &amp; pipeline optimisation</li>
-          <li>Scope &amp; risk assessment</li>
-          <li>Project financial planning</li>
-          <li>Ad hoc consultations &amp; peer review</li>
-        </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
-      </article>
 
-      <article class="service service--icon-lead" id="svc-platform-release" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Platform &amp; release management</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-3" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+    <!-- Portrait cards: a marquee on desktop, a deck on the phone (assets/js/testi-cards.js).
+         Photos used with each person's permission. Ilya Z. keeps initials until he sends a photo. -->
+    <div class="tc-wrap" data-reveal>
+      <div class="tc-track">
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/iain.jpg" alt="Iain G., CEO of Goldpact Goblins" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/testimonials/logo-goldpact-icon.webp" width="174" height="200" alt="Goldpact Goblins" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">Clean releases on every platform you ship to. Certifications, stores, launch logistics, external QA, and localisation. Approval is always the platform holder&rsquo;s call. My job is to get you there with as few surprises as possible.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-3" hidden>
-          <li>Console certification (PS, Xbox, Switch)</li>
-          <li>Digital store setup &amp; submissions</li>
-          <li>Launch logistics: patches, brands, storefronts</li>
-          <li>External QA, localisation coordination &amp; TRC/TCR compliance</li>
-          <li>PC, Nintendo, PlayStation, Xbox developer platforms</li>
-          <li>Resubmission planning when a build comes back from cert</li>
-        </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
-      </article>
-
-      <article class="service service--icon-lead" id="svc-publishing-support" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 16 3-7 5-3-3 7z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Strategic publishing support</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-1" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">Iain G.</p>
+          <p class="tc-role">CEO, Goldpact Goblins</p>
+          <blockquote class="tc-quote">&ldquo;When I hit some issues I wasn&rsquo;t certain how to resolve, Spritz Consulting was the obvious choice to bring in.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/jason.jpg" alt="Jason R., Co-Founder and Tech Director at Meteor Pixel" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/testimonials/logo-meteorpixel-icon.webp" width="200" height="200" alt="Meteor Pixel" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">Built my publishing chops at Raw Fury. I share the network and an honest read on how to reach the players. I don't become your publisher.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-1" hidden>
-          <li>Realistic roadmap &amp; publishing strategy</li>
-          <li>Network of co-dev studios, porting houses, vendors</li>
-          <li>Pitch deck shaping and review for funding &amp; deals</li>
-          <li>Publisher demo prep and feedback</li>
-          <li>Deal milestone &amp; schedule sanity check</li>
-        </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/publisher-pitch-deck-template.html" data-resource-link="pitch_deck_template"><span class="related-text">Publisher Pitch Deck Template</span></a> <a href="/resources/tools/publishing-break-even-calculator.html" data-resource-link="break_even_calculator"><span class="related-text">Publishing Break-Even Calculator</span></a> <a href="/resources/publisher-pitch-risks.html" data-resource-link="pitch_deck_article"><span class="related-text">What a publisher reads in your pitch deck</span></a> <a href="/resources/tools/steam-sales-forecast-calculator.html" data-resource-link="sales_forecast"><span class="related-text">Steam Sales Predictor</span></a> <a href="/resources/tools/steam-launch-outlook-calculator.html" data-resource-link="launch_outlook"><span class="related-text">Steam Follower to Wishlist Calculator</span></a></p>
-      </article>
-
-      <article class="service service--icon-lead" id="svc-physical-editions" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Physical &amp; boxed editions</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-4" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">Jason R.</p>
+          <p class="tc-role">Co-Founder and Tech Director, Meteor Pixel</p>
+          <blockquote class="tc-quote">&ldquo;Michele helped porting a Win64 UE5 Steam game onto Switch, Android and iOS. Incredibly knowledgeable around the platform(s) requirements, deadlines and certifications. Pleasure to work with! Will port again.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/sam.jpg" alt="Sam I., Co-Founder and Studio Director at Meteor Pixel" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/testimonials/logo-meteorpixel-icon.webp" width="200" height="200" alt="Meteor Pixel" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">Boxed editions are their own world. Distributors, replication, rating boards, all on different timelines. I&rsquo;ve run that pipeline before, including Switch boxed and PS/Xbox discs.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-4" hidden>
-          <li>Distributor relationships (US, EU, JP regions)</li>
-          <li>Replication &amp; manufacturing coordination</li>
-          <li>Physical SKU planning</li>
-          <li>ESRB / PEGI / USK / CERO age rating submissions</li>
-          <li>Production timeline &amp; disc/cart deadlines</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="services-panel" id="tab-publishers" role="tabpanel" aria-labelledby="tabbtn-publishers" hidden>
-      <article class="service service--icon-lead" id="svc-production-oversight" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><circle cx="8" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="11" cy="19" r="1.6"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Fractional publishing production support</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-5" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">Sam I.</p>
+          <p class="tc-role">Co-Founder and Studio Director, Meteor Pixel</p>
+          <blockquote class="tc-quote">&ldquo;Working with Miki has been an absolute dream! His knowledge of the various game submission platforms and storefront requirements is second to none, and he&rsquo;s been invaluable in helping us navigate the process of bringing our game to platforms such as Nintendo, iOS and Android. [...] I couldn&rsquo;t recommend him highly enough!&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/veronique.jpg" alt="V&eacute;ronique R., Product Manager at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">A producer on your side of the table. Milestones, scope, risk and burn tracked across signed studios so surprises surface early, before Portfolio Review meetings. Usually run as a full-time retainer.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-5" hidden>
-          <li>Publisher-side line producing</li>
-          <li>Milestone &amp; deliverable tracking</li>
-          <li>Written status on every title, ready for leadership</li>
-          <li>Scope &amp; schedule risk monitoring</li>
-          <li>Vendor coordination: port, QA, audio, loc</li>
-          <li>Cert &amp; launch oversight across platforms</li>
-        </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/launch-week-planner-helper.html" data-resource-link="launch_week_helper"><span class="related-text">Launch Week Planning Helper</span></a></p>
-      </article>
-
-      <article class="service service--icon-lead" id="svc-publisher-release" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Release management for publishing</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-7" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">V&eacute;ronique R.</p>
+          <p class="tc-role">Product Manager, Raw Fury</p>
+          <blockquote class="tc-quote">&ldquo;I was particularly impressed by Michele&rsquo;s ability to create contact with developers, understand their vision very quickly [...] and deliver an analysis on the best developer / publisher match for their game. This always seems to come easily to him, and it&rsquo;s far from a given in the video game industry.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/daria.jpg" alt="Daria V., Senior Community Marketing Manager at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">Clean releases on every platform, run from the publisher&rsquo;s side of the table. I know what a publisher needs from a launch: certification, stores, logistics, external QA and localisation kept on track across every studio you&rsquo;ve signed.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-7" hidden>
-          <li>Console certification (PS, Xbox, Switch) across your signed titles</li>
-          <li>Store setup &amp; submissions on your publisher accounts</li>
-          <li>Launch logistics: patches, brands, storefronts</li>
-          <li>External QA, localisation &amp; TRC/TCR compliance</li>
-          <li>Release dates aligned with marketing beats &amp; platform holders</li>
-          <li>One release calendar across every title and platform</li>
-        </ul>
-        <p class="service-related"><span class="related-label">Related:</span> <a href="/resources/tools/simship-calculator.html" data-resource-link="simship_planner"><span class="related-text">Simship Work-Back Schedule Planner</span></a></p>
-      </article>
-
-      <article class="service service--icon-lead" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Scouting &amp; dev relationships help</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-8" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">Daria V.</p>
+          <p class="tc-role">Senior Community Marketing Manager, Raw Fury</p>
+          <blockquote class="tc-quote">&ldquo;If you&rsquo;re considering Michele for your project, look no further [...] with him on board the project is sure to deliver its best.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/johan.jpg" alt="Johan T., Head of Scouting at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">Freelance scouting on the ground when your team can&rsquo;t be present. Direct dev conversations, plus feedback on trends and projects worth watching.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-8" hidden>
-          <li>Event coverage when your scouts are double-booked</li>
-          <li>Booth walks, dev meetings &amp; pitch sessions on your behalf</li>
-          <li>Trend reports across genres &amp; regions</li>
-          <li>Studio feedback drawn from direct dev conversations</li>
-          <li>Heads-up on interesting projects before they make rounds</li>
-          <li>Festival &amp; showcase coverage (Gamescom, IAB, GDC)</li>
-        </ul>
-      </article>
-
-      <article class="service service--icon-lead" id="svc-design-reviews" data-reveal>
-        <div class="service-icon service-icon--lead" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/><path d="m5 19 3-1"/></svg>
-        </div>
-        <div class="service-head">
-          <div class="service-header">
-            <h3 class="service-title">Design consultancy &amp; mock reviews</h3>
-            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-6" aria-label="Show details">
-              <span class="toggle-icon">+</span>
-            </button>
+          <p class="tc-name">Johan T.</p>
+          <p class="tc-role">Head of Scouting, Raw Fury</p>
+          <blockquote class="tc-quote">&ldquo;You put a problem in front of Michele and he will find not only a way to solve it, but to do it with a great attitude. Can&rsquo;t recommend him enough.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><span class="tc-initials" aria-hidden="true">IZ</span></div>
+            <div class="tc-logo"><img src="/assets/logo-rebellion.webp" width="500" height="222" alt="Rebellion" loading="lazy" decoding="async"></div>
           </div>
-          <p class="service-intro">I trained as a game designer, so I speak your designers&rsquo; language. A design read on signed and prospective titles, plus a press-style mock review of the current build: where the design holds, where it leaks players, and what reviewers will pick apart. It&rsquo;s one experienced opinion: it doesn&rsquo;t replace user research or predict a review score.</p>
-        </div>
-        <ul class="service-bullets" id="service-bullets-6" hidden>
-          <li>Onboarding &amp; first-session effectiveness</li>
-          <li>Core loop review, plus a retention read when you can share player data</li>
-          <li>Design risk identification &amp; mitigation</li>
-          <li>Playtest design, observation &amp; analysis</li>
-          <li>Press-style mock review on the current build</li>
-          <li>The criticisms reviewers are most likely to raise, ranked by how fixable they are</li>
-        </ul>
-      </article>
-    </div>
+          <p class="tc-name">Ilya Z.</p>
+          <p class="tc-role">QA Director, ex-Rebellion</p>
+          <blockquote class="tc-quote">&ldquo;His dedication, positivity and most importantly can do attitude made him a key player within our teams! [...] This included leading all QA efforts on several successive projects on a completely new platform with its own unique pipeline and challenges.&rdquo;</blockquote>
+        </article>
+        <article class="tc">
+          <div class="tc-media">
+            <div class="tc-photo"><img src="/assets/testimonials/michele.jpg" alt="Michele B., Videogame Producer at Untold Games" width="300" height="300" loading="lazy" decoding="async"></div>
+            <div class="tc-logo"><img src="/assets/testimonials/logo-untold-icon.webp" width="155" height="143" alt="Untold Games" loading="lazy" decoding="async"></div>
           </div>
-        </div>
+          <p class="tc-name">Michele B.</p>
+          <p class="tc-role">Videogame Producer, Untold Games</p>
+          <blockquote class="tc-quote">&ldquo;As a Producer, he demonstrated great listening skills, and the ability to break down game dev challenges into practical solutions. He is a thoughtful professional who brings order to production with a good balance of pragmatism and empathy.&rdquo;</blockquote>
+        </article>
+      </div>
+      <div class="tc-controls" role="group" aria-label="Browse testimonials">
+        <button type="button" class="tc-btn" data-tc-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="tc-dots"></div>
+        <button type="button" class="tc-btn" data-tc-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
@@ -2978,7 +3552,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   <section class="section wrap" id="faq" aria-labelledby="faq-h">
     <div class="faq-head">
       <div>
-        <h2 class="blur-reveal" id="faq-h" data-reveal>Questions, <em>before</em> we even meet.</h2>
+        <h2 class="blur-reveal" id="faq-h" data-reveal>The <em>fine</em> print</h2>
       </div>
       <p data-reveal>
         The things people ask me on a first call, answered upfront. If yours isn&rsquo;t here, send it through. I&rsquo;d rather we both know what we&rsquo;re agreeing to.
@@ -3034,139 +3608,14 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
       </div>
       <div class="faq-item">
         <div class="faq-header">
-          <h3 class="faq-question">Can you co-source vendors? Porting, external QA, audio, localisation?</h3>
+          <h3 class="faq-question">What does an engagement look like, start to finish?</h3>
           <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-5" aria-label="Show answer">
             <span class="toggle-icon">+</span>
           </button>
         </div>
         <div class="faq-answer" id="faq-answer-5" hidden>
-          <p>Ten years in the industry built a network of trusted studios, porting houses, QA partners, audio teams, and loc vendors. I introduce, brief, and coordinate them as part of the engagement. No referral fees on either side.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-header">
-          <h3 class="faq-question">We&rsquo;re pre-funding or pre-publisher. Will you still talk?</h3>
-          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-6" aria-label="Show answer">
-            <span class="toggle-icon">+</span>
-          </button>
-        </div>
-        <div class="faq-answer" id="faq-answer-6" hidden>
-          <p>The discovery call doesn&rsquo;t care what stage you&rsquo;re in. If pitch deck shaping or publisher demo prep is what you need, that&rsquo;s its own service. If you genuinely can&rsquo;t afford anything yet, I&rsquo;ll point you at the right reading or the right people, no strings.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-header">
-          <h3 class="faq-question">What does an engagement look like, start to finish?</h3>
-          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-7" aria-label="Show answer">
-            <span class="toggle-icon">+</span>
-          </button>
-        </div>
-        <div class="faq-answer" id="faq-answer-7" hidden>
           <p>It starts with a free 30-minute call about the game and the problem. If there's a fit, I send a short written scope: what I will look at, what you get at the end, how many days it takes, and what I need from you, such as builds, schedules, budgets or platform access. Once you agree it, the work starts. An audit ends with a written summary of the risks I found and what I would do about each one. Project and retainer work runs on a check-in rhythm we set at the start.</p>
         </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-header">
-          <h3 class="faq-question">What can&rsquo;t you promise?</h3>
-          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-8" aria-label="Show answer">
-            <span class="toggle-icon">+</span>
-          </button>
-        </div>
-        <div class="faq-answer" id="faq-answer-8" hidden>
-          <p>A first-time cert pass, a publishing deal, funding or a review score. Platform holders, publishers, investors and players make those calls, and anyone who promises them is guessing. What I can do is find the problems early, tell you plainly how big they are, and do the work to get them out of the way.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="section wrap" id="testimonials" aria-labelledby="testimonials-h">
-    <div class="testi-head">
-      <h2 class="blur-reveal" id="testimonials-h" data-reveal>What it&rsquo;s like to <em>work with me</em>.</h2>
-      <p data-reveal>Clients and people I have shipped games with tell it better than I can.</p>
-    </div>
-
-    <!-- Portrait cards: a marquee on desktop, a deck on the phone (assets/js/testi-cards.js).
-         Photos used with each person's permission. Ilya Z. keeps initials until he sends a photo. -->
-    <div class="tc-wrap" data-reveal>
-      <div class="tc-track">
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/iain.jpg" alt="Iain G., CEO of Goldpact Goblins" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/testimonials/logo-goldpact-icon.webp" width="174" height="200" alt="Goldpact Goblins" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Iain G.</h3>
-          <p class="tc-role">CEO, Goldpact Goblins</p>
-          <blockquote class="tc-quote">&ldquo;When I hit some issues I wasn&rsquo;t certain how to resolve, Spritz Consulting was the obvious choice to bring in.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/jason.jpg" alt="Jason R., Co-Founder and Tech Director at Meteor Pixel" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/testimonials/logo-meteorpixel-icon.webp" width="200" height="200" alt="Meteor Pixel" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Jason R.</h3>
-          <p class="tc-role">Co-Founder and Tech Director, Meteor Pixel</p>
-          <blockquote class="tc-quote">&ldquo;Michele helped porting a Win64 UE5 Steam game onto Switch, Android and iOS. Incredibly knowledgeable around the platform(s) requirements, deadlines and certifications. Pleasure to work with! Will port again.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/sam.jpg" alt="Sam I., Co-Founder and Studio Director at Meteor Pixel" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/testimonials/logo-meteorpixel-icon.webp" width="200" height="200" alt="Meteor Pixel" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Sam I.</h3>
-          <p class="tc-role">Co-Founder and Studio Director, Meteor Pixel</p>
-          <blockquote class="tc-quote">&ldquo;Working with Miki has been an absolute dream! His knowledge of the various game submission platforms and storefront requirements is second to none, and he&rsquo;s been invaluable in helping us navigate the process of bringing our game to platforms such as Nintendo, iOS and Android. [...] I couldn&rsquo;t recommend him highly enough!&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/veronique.jpg" alt="V&eacute;ronique R., Product Manager at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">V&eacute;ronique R.</h3>
-          <p class="tc-role">Product Manager, Raw Fury</p>
-          <blockquote class="tc-quote">&ldquo;I was particularly impressed by Michele&rsquo;s ability to create contact with developers, understand their vision very quickly [...] and deliver an analysis on the best developer / publisher match for their game. This always seems to come easily to him, and it&rsquo;s far from a given in the video game industry.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/daria.jpg" alt="Daria V., Senior Community Marketing Manager at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Daria V.</h3>
-          <p class="tc-role">Senior Community Marketing Manager, Raw Fury</p>
-          <blockquote class="tc-quote">&ldquo;If you&rsquo;re considering Michele for your project, look no further [...] with him on board the project is sure to deliver its best.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/johan.jpg" alt="Johan T., Head of Scouting at Raw Fury" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="Raw Fury" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Johan T.</h3>
-          <p class="tc-role">Head of Scouting, Raw Fury</p>
-          <blockquote class="tc-quote">&ldquo;You put a problem in front of Michele and he will find not only a way to solve it, but to do it with a great attitude. Can&rsquo;t recommend him enough.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><span class="tc-initials" aria-hidden="true">IZ</span></div>
-            <div class="tc-logo"><img src="/assets/logo-rebellion.webp" width="500" height="222" alt="Rebellion" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Ilya Z.</h3>
-          <p class="tc-role">QA Director, ex-Rebellion</p>
-          <blockquote class="tc-quote">&ldquo;His dedication, positivity and most importantly can do attitude made him a key player within our teams! [...] This included leading all QA efforts on several successive projects on a completely new platform with its own unique pipeline and challenges.&rdquo;</blockquote>
-        </article>
-        <article class="tc">
-          <div class="tc-media">
-            <div class="tc-photo"><img src="/assets/testimonials/michele.jpg" alt="Michele B., Videogame Producer at Untold Games" width="300" height="300" loading="lazy" decoding="async"></div>
-            <div class="tc-logo"><img src="/assets/testimonials/logo-untold-icon.webp" width="155" height="143" alt="Untold Games" loading="lazy" decoding="async"></div>
-          </div>
-          <h3 class="tc-name">Michele B.</h3>
-          <p class="tc-role">Videogame Producer, Untold Games</p>
-          <blockquote class="tc-quote">&ldquo;As a Producer, he demonstrated great listening skills, and the ability to break down game dev challenges into practical solutions. He is a thoughtful professional who brings order to production with a good balance of pragmatism and empathy.&rdquo;</blockquote>
-        </article>
-      </div>
-      <div class="tc-controls" role="group" aria-label="Browse testimonials">
-        <button type="button" class="tc-btn" data-tc-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <div class="tc-dots"></div>
-        <button type="button" class="tc-btn" data-tc-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
@@ -3295,7 +3744,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>
@@ -3321,10 +3770,9 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 <script src="assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="assets/js/smooth-scroll.js" defer></script>
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
-<script src="/assets/js/services-h.js?v=20261012k" defer></script>
-<script src="/assets/js/frame-fit.js?v=20261202" defer></script>
-<script src="/assets/js/testi-cards.js?v=20261014" defer></script>
-<script type="module" src="/assets/js/lanyard.js?v=20261016b"></script>
+<script src="/assets/js/frame-fit.js?v=20261215i" defer></script>
+<script src="/assets/js/testi-cards.js?v=20261215" defer></script>
+<script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
 <script>
 (() => {
   // Haptic pulse on mobile reload (pull-to-refresh or browser refresh).
@@ -3395,6 +3843,94 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     });
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => spy.observe(s));
+
+  // Nav dot: under the link whose page belongs to the section on screen. From the top of My
+  // Experience to the end of Steam Analysis the dot always belongs to the last of those sections
+  // whose top has crossed the line 45% down the frame, so the strip between them never drops it.
+  // Motion (animation principles): anticipation by its head leaving first, squash and stretch while
+  // it travels (it lengthens and thins, the volume stays), follow-through as the tail catches up
+  // and the head overshoots a hair and settles, slow in and slow out, and a pop with overshoot on entry.
+  (() => {
+    const nav = document.querySelector('.nav');
+    const pairs = [['#consultancy', '/about/'], ['#services', '/freelance-game-producer/'], ['#steam-analysis', '/steam-analysis/']]
+      .map(([sel, href]) => ({ sec: document.querySelector(sel), link: nav && nav.querySelector('a[href="' + href + '"]') }))
+      .filter(p => p.sec && p.link);
+    if (!nav || !pairs.length) return;
+    const dot = document.createElement('span');
+    dot.className = 'nav-dot'; dot.setAttribute('aria-hidden', 'true');
+    nav.appendChild(dot);
+    const header = document.getElementById('site-header');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const D = 5;                                   // dot size (px)
+    const bez = (x1, y1, x2, y2) => t => {         // cubic-bezier easing, solved for x by Newton steps
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      let u = t; for (let k = 0; k < 6; k++) { const xu = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(d) < 1e-6) break; u -= xu / d; }
+      u = Math.min(1, Math.max(0, u)); return ((ay * u + by) * u + cy) * u;
+    };
+    const head = bez(.3, 0, .1, 1.12);             // leaves fast, overshoots a hair, settles
+    const tail = bez(.65, 0, .25, 1);              // waits, then catches up
+    const pop = bez(.34, 1.56, .64, 1);            // entry with overshoot
+    const out = bez(.4, 0, 1, 1);                  // exit accelerates away
+    // State: the bar runs from L to R (centre line), scaled by S. Moving and popping run on their
+    // own frames, so one never cuts the other short.
+    let x = null, L = 0, R = 0, S = 0, shown = false, cur = null, raf = 0;
+    const loops = { move: 0, scale: 0 };
+    const render = () => {
+      const w = R - L + D, h = Math.max(2.5, D * Math.sqrt(D / w));            // longer is thinner: the area stays about the same
+      dot.style.width = w + 'px'; dot.style.height = h + 'px';
+      dot.style.transform = 'translate(' + (L - D / 2) + 'px,' + ((D - h) / 2) + 'px) scale(' + S + ')';
+      dot.style.visibility = S > 0.01 ? 'visible' : 'hidden';
+    };
+    const run = (key, dur, frame) => {
+      cancelAnimationFrame(loops[key]);
+      const t0 = performance.now();
+      const tick = now => { const t = Math.min(1, (now - t0) / dur); frame(t); render(); if (t < 1) loops[key] = requestAnimationFrame(tick); };
+      loops[key] = requestAnimationFrame(tick);
+    };
+    const place = (nx) => { cancelAnimationFrame(loops.move); x = L = R = nx; render(); };
+    const moveTo = (nx) => {
+      if (x === null || reduce.matches || !shown) { place(nx); return; }
+      const fromL = L, fromR = R, dist = Math.abs(nx - x); x = nx;
+      if (dist < 1) return;
+      const dur = Math.min(640, 400 + dist * 0.6), dir = nx > (fromL + fromR) / 2 ? 1 : -1;
+      // The leading edge goes first and overshoots a hair; the trailing edge waits a beat and catches up.
+      const lead = dir > 0 ? fromR : fromL, trail = dir > 0 ? fromL : fromR;
+      run('move', dur, t => {
+        const a = lead + (nx - lead) * head(t);
+        const b = trail + (nx - trail) * tail(Math.max(0, (t - 0.1) / 0.9));
+        L = Math.min(a, b); R = Math.max(a, b);
+      });
+    };
+    const show = (on) => {
+      if (on === shown) return;
+      shown = on;
+      if (reduce.matches) { S = on ? 1 : 0; render(); return; }
+      const s0 = S;
+      run('scale', on ? 440 : 200, t => { S = on ? s0 + (1 - s0) * pop(t) : s0 * (1 - out(t)); });
+    };
+    const update = () => {
+      raf = 0;
+      if (getComputedStyle(nav).display === 'none') return;
+      const hb = header ? header.getBoundingClientRect().bottom : 0;
+      const line = hb + (innerHeight - hb) * 0.45;
+      let hit = null;
+      pairs.forEach(p => { if (p.sec.getBoundingClientRect().top <= line) hit = p; });
+      if (hit && pairs[pairs.length - 1].sec.getBoundingClientRect().bottom <= line) hit = null;   // past Steam Analysis
+      if (hit !== cur) {
+        const nx = hit ? hit.link.offsetLeft + hit.link.offsetWidth / 2 : x;
+        if (hit && !cur) { place(nx); show(true); }                          // appears in place, then pops
+        else if (hit) moveTo(nx);
+        else show(false);
+        cur = hit;
+      }
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const relayout = () => { if (cur) place(cur.link.offsetLeft + cur.link.offsetWidth / 2); queue(); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', relayout);
+    addEventListener('framefit', relayout);
+    queue();
+  })();
 
   navLinks.forEach(a => {
     a.addEventListener('click', () => {
@@ -3558,17 +4094,20 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (counters.length) {
     const targets = counters.map(el => parseInt(el.dataset.count, 10));
+    const suffixes = counters.map(el => el.dataset.count.replace(/^\d+/, ''));   // the plus in "15+"
+    const show = (i, n) => { counters[i].textContent = n + suffixes[i]; };
     if (reduceMotion) {
-      counters.forEach((el, i) => { el.textContent = targets[i]; });
+      counters.forEach((el, i) => show(i, targets[i]));
     } else {
       const locked = counters.map(() => false);
       let spinning = false;
       const randomFor = (target) => {
-        const digits = String(target).length;
-        const max = Math.pow(10, digits);
-        return Math.floor(Math.random() * max);
+        // Always as many digits as the final number, so the label beside it does not move.
+        const min = target > 9 ? Math.pow(10, String(target).length - 1) : 0;
+        const max = Math.pow(10, String(target).length);
+        return min + Math.floor(Math.random() * (max - min));
       };
-      counters.forEach((el, i) => { el.textContent = randomFor(targets[i]); });
+      counters.forEach((el, i) => show(i, randomFor(targets[i])));
       let lastFlip = 0;
       const flipInterval = 70;
       const tick = (now) => {
@@ -3576,7 +4115,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
         if (now - lastFlip >= flipInterval) {
           lastFlip = now;
           counters.forEach((el, i) => {
-            if (!locked[i]) el.textContent = randomFor(targets[i]);
+            if (!locked[i]) show(i, randomFor(targets[i]));
           });
         }
         requestAnimationFrame(tick);
@@ -3591,7 +4130,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
           const delay = i * 380;
           setTimeout(() => {
             locked[i] = true;
-            el.textContent = targets[i];
+            show(i, targets[i]);
             el.classList.add('is-locked');
             if (locked.every(Boolean)) spinning = false;
           }, delay);
@@ -3763,75 +4302,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     if (e.target.matches('input, textarea')) validate(true);
   }, true);
 
-  // Services tabs (For Developers / For Publishers)
-  (function initServicesTabs(){
-    const tabs = Array.from(document.querySelectorAll('.services-tab'));
-    if (!tabs.length) return;
-    const panels = new Map(tabs.map(t => [t.dataset.tabTarget, document.getElementById(t.dataset.tabTarget)]));
-    function activate(targetId){
-      tabs.forEach(t => {
-        const on = t.dataset.tabTarget === targetId;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach((panel, id) => {
-        if (!panel) return;
-        if (id === targetId) panel.removeAttribute('hidden');
-        else panel.setAttribute('hidden', '');
-      });
-    }
-    tabs.forEach(t => {
-      t.addEventListener('click', () => { stopPulse(); activate(t.dataset.tabTarget); });
-      t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const i = tabs.indexOf(t);
-        const next = e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
-        tabs[next].focus();
-        stopPulse();
-        activate(tabs[next].dataset.tabTarget);
-      });
-    });
-
-    // Situation router: reveal the tab that holds the target service, then let the anchor jump
-    document.querySelectorAll('[data-router-link]').forEach(a => {
-      a.addEventListener('click', () => {
-        stopPulse();
-        activate(a.dataset.routerTab);
-      });
-    });
-
-    // Pulse the inactive tab when the tab strip enters the viewport (3 cycles, ~3s)
-    const tabsRoot = document.querySelector('.services-tabs');
-    let pulseTimer = null;
-    function startPulse(){
-      tabs.forEach(t => { if (!t.classList.contains('is-active')) t.classList.add('is-pulsing'); });
-      clearTimeout(pulseTimer);
-      pulseTimer = setTimeout(stopPulse, 3100);
-    }
-    function stopPulse(){
-      clearTimeout(pulseTimer);
-      pulseTimer = null;
-      tabs.forEach(t => t.classList.remove('is-pulsing'));
-    }
-    if (tabsRoot && 'IntersectionObserver' in window){
-      let pulsed = false;
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting && !pulsed && !document.hidden){
-            pulsed = true;
-            startPulse();
-          } else if (!e.isIntersecting){
-            stopPulse();
-          }
-        });
-      }, { threshold: 0.6 });
-      io.observe(tabsRoot);
-      document.addEventListener('visibilitychange', () => { if (document.hidden) stopPulse(); });
-    }
-  })();
-
   // FAQ accordion: unified collapsible across all viewports
   (function initFaq(){
     const toggles = document.querySelectorAll('.faq-toggle');
@@ -3882,52 +4352,18 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
     });
   })();
 
-  // Service bullets: collapsed on mobile with toggle button, always visible on desktop
-  (function() {
-    const toggles = document.querySelectorAll('.service-toggle');
-    const mq = window.matchMedia('(max-width: 768px)');
-
-    toggles.forEach(btn => {
-      btn.addEventListener('click', function() {
-        const expanded = this.getAttribute('aria-expanded') === 'true';
-        const targetId = this.getAttribute('aria-controls');
-        const target = document.getElementById(targetId);
-        const icon = this.querySelector('.toggle-icon');
-
-        if (expanded) {
-          this.setAttribute('aria-expanded', 'false');
-          this.setAttribute('aria-label', 'Show details');
-          target.hidden = true;
-          if (icon) icon.textContent = '+';
-        } else {
-          this.setAttribute('aria-expanded', 'true');
-          this.setAttribute('aria-label', 'Hide details');
-          target.hidden = false;
-          if (icon) icon.textContent = '−';
-        }
-      });
-    });
-
-    function applyResponsiveState() {
-      document.querySelectorAll('.service-bullets').forEach(ul => {
-        if (mq.matches) {
-          ul.hidden = true;
-          const btn = document.querySelector(`[aria-controls="${ul.id}"]`);
-          if (btn) {
-            btn.setAttribute('aria-expanded', 'false');
-            btn.setAttribute('aria-label', 'Show details');
-            const icon = btn.querySelector('.toggle-icon');
-            if (icon) icon.textContent = '+';
-          }
-        } else {
-          ul.hidden = false;
-        }
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', applyResponsiveState);
-    mq.addEventListener('change', applyResponsiveState);
-  })();
+  // Logo strips: run only near the screen, and load every image before the strip is seen, so a
+  // phone never loads or decodes one in the middle of a scroll.
+  if ('IntersectionObserver' in window) {
+    const strips = document.querySelectorAll('.marquee');
+    const runIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
+    const loadIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      loadIO.unobserve(e.target);
+      e.target.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    }), { rootMargin: '1200px 0px' });
+    strips.forEach(s => { runIO.observe(s); loadIO.observe(s); });
+  }
 
   // Cursor-following tooltips on marquee tiles (custom, no animation pause, no native dwell)
   (function initMarqueeTooltips(){
@@ -4005,10 +4441,12 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 })();
 
 (function() {
+  // The hero text reveal starts once the page has painted (window.__firstPaint, in <head>), so the
+  // fade and blur are seen on a cold visit too.
   var heroEls = document.querySelectorAll('.hero .blur-reveal');
-  heroEls.forEach(function(el) {
-    el.classList.add('is-visible');
-  });
+  var showHero = function() { heroEls.forEach(function(el) { el.classList.add('is-visible'); }); };
+  if (window.__firstPaint) window.__firstPaint.then(function() { requestAnimationFrame(showHero); });
+  else showHero();
 
   var observer = new IntersectionObserver(
     function(entries) {

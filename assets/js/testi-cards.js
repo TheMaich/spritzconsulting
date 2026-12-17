@@ -136,8 +136,8 @@
     }).observe(wrap);
   }
   /* frame-fit.js changes the page scale on resize; re-measure after it. */
-  var rz = 0;
-  addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { bleed(); if (layout() === 'deck') sizeDeck(); }); });
+  var rz = 0, rw = innerWidth;
+  addEventListener('resize', function () { if (innerWidth === rw) return; rw = innerWidth; cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { bleed(); if (layout() === 'deck') sizeDeck(); }); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { bleed(); }).observe(wrap.parentElement);
   phone.addEventListener('change', apply);
   reduce.addEventListener('change', function () { clearClones(); apply(); });

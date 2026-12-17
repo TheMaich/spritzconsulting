@@ -16,7 +16,9 @@
  *    end together.
  * 4. Services: services-h.js lays the section out on desktop. This script only adds its
  *    stops (window.__svcH.group()) to the magnetic scroll.
- * 5. Magnetic scroll. Two groups of stops: hero, second screen, end of the second screen;
+ * 5. Magnetic scroll. Two groups of stops: hero, second screen, then (13 Dec 2026) Services, Steam
+ *    Analysis (framed down to its deck strip's lower labels), Testimonials, FAQ and Contact, each framed
+ *    whole when it fits the window and by its title and its end when it does not;
  *    then the two halves of Services. Inside a group one wheel gesture or key press moves
  *    one stop (Lenis). Between the groups, and from the second half of Services down to the
  *    FAQ, scrolling is free; going down, a scroll that brings the Services cards close
@@ -58,7 +60,7 @@
     requestAnimationFrame(function () {
       root.classList.remove('ff-wait');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      [$('#site-header'), $('main'), $('.site-footer')].forEach(function (el) {
+      [$('main'), $('.site-footer')].forEach(function (el) {
         if (el && el.animate) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
       });
     });
@@ -69,13 +71,18 @@
     fontWait: 300,                      // first paint: longest wait for the fonts (ms)
     kMin: 0.85, kMax: 1.6,              // page scale range
     padMin: 0.15, padMax: 2.5,          // second screen: padding range, as a share of the natural padding
+    stripGap: 20, stripGapMin: 14, stripGapLow: 10,      // logo strips: largest gap around the label and the tiles (px), and the least when My Experience is tight
+    expText: 560, expRoom: 30,          // tall windows: least text column width, least room above and below My Experience (px)
     eMax: 1.3,                          // My Experience alone: largest growth of its content
+    expTight: 0.89,                     // smallest My Experience content scale used to win that room (the button label keeps its step)
     eMin: 0.85,                         // short windows: smallest My Experience content scale that lets the two strips in
     cardMin: 0.6,                       // short windows: smallest hero card scale
     headMin: 40,                        // short windows: smallest headline size (px)
     headMax: 112,                       // tall left column: largest headline size (px), as the CSS clamp
     leftFill: 0.97,                     // the left column grows to this share of the badge height
     expPadMin: 24,                      // short windows: least My Experience padding (px, both together)
+    secMin: 0.6, secPad: 28,            // framed sections: smallest zoom, least room above and below (px)
+    secTitle: 40,                       // every framed section: gap from the header to its title (px)
     magDur: 0.75,                       // magnetic move duration (s)
     magDurSvc: 0.55,                    // the same for moves onto a Services stop (the sideways slide)
     magBusy: 0.85,                      // share of a move after which the page counts as arrived
@@ -107,6 +114,17 @@
   var exp = $('#consultancy'), aboutGrid = exp && exp.querySelector('.about-grid'), aboutPhoto = exp && exp.querySelector('.about-photo');
   if (!header || !main || !hero || !heroLeft || !deck || !h1 || !studios || !exp || !aboutGrid) { release(); return; }
   var zoomed = [header, main, footer].filter(Boolean);
+  // Sections framed like the first two screens (decision 13 Dec 2026): each is zoomed as a picture
+  // of itself until it fits the window under the header, keeping its width and left edge on screen.
+  // end(): the lowest thing that must show (the service cards with the links their hover slides
+  // out; the deck strip's lower labels, shown on hover).
+  var fitSecs = [
+    { el: $('#services'), title: $('#services-h'), end: function () { return [$('.svc-viewport'), $('#services')]; } },
+    { el: $('#steam-analysis'), title: $('#sas-h'), end: function () { return [].slice.call(document.querySelectorAll('.sas-deck-low')).concat([$('#steam-analysis')]); },
+      // The band keeps its proportions from its width (aspect-ratio), which would grow as the width is
+      // divided by z; it keeps its natural height instead, so it shrinks with the rest.
+      part: $('#steam-analysis .sas-grid') }
+  ].filter(function (f) { return f.el; });
 
   var K = 1, state = { on: false, pair: false };
   var vis = function (el) { return el ? el.getBoundingClientRect().height : 0; };
@@ -117,12 +135,14 @@
   function clearInline() {
     deck.style.transform = ''; deck.style.marginTop = ''; deck.style.transformOrigin = '';
     h1.style.fontSize = '';
-    hero.style.minHeight = ''; exp.style.minHeight = '';
+    hero.style.minHeight = ''; exp.style.minHeight = ''; hero.style.paddingTop = ''; hero.style.paddingBottom = '';
     exp.style.paddingTop = ''; exp.style.paddingBottom = '';
     studios.style.paddingTop = ''; studios.style.paddingBottom = '';
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
-    aboutGrid.style.zoom = '';
+    [studios, games].forEach(function (s) { var k = s && s.querySelector('.marquee-kicker'); if (k) k.style.paddingBottom = ''; });
+    aboutGrid.style.zoom = ''; aboutGrid.style.gridTemplateColumns = '';
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
+    fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
 
   // Page scale: the largest K at which header + hero (natural height) fit the window.
@@ -149,6 +169,50 @@
     return k;
   }
 
+  // Logo strips: the same visible gap above the label, between the label and the tiles, and below
+  // the tiles. The three share the space the strip already has, up to C.stripGap each; My Experience
+  // takes what is left over, so the second screen still fills the window. The label is measured by
+  // its capitals, not its line box.
+  function evenStrip(strip, most) {
+    var kicker = strip && strip.querySelector('.marquee-kicker'), label = kicker && kicker.firstElementChild;
+    if (!label) return;
+    var cs = getComputedStyle(label), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = ctx.measureText('H'), lead = (label.offsetHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    var over = lead + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, under = lead + m.fontBoundingBoxDescent;
+    if (!(over >= 0 && under >= 0)) return;
+    var ss = getComputedStyle(strip), ks = getComputedStyle(kicker);
+    var total = parseFloat(ss.paddingTop) + parseFloat(ks.paddingBottom) + parseFloat(ss.paddingBottom);
+    var gap = Math.min(most || C.stripGap, (total + over + under) / 3);
+    if (gap < over || gap < under) return;
+    strip.style.paddingTop = px(gap - over); kicker.style.paddingBottom = px(gap - under);
+    strip.style.paddingBottom = px(gap);
+    return gap;
+  }
+
+  // My Experience uses the height it has. The text keeps its size (five steps), so the photo takes
+  // the room: it fills its column, then the column widens, while the text column keeps C.expText on
+  // screen and the section keeps C.expRoom above and below (or the photo is no taller than the text).
+  function growExp(frame) {
+    if (!aboutPhoto) return;
+    var z = parseFloat(aboutGrid.style.zoom) || 1;
+    var room = Math.max(vis(aboutGrid.children[0]) / K, frame - 2 * C.expRoom) + 0.5;   // the photo and its caption never push past the text column
+    var most = Math.floor(aboutGrid.clientWidth - parseFloat(getComputedStyle(aboutGrid).columnGap) - C.expText / z);
+    var fits = function () { return vis(aboutGrid) / K <= room; };
+    // The largest width from lo (which fits) to hi that still fits.
+    var widest = function (set, lo, hi) {
+      set(hi); if (fits()) return;
+      for (var i = 0; i < 9; i++) { var m = (lo + hi) / 2; set(m); if (fits()) lo = m; else hi = m; }
+      set(Math.floor(lo));
+    };
+    var w0 = aboutPhoto.offsetWidth;
+    aboutPhoto.style.maxWidth = '';                      // the cap from natural() was set before the text took its steps
+    var w1 = aboutPhoto.offsetWidth;
+    if (!fits()) widest(function (w) { aboutPhoto.style.maxWidth = w + 'px'; }, w0 * 0.75, w1);
+    else if (most > w1) widest(function (w) { aboutGrid.style.gridTemplateColumns = 'minmax(0, 1fr) ' + w + 'px'; }, w1, most);
+    exp.style.paddingTop = exp.style.paddingBottom = px(Math.max(0, Math.min(C.expRoom, (frame - vis(aboutGrid) / K) / 2)));
+  }
+
   function natural() {
     root.classList.add('frame-measure');
     var hcs = getComputedStyle(hero);
@@ -171,13 +235,18 @@
 
   function apply() {
     root.classList.remove('frame-fit', 'frame-pair');
+    h1.removeAttribute('data-ts-hold');
     clearInline(); setK(1);
+    var TS = window.__typeSteps;
+    if (TS) TS.reset(document.body);                     // natural sizes first; the five steps are applied once the layout is set
     var vw = root.clientWidth, vh = innerHeight;
     var on = vw >= C.minW && vh >= C.minH;
     state = { on: on, pair: false };
-    if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops }; dispatchEvent(new Event('framefit')); return; }
+    if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops, groups: function () { return groups(); } }; dispatchEvent(new Event('framefit')); return; }
 
-    setK(findK(vh));
+    // Fixed page scale (decision 12 Dec 2026): the page is never zoomed, so the header is the same size on every
+    // page and never changes as you move between them. The hero still fits the window with the steps below.
+    setK(1);
     var hdr = header.offsetHeight;                 // page units (on screen: x K)
     var avail = vh / K - hdr;
     var N = natural();
@@ -232,6 +301,7 @@
       h1.style.fontSize = lo2 > fs0 + 0.5 ? px(lo2) : '';
     }
     root.classList.remove('frame-measure');
+    if (TS) TS.snapDown(h1);                             // the fitted headline takes the nearest step at or under its size
     hero.style.minHeight = px(heroFrame);
 
     var expFrame = avail;
@@ -255,13 +325,116 @@
         exp.style.paddingTop = px(N.expPadT * kk); exp.style.paddingBottom = px(N.expPadB * kk);
       }
     }
+    // Five text sizes (type-steps.js), now that the zooms are set. Snapping moves each text to its
+    // nearest step, so the second screen is fitted again with the text at its final size: the
+    // My Experience zoom (photo and gaps; the text keeps its step) goes down until the three
+    // blocks fit at the least padding, then the padding takes what is left.
+    if (TS) {
+      TS.snap(document.body);
+      // A step can sit a few px over the fitted size: the hero's top and bottom padding give that back.
+      var over = heroLeft.parentElement.offsetHeight + N.pads - heroFrame;   // the hero grid, as laid out
+      if (over > 0 && N.pads > 0) {
+        var hc = getComputedStyle(hero), hk = Math.max(0, (N.pads - over) / N.pads);
+        hero.style.paddingTop = px(parseFloat(hc.paddingTop) * hk);
+        hero.style.paddingBottom = px(parseFloat(hc.paddingBottom) * hk);
+      }
+      if (pair) {
+        var setPads = function (k) {
+          studios.style.paddingTop = px(N.stPadT * k); studios.style.paddingBottom = px(N.stPadB * k);
+          exp.style.paddingTop = px(N.expPadT * k); exp.style.paddingBottom = px(N.expPadB * k);
+          if (games) { games.style.paddingTop = px(N.gaPadT * k); games.style.paddingBottom = px(N.gaPadB * k); }
+        };
+        var blocks = function () { return studios.offsetHeight + exp.offsetHeight + (games ? games.offsetHeight : 0); };
+        setPads(C.padMin);
+        var z0 = parseFloat(aboutGrid.style.zoom) || 1;
+        if (blocks() > avail) {
+          var fitsZ = function (z) { aboutGrid.style.zoom = String(z); TS.snap(aboutGrid); return blocks() <= avail; };
+          var lo4 = 0.5, hi4 = z0;
+          for (var w = 0; w < 10; w++) { var m4 = (lo4 + hi4) / 2; if (fitsZ(m4)) lo4 = m4; else hi4 = m4; }
+          fitsZ(Math.floor(lo4 * 1000) / 1000);
+        }
+        var bare = blocks() - pads * C.padMin;
+        setPads(Math.max(C.padMin, Math.min(C.padMax, (avail - bare) / pads)));
+        expFrame = avail - studios.offsetHeight - (games ? games.offsetHeight : 0);
+      }
+    }
+    var sGap = evenStrip(studios); evenStrip(games);
+    // My Experience tight against the strips: the strips' six gaps give it room, down to C.stripGapMin.
+    // Where that is not enough, the content shrinks a little too (C.expTight), and its paragraph takes the smaller step.
+    if (pair) {
+      var lackAt = function () { return vis(aboutGrid.children[0]) / K + 2 * C.expRoom - (avail - (vis(studios) + vis(games)) / K); };
+      var give = 6 * Math.max(0, sGap - C.stripGapMin), zE = parseFloat(aboutGrid.style.zoom) || 1;
+      if (TS && zE > C.expTight && lackAt() > give) {
+        var roomy = function (z) { aboutGrid.style.zoom = String(z); TS.snap(aboutGrid); return lackAt() <= give; };
+        // Step by step from the largest: the text height jumps where a text changes step, so halving would skip sizes.
+        for (var z5 = Math.floor(zE * 200) / 200; z5 > C.expTight && !roomy(z5); z5 = Math.round(z5 * 200 - 1) / 200) {}
+        if (z5 <= C.expTight) roomy(C.expTight);
+      }
+      var lack = lackAt();
+      if (lack > 0 && sGap > C.stripGapLow) {
+        // Shortest windows that still hold all three: the gaps go lower, only until the text has 20px above and below.
+        var tight = Math.max(Math.min(sGap, C.stripGapMin), sGap - lack / 6), still = lack - 6 * (sGap - tight) - 20;
+        if (still > 0) tight = Math.max(C.stripGapLow, tight - still / 6);
+        evenStrip(studios, tight); evenStrip(games, tight);
+      }
+    }
+    if (pair) expFrame = avail - (vis(studios) + vis(games)) / K;
+    if (pair) growExp(expFrame);
     exp.style.minHeight = px(expFrame);
+    fitSecs.forEach(function (f) { fitSection(f, avail); });
     // Anchor jumps (nav links, Lenis anchors) stop under the scaled header.
     root.style.scrollPaddingTop = vis(header) + 'px';
-    // Subpages read this to zoom their header by exactly the same K (assets/js/page-scale.js).
-    try { sessionStorage.setItem('ps-k', JSON.stringify({ k: K, w: root.clientWidth, h: innerHeight })); } catch (e) {}
-    window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops };
+    window.__frameFit = { k: K, on: true, pair: pair, apply: apply, stops: namedStops, groups: function () { return groups(); } };
     dispatchEvent(new Event('framefit'));
+  }
+
+  // Zoom z (C.secMin to 1) and padding so the section, from its top to the lowest thing in
+  // f.end(), fills the frame exactly. The width is divided by z, so on screen the section keeps
+  // its width and left edge and its text reflows a little wider.
+  function fitSection(f, frame) {
+    var el = f.el, st = el.style, r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    var L = r.left + parseFloat(cs.paddingLeft), W = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var pad = C.secPad;                                  // screen px above and below the content
+    // Text: type-steps.js keeps every text on one of the five sizes on screen (12px the smallest),
+    // re-snapped at each zoom before the fit is measured, so the frame still fits.
+    var TS = window.__typeSteps;
+    // The band's copy sits at the top of the band (not centred in it), so its title can take the common place under the header.
+    if (f.part) { var ph = f.part.offsetHeight; f.part.style.aspectRatio = 'auto'; f.part.style.height = px(ph); f.part.style.alignItems = 'start'; }
+    function set(z) {
+      st.zoom = z === 1 ? '' : String(z);
+      st.maxWidth = 'none'; st.marginRight = '0';
+      st.paddingLeft = st.paddingRight = '0';
+      st.marginLeft = px(L / z); st.width = px(W / z);
+      st.paddingTop = px(pad / z); st.paddingBottom = '0'; st.minHeight = '';
+      if (TS) TS.snap(el);
+    }
+    // Screen distance from the section's top edge to its title, from layout offsets (a reveal
+    // transform may still shift the title), in the section's zoomed units times z.
+    function titleOff(z) {
+      var y = 0, e = f.title;
+      while (e && e !== el) { y += e.offsetTop; e = e.offsetParent; }
+      return e === el ? y * z : 0;
+    }
+    function need() {                                    // screen px the frame must hold: title place, title down to the lowest part, room below
+      var z = parseFloat(st.zoom) || 1, top = el.getBoundingClientRect().top + titleOff(z), low = 0;
+      f.end().forEach(function (e) { if (e && e.offsetParent !== null) low = Math.max(low, e.getBoundingClientRect().bottom); });
+      return C.secTitle + (low - top) + pad;
+    }
+    var z = 1;
+    set(1);
+    if (need() > frame) {
+      var lo = C.secMin, hi = 1;
+      set(lo);
+      if (need() <= frame) { for (var i = 0; i < 10; i++) { var m = (lo + hi) / 2; set(m); if (need() <= frame) lo = m; else hi = m; } }
+      z = Math.floor(lo * 1000) / 1000;
+      set(z);
+    }
+    // The title sits C.secTitle px under the header, as in every framed section (Michele, 13 Dec 2026);
+    // any space left over stays below the content.
+    var above = titleOff(z) - pad;                       // content above the title, screen px
+    st.paddingTop = px(Math.max(0, C.secTitle - above) / z);
+    st.minHeight = px(frame / z);
+    f.z = z;
   }
 
   /* ---------- Magnetic scroll ---------- */
@@ -289,7 +462,63 @@
     var p1 = topOf(state.pair ? studios : exp), G = [[0, p1, p1 + frameV()]];
     var sg = window.__svcH && window.__svcH.group();
     if (sg) { var s = sg.slice(0, 2); s.openEnd = true; G.push(s); }
+    // Sections below the second screen (decision 13 Dec 2026): Services, Steam Analysis, Testimonials,
+    // FAQ and Contact each get their own framing in the same chain, so one gesture moves one section.
+    // A section that fits the window gets one stop; a taller one gets a stop on its title and one on its end.
+    if (!sg) {
+      var g0 = G[0], rest = sectionStops();
+      if (rest.length) {
+        g0.length = 2;                                   // the end of the second screen is the top of Services: framed below instead
+        rest.forEach(function (p) { if (p > g0[g0.length - 1] + 8) g0.push(p); });
+        g0.openEnd = true;
+      }
+    }
     return G;
+  }
+  // Page position of an element's top or bottom from layout offsets, so reveal transforms
+  // (a heading still shifted down before it blurs in) do not move the stops.
+  function pageY(el, edge) {
+    var y = edge === 'bottom' ? el.offsetHeight : 0, e = el;
+    while (e) { y += e.offsetTop; e = e.offsetParent; }
+    return y;
+  }
+  // Stops that frame content running from page position a to b. align: 'center' (default) or 'bottom':
+  // one stop only, b 32px above the window bottom, so the cards or the strip and what their hover
+  // shows are always whole, even when the title above them is cut (Michele, 13 Dec 2026).
+  function frameStops(a, b, align) {
+    var hv = vis(header), fv = frameV(), top = Math.round(a - hv - C.secTitle), end = Math.round(b + 32 - innerHeight);
+    if (align === 'bottom') return [end];
+    // The first stop always puts the title C.secTitle px under the header, like every framed section.
+    if (end <= top + 48) return [top];                    // within 48px (the padding under the cards): no extra stop for a nudge
+    // Taller than about two windows: evenly spaced stops between, so no move skips content.
+    var n = Math.ceil((end - top) / (fv * 0.9)), out = [], k;
+    for (k = 0; k <= n; k++) out.push(Math.round(top + (end - top) * k / n));
+    return out;
+  }
+  function sectionStops() {
+    var out = [], max = document.documentElement.scrollHeight - innerHeight;
+    function add(stops) { stops.forEach(function (p) { out.push(Math.max(0, Math.min(max, p))); }); }
+    var el;
+    // Services and Steam Analysis fill the frame exactly (fitSection): one stop at the section top.
+    // On a window too short for the 12px text floor the section stays taller than the frame: a second stop shows its end.
+    fitSecs.forEach(function (f) {
+      if (!f.el.offsetParent) return;
+      var r = f.el.getBoundingClientRect(), top = Math.round(r.top + scrollY - vis(header));   /* a zoomed element reports offsetTop in its own units, so not pageY() */
+      var low = r.bottom; f.end().forEach(function (e) { if (e && e.offsetParent !== null) low = Math.max(low, e.getBoundingClientRect().bottom); });
+      add([top]);
+      if (low - r.top > frameV() + 2) add([Math.round(low + scrollY + C.secPad - innerHeight)]);
+    });
+    // Testimonials: title down to the cards.
+    var th = $('#testimonials-h'), tw = $('.tc-wrap') || $('#testimonials');
+    if (th && th.offsetParent) add(frameStops(pageY(th), pageY(tw, 'bottom')));
+    // FAQ: title down to the last question (answers open and close, so this is measured on every move).
+    var fq = $('#faq');
+    if (fq && (el = fq.querySelector('h2'))) add(frameStops(pageY(el), pageY(fq, 'bottom') - 40));
+    // Contact: the last section; its stop is clamped to the end of the page.
+    var ct = $('#contact');
+    if (ct && (el = ct.querySelector('h2'))) add(frameStops(pageY(el), pageY(ct, 'bottom') - 40));
+    out.sort(function (x, y) { return x - y; });
+    return out;
   }
   function namedStops() {
     var G = groups(), S = window.__svcH, out = [['hero', G[0][0]], ['exp', G[0][1]], ['lead', G[0][2]]];
@@ -479,7 +708,7 @@
   /* ---------- Run ---------- */
   var rz, lastW = 0, lastH = 0;
   function onResize() {
-    if (innerWidth === lastW && innerHeight === lastH) return;
+    if (innerWidth === lastW && (innerHeight === lastH || touchOnly.matches)) return;   // touch: a new height is only the address bar
     lastW = innerWidth; lastH = innerHeight;
     clearTimeout(rz); rz = setTimeout(apply, 100);
   }

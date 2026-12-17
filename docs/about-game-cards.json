@@ -1,0 +1,338 @@
+{
+ "1597980": {
+  "name": "City 20",
+  "released": "2024-09-23",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 211,
+  "positive_pct": 74,
+  "gamalytic_copies": 8600,
+  "gamalytic_gross_base_game": 135200.0,
+  "avg_price_paid": 17.57,
+  "price_data_from": "2024-09-23",
+  "pre_price_share": 0,
+  "max_discount": 0.25,
+  "gross_shown": 151102,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1597980",
+   "price_history": "app.gamediscover.co/details/1597980 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1637320": {
+  "name": "Dome Keeper",
+  "released": "2022-09-27",
+  "list_price_usd": 17.99,
+  "reviews_all_languages": 19614,
+  "positive_pct": 92,
+  "gamalytic_copies": 1800000.0,
+  "gamalytic_gross_base_game": 14400000.0,
+  "avg_price_paid": 11.41,
+  "price_data_from": "2022-09-22",
+  "pre_price_share": 0,
+  "max_discount": 0.75,
+  "gross_shown": 20538000,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1637320",
+   "price_history": "app.gamediscover.co/details/1637320 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1658150": {
+  "name": "Moonstone Island",
+  "released": "2023-09-20",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 4153,
+  "positive_pct": 84,
+  "gamalytic_copies": 363800.0,
+  "gamalytic_gross_base_game": 4400000.0,
+  "avg_price_paid": 13.63,
+  "price_data_from": "2023-09-21",
+  "pre_price_share": 0.004,
+  "max_discount": 0.75,
+  "gross_shown": 4958594,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1658150",
+   "price_history": "app.gamediscover.co/details/1658150 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1466390": {
+  "name": "Kathy Rain 2",
+  "released": "2025-05-20",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 1309,
+  "positive_pct": 95,
+  "gamalytic_copies": 36400.0,
+  "gamalytic_gross_base_game": 536300.0,
+  "avg_price_paid": 15.91,
+  "price_data_from": "2025-05-20",
+  "pre_price_share": 0,
+  "max_discount": 0.45,
+  "gross_shown": 579124,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1466390",
+   "price_history": "app.gamediscover.co/details/1466390 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1671360": {
+  "name": "Ereban: Shadow Legacy",
+  "released": "2024-04-10",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 281,
+  "positive_pct": 86,
+  "gamalytic_copies": 10800.0,
+  "gamalytic_gross_base_game": 162200.0,
+  "avg_price_paid": 17.03,
+  "price_data_from": "2024-04-10",
+  "pre_price_share": 0,
+  "max_discount": 0.6,
+  "gross_shown": 183924,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1671360",
+   "price_history": "app.gamediscover.co/details/1671360 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1799930": {
+  "name": "Redout 2",
+  "released": "2022-06-16",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 1218,
+  "positive_pct": 83,
+  "gamalytic_copies": 60100.0,
+  "gamalytic_gross_base_game": 704000.0,
+  "avg_price_paid": 17.39,
+  "price_data_from": "2022-06-16",
+  "pre_price_share": 0,
+  "max_discount": 0.7,
+  "gross_shown": 1045139,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1799930",
+   "price_history": "app.gamediscover.co/details/1799930 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "1029690": {
+  "name": "Sniper Elite 5",
+  "released": "2022-05-25",
+  "list_price_usd": 49.99,
+  "reviews_all_languages": 25896,
+  "positive_pct": 83,
+  "gamalytic_copies": 2200000.0,
+  "gamalytic_gross_base_game": 31500000.0,
+  "avg_price_paid": 22.72,
+  "price_data_from": "2022-03-16",
+  "pre_price_share": 0,
+  "max_discount": 0.9,
+  "gross_shown": 49984000,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/1029690",
+   "price_history": "app.gamediscover.co/details/1029690 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "312660": {
+  "name": "Sniper Elite 4",
+  "released": "2017-02-13",
+  "list_price_usd": 59.99,
+  "reviews_all_languages": 54851,
+  "positive_pct": 91,
+  "gamalytic_copies": 5800000.0,
+  "gamalytic_gross_base_game": 73100000.0,
+  "avg_price_paid": 27.5,
+  "price_data_from": "2020-07-08",
+  "pre_price_share": 0.466,
+  "max_discount": 0.9,
+  "gross_shown": 159500000,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/312660",
+   "price_history": "app.gamediscover.co/details/312660 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "312670": {
+  "name": "Strange Brigade",
+  "released": "2018-08-27",
+  "list_price_usd": 49.99,
+  "reviews_all_languages": 8354,
+  "positive_pct": 84,
+  "gamalytic_copies": 456000.0,
+  "gamalytic_gross_base_game": 4100000.0,
+  "avg_price_paid": 10.13,
+  "price_data_from": "2020-07-09",
+  "pre_price_share": 0.254,
+  "max_discount": 0.95,
+  "gross_shown": 4619280,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/312670",
+   "price_history": "app.gamediscover.co/details/312670 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "694280": {
+  "name": "Zombie Army 4: Dead War",
+  "released": "2021-02-18",
+  "list_price_usd": 49.99,
+  "reviews_all_languages": 10352,
+  "positive_pct": 86,
+  "gamalytic_copies": 977300.0,
+  "gamalytic_gross_base_game": 9500000.0,
+  "avg_price_paid": 19.1,
+  "price_data_from": "2021-02-18",
+  "pre_price_share": 0,
+  "max_discount": 0.95,
+  "gross_shown": 18666430,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/694280",
+   "price_history": "app.gamediscover.co/details/694280 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "517710": {
+  "name": "Redout",
+  "released": "2016-09-02",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 3462,
+  "positive_pct": 84,
+  "gamalytic_copies": 232400.0,
+  "gamalytic_gross_base_game": 3300000.0,
+  "avg_price_paid": 9.63,
+  "price_data_from": "2020-07-09",
+  "pre_price_share": 0.706,
+  "max_discount": 0.8,
+  "gross_shown": 2238012,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/517710",
+   "price_history": "app.gamediscover.co/details/517710 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "772480": {
+  "name": "Super Inefficient Golf",
+  "released": "2018-03-15",
+  "list_price_usd": 4.99,
+  "reviews_all_languages": 89,
+  "positive_pct": 75,
+  "gamalytic_copies": 7600.0,
+  "gamalytic_gross_base_game": null,
+  "avg_price_paid": 2.91,
+  "price_data_from": "2023-06-14",
+  "pre_price_share": 0.975,
+  "max_discount": 0.8,
+  "gross_shown": 22116,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/772480",
+   "price_history": "app.gamediscover.co/details/772480 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "859440": {
+  "name": "Mars or Die!",
+  "released": "2018-07-13",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 30,
+  "positive_pct": 40,
+  "gamalytic_copies": 2300.0,
+  "gamalytic_gross_base_game": null,
+  "avg_price_paid": 5.87,
+  "price_data_from": "2023-06-14",
+  "pre_price_share": 0.95,
+  "max_discount": 0.8,
+  "gross_shown": 13501,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/859440",
+   "price_history": "app.gamediscover.co/details/859440 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "345660": {
+  "name": "Ride",
+  "released": "2015-03-27",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 2116,
+  "positive_pct": 80,
+  "gamalytic_copies": 137800.0,
+  "gamalytic_gross_base_game": 1400000.0,
+  "avg_price_paid": 3.44,
+  "price_data_from": "2020-08-13",
+  "pre_price_share": 0.635,
+  "max_discount": 0.9,
+  "gross_shown": 474032,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/345660",
+   "price_history": "app.gamediscover.co/details/345660 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "561600": {
+  "name": "MXGP3",
+  "released": "2017-05-29",
+  "list_price_usd": 19.99,
+  "reviews_all_languages": 1051,
+  "positive_pct": 86,
+  "gamalytic_copies": 74300.0,
+  "gamalytic_gross_base_game": 821400.0,
+  "avg_price_paid": 8.2,
+  "price_data_from": "2020-07-10",
+  "pre_price_share": 0.336,
+  "max_discount": 0.9,
+  "gross_shown": 609260,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/561600",
+   "price_history": "app.gamediscover.co/details/561600 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ },
+ "438430": {
+  "name": "Valentino Rossi: The Game",
+  "released": "2016-06-16",
+  "list_price_usd": 14.99,
+  "reviews_all_languages": 329,
+  "positive_pct": 82,
+  "gamalytic_copies": 28200.0,
+  "gamalytic_gross_base_game": 416600.0,
+  "avg_price_paid": 8.65,
+  "price_data_from": "2021-01-09",
+  "pre_price_share": 0.605,
+  "max_discount": 0.9,
+  "gross_shown": 243930,
+  "sources": {
+   "price_release": "Steam appdetails API, cc=us",
+   "reviews": "Steam store page summary, all languages",
+   "copies": "gamalytic.com/game/438430",
+   "price_history": "app.gamediscover.co/details/438430 (Final price, daily copies)"
+  },
+  "read_on": "2026-12-12"
+ }
+}

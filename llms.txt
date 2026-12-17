@@ -1,6 +1,6 @@
 # Spritz Consulting
 
-> Spritz Consulting is the independent game production and publishing consultancy of Michele Di Nardo (Miki), a producer based in Europe (CET) with 10 years in games across Raw Fury, Rebellion, 34BigThings and Untold Games. 15+ games shipped on 8 platforms. Services cover project management, console certification (PlayStation, Xbox, Nintendo Switch), release management, publisher pitch review, physical/boxed editions and fractional publisher-side production. Rates: €300/day for audits and projects; €3,500/month retainer (3-month minimum); €120 two-hour consultation; free 30-minute discovery call.
+> Spritz Consulting is the independent game production and publishing consultancy of Michele Di Nardo (Miki), a producer based in Europe (CET) with 10+ years in games across Raw Fury, Rebellion, 34BigThings and Untold Games. 15+ games shipped on 8 platforms. Services cover project management, console certification (PlayStation, Xbox, Nintendo Switch), release management, publisher pitch review, physical/boxed editions and fractional publisher-side production. Rates: €300/day for audits and projects; €3,500/month retainer (3-month minimum); €120 two-hour consultation; free 30-minute discovery call.
 
 Key facts:
 - Founder: Michele Di Nardo, independent game producer; co-founder of Scuola Nash; juror at Indie Arena Booth.
@@ -13,7 +13,7 @@ Key facts:
 - [Consulting services overview](https://spritzconsulting.com/#services): Production and project operations, platform and release management, strategic publishing support, physical and boxed editions, fractional publishing production, scouting, design consultancy and mock reviews.
 - [Rates and engagement FAQ](https://spritzconsulting.com/#faq): Day rate, retainer terms, NDAs, IP ownership, smallest engagement, engagement process.
 - [About Michele Di Nardo](https://spritzconsulting.com/about/): Career history and the full list of games worked on.
-- [Freelance indie game producer](https://spritzconsulting.com/freelance-game-producer/): Services, rates and common questions for studios and publishers hiring a freelance producer.
+- [Freelance game producer services](https://spritzconsulting.com/freelance-game-producer/): Services, rates and common questions for studios and publishers hiring a freelance producer.
 
 ## Steam Analysis
 
@@ -21,13 +21,15 @@ Key facts:
 
 ## Guides
 
-- [What a publisher actually reads in your pitch deck](https://spritzconsulting.com/resources/publisher-pitch-risks.html): The five risks publishers assess (creative, financial, commercial, technical, team) and what to prove for each.
-- [What '50/50' actually means](https://spritzconsulting.com/resources/what-5050-means.html): What a 50/50 revenue split pays out: recoupment, Net Revenue definitions and deductions.
+- [What a publisher reads in your pitch deck](https://spritzconsulting.com/resources/publisher-pitch-risks.html): The five risks publishers assess (creative, financial, commercial, technical, team) and what to prove for each.
+- [What a 50/50 revenue split means](https://spritzconsulting.com/resources/what-5050-means.html): Why a 50/50 split pays less than it sounds: recoupment, Net Revenue definitions and deductions, with a worked example.
 - [You own the IP. What for?](https://spritzconsulting.com/resources/ip-ownership.html): Owning IP versus controlling it: licence scope, duration and reversion clauses.
 - [When your publisher goes quiet](https://spritzconsulting.com/resources/publisher-goes-quiet.html): Exit rights to negotiate before signing: fixed term, publication deadline, inactivity and insolvency clauses.
 - [Marketing is part of the deal. So is the invoice.](https://spritzconsulting.com/resources/marketing-invoice.html): How publisher marketing spend is recouped from your share, and what to cap or approve.
 - [Three things to read before you sign](https://spritzconsulting.com/resources/three-things-before-signing.html): Net Revenue, the licence and the cure period: where to start reading a publishing contract.
 - [Publishing contract checklist](https://spritzconsulting.com/resources/publishing-contract-checklist.html): Questions to ask before you sign a game publishing deal: Net Revenue, marketing costs, the licence, exit rights and the cure period, each linked to the guide behind it.
+- [Game publishing deal glossary](https://spritzconsulting.com/resources/publishing-deal-glossary.html): Plain definitions of 26 publishing contract terms, from advance markup, recoup pool and Net Revenue to reversion clauses, publication deadlines and the cure period, each linked to the guide behind it.
+- [Steam wishlist conversion rate](https://spritzconsulting.com/resources/steam-wishlist-conversion.html): How many Steam wishlists turn into copies sold, whether old wishlists still buy, and how wishlist velocity compares with the total.
 - [Publisher Pitch Deck Template](https://spritzconsulting.com/resources/publisher-pitch-deck-template.html): Free 14-slide game pitch deck template (PowerPoint file, opens in Google Slides), from elevator pitch to budget request. No email required.
 
 ## Tools
@@ -35,9 +37,10 @@ Key facts:
 - [Publisher's Game Budget Calculator](https://spritzconsulting.com/resources/tools/game-budget-calculator.html): All-in game budget from development, publisher markup, marketing and services.
 - [Publishing Break-Even Calculator](https://spritzconsulting.com/resources/tools/publishing-break-even-calculator.html): Platform cut, deductions, net per unit, and units needed to recoup an advance at 1x, 2x and 3x.
 - [Spritz publishing calculators MCP server](https://spritzconsulting.com/mcp): Remote MCP server (Streamable HTTP, no login) with three read only tools, the game budget calculator, the publishing break-even calculator and the Steam wishlist target calculator, for AI assistants. Setup guide: https://spritzconsulting.com/resources/ai-connector.html
-- [Steam Sales Forecast Calculator](https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html): Estimate Steam launch sales from wishlists and followers: Week 1, Month 1 and year-one ranges.
-- [Steam Launch Outlook Calculator](https://spritzconsulting.com/resources/tools/steam-launch-outlook-calculator.html): Project follower and wishlist velocity from page open to launch against a wishlist target.
-- [Steam Wishlist Target Calculator](https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html): Wishlists needed at launch to hit a unit target, in weak, typical and strong tiers.
+- [Steam sales and revenue calculator](https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html): Steam sales and implied gross revenue from wishlists and launch price: Week 1, Month 1 and Year One, with sourced 2023-25 conversion benchmarks and post-launch tracking.
+- [Steam followers to wishlist ratio calculator](https://spritzconsulting.com/resources/tools/steam-launch-outlook-calculator.html): Project follower and wishlist velocity from page open to launch against a wishlist target.
+- [Steam wishlist calculator](https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html): How many Steam wishlists you need at launch to hit a unit target, in weak, typical and strong tiers, on the 2023-25 conversion curve.
+- [Use the calculators inside your AI assistant](https://spritzconsulting.com/resources/ai-connector.html): Setup guide for the MCP connector in Claude, ChatGPT and other assistants that support MCP.
 - [Simship Work-Back Schedule Planner](https://spritzconsulting.com/resources/tools/simship-calculator.html): Work-back schedule from a release date for cert, QA, content lock and submissions per platform.
 - [Launch Week Planning Helper](https://spritzconsulting.com/resources/tools/launch-week-planner-helper.html): Dated launch-week plan covering press keys, embargo, store checks and the day-zero social push.
 

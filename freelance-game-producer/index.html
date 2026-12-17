@@ -1,10 +1,10 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/freelance-game-producer/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Freelance Indie Game Producer | Spritz Consulting</title>
+<title>Freelance game producer for indie studios and publishers</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -14,21 +14,21 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#E5B415" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#8A6600" media="(prefers-color-scheme: light)">
-<meta name="description" content="Freelance indie game producer for studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call." />
+<meta name="description" content="Freelance game producer services for indie studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call." />
 <meta name="author" content="Michele Di Nardo" />
 <meta name="robots" content="index, follow" />
 <meta name="color-scheme" content="dark light" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/freelance-game-producer/">
-<meta property="og:title" content="Freelance Indie Game Producer | Spritz Consulting">
-<meta property="og:description" content="Freelance indie game producer for studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.">
+<meta property="og:title" content="Freelance game producer for indie studios and publishers">
+<meta property="og:description" content="Freelance game producer services for indie studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Freelance Indie Game Producer | Spritz Consulting">
-<meta name="twitter:description" content="Freelance indie game producer for studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.">
+<meta name="twitter:title" content="Freelance game producer for indie studios and publishers">
+<meta name="twitter:description" content="Freelance game producer services for indie studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 
 <link rel="preload" href="/assets/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -570,13 +616,16 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 /* Hidden: its gold washes put --ink-2 body text under 4.5:1 (with or without
    the shader). Markup and rules kept; delete this line to bring it back. */
 .bg-aurora{ display: none; }
+/* Text links in the page copy are clay and underlined (Michele, 13 Dec 2026) */
+.article-wrap .fp a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.article-wrap .fp a:hover, .article-wrap .fp a:focus-visible{ text-decoration-thickness: 2px; }
 </style>
 <style>
 .article-wrap{
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
@@ -590,11 +639,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
@@ -950,8 +1000,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "WebPage",
       "@id": "https://spritzconsulting.com/freelance-game-producer/#webpage",
       "url": "https://spritzconsulting.com/freelance-game-producer/",
-      "name": "Freelance Indie Game Producer | Spritz Consulting",
-      "description": "Freelance indie game producer for studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.",
+      "name": "Freelance game producer for indie studios and publishers",
+      "description": "Freelance game producer services for indie studios and publishers: production planning, console certification and publishing support. Book a free 30-minute call.",
       "breadcrumb": {
         "@id": "https://spritzconsulting.com/freelance-game-producer/#breadcrumb"
       },
@@ -963,23 +1013,20 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     {
       "@type": "Service",
       "@id": "https://spritzconsulting.com/freelance-game-producer/#service",
-      "name": "Freelance indie game producer",
+      "name": "Freelance game producer services",
       "serviceType": "Game production consulting",
       "url": "https://spritzconsulting.com/freelance-game-producer/",
       "provider": {
         "@id": "https://spritzconsulting.com/#michele-di-nardo"
       },
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "EUR",
-        "price": "300",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "300",
-          "priceCurrency": "EUR",
-          "unitText": "DAY"
-        }
-      }
+      "description": "Freelance game production for indie studios and publishers: production planning, console certification, release management and publishing support.",
+      "areaServed": "Worldwide",
+      "offers": [
+        { "@type": "Offer", "name": "Audit or project work", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "300", "priceCurrency": "EUR", "unitText": "DAY", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Producer retainer (3-month minimum)", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "3500", "priceCurrency": "EUR", "unitText": "MONTH", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Two-hour consultation", "price": "120", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "30-minute discovery call", "price": "0", "priceCurrency": "EUR" }
+      ]
     },
     {
       "@type": "Person",
@@ -989,7 +1036,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "url": "https://spritzconsulting.com/about/",
       "sameAs": [
         "https://www.linkedin.com/in/michele-dinardo/",
+        "https://www.wikidata.org/wiki/Q142394936",
         "https://www.mobygames.com/person/878901/michele-di-nardo/",
+        "https://firstplayable.it/team/michele-di-nardo/",
+        "https://www.aiv01.it/docenti/michele-di-nardo/",
+        "https://scuolanash.it/spritz-consulting/",
         "https://www.malt.com/profile/micheledinardo"
       ]
     },
@@ -1006,7 +1057,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Freelance game producer",
+          "name": "Freelance game producer services",
           "item": "https://spritzconsulting.com/freelance-game-producer/"
         }
       ]
@@ -1041,6 +1092,30 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         },
         {
           "@type": "Question",
+          "name": "Can you co-source vendors? Porting, external QA, audio, localisation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "More than ten years in the industry built a network of trusted studios, porting houses, QA partners, audio teams, and loc vendors. I introduce, brief, and coordinate them as part of the engagement. No referral fees on either side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "We’re pre-funding or pre-publisher. Will you still talk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The discovery call doesn’t care what stage you’re in. If pitch deck shaping or publisher demo prep is what you need, that’s its own service. If you genuinely can’t afford anything yet, I’ll point you at the right reading or the right people, no strings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can’t you promise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A first-time cert pass, a publishing deal, funding or a review score. Platform holders, publishers, investors and players make those calls, and anyone who promises them is guessing. What I can do is find the problems early, tell you plainly how big they are, and do the work to get them out of the way."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can you work remotely?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1064,6 +1139,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* About page: portrait, stat row, timeline, games and community lists. */
@@ -1105,33 +1182,364 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .about-community span{ color: var(--ink-3); font-size: 15px; }
 </style>
 <style>
+/* Services section, copied from the homepage (index.html). No tab pulse: Slop 10. */
+#services{ padding-top: clamp(16px, 2vw, 32px); padding-bottom: clamp(16px, 2vw, 28px); position: relative; }
+/* This page drives the slide by hovering the cards (services-h.js, drive 'hover'): the section
+   is not pinned and takes only its own height, so there is no empty frame above or below it. */
+@media (min-width: 901px){
+  #services .svc-h{ height: auto; }
+  #services .svc-h-sticky{ position: relative; top: auto; height: auto; justify-content: flex-start; }
+}
+/* Services */
+.services-intro{
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+.services-title{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 72px);
+  font-variation-settings: "opsz" 96;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  margin: 18px 0 0;
+  text-wrap: balance;
+}
+.services-title em{
+  font-style: normal;
+  color: var(--clay);
+  font-variation-settings: "opsz" 96;
+}
+.services-intro p{
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: calc(14px * 1.5 + 18px);
+}
+
+.service{
+  display: grid;
+  grid-template-columns: 80px minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(18px, 3vw, 48px);
+  padding: 56px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.services .service:first-of-type{ margin-top: 72px; }
+.services-tabs{
+  display: flex;
+  width: fit-content;
+  gap: 8px;
+  margin: 112px auto 56px;
+  padding: 5px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-3);
+}
+.services-tab{
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  padding: 13px 64px;
+  min-width: 300px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: -0.005em;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.services-tab:hover{ color: var(--ink); border-color: var(--ink-3); }
+.services-tab.is-active{
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.services-tab:focus-visible{
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+@media (max-width: 768px){
+  .services-tabs{
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .services-tab{
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .services-panel .service:first-of-type{
+    border-top: 0;
+    margin-top: 0;
+  }
+}
+@media (max-width: 480px){
+  .services-tab{
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+.services-panel[hidden]{ display: none; }
+.services-panel .service:first-of-type{ margin-top: 32px; }
+.service:last-child{ border-bottom: 1px solid var(--rule); }
+.service-num{
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0.085em;
+  color: var(--clay);
+}
+.service-icon{
+  width: 36px; height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--paper-3);
+  margin-top: 12px;
+}
+.service-icon svg{ width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.service-icon--lead{ width: 64px; height: 64px; border-radius: 14px; margin-top: 0; }
+.service-icon--lead svg{ width: 32px; height: 32px; }
+.service--icon-lead .service-head{ margin-top: -6px; }
+.service-head h3{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0;
+}
+.service-head p{
+  margin-top: 14px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  max-width: 36ch;
+}
+.service ul{
+  list-style: none; margin: 0; padding: 0;
+  columns: 2; column-gap: 28px;
+}
+.service ul li{
+  break-inside: avoid;
+  padding: 10px 0 10px 22px;
+  position: relative;
+  font-size: 15.5px;
+  color: var(--ink);
+  border-top: 1px solid var(--rule-soft);
+}
+.service ul li:first-child {
+  border-top: 0;
+}
+@media (min-width: 769px) {
+  .service ul li:nth-child(4){
+    border-top: 0;
+  }
+}
+.service ul li::before{
+  content: "";
+  position: absolute; left: 0; top: 18px;
+  width: 10px; height: 1px; background: var(--clay);
+}
+
+/* Service cards: mobile collapsible bullets with round mustard toggle */
+@media (max-width: 768px) {
+  .service {
+    padding: 16px 0;
+    gap: 12px;
+  }
+  .service-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .service-title {
+    margin: 0;
+    flex: 1;
+    cursor: default;
+  }
+  .service-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--clay);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--clay) 25%, transparent);
+  }
+  .service-toggle:hover,
+  .service-toggle:focus-visible {
+    background: var(--clay-deep);
+    transform: scale(1.05);
+    outline: none;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--clay) 40%, transparent);
+  }
+  .service-toggle:active {
+    transform: scale(0.95);
+  }
+  .service-toggle .toggle-icon {
+    color: var(--paper);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1;
+    display: block;
+    transform: translateY(-1px);
+  }
+  .service-intro {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+  .service-bullets:not([hidden]) {
+    animation: bullet-fade-in 0.25s ease-out;
+  }
+  @keyframes bullet-fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (min-width: 769px) {
+  .service-toggle {
+    display: none;
+  }
+  .service-header {
+    display: block;
+  }
+}
+/* Reveal animation */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in{
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity: 1; transform: none; transition: none; }
+}
+/* Cards wait hidden until their staggered entrance starts (script at the end of the page). */
+#svc-h .services-panel.svc-pre .service[data-reveal]{ opacity: 0; }
+@media (max-width: 1024px){
+  .service{ grid-template-columns: 60px minmax(0, 4fr) minmax(0, 6fr); }
+}
+@media (max-width: 900px){
+  .service{ grid-template-columns: 1fr; gap: 20px; }
+  .service-icon{ margin-top: 0; }
+  .service ul{ columns: 1; }
+}
+@media (max-width: 768px){
+  /* Phone: flat rows, no icon chip beside the title (desktop keeps the icons) */
+  .service{
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+  .service-icon--lead{
+    display: none;
+  }
+  .service-head{
+    display: contents;
+  }
+  .service-header{
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .service-intro{
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+    max-width: none;
+  }
+  .service-bullets{
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .service--icon-lead .service-head{
+    margin-top: 0;
+  }
+}
+/* Cursor-aware hover effects */
+.service{
+  --mx: 50%;
+  --my: 50%;
+}
+.service{ position: relative; }
+.service::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--clay) 22%, transparent) 0%,
+    transparent 60%);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  border-radius: inherit;
+  z-index: 0;
+}
+.service:hover::before{ opacity: 1; }
+.service > *{ position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce){
+  .service::before{ display: none; }
+}
+.article-wrap.fp-cont{ padding-top: 0; }
+/* FAQ: same accordion as the homepage and /steam-analysis/ (decision 12 Dec 2026). Values copied from
+   /steam-analysis/; that page zooms its main by --kz and this one does not, so sizes here multiply by --kz. */
+#faq{ padding-top: calc(clamp(56px, 8vw, 112px) * var(--kz, 1)); padding-bottom: calc(clamp(32px, 4vw, 56px) * var(--kz, 1)); position: relative; }
+.faq-head{ display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); align-items: end; }
+.faq-head h2{ font-family: var(--serif); font-weight: 400; font-size: calc(clamp(34px, 4.6vw, 64px) * var(--kz, 1)); font-variation-settings: "opsz" 96; line-height: 1; letter-spacing: -0.055em; margin: 0; text-wrap: balance; color: var(--ink); }
+.faq-head h2 em{ font-style: normal; color: var(--clay); }
+.faq-head p{ color: var(--ink-2); font-size: calc(17px * var(--kz, 1)); line-height: 1.6; max-width: 52ch; margin: 0; }
+.faq-list{ margin: calc(clamp(40px, 5vw, 72px) * var(--kz, 1)) auto 0; max-width: calc(720px * var(--kz, 1)); width: 100%; border-top: 1px solid var(--rule); }
+.faq-item{ border-bottom: 1px solid var(--rule); position: relative; transition: background-color .35s var(--ease); }
+.faq-item:hover{ background: color-mix(in srgb, var(--clay) 5%, transparent); }
+.faq-header{ display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(20px, 2.4vw, 28px) 0; cursor: pointer; }
+.faq-question{ margin: 0; flex: 1; font-family: var(--serif); font-weight: 500; font-size: calc(clamp(20px, 1.8vw, 26px) * var(--kz, 1)); font-variation-settings: "opsz" 48; line-height: 1.18; letter-spacing: -0.043em; color: var(--ink); text-wrap: balance; transition: color .25s var(--ease); }
+.faq-item:hover .faq-question{ color: var(--clay); }
+.faq-toggle{ flex-shrink: 0; width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--clay); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 2px 8px color-mix(in srgb, var(--clay) 25%, transparent); }
+.faq-toggle:hover, .faq-toggle:focus-visible{ background: var(--clay-deep); transform: scale(1.05); outline: none; box-shadow: 0 4px 12px color-mix(in srgb, var(--clay) 40%, transparent); }
+.faq-toggle:active{ transform: scale(0.95); }
+.faq-toggle .toggle-icon{ color: var(--paper); font-size: 1.4rem; font-weight: 600; line-height: 1; display: block; transform: translateY(-1px); }
+.faq-answer{ padding: 0 0 clamp(20px, 2.4vw, 28px) 0; color: var(--ink-2); line-height: 1.62; max-width: 64ch; }
+.faq-answer p{ margin: 0; font-size: calc(15.5px * var(--kz, 1)); }
+.faq-answer p + p{ margin-top: 0.9em; }
+.faq-answer:not([hidden]){ animation: faq-fade-in 0.25s ease-out; }
+@keyframes faq-fade-in{ from{ opacity: 0; transform: translateY(-4px); } to{ opacity: 1; transform: translateY(0); } }
+@media (max-width: 900px){ .faq-head{ grid-template-columns: 1fr; align-items: start; } }
+@media (max-width: 768px){ .faq-header{ padding: 16px 0; } .faq-answer{ padding: 0 0 16px 0; } }
+@media (prefers-reduced-motion: reduce){ .faq-answer:not([hidden]){ animation: none; } }
+.article-wrap .fp > h2:first-child{ margin-top: 32px; }
+</style>
+<link rel="stylesheet" href="/assets/css/services-h.css?v=20261213">
+<style>
 /* Freelance producer page */
 .article-wrap .fp h3{ font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 34px 0 8px; }
 .article-wrap .fp p{ margin-bottom: 16px; }
 .article-wrap .fp ul{ margin: 0 0 20px; padding-left: 1.1em; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
 .article-wrap .fp li{ margin-bottom: 4px; }
-.article-wrap .fp .deck + h2{ border-top: 0; padding-top: 0; margin-top: 0; }
-.article-wrap .fp .deck + p::first-letter{ all: unset; }
-.fp-quote{ margin: 0 0 20px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); }
-.article-wrap .fp .fp-quote p{ color: var(--ink); margin: 0 0 10px; }
-.fp-quote blockquote{ margin: 0; }
-.fp-quote figcaption{ font-size: 14px; color: var(--ink-3); }
+/* The first H2 follows the H1 directly (no deck or meta row since 12 Dec 2026), with no rule between them. */
+.article-wrap .fp h1 + h2{ border-top: 0; padding-top: 0; margin-top: clamp(24px, 3.2vw, 48px); }
 </style>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1153,9 +1561,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/" class="is-active" aria-current="page"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1168,16 +1577,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link aria-current="page"><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1188,108 +1599,307 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Freelance game producer</li>
-      </ol>
-    </nav>
     <article class="fp">
-      <h1>Freelance indie <em>game producer</em></h1>
-      <div class="meta">
-        <div>Day rate <b>€300</b></div>
-        <div>Retainer <b>€3,500 a month</b></div>
-        <div>Based <b>Europe, CET</b></div>
-      </div>
-      <p class="deck">I’m Michele Di Nardo, a freelance game producer working with indie studios and publishers. I plan production, run releases and take games through console certification, as a single project, a monthly retainer or a one-off audit.</p>
-      <h2>When to bring in a freelance producer</h2>
-      <p>Studios usually call when one of these is true:</p>
+      <h1>Freelance <em>game producer</em> services</h1>
+      <p>You can work with me in four ways:</p>
       <ul>
-        <li>Console certification is three months away and nobody on the team has done one.</li>
-        <li>A publisher call is coming and the team does not trust its pitch deck.</li>
-        <li>A boxed edition is promised and the timeline does not add up.</li>
-        <li>The game is signed and the milestones are slipping.</li>
+        <li>A free 30-minute <a href="https://zcal.co/micheledinardo/30min">discovery call</a> is where we work out what you need.</li>
+        <li>A two-hour consultation costs €120 and gets you a second opinion on one decision, with a short written summary of what I would do next.</li>
+        <li>Audits and project work are €300 per day, whether I join for one project or review a single build.</li>
+        <li>A retainer is €3,500 per month for at least three months, and for that I work on your game full time, like a member of your team.</li>
       </ul>
-      <h2>What I do</h2>
-      <h3>Production and project operations</h3>
-      <p>This suits studios that need someone to decide what gets built this month and what waits.</p>
-      <ul>
-        <li>End-to-end project management</li>
-        <li>GDD review and document management</li>
-        <li>Workflow audits and pipeline optimisation</li>
-        <li>Scope and risk assessment</li>
-        <li>Project financial planning</li>
-      </ul>
-      <h3>Platform and release management</h3>
-      <p>This suits teams shipping on console, especially for the first time. Approval is always the platform holder’s call.</p>
-      <ul>
-        <li>Console certification on PlayStation, Xbox and Switch</li>
-        <li>Digital store setup and submissions</li>
-        <li>Launch logistics for patches, brands and storefronts</li>
-        <li>External QA, localisation and TRC/TCR compliance</li>
-        <li>Resubmission planning when a build comes back from certification</li>
-      </ul>
-      <h3>Publishing support for developers</h3>
-      <p>This suits developers preparing to talk to publishers or funders. I do not become your publisher.</p>
-      <ul>
-        <li>Roadmap and publishing strategy</li>
-        <li>Pitch deck shaping and review</li>
-        <li>Publisher demo preparation and feedback</li>
-        <li>Deal milestone and schedule sanity check</li>
-        <li>Introductions to co-development studios, porting houses and vendors</li>
-      </ul>
-      <h3>Publisher-side production</h3>
-      <p>This suits publishers with several signed titles, usually as a full-time retainer.</p>
-      <ul>
-        <li>Publisher-side line producing</li>
-        <li>Milestone and deliverable tracking</li>
-        <li>Written status on every title for leadership</li>
-        <li>Scope and schedule risk monitoring</li>
-        <li>Certification and launch oversight across platforms</li>
-      </ul>
-      <h3>Design reviews and mock press reviews</h3>
-      <p>This suits teams that want an outside read on a build before players and reviewers see it.</p>
-      <ul>
-        <li>Onboarding and first-session review</li>
-        <li>Core loop review</li>
-        <li>Playtest design, observation and analysis</li>
-        <li>Press-style mock review of the current build</li>
-      </ul>
-      <h3>Physical and boxed editions</h3>
-      <p>This suits teams that have committed to a boxed release.</p>
-      <ul>
-        <li>Distributor relationships in the US, EU and Japan</li>
-        <li>Replication and manufacturing coordination</li>
-        <li>Physical SKU planning</li>
-        <li>ESRB, PEGI, USK and CERO age rating submissions</li>
-        <li>Disc and cartridge deadlines</li>
-      </ul>
-      <h2>Experience</h2>
-      <p>I have spent 10 years in games, shipping more than 15 titles on 8 platforms. I worked in QA at 34BigThings and Rebellion, in production at 34BigThings, in publishing production at Raw Fury and as Producer at Untold Games on City&nbsp;20. At 34BigThings I worked to deliver Redout&nbsp;2 with a simship on 7 platforms. The full history is on <a href="/about/">my About page</a>.</p>
-      <h2>What clients say</h2>
-      <figure class="fp-quote"><blockquote><p>“When I hit some issues I wasn’t certain how to resolve, Spritz Consulting was the obvious choice to bring in.”</p></blockquote><figcaption>Iain G., CEO, Goldpact Goblins</figcaption></figure>
-      <figure class="fp-quote"><blockquote><p>“Michele helped porting a Win64 UE5 Steam game onto Switch, Android and iOS. Incredibly knowledgeable around the platform(s) requirements, deadlines and certifications. Pleasure to work with! Will port again.”</p></blockquote><figcaption>Jason R., Co-Founder and Tech Director, Meteor Pixel</figcaption></figure>
-      <figure class="fp-quote"><blockquote><p>“As a Producer, he demonstrated great listening skills, and the ability to break down game dev challenges into practical solutions. He is a thoughtful professional who brings order to production with a good balance of pragmatism and empathy.”</p></blockquote><figcaption>Michele B., Videogame Producer, Untold Games</figcaption></figure>
-      <h2>Rates and how an engagement starts</h2>
-      <p>It starts with a free 30-minute call about your game and the problem. If there is a fit, I send a short written scope with what I will look at, what you get at the end and how many days it takes. Audits and project work are €300 per day, and a retainer is €3,500 per month for at least three months. Rates include VAT and applicable taxes on my end. Everything I produce stays with you.</p>
-      <h2>Common questions</h2>
-      <h3>What does a freelance game producer do?</h3>
-      <p>A freelance game producer plans the schedule, milestones and budget of a game, tracks risks, coordinates vendors and gets the build to release. I join for one project, for a monthly retainer or for a single audit.</p>
-      <h3>How much does a freelance game producer cost?</h3>
-      <p>My rate is €300 per day for audits and project work. A retainer is €3,500 per month for a minimum of three months. A two-hour consultation is €120, and the first 30-minute discovery call is free.</p>
-      <h3>Do you work with solo indie developers as well as publishers?</h3>
-      <p>Yes. The teams I have worked with ranged from AAA studios to one-person indie developers. I also work on the publisher side, tracking milestones and releases across signed studios.</p>
-      <h3>Can you work remotely?</h3>
-      <p>Work is remote by default, and I am based in Europe on CET. If a project needs me on site, travel costs are agreed in advance and billed at cost.</p>
-      <p>Before launch, you can also try my free <a href="/resources/tools/simship-calculator.html">simship schedule planner</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week planner</a>, or read the rest of the <a href="/resources/">guides and calculators</a>.</p>
     </article>
+  </div>
 
+  <section class="section wrap services" id="services" aria-label="Consulting services">
+    <div class="svc-h" id="svc-h">
+      <div class="svc-h-sticky">
+        <h2 class="svc-h-heading">The consulting services I can help you with</h2>
+    <div class="services-tabs" role="tablist" aria-label="Consulting services audience" data-reveal>
+      <button type="button" class="services-tab is-active" role="tab" aria-selected="true" aria-controls="tab-developers" id="tabbtn-developers" data-tab-target="tab-developers">For Developers</button>
+      <button type="button" class="services-tab" role="tab" aria-selected="false" aria-controls="tab-publishers" id="tabbtn-publishers" data-tab-target="tab-publishers" tabindex="-1">For Publishers</button>
+    </div>
+        <div class="svc-h-view">
+          <div class="svc-h-track">
+    <div class="services-panel" id="tab-developers" role="tabpanel" aria-labelledby="tabbtn-developers">
+      <article class="service service--icon-lead" id="svc-production-ops" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6h12"/><path d="M3 12h18"/><path d="M3 18h9"/><circle cx="18" cy="6" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Production &amp; project operations</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-2" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Deciding what gets built this month and what waits. Schedules, documentation, and budgets, from pre-production all the way to gold master. You come away with a plan, a risk list and a budget view the team can actually run from.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-2" hidden>
+          <li>End-to-end project management</li>
+          <li>GDD review &amp; docs management</li>
+          <li>Workflow audits &amp; pipeline optimisation</li>
+          <li>Scope &amp; risk assessment</li>
+          <li>Project financial planning</li>
+          <li>Ad hoc consultations &amp; peer review</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-platform-release" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Platform &amp; release management</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-3" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Clean releases on every platform you ship to. Certifications, stores, launch logistics, external QA, and localisation. Approval is always the platform holder&rsquo;s call. My job is to get you there with as few surprises as possible.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-3" hidden>
+          <li>Console certification (PS, Xbox, Switch)</li>
+          <li>Digital store setup &amp; submissions</li>
+          <li>Launch logistics: patches, brands, storefronts</li>
+          <li>External QA, localisation coordination &amp; TRC/TCR compliance</li>
+          <li>PC, Nintendo, PlayStation, Xbox developer platforms</li>
+          <li>Resubmission planning when a build comes back from cert</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-publishing-support" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 16 3-7 5-3-3 7z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Strategic publishing support</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-1" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Built my publishing chops at Raw Fury. I share the network and an honest read on how to reach the players. I don't become your publisher.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-1" hidden>
+          <li>Realistic roadmap &amp; publishing strategy</li>
+          <li>Network of co-dev studios, porting houses, vendors</li>
+          <li>Pitch deck shaping and review for funding &amp; deals</li>
+          <li>Publisher demo prep and feedback</li>
+          <li>Deal milestone &amp; schedule sanity check</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-physical-editions" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Physical &amp; boxed editions</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-4" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Boxed editions are their own world. Distributors, replication, rating boards, all on different timelines. I&rsquo;ve run that pipeline before, including Switch boxed and PS/Xbox discs.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-4" hidden>
+          <li>Distributor relationships (US, EU, JP regions)</li>
+          <li>Replication &amp; manufacturing coordination</li>
+          <li>Physical SKU planning</li>
+          <li>ESRB / PEGI / USK / CERO age rating submissions</li>
+          <li>Production timeline &amp; disc/cart deadlines</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="services-panel" id="tab-publishers" role="tabpanel" aria-labelledby="tabbtn-publishers" hidden>
+      <article class="service service--icon-lead" id="svc-production-oversight" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><circle cx="8" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="11" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Fractional publishing production support</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-5" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">A producer on your side of the table. Milestones, scope, risk and burn tracked across signed studios so surprises surface early, before Portfolio Review meetings. Usually run as a full-time retainer.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-5" hidden>
+          <li>Publisher-side line producing</li>
+          <li>Milestone &amp; deliverable tracking</li>
+          <li>Written status on every title, ready for leadership</li>
+          <li>Scope &amp; schedule risk monitoring</li>
+          <li>Vendor coordination: port, QA, audio, loc</li>
+          <li>Cert &amp; launch oversight across platforms</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-publisher-release" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="10" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Release management for publishing</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-7" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Clean releases on every platform, run from the publisher&rsquo;s side of the table. I know what a publisher needs from a launch: certification, stores, logistics, external QA and localisation kept on track across every studio you&rsquo;ve signed.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-7" hidden>
+          <li>Console certification (PS, Xbox, Switch) across your signed titles</li>
+          <li>Store setup &amp; submissions on your publisher accounts</li>
+          <li>Launch logistics: patches, brands, storefronts</li>
+          <li>External QA, localisation &amp; TRC/TCR compliance</li>
+          <li>Release dates aligned with marketing beats &amp; platform holders</li>
+          <li>One release calendar across every title and platform</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Scouting &amp; dev relationships help</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-8" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">Freelance scouting on the ground when your team can&rsquo;t be present. Direct dev conversations, plus feedback on trends and projects worth watching.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-8" hidden>
+          <li>Event coverage when your scouts are double-booked</li>
+          <li>Booth walks, dev meetings &amp; pitch sessions on your behalf</li>
+          <li>Trend reports across genres &amp; regions</li>
+          <li>Studio feedback drawn from direct dev conversations</li>
+          <li>Heads-up on interesting projects before they make rounds</li>
+          <li>Festival &amp; showcase coverage (Gamescom, IAB, GDC)</li>
+        </ul>
+      </article>
+
+      <article class="service service--icon-lead" id="svc-design-reviews" data-reveal>
+        <div class="service-icon service-icon--lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/><path d="m5 19 3-1"/></svg>
+        </div>
+        <div class="service-head">
+          <div class="service-header">
+            <h3 class="service-title">Design consultancy &amp; mock reviews</h3>
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-bullets-6" aria-label="Show details">
+              <span class="toggle-icon">+</span>
+            </button>
+          </div>
+          <p class="service-intro">I trained as a game designer, so I speak your designers&rsquo; language. A design read on signed and prospective titles, plus a press-style mock review of the current build: where the design holds, where it leaks players, and what reviewers will pick apart. It&rsquo;s one experienced opinion: it doesn&rsquo;t replace user research or predict a review score.</p>
+        </div>
+        <ul class="service-bullets" id="service-bullets-6" hidden>
+          <li>Onboarding &amp; first-session effectiveness</li>
+          <li>Core loop review, plus a retention read when you can share player data</li>
+          <li>Design risk identification &amp; mitigation</li>
+          <li>Playtest design, observation &amp; analysis</li>
+          <li>Press-style mock review on the current build</li>
+          <li>The criticisms reviewers are most likely to raise, ranked by how fixable they are</li>
+        </ul>
+      </article>
+    </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap fp-cont">
+    <article class="fp">
+      <p>Before launch, you can also try my free <a href="/resources/tools/simship-calculator.html">simship schedule planner</a> and <a href="/resources/tools/launch-week-planner-helper.html">launch week planner</a>, or read the rest of the <a href="/resources/">guides and calculators</a>. If you want my read on one game, a <a href="/steam-analysis/">Steam game analysis</a> turns its public Steam numbers into wishlist and sales forecasts.</p>
+    </article>
+  </div>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-h">
+    <div class="faq-head">
+      <div>
+        <h2 id="faq-h">Hiring a <em>producer</em></h2>
+      </div>
+      <p>The questions studios and publishers ask most before we start. If yours isn&rsquo;t here, book a free call and ask me.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">What does a freelance game producer do?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-1" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-1" hidden>
+          <p>A freelance game producer plans the schedule, milestones and budget of a game, tracks risks, coordinates vendors and gets the build to release. I join for one project, for a monthly retainer or for a single audit.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">How much does a freelance game producer cost?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-2" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-2" hidden>
+          <p>My rate is €300 per day for audits and project work. A retainer is €3,500 per month for a minimum of three months. A two-hour consultation is €120, and the first 30-minute discovery call is free.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">Do you work with solo indie developers as well as publishers?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-3" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-3" hidden>
+          <p>Yes. The teams I have worked with ranged from AAA studios to one-person indie developers. I also work on the publisher side, tracking milestones and releases across signed studios.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">Can you co-source vendors? Porting, external QA, audio, localisation?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-4" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-4" hidden>
+          <p>More than ten years in the industry built a network of trusted studios, porting houses, QA partners, audio teams, and loc vendors. I introduce, brief, and coordinate them as part of the engagement. No referral fees on either side.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">We&rsquo;re pre-funding or pre-publisher. Will you still talk?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-5" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-5" hidden>
+          <p>The discovery call doesn&rsquo;t care what stage you&rsquo;re in. If pitch deck shaping or publisher demo prep is what you need, that&rsquo;s its own service. If you genuinely can&rsquo;t afford anything yet, I&rsquo;ll point you at the right reading or the right people, no strings.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">What can&rsquo;t you promise?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-6" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-6" hidden>
+          <p>A first-time cert pass, a publishing deal, funding or a review score. Platform holders, publishers, investors and players make those calls, and anyone who promises them is guessing. What I can do is find the problems early, tell you plainly how big they are, and do the work to get them out of the way.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header">
+          <h3 class="faq-question">Can you work remotely?</h3>
+          <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-answer-7" aria-label="Show answer"><span class="toggle-icon">+</span></button>
+        </div>
+        <div class="faq-answer" id="faq-answer-7" hidden>
+          <p>Work is remote by default, and I am based in Europe on CET. If a project needs me on site, travel costs are agreed in advance and billed at cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap fp-cont">
     <div class="context-cta-shell">
       <div class="context-cta">
         <span class="cta-spotlight" aria-hidden="true"></span>
-        <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
+        <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo, freelance game producer" loading="lazy" decoding="async">
         <span class="context-cta-photo-mobile">
-          <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+          <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
         </span>
         <div class="context-cta-text">
           <p class="context-cta-line">Need a producer on your game?</p>
@@ -1311,7 +1921,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/" aria-current="page"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/" aria-current="page"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>
@@ -1511,6 +2121,146 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
     });
   })();
+})();
+</script>
+<script>
+/* Services section (copied from the homepage): reveal, tabs, mobile bullets, card spotlight. */
+(function(){
+  const reveals = document.querySelectorAll('#services [data-reveal]:not(.service)'); // the cards have their own entrance below
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = (i * 100) + 'ms';
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('is-in'));
+
+  /* Staggered entrance of the cards (decision 12 Dec 2026, an allowed exception to DESIGN.md
+     slop 19), the same as the tier cards on /steam-analysis/ (Michele, 13 Dec 2026): the cards
+     skip the [data-reveal] fade and rise in one after another, 0.12s apart, once, on every
+     window size.
+     When the row is on screen at load, the entrance plays on its own 900 ms after the page is
+     ready (the shared first-paint gate), as on /steam-analysis/ (Michele, 13 Dec 2026).
+     Off under reduced motion. */
+  (function(){
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    // Watch the card window, not a panel: the track clips the panels sideways, so a panel can
+    // read as off screen while its cards show.
+    const view = document.querySelector('#svc-h .svc-h-view');
+    const panels = Array.from(document.querySelectorAll('#svc-h .services-panel'));
+    document.querySelectorAll('#svc-h .service[data-reveal]').forEach(c => c.classList.add('is-in'));
+    if (!view || still.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    panels.forEach(p => p.classList.add('svc-pre'));
+    let inView = false, ready = false, played = false;
+    function play(){
+      if (played) return; played = true;
+      io.disconnect();
+      panels.forEach(p => p.querySelectorAll('.service').forEach((c, i) => {
+        const o = { duration: 900, delay: i * 120, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+        c.animate([{ translate: '0 32px' }, { translate: '0 0' }], Object.assign({ composite: 'add' }, o));
+        c.animate([{ opacity: 0 }, { opacity: 1 }], o);
+      }));
+      panels.forEach(p => p.classList.remove('svc-pre'));
+    }
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+      if (inView && ready) play();
+    }, { threshold: 0.15 });
+    io.observe(view);
+    (window.__firstPaint || Promise.resolve()).then(() => {
+      setTimeout(() => { ready = true; if (inView) play(); }, 900);
+    });
+    setTimeout(play, 8000); // never leave the cards hidden
+  })();
+
+  const tabs = Array.from(document.querySelectorAll('.services-tab'));
+  const panels = new Map(tabs.map(t => [t.dataset.tabTarget, document.getElementById(t.dataset.tabTarget)]));
+  function activate(id){
+    tabs.forEach(t => {
+      const on = t.dataset.tabTarget === id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel, pid) => { if (panel) panel.toggleAttribute('hidden', pid !== id); });
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => activate(t.dataset.tabTarget));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = tabs.indexOf(t);
+      const n = tabs[e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length];
+      n.focus();
+      activate(n.dataset.tabTarget);
+    });
+  });
+
+  const mq = matchMedia('(max-width: 768px)');
+  function setBtn(btn, open){
+    const icon = btn.querySelector('.toggle-icon');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Hide details' : 'Show details');
+    if (icon) icon.textContent = open ? '\u2212' : '+';
+  }
+  document.querySelectorAll('.service-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      if (target) target.hidden = !open;
+      setBtn(btn, open);
+    });
+  });
+  function responsive(){
+    document.querySelectorAll('.service-bullets').forEach(ul => {
+      if (mq.matches){
+        ul.hidden = true;
+        const btn = document.querySelector('[aria-controls="' + ul.id + '"]');
+        if (btn) setBtn(btn, false);
+      } else ul.hidden = false;
+    });
+  }
+  responsive();
+  mq.addEventListener('change', responsive);
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.service').forEach(el => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+})();
+</script>
+<script>window.__svcConfig = { drive: 'hover', hoverFs: 1.4 };</script>
+<script src="/assets/js/services-h.js?v=20261210g" defer></script>
+<script>
+/* FAQ accordion, as on /steam-analysis/. */
+(function () {
+  function setState(btn, expanded) {
+    var target = document.getElementById(btn.getAttribute('aria-controls'));
+    var icon = btn.querySelector('.toggle-icon');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.setAttribute('aria-label', expanded ? 'Hide answer' : 'Show answer');
+    if (target) target.hidden = !expanded;
+    if (icon) icon.textContent = expanded ? '−' : '+';
+  }
+  document.querySelectorAll('#faq .faq-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () { setState(btn, btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+  document.querySelectorAll('#faq .faq-header').forEach(function (header) {
+    header.addEventListener('click', function (e) {
+      if (e.target.closest('.faq-toggle')) return;
+      var btn = header.querySelector('.faq-toggle');
+      if (btn) btn.click();
+    });
+  });
 })();
 </script>
 </body>

@@ -21,6 +21,11 @@
  *  - gives frame-fit.js its magnetic stops (window.__svcH.group()) and the rubber band's
  *    hold on the line (window.__svcH.band()).
  * Below 901px it restores the live tab state once and then does nothing.
+ * C.drive 'hover' (other pages, set in window.__svcConfig): the section is not pinned and
+ * takes only its own height; the page scrolls past it as usual, and a wheel or trackpad
+ * gesture that starts with the pointer on the section slides them to the other half instead (one gesture,
+ * one half). At the last half a gesture further on scrolls the page. The homepage keeps
+ * 'scroll'.
  * Prototype: Services lab artifact (claude.ai), 2026-10-08 to 2026-10-12.
  */
 (function () {
@@ -67,7 +72,11 @@
     enterDur: 450,         // each card's animation (ms)
     enterStagger: 40,      // delay between one card and the next (ms)
     spread: 0,             // while the track slides, how far apart the cards fan out (page px, 0 = off)
-    lineGap: 32            // space between the line and each title (page px)
+    lineGap: 32,           // space between the line and each title (page px)
+    drive: 'scroll',       // 'scroll': the page scroll slides the track (homepage); 'hover': see above
+    hoverDur: 550,         // hover: how long a slide takes (ms)
+    hoverFs: 1.2,          // hover: largest card text scale (the cards stay within the frame and C.cardMaxH)
+    hoverFsMin: 1          // hover: smallest; below it the cards grow taller than the screen instead
   };
   if (window.__svcConfig) Object.assign(C, window.__svcConfig);
   window.__svcConfig = C;
@@ -112,7 +121,8 @@
     set('--svc-pad', px(C.pad));
     set('--svc-gap', px(C.gap));
     set('--svc-gutter', px(Math.max(0, box.getBoundingClientRect().left / k)));
-    box.style.height = px(2 * frame);
+    box.style.height = C.drive === 'hover' ? '' : px(2 * frame);
+    root.toggleAttribute('data-svc-hover', C.drive === 'hover');
     // Cards: the room under the heading and the titles (everything in the frame above the
     // track, each followed by C.gap), at most C.cardMaxH.
     var above = 0;
@@ -136,6 +146,7 @@
       var put = function (v) { ps.forEach(function (p) { p.style.setProperty('--svc-fs', v.toFixed(3)); }); };
       var over = function () { return els.some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
       var lo = C.fsMin, hi = Math.max(C.fsMin, C.fsMax), fs;
+      if (C.drive === 'hover') { lo = C.hoverFsMin; hi = Math.max(lo, C.hoverFs); }
       put(hi);
       if (!over()) fs = hi;
       else {
@@ -146,6 +157,18 @@
       ps.forEach(function (p) { fsOf[p === panel('pub') ? 'pub' : 'dev'] = fs; });
       if (over()) state.overflow = true;
     });
+    if (C.drive === 'hover') {
+      // Hover drive: text at C.hoverFsMin still overflows the screen-high cards: the cards
+      // grow to the shortest height that holds it.
+      var tooSmall = function () { return cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
+      if (tooSmall()) {
+        var cl = cardH, ch = 1600;
+        for (var j = 0; j < 12; j++) { var cm = (cl + ch) / 2; set('--svc-card-h', px(cm)); if (tooSmall()) cl = cm; else ch = cm; }
+        set('--svc-card-h', px(Math.ceil(ch)));
+        state.cardH = Math.ceil(ch);
+      }
+      state.overflow = false;
+    }
     state.overflow = !!state.overflow && cards.concat([panel('pub'), panel('dev')]).some(function (c) { return c.scrollHeight > c.clientHeight + 1; });
     state.fs = Math.min(fsOf.pub, fsOf.dev); state.fsPub = fsOf.pub; state.fsDev = fsOf.dev;
     placeLine();
@@ -185,7 +208,7 @@
   function frameV() { return Math.round(innerHeight - header.getBoundingClientRect().height); }
   function update() {
     if (!state.on) return;
-    var p = (scrollY - top()) / frameV();
+    var p = C.drive === 'hover' ? hv.p : (scrollY - top()) / frameV();
     p = Math.max(0, Math.min(1, p));
     set('--svc-p', p.toFixed(4));
     state.p = p;
@@ -318,7 +341,7 @@
       var e = es[es.length - 1];
       if (e.isIntersecting && shown === null) {
         // Arrived from above or below: the half on screen shows at once, the other one waits.
-        var p = (scrollY - top()) / frameV();
+        var p = C.drive === 'hover' ? hv.p : (scrollY - top()) / frameV();
         shown = p >= 0.5 ? second() : C.first;
         hide(shown, false); hide(other(shown), true);
       } else if (!e.isIntersecting) {
@@ -333,10 +356,59 @@
   // Where a half sits in the page scroll.
   function stopOf(k) { return top() + (k === second() ? frameV() : 0); }
   function go(t, instant) {
-    ln.held = false;                     // the line follows this move, not a rubber band hold
+    ln.held = false;
+    if (C.drive === 'hover') { slide(t === stopOf(second()) ? 1 : 0, instant); return; }                     // the line follows this move, not a rubber band hold
     var l = lenis();
     if (l) l.scrollTo(t, instant ? { immediate: true, force: true } : { duration: reduce.matches ? 0 : 1.1, force: true });
     else scrollTo({ top: t, behavior: instant || reduce.matches ? 'auto' : 'smooth' });
+  }
+
+  /* ---------- Hover drive (C.drive 'hover') ---------- */
+  // hv.p is the slide (0 first half, 1 second); hv.to where it is heading. g: the wheel
+  // gesture under way (time of its last event, direction, and whether it went to the cards).
+  var hv = { p: 0, to: 0, raf: 0, g: { last: -1e9, sign: 0, mine: false } };
+  function slide(to, instant) {
+    hv.to = to;
+    cancelAnimationFrame(hv.raf);
+    if (instant || reduce.matches) { hv.p = to; update(); return; }
+    var from = hv.p, t0 = performance.now(), dur = C.hoverDur;
+    // Eases out hard, like the Lenis slide on the homepage, which cascade() is tuned for.
+    var ease = function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+    (function step(now) {
+      var x = Math.min(1, (now - t0) / dur);
+      hv.p = from + (to - from) * ease(x);
+      if (x >= 1) hv.p = to;
+      update();
+      if (x < 1) hv.raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  if (C.drive === 'hover') {
+    var view = box.querySelector('.svc-h-view');
+    // Window, capture phase: sees every wheel before Lenis (smooth-scroll.js) does. A gesture
+    // belongs to the cards only if it starts with the pointer on the section (heading to cards),
+    // the bottom of the cards on screen and most of the screen (or of the cards) showing them,
+    // so a card taller than the screen is read to its end before the slide. A gesture that
+    // starts elsewhere stays a page scroll to its end, even when the page carries the cards
+    // under a still pointer.
+    window.addEventListener('wheel', function (e) {
+      if (!state.on || e.ctrlKey) return;
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!d) return;
+      var now = performance.now(), g = hv.g, sign = d > 0 ? 1 : -1;
+      // A pause or a turn starts a new gesture; the rest of one (trackpad momentum) goes
+      // where its start went.
+      var fresh = now - g.last >= 160 || sign !== g.sign;
+      g.last = now; g.sign = sign;
+      if (fresh) {
+        var r = view.getBoundingClientRect();
+        var shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        g.mine = box.contains(e.target) && r.bottom <= innerHeight + 4 && shown >= 0.8 * Math.min(r.height, innerHeight - header.getBoundingClientRect().height) &&
+          (sign > 0 ? hv.to < 1 : hv.to > 0);
+      }
+      if (!g.mine) return;                                  // the page scrolls
+      e.preventDefault(); e.stopPropagation();              // keeps it from Lenis
+      if (fresh) slide(sign > 0 ? 1 : 0);
+    }, { passive: false, capture: true });
   }
 
   /* ---------- Titles, router links, keyboard ---------- */

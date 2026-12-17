@@ -36,3 +36,9 @@ html{ background: var(--paper); }
   background: color-mix(in srgb, var(--paper) var(--shader-veil), transparent);
 }
 .has-bg-shader body{ background: transparent; }
+/* Phones and tablets: the grain stays still and is laid on without a blend mode. Animated and blended,
+   it made the browser redraw the whole screen on every frame of a scroll (15 Dec 2026). At 5% opacity
+   the two look the same. */
+@media (hover: none) and (pointer: coarse){
+  .grain{ animation: none !important; will-change: auto !important; mix-blend-mode: normal !important; }
+}

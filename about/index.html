@@ -1,10 +1,10 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/about/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Michele Di Nardo: Freelance Game Producer | Spritz Consulting</title>
+<title>Michele Di Nardo: game producer, QA and publishing | Spritz</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -20,14 +20,14 @@
 <meta name="color-scheme" content="dark light" />
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://spritzconsulting.com/about/">
-<meta property="og:title" content="Michele Di Nardo: Freelance Game Producer | Spritz Consulting">
+<meta property="og:title" content="Michele Di Nardo: game producer, QA and publishing | Spritz">
 <meta property="og:description" content="Michele Di Nardo, freelance game producer. QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. Co-founder of Scuola Nash.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Michele Di Nardo: Freelance Game Producer | Spritz Consulting">
+<meta name="twitter:title" content="Michele Di Nardo: game producer, QA and publishing | Spritz">
 <meta name="twitter:description" content="Michele Di Nardo, freelance game producer. QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. Co-founder of Scuola Nash.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/og-image.jpg?v=5">
 
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -576,7 +622,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap .category{
@@ -590,11 +636,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
@@ -950,7 +997,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "@type": "ProfilePage",
       "@id": "https://spritzconsulting.com/about/#webpage",
       "url": "https://spritzconsulting.com/about/",
-      "name": "Michele Di Nardo: Freelance Game Producer | Spritz Consulting",
+      "name": "Michele Di Nardo: game producer, QA and publishing | Spritz",
       "description": "Michele Di Nardo, freelance game producer. QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games. Co-founder of Scuola Nash.",
       "mainEntity": {
         "@id": "https://spritzconsulting.com/#michele-di-nardo"
@@ -966,11 +1013,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "name": "Michele Di Nardo",
       "alternateName": "Miki",
       "jobTitle": "Freelance Game Producer",
-      "description": "Freelance game producer and founder of Spritz Consulting. 10 years across QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games.",
+      "description": "Freelance game producer and founder of Spritz Consulting. 10+ years across QA, production and publishing at 34BigThings, Rebellion, Raw Fury and Untold Games.",
       "url": "https://spritzconsulting.com/about/",
       "image": "https://spritzconsulting.com/assets/miki-portrait.webp",
       "sameAs": [
         "https://www.linkedin.com/in/michele-dinardo/",
+        "https://www.wikidata.org/wiki/Q142394936",
         "https://www.mobygames.com/person/878901/michele-di-nardo/",
         "https://firstplayable.it/team/michele-di-nardo/",
         "https://www.aiv01.it/docenti/michele-di-nardo/",
@@ -1076,62 +1124,194 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* About page: portrait, stat row, timeline, games and community lists. */
-.about-portrait{ float: left; width: 380px; max-width: 42%; margin: 4px 44px 20px 0; }
-.about-portrait + .deck{ border-bottom: 0; padding-bottom: 0; margin-bottom: 24px; font-size: clamp(19px, 2vw, 22px); line-height: 1.6; letter-spacing: 0; }
-.about-portrait ~ .deck + h2{ border-top: 0; padding-top: 0; margin-top: 0; margin-bottom: 14px; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; }
-.about-portrait ~ .deck + h2 ~ p{ color: var(--ink-2); font-size: 18px; line-height: 1.7; }
-.about-timeline, .about-timeline + h2{ clear: both; }
-@media (max-width: 700px){
-  .about-portrait{ float: none; width: 100%; max-width: 380px; margin: 0 0 28px; }
-  .about-portrait + .deck{ margin-bottom: 36px; }
-}
-.about-portrait img{ display: block; width: 100%; max-width: 380px; height: auto; border-radius: 18px; border: 1px solid var(--rule); }
+/* No portrait since 12 Dec 2026: the H1 names the page, the intro paragraph follows it. */
+article > h1 ~ p{ color: var(--ink-2); font-size: 18px; line-height: 1.7; }
 /* Career timeline and community list. */
 .about-timeline{ list-style: none; margin: 0 0 44px; padding: 0; }
 .about-timeline li{ border-top: 1px solid var(--rule); padding: 18px 0 2px; }
 .about-timeline li.has-logo{ display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 22px; align-items: start; }
 .about-timeline li.has-logo > :not(.co-logo){ grid-column: 2; }
-.about-chips{ list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.about-chips li{ margin: 0; padding: 0; border: 0; }
-.about-chip-group{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
-.about-chip-group .about-chips{ margin: 0; }
-.about-chip-label{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-2); }
-.about-chips a{ display: inline-block; padding: 5px 13px; font-family: var(--sans); font-size: 14px; line-height: 1.4; color: var(--ink-2); text-decoration: none; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 999px; transition: border-color .2s ease, color .2s ease, transform .2s ease; }
-.about-chips a:hover, .about-chips a:focus-visible{ color: var(--ink); border-color: var(--clay); }
-.about-chips a:active{ transform: scale(0.97); }
+/* Game cards (decision 12 Dec 2026): the games of each job, in the card style
+   of the Steam Analysis deck, replace the old pills. Wide windows: a fanned
+   stack in the empty half across the centre line, first game in front.
+   Hover or keyboard focus brings a card to the front with a clay glow; a
+   click opens its Steam page. Phones and tablets: a row that scrolls
+   sideways. The Spritz row shows the studios, logo in the image space. */
+.game-stack{ --gc-w: 200px; --step: 88px; /* cards in a stack spread 88px apart (was 66px; Michele, 13 Dec 2026) */ list-style: none; margin: 0; padding: 0; }
+.about-timeline .game-stack li{ margin: 0; padding: 0; border: 0; }
+.game-card{ display: flex; flex-direction: column; width: var(--gc-w); height: var(--gc-h, 308px); box-sizing: border-box; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow-md); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.game-card > img{ display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; }
+/* Every card has the same height (Michele, 13 Dec 2026): game cards keep their text at the top,
+   and on the studio cards the logo panel grows to fill the card. */
+.gc-logo{ box-sizing: border-box; display: grid; place-items: center; flex: 1 1 auto; min-height: 0; padding: 16px 30px; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+.gc-logo img{ display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
+/* Studio cards: a smaller logo band, then the services I did for the studio (Michele, 13 Dec 2026). */
+.studio-card .gc-logo{ flex: 0 0 auto; height: 140px; padding: 20px 32px; }
+.gc-list{ margin: 12px 0 0; padding: 0 0 0 16px; font-size: 14px; line-height: 1.4; color: var(--ink); }
+.gc-list li{ margin: 0 0 6px; }
+.gc-list li::marker{ color: var(--clay); }
+/* The studio label and the job dates share one size, 14px mono (Michele, 13 Dec 2026). */
+.studio-card .gc-lab{ font-size: 14px; line-height: 1.3; }
+.gc-body{ display: flex; flex-direction: column; padding: 12px 16px 16px; }
+.gc-name{ margin-bottom: 6px; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gc-meta{ font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.gc-num{ margin-top: 12px; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.gc-num.gc-gross{ margin-top: 10px; font-size: 19px; }
+.gc-unit, .gc-lab{ font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.gc-unit{ font-size: 12px; letter-spacing: 0.065em; }
+.gc-lab{ margin-top: 5px; font-size: 12px; line-height: 1.3; }
+.game-card:hover, .game-card:focus-visible{ border-color: color-mix(in srgb, var(--clay) 65%, var(--rule)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--clay) 45%, transparent), 0 14px 30px -12px color-mix(in srgb, var(--clay) 50%, transparent), 0 0 44px -6px color-mix(in srgb, var(--clay) 32%, transparent), var(--shadow-md); }
+.game-card:hover .gc-name, .game-card:focus-visible .gc-name{ text-decoration-color: var(--clay); }
+.game-card:focus-visible{ outline: 2px solid var(--clay); outline-offset: 3px; }
+@media (min-width: 901px){
+  .about-timeline > li:has(> .game-stack){ min-height: 340px; }
+  .game-stack{ position: absolute; top: -6px; width: 100%; height: 330px; }
+  .about-timeline > li:nth-child(odd) > .game-stack{ left: calc(100% + 2 * var(--tl-gap)); }
+  .about-timeline > li:nth-child(even) > .game-stack{ right: calc(100% + 2 * var(--tl-gap)); }
+  .about-timeline .game-stack > li{
+    position: absolute;
+    top: calc(var(--i) * 5px);
+    /* --sp: the spread, --step at most, less when the stack's half of the timeline is too narrow
+       for it (the % is the stack's width), so a stack never crosses the centre line. */
+    --sp: min(var(--step), (100% - var(--gc-w) - 24px) / max(var(--n) - 1, 1));
+    left: calc(50% - var(--gc-w) / 2 - (var(--n) - 1) * var(--sp) / 2 + var(--i) * var(--sp));
+    z-index: calc(var(--n) - var(--i));
+    rotate: calc((var(--i) - (var(--n) - 1) / 2) * 3deg);
+    transition: rotate .3s var(--ease), z-index 0s linear .3s;
+  }
+  .about-timeline .game-stack > li:only-child{ rotate: -2deg; } /* a single card gets a slight tilt too */
+  .about-timeline .game-stack > li:hover, .about-timeline .game-stack > li:focus-within{ z-index: 20; transition: rotate .3s var(--ease), z-index 0s; } /* keeps its tilt on hover (Michele, 12 Dec 2026) */
+  /* Moving fast from card to card: the card just left drops back at once, so
+     only the card under the pointer is on top. The delayed drop above stays
+     for leaving the stack, so the card settles before it goes behind. */
+  .about-timeline .game-stack:has(> li:hover) > li:not(:hover){ transition: rotate .3s var(--ease), z-index 0s; }
+  .game-stack:has(> li:hover) > li:not(:hover) .game-card{ transition-duration: .12s; }
+  .game-stack > li:hover .game-card, .game-stack > li:focus-within .game-card{ transform: translateY(-10px) scale(1.05); }
+}
+@media (max-width: 900px){
+  .game-stack{ --gc-w: 180px; --gc-h: 330px; display: flex; gap: 14px; margin: 4px 0 8px; padding: 6px 4px 18px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+  .game-stack > li{ flex: 0 0 auto; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce){
+  .game-card, .about-timeline .game-stack > li{ transition: none; }
+  .game-stack > li:hover .game-card, .game-stack > li:focus-within .game-card{ transform: none; }
+}
 .co-logo{ grid-column: 1; grid-row: 1 / span 3; box-sizing: border-box; display: grid; place-items: center; width: 56px; height: 56px; padding: 7px; overflow: hidden; border-radius: 24%; border: 1px solid var(--rule); background: var(--paper-3); }
 .co-logo img{ display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 600px){
   .about-timeline li.has-logo{ grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
   .co-logo{ width: 44px; height: 44px; padding: 5px; }
 }
-.about-timeline .when{ display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-2); }
+.about-timeline .when{ display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--ink-2); }
 .about-timeline h3{ margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
 .about-timeline h3 span{ display: block; margin-top: 3px; color: var(--ink-2); font-family: var(--sans); font-size: 17px; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .about-timeline p{ margin-bottom: 16px; }
 .about-community{ margin: 0 0 44px; padding-left: 1.1em; color: var(--ink-2); }
 .about-community li{ margin-bottom: 8px; }
 .about-community span{ display: block; color: var(--ink-2); font-size: 15px; }
-.crumbs li[aria-current="page"]{ color: var(--ink-2); }
+/* Links in this list are clay and bold, so what can be clicked stands out (Michele, 12 Dec 2026). */
+.about-community a{ color: var(--clay); font-weight: 700; text-decoration: none; }
+.about-community a:hover, .about-community a:focus-visible{ text-decoration: underline; text-underline-offset: 3px; }
+/* Career as a centre-line timeline (decision 12 Dec 2026): a vertical line
+   down the middle, one dot per job level with its logo, and the jobs
+   alternating left and right of the line. Text stays left-aligned on both
+   sides (tip 1). The heading above has no top rule. Phones: one column with
+   the line on the left. */
+h2:has(+ .about-timeline){ border-top: 0; padding-top: 0; }
+.about-timeline{ position: relative; --tl-gap: clamp(40px, 5vw, 72px); --tl-dot: 12px; overflow-x: clip; } /* entries slide in from the side; clip keeps them from widening the page */
+.about-timeline::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--rule);
+}
+.about-timeline > li{ position: relative; border-top: 0; padding: 0 0 56px; }
+.about-timeline > li:last-child{ padding-bottom: 8px; }
+/* Logo and title on one row; the text and chips run under both, from the logo's edge. */
+.about-timeline li.has-logo{ grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; }
+.about-timeline li.has-logo > .co-logo{ grid-row: 1 / span 2; align-self: start; }
+.about-timeline li.has-logo > .when{ grid-row: 1; align-self: end; margin-bottom: 4px; }
+.about-timeline li.has-logo > h3{ grid-row: 2; align-self: start; margin-bottom: 0; }
+.about-timeline li.has-logo > :not(.co-logo):not(.when):not(h3){ grid-column: 1 / -1; }
+.about-timeline li.has-logo > p{ margin-top: 20px; }
+/* The dot sits on the line, level with the middle of the logo. */
+.about-timeline > li::after{
+  content: "";
+  position: absolute;
+  top: calc(28px - var(--tl-dot) / 2);
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+@media (min-width: 901px){
+  .about-timeline > li{ width: calc(50% - var(--tl-gap)); }
+  .about-timeline > li:nth-child(even){ margin-left: calc(50% + var(--tl-gap)); }
+  .about-timeline > li:nth-child(odd)::after{ right: calc(-1 * var(--tl-gap) - var(--tl-dot) / 2); }
+  .about-timeline > li:nth-child(even)::after{ left: calc(-1 * var(--tl-gap) - var(--tl-dot) / 2); }
+}
+@media (max-width: 900px){
+  .about-timeline{ padding-left: 32px; }
+  .about-timeline::before{ left: 6px; }
+  .about-timeline > li::after{ left: calc(-32px + 6px - var(--tl-dot) / 2); }
+}
+@media (max-width: 600px){
+  .about-timeline > li::after{ top: calc(22px - var(--tl-dot) / 2); }
+}
+/* Scroll animation (decision 12 Dec 2026, an allowed exception to §7 slop 19).
+   Set up by the script at the end of the page,
+   which adds .tl-anim, so without the script everything shows.
+   - The clay line fills the grey track as the reader scrolls: it reaches the
+     middle of the window.
+   - Each job slides in from its own side and fades up, 0.9s on --ease, once,
+     when its top passes 85% of the window.
+   - Its dot pops in 0.15s later with a small overshoot.
+   Phones slide up instead of sideways. Off under reduced motion. */
+.about-timeline::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--clay);
+  transform-origin: top;
+  transform: scaleY(var(--tl-p, 1));
+}
+@media (max-width: 900px){ .about-timeline::after{ left: 6px; } }
+.about-timeline.tl-anim > li{
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.about-timeline.tl-anim > li:nth-child(even){ transform: translateX(48px); }
+.about-timeline.tl-anim > li::after{
+  transform: scale(0);
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .15s;
+}
+.about-timeline.tl-anim > li.is-in{ opacity: 1; transform: none; }
+.about-timeline.tl-anim > li.is-in::after{ transform: scale(1); }
+@media (max-width: 900px){
+  .about-timeline.tl-anim > li,
+  .about-timeline.tl-anim > li:nth-child(even){ transform: translateY(28px); }
+  .about-timeline.tl-anim > li.is-in{ transform: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .about-timeline::after{ display: none; }
+}
 </style>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1153,9 +1333,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/" class="is-active" aria-current="page"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1168,16 +1349,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link aria-current="page"><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1188,24 +1371,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">About</li>
-      </ol>
-    </nav>
     <article>
-      <h1>Ciao! I&rsquo;m <em>Michele</em></h1>
-      <div class="meta">
-        <div>Now <b>Freelance game producer, Spritz Consulting</b></div>
-        <div>Based <b>Europe, CET</b></div>
-        <div>Engage <b>Project, retainer or audit</b></div>
-      </div>
-      <figure class="about-portrait">
-        <picture><source srcset="/assets/miki-portrait.webp" type="image/webp" /><img src="/assets/miki-portrait.png" alt="Michele Di Nardo, in a black cap and tee, against a mustard-yellow backdrop." width="1024" height="1024" loading="eager" fetchpriority="high" decoding="async" /></picture>
-      </figure>
-      <p class="deck">Or Miki for short. I&rsquo;m a freelance game producer, and Spritz Consulting is my production and publishing consultancy. I help studios and publishers ship on schedule and within budget, from first build to release.</p>
-      <h2>Studio side, publisher side, and everything in between.</h2>
+      <h1>I&rsquo;m <em>Michele</em>, here&rsquo;s my experience</h1>
       <p>I started as a playtester for Milestone and EA DICE, then moved into part-time QA at Milestone. Since then I have worked in QA at 34BigThings and Rebellion, in production at 34BigThings, in publishing production at Raw Fury, and as producer at Untold Games on City&nbsp;20. The teams ranged from AAA studios to one-person indie developers. In June 2026 I founded Spritz Consulting.</p>
       <h2>Career</h2>
       <ol class="about-timeline">
@@ -1214,50 +1381,49 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
           <span class="when">Jun 2026 to now</span>
           <h3>Spritz Consulting <span>Founder</span></h3>
           <p>I manage releases on PlayStation, Xbox and Nintendo platforms, from onboarding and certification to launch. For independent studios I also plan delivery, track milestones and select vendors. Before a studio meets a real publisher, I run pitch reviews and mock publisher interviews with them.</p>
-          <div class="about-chip-group"><span class="about-chip-label">Worked with</span><ul class="about-chips" aria-label="Worked with"><li><a href="https://goldpact.gg/" target="_blank" rel="noopener noreferrer">Goldpact Goblins</a></li></ul></div>
-          <div class="about-chip-group"><span class="about-chip-label">Currently working with</span><ul class="about-chips" aria-label="Currently working with"><li><a href="https://thesecretsauce.uk/" target="_blank" rel="noopener noreferrer">Secret Sauce</a></li></ul></div>
+          <ul class="game-stack" aria-label="Studios" style="--n:2"><li style="--i:0"><a class="game-card studio-card" href="https://thesecretsauce.uk/" target="_blank" rel="noopener noreferrer"><span class="gc-logo"><img src="/assets/logo-secretsauce-cream.webp" width="499" height="304" class="gc-ink" alt="" loading="lazy" decoding="async"></span><span class="gc-body"><span class="gc-name">Secret Sauce</span><span class="gc-lab">Currently working with</span><ul class="gc-list"><li>Publishing production</li><li>Release management</li></ul></span></a></li><li style="--i:1"><a class="game-card studio-card" href="https://goldpact.gg/" target="_blank" rel="noopener noreferrer"><span class="gc-logo"><img src="/assets/logo-goldpact-alpha.webp" width="450" height="174" alt="" loading="lazy" decoding="async"></span><span class="gc-body"><span class="gc-name">Goldpact Goblins</span><span class="gc-lab">Worked with</span><ul class="gc-list"><li>Release management support</li></ul></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-untoldgames.webp" width="257" height="196" alt="" loading="lazy" decoding="async"></span>
           <span class="when">Feb to Apr 2026</span>
           <h3>Untold Games <span>Producer</span></h3>
           <p>I worked as producer for City&nbsp;20, a live, Early Access game with a 15-person team. I worked on developing the schedule, the roadmap and the backlog for the future updates, while coordinating work arrangement with various freelancers outside the studio, for various purposes such as audio and SFX work, trailers and marketing activities.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1597980/City_20/" target="_blank" rel="noopener noreferrer">City 20</a></li></ul>
+          <ul class="game-stack" aria-label="Games" style="--n:1"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/1597980/City_20/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/city-20.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">City 20</span><span class="gc-meta">Sep 2024, $19.99</span><span class="gc-meta">211 reviews, 74% positive</span><span class="gc-num">~8.6K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$150K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-rawfury.webp" width="270" height="186" alt="" loading="lazy" decoding="async"></span>
           <span class="when">2022 to 2025</span>
           <h3>Raw Fury <span>Quality and line producer, then publishing producer</span></h3>
           <p>Between Raw Fury, the external developers and the platform holders, I owned the delivery pipeline for several titles: milestones, backlog, legal compliance, and the QA, localization and deployment vendors. I also translated development constraints into commercial options for executive leadership, who used them to decide on scope, timing and cost. Across those titles I worked through about 15 different languages in total. I planned demo builds around international events as well. One of them finished 10% under budget and launched to Overwhelmingly Positive user reviews.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1637320/Dome_Keeper/" target="_blank" rel="noopener noreferrer">Dome Keeper</a></li><li><a href="https://store.steampowered.com/app/1658150/Moonstone_Island/" target="_blank" rel="noopener noreferrer">Moonstone Island</a></li><li><a href="https://store.steampowered.com/app/1466390/Kathy_Rain_2_Soothsayer/" target="_blank" rel="noopener noreferrer">Kathy Rain 2</a></li><li><a href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer">Ereban: Shadow Legacy</a></li></ul>
+          <ul class="game-stack" aria-label="Games" style="--n:4"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/1637320/Dome_Keeper/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/dome-keeper.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Dome Keeper</span><span class="gc-meta">Sep 2022, $17.99</span><span class="gc-meta">19,614 reviews, 92% positive</span><span class="gc-num">~1.8M <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$20.5M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:1"><a class="game-card" href="https://store.steampowered.com/app/1658150/Moonstone_Island/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/moonstone-island.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Moonstone Island</span><span class="gc-meta">Sep 2023, $19.99</span><span class="gc-meta">4,153 reviews, 84% positive</span><span class="gc-num">~364K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$5.0M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:2"><a class="game-card" href="https://store.steampowered.com/app/1671360/Ereban_Shadow_Legacy/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/ereban-shadow-legacy.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Ereban: Shadow Legacy</span><span class="gc-meta">Apr 2024, $19.99</span><span class="gc-meta">281 reviews, 86% positive</span><span class="gc-num">~11K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$180K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:3"><a class="game-card" href="https://store.steampowered.com/app/1466390/Kathy_Rain_2_Soothsayer/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/kathy-rain-2.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Kathy Rain 2</span><span class="gc-meta">May 2025, $19.99</span><span class="gc-meta">1,309 reviews, 95% positive</span><span class="gc-num">~36K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$580K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-34bigthings.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
           <span class="when">2021 to 2022</span>
           <h3>34BigThings <span>Associate producer</span></h3>
           <p>As associate producer, I was the trait d'union between the internal QA team, the studio's direction and the external publishing organisation of Saber Interactive, comprising external QA teams, production and release management. I worked to successfully deliver Redout&nbsp;2 with a simship on 7 different platforms.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1799930/Redout_2/" target="_blank" rel="noopener noreferrer">Redout 2</a></li></ul>
+          <ul class="game-stack" aria-label="Games" style="--n:1"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/1799930/Redout_2/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/redout-2.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Redout 2</span><span class="gc-meta">Jun 2022, $19.99</span><span class="gc-meta">1,218 reviews, 83% positive</span><span class="gc-num">~60K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$1.0M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-rebellion.webp" width="500" height="222" alt="" loading="lazy" decoding="async"></span>
           <span class="when">2018 to 2021</span>
           <h3>Rebellion <span>Senior QA tester, then lead QA tester</span></h3>
           <p>On three QA projects launched on Google Stadia I was the QA lead, directing internal teams and external QA vendors from triage to fix. I also designed the QA process for a new platform, and it became the company-wide standard. I worked in QA on the four Rebellion games below as well.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/1029690/Sniper_Elite_5/" target="_blank" rel="noopener noreferrer">Sniper Elite 5</a></li><li><a href="https://store.steampowered.com/app/312660/Sniper_Elite_4/" target="_blank" rel="noopener noreferrer">Sniper Elite 4</a></li><li><a href="https://store.steampowered.com/app/312670/Strange_Brigade/" target="_blank" rel="noopener noreferrer">Strange Brigade</a></li><li><a href="https://store.steampowered.com/app/694280/Zombie_Army_4_Dead_War/" target="_blank" rel="noopener noreferrer">Zombie Army 4: Dead War</a></li></ul>
+          <ul class="game-stack" aria-label="Games" style="--n:4"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/312660/Sniper_Elite_4/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/sniper-elite-4.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Sniper Elite 4</span><span class="gc-meta">Feb 2017, $59.99</span><span class="gc-meta">54,851 reviews, 91% positive</span><span class="gc-num">~5.8M <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$159.5M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:1"><a class="game-card" href="https://store.steampowered.com/app/312670/Strange_Brigade/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/strange-brigade.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Strange Brigade</span><span class="gc-meta">Aug 2018, $49.99</span><span class="gc-meta">8,354 reviews, 84% positive</span><span class="gc-num">~456K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$4.6M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:2"><a class="game-card" href="https://store.steampowered.com/app/694280/Zombie_Army_4_Dead_War/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/zombie-army-4.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Zombie Army 4: Dead War</span><span class="gc-meta">Feb 2021, $49.99</span><span class="gc-meta">10,352 reviews, 86% positive</span><span class="gc-num">~977K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$18.7M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:3"><a class="game-card" href="https://store.steampowered.com/app/1029690/Sniper_Elite_5/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/sniper-elite-5.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Sniper Elite 5</span><span class="gc-meta">May 2022, $49.99</span><span class="gc-meta">25,896 reviews, 83% positive</span><span class="gc-num">~2.2M <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$50.0M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-34bigthings.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span>
           <span class="when">2016 to 2018</span>
           <h3>34BigThings <span>QA tester, then QA manager</span></h3>
-          <p>I was the first full-time QA tester the company hired. At first I worked on the update cycle and the DLC release that followed Redout&rsquo;s launch on PC. In those same months I worked as release manager for Redout&rsquo;s PS4 and Xbox One releases, and I was trusted with a small team as its QA manager. Alongside that I started on a few smaller games, such as Super Inefficient Golf.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/517710/Redout_Enhanced_Edition/" target="_blank" rel="noopener noreferrer">Redout</a></li><li><a href="https://store.steampowered.com/app/772480/Super_Inefficient_Golf/" target="_blank" rel="noopener noreferrer">Super Inefficient Golf</a></li></ul>
+          <p>I was the first full-time QA tester the company hired. At first I worked on the update cycle and the DLC release that followed Redout&rsquo;s launch on PC. In those same months I worked as release manager for Redout&rsquo;s PS4 and Xbox One releases, and I was trusted with a small team as its QA manager. Alongside that I started on a few smaller games, such as Mars or Die! and Super Inefficient Golf.</p>
+          <ul class="game-stack" aria-label="Games" style="--n:3"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/517710/Redout_Enhanced_Edition/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/redout.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Redout</span><span class="gc-meta">Sep 2016, $19.99</span><span class="gc-meta">3,462 reviews, 84% positive</span><span class="gc-num">~232K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$2.2M <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:1"><a class="game-card" href="https://store.steampowered.com/app/772480/Super_Inefficient_Golf/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/super-inefficient-golf.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Super Inefficient Golf</span><span class="gc-meta">Mar 2018, $4.99</span><span class="gc-meta">89 reviews, 75% positive</span><span class="gc-num">~7.6K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$22K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:2"><a class="game-card" href="https://store.steampowered.com/app/859440/Mars_or_Die/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/mars-or-die.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Mars or Die!</span><span class="gc-meta">Jul 2018, $19.99</span><span class="gc-meta">30 reviews, 40% positive</span><span class="gc-num">~2.3K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$14K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
         <li class="has-logo">
           <span class="co-logo" aria-hidden="true"><img src="/assets/logo-milestone.webp" width="225" height="225" alt="" loading="lazy" decoding="async"></span>
           <span class="when">Early career</span>
           <h3>Milestone and EA DICE <span>Playtester, then part-time QA tester</span></h3>
           <p>I started out playtesting for Milestone and for EA DICE in Stockholm in 2016, then moved to part-time QA at Milestone on Ride, MXGP3 and Valentino Rossi: The Game.</p>
-          <ul class="about-chips" aria-label="Games"><li><a href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer">Ride</a></li><li><a href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer">MXGP3</a></li><li><a href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer">Valentino Rossi: The Game</a></li></ul>
+          <ul class="game-stack" aria-label="Games" style="--n:3"><li style="--i:0"><a class="game-card" href="https://store.steampowered.com/app/345660/RIDE/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/ride.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Ride</span><span class="gc-meta">Mar 2015, $19.99</span><span class="gc-meta">2,116 reviews, 80% positive</span><span class="gc-num">~138K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$470K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:1"><a class="game-card" href="https://store.steampowered.com/app/438430/Valentino_Rossi_The_Game/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/valentino-rossi-the-game.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">Valentino Rossi: The Game</span><span class="gc-meta">Jun 2016, $14.99</span><span class="gc-meta">329 reviews, 82% positive</span><span class="gc-num">~28K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$240K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li><li style="--i:2"><a class="game-card" href="https://store.steampowered.com/app/561600/MXGP3__The_Official_Motocross_Videogame/" target="_blank" rel="noopener noreferrer"><img src="/assets/games/mxgp3.webp" width="460" height="215" alt="" loading="lazy" decoding="async"><span class="gc-body"><span class="gc-name">MXGP3</span><span class="gc-meta">May 2017, $19.99</span><span class="gc-meta">1,051 reviews, 86% positive</span><span class="gc-num">~74K <span class="gc-unit">copies</span></span><span class="gc-lab">Gamalytic estimate</span><span class="gc-num gc-gross">~$610K <span class="gc-unit">gross</span></span><span class="gc-lab">Est. gross (average price paid, modelled)</span></span></a></li></ul>
         </li>
       </ol>
       <h2>Teaching, juries and talks</h2>
@@ -1280,10 +1446,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
         <span class="cta-spotlight" aria-hidden="true"></span>
         <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
         <span class="context-cta-photo-mobile">
-          <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+          <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
         </span>
         <div class="context-cta-text">
-          <p class="context-cta-line">Want to talk through this?</p>
+          <p class="context-cta-line">Wanna work together?</p>
           <p class="context-cta-line2">Book a 30-minute discovery call and tell me about your game.</p>
         </div>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="context-cta-btn" data-booking="about_cta">
@@ -1302,7 +1468,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/" aria-current="page"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>
@@ -1502,6 +1668,37 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
     });
   })();
+})();
+</script>
+<script>
+/* Career timeline scroll animation (decision 12 Dec 2026). See the CSS above .about-timeline.tl-anim. */
+(function () {
+  var tl = document.querySelector('.about-timeline');
+  if (!tl || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Jobs already above the fold when the page opens show at once.
+  var items = Array.prototype.slice.call(tl.children);
+  tl.classList.add('tl-anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  items.forEach(function (li) { io.observe(li); });
+
+  // The clay line reaches the middle of the window.
+  var raf = 0;
+  function fill() {
+    raf = 0;
+    var r = tl.getBoundingClientRect();
+    var p = (window.innerHeight / 2 - r.top) / r.height;
+    tl.style.setProperty('--tl-p', Math.min(Math.max(p, 0), 1).toFixed(4));
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(fill); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  fill();
 })();
 </script>
 </body>

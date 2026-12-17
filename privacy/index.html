@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/privacy/">
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -576,7 +622,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 64px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 /* Full width (DESIGN.md section 7, Page width): the box follows the header, which page-scale.js zooms by --kz,
    so the content edges line up with the logo and the Book a call button. */
@@ -601,11 +647,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
@@ -970,7 +1017,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 .legal-index a:hover{ color: var(--clay); border-color: var(--clay); }
 .legal-section{ scroll-margin-top: 96px; }
-.legal-section > .meta{ margin-bottom: 36px; }
 .article-wrap h3{
   font-family: var(--serif);
   font-size: clamp(20px, 2.4vw, 26px);
@@ -992,7 +1038,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "name": "Terms and privacy | Spritz Consulting",
       "description": "The terms for Steam Analysis and how Spritz Consulting handles your data: forms, orders and payments, call bookings, analytics, and your rights under the GDPR.",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-12",
       "breadcrumb": {
         "@id": "https://spritzconsulting.com/privacy/#breadcrumb"
       },
@@ -1031,22 +1077,9 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1068,9 +1101,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1083,16 +1117,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1103,12 +1139,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Terms and privacy</li>
-      </ol>
-    </nav>
     <article>
       <h1><em>Terms</em> and <em>privacy</em></h1>
       <p class="deck">This page holds the terms for Steam Analysis and the privacy information for this website.</p>
@@ -1121,9 +1151,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </nav>
       <section class="legal-section" id="terms">
       <h2>Terms for Steam Analysis</h2>
-      <div class="meta">
-        <div>Updated <b><time datetime="2026-12-05">5 December 2026</time></b></div>
-      </div>
       <div class="terms-list">
       <h3>What you buy</h3>
       <p>Steam Analysis is a personalised PDF analysis of one Steam game. It comes in three tiers: Solo Dev (free), Indie and Publisher. The Steam Analysis page lists what each tier includes. I deliver by email.</p>
@@ -1160,10 +1187,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       </section>
       <section class="legal-section" id="privacy">
       <h2>Privacy</h2>
-      <div class="meta">
-        <div>Published <b><time datetime="2026-10-16">16 October 2026</time></b></div>
-        <div>Updated <b><time datetime="2026-12-05">5 December 2026</time></b></div>
-      </div>
       <p class="deck">This part explains what personal data this website collects, why it collects it, who receives it and what you can ask me to do with it.</p>
       <h3>Who is responsible</h3>
       <p>Michele Di Nardo is responsible for the personal data collected on this site. I work in Italy as a libero professionista with P.IVA 12745050018, and I run this site under the name Spritz Consulting. You can reach me at info[at]spritzconsulting.com.</p>
@@ -1194,7 +1217,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <h3>Your rights</h3>
       <p>You can ask me for access to your data. You can also ask me to correct it, erase it, restrict its use or send it to you in a portable format, and you can object to processing based on my legitimate interest. To do any of this, write to info[at]spritzconsulting.com. You also have the right to complain to the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
       <h3>Cookies and browser storage</h3>
-      <p>This site sets no cookies. If you choose the light or dark theme, your browser remembers that choice in local storage under the name mdn-theme. While you browse, your browser also keeps one number for the current tab, the page zoom the homepage picked for your window, under the name ps-k in session storage. It clears when you close the tab. The site stores nothing else in your browser.</p>
+      <p>This site sets no cookies. If you choose the light or dark theme, your browser remembers that choice in local storage under the name mdn-theme. The site stores nothing else in your browser.</p>
       <h3>Changes</h3>
       <p>The Updated date at the top of each section shows when I last changed that section.</p>
       </section>
@@ -1210,7 +1233,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/" aria-current="page"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

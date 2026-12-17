@@ -1,10 +1,10 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Steam Sales Predictor: Wishlist to Sales Calculator | Spritz</title>
+<title>Steam sales predictor: wishlist to sales and revenue | Spritz</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -14,21 +14,21 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#E5B415" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#8A6600" media="(prefers-color-scheme: light)">
-<meta name="description" content="Predict your Steam sales from wishlists: Week 1, Month 1 and Year One copies, using 2023-25 conversion data, with a low and a median case. Free, no signup." />
+<meta name="description" content="Predict Steam sales and gross revenue from your wishlists: Week 1, Month 1 and Year One copies from 2023-25 conversion data. It's free and needs no signup." />
 <meta name="author" content="Michele Di Nardo" />
 <meta name="robots" content="index, follow" />
 <meta name="color-scheme" content="dark light" />
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Steam Sales Predictor: Wishlist to Sales Calculator | Spritz">
-<meta property="og:description" content="Predict your Steam sales from wishlists: Week 1, Month 1 and Year One copies, using 2023-25 conversion data, with a low and a median case. Free, no signup.">
+<meta property="og:title" content="Steam sales predictor: wishlist to sales and revenue | Spritz">
+<meta property="og:description" content="Predict Steam sales and gross revenue from your wishlists: Week 1, Month 1 and Year One copies from 2023-25 conversion data. It's free and needs no signup.">
 <meta property="og:url" content="https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html">
 <meta property="og:image" content="https://spritzconsulting.com/assets/steam-sales-forecast-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Steam Sales Predictor: Wishlist to Sales Calculator | Spritz">
-<meta name="twitter:description" content="Predict your Steam sales from wishlists: Week 1, Month 1 and Year One copies, using 2023-25 conversion data, with a low and a median case. Free, no signup.">
+<meta name="twitter:title" content="Steam sales predictor: wishlist to sales and revenue | Spritz">
+<meta name="twitter:description" content="Predict Steam sales and gross revenue from your wishlists: Week 1, Month 1 and Year One copies from 2023-25 conversion data. It's free and needs no signup.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/steam-sales-forecast-calculator.png">
 
 <link rel="preload" href="/assets/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -471,21 +517,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 28px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -994,7 +1044,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink-3);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calc-result-breakdown .row span:last-child{ color: var(--ink); }
 .calc-result-breakdown .row.is-good span:last-child { color: var(--clay); }
@@ -1131,7 +1181,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     flex-direction: column;
   }
   .calc-result-wrap.is-sticky-mobile .calc-result-label {
-    font-size: clamp(11px, 2.8vw, 13px);
+    font-size: clamp(12px, 2.8vw, 13px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1184,7 +1234,11 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   height: 16px;
   flex-shrink: 0;
 }
-.article-wrap .answer-lead{ font-size: 17px; line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
+.calc-notes .answer-lead{ font-size: 16px; line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
+.calc-notes .answer-lead strong{ font-weight: 500; }
+.calc-notes > p:not(.answer-lead):not(.calc-notes-meta){ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+.calc-notes > p:not(.answer-lead):not(.calc-notes-meta) + ul{ margin-top: 28px; }
+.calc-notes .calc-step-link{ margin-top: 24px; text-decoration: none; color: var(--ink-2); }
 .bench-wrap{ margin: 6px 0 22px; overflow-x: auto; }
 .bench-table{ width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
 .bench-table caption{ text-align: left; font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); padding: 0 0 8px; }
@@ -1199,6 +1253,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 @media (max-width: 640px){ .bench-table td:nth-child(2){ white-space: normal; } }
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
+.calc-faq a{ color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .calc-faq p{ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 12px; }
 
 .model-details { margin-top: 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); }
@@ -1237,12 +1292,13 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
     {
       "@type": "WebApplication",
       "@id": "https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html#app",
-      "name": "Steam Sales Predictor: Wishlist to Sales Calculator",
+      "name": "Steam sales predictor: wishlist to sales and revenue calculator",
       "url": "https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html",
-      "description": "Predict your Steam sales from wishlists: Week 1, Month 1 and Year One copies, using 2023-25 conversion data, with a low and a median case. Free, no signup.",
+      "description": "Predict Steam sales and gross revenue from your wishlists: Week 1, Month 1 and Year One copies from 2023-25 conversion data. It's free and needs no signup.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
+      "featureList": ["Week 1, Month 1 and Year One copies from wishlists", "Implied gross revenue from launch price", "Post-launch tracking against benchmarks", "Boxleiter review cross-check"],
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1270,7 +1326,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-15",
       "inLanguage": "en"
     },
     {
@@ -1299,7 +1355,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           "name": "What is a good wishlist to sales conversion rate on Steam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no single good rate, because it falls as wishlists grow. About 0.20 copies per wishlist in Week 1 is the all-game median, and 0.15 to 0.17 for larger launches (GameDiscoverCo). Recent releases convert about half as well as 2020 to 2022 ones: Chris Zukowski measured 0.22 copies per wishlist in the launch month for 2023 to 2025 releases against 0.45."
+            "text": "There is no single good rate, because it falls as wishlists grow. About 0.20 copies per wishlist in Week 1 is the all-game median, and 0.15 to 0.17 for larger launches (GameDiscoverCo). The benchmarks and where the sources disagree are in the guide to Steam wishlist conversion rates."
           }
         },
         {
@@ -1308,6 +1364,38 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Directional only. The best and worst performers differ by 10 to 20 times, and the games that outperform usually did so through things you can't model in advance, such as influencer virality, co-op word of mouth or being a major franchise. Check any estimate against your own Steamworks data before using it for a decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I estimate Steam revenue from wishlists?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes, regional pricing and discounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this Steam revenue calculator check a released game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only your own. Open After launch and enter your launch wishlists and Week 1 sales to see how you track against the benchmarks. You can add your Week 1 reviews as a rough cross-check. The tool does not look up what other games on Steam have earned."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need to use this Steam sales calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need your wishlist count at launch, your launch price and your launch type. Your follower count is optional and works as a sanity check on the wishlist number. You do not have to sign up or leave an email address."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much of the estimated Steam revenue do I keep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You keep less than the figure shown, because this calculator gives gross revenue: copies times your launch price. It does not work out net revenue. Net revenue is what is left after Steam's 30% cut, taxes and refunds. Regional pricing and sale discounts lower it too, because players in some countries, and anyone who buys in a sale, pay less than your launch price. To estimate net revenue, enter your launch price in the publishing break-even calculator. It shows the average net per copy after the platform cut, regional pricing, taxes and refunds, and you can change each rate. Multiply that by the copies estimated here. If a publisher funds the game, recoupment and their revenue share also apply."
           }
         }
       ]
@@ -1331,7 +1419,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Steam Sales Predictor: Wishlist to Sales Calculator",
+          "name": "Steam sales predictor: wishlist to sales and revenue calculator",
           "item": "https://spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html"
         }
       ]
@@ -1340,6 +1428,8 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 }
 </script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
@@ -1354,21 +1444,6 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 <link rel="stylesheet" href="/assets/vendor/lenis-1.3.26.css">
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1391,9 +1466,10 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1406,16 +1482,18 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1426,52 +1504,27 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">Steam Sales Predictor: Wishlist to Sales Calculator</li>
-      </ol>
-    </nav>
     <article>
-      <h1>Steam sales predictor: wishlist to sales calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-11-23">23 November 2026</time>.</p>
+      <h1>Steam sales predictor: wishlist to sales and revenue calculator</h1>
+      <p class="meta-line">Updated <time datetime="2026-12-15">15 December 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <div class="experimental-badge">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Experimental
       </div>
-      <p class="deck">Predict Steam sales from your wishlist count. Before launch: estimate Week 1, Month 1 and Year One copies sold from your wishlists. After launch: enter your actual Week 1 numbers and see how you track against benchmarks.</p>
-      <p class="answer-lead"><strong>A Steam wishlist turns into about 0.15 to 0.20 copies sold in the first week at the median, and about 0.70 copies by the end of year one.</strong> The rate falls as the wishlist count grows, and individual games land 10 to 20 times above or below it. Use the benchmarks below as a starting point, then enter your own numbers.</p>
-      <div class="bench-wrap">
-        <table class="bench-table">
-          <caption>Steam wishlist to sales benchmarks used by this calculator</caption>
-          <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Week 1 copies per wishlist, all games (used here under 10,000 wishlists)</th><td>0.20</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, all-game median</td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, over 10,000 wishlists (used here for 10,000 to 25,000)</th><td>0.17</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a></td></tr>
-            <tr><th scope="row">Week 1 copies per wishlist, over 25,000 wishlists</th><td>0.15</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a></td></tr>
-            <tr><th scope="row">Same, counting only games priced above $10</th><td>0.10</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>. The page does not say outright that this sits inside the 25,000+ group.</td></tr>
-            <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>This tool's base, inside the range. Low end from <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, April 2024</a> (27% against 22%). High end derived from <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>.</td></tr>
-            <tr><th scope="row">Year One revenue compared with Week 1 revenue (applied here to copies)</th><td>3.16x</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, 2020 to 2023 releases</td></tr>
-            <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>, 126 of 160 reader-submitted games. The figure is read from a chart.</td></tr>
-            <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>. The figures are read from a chart.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Source pages last checked on 30 November 2026. The method, limits and every constant are under Advanced settings.</p>
-      <p>Planning launch week too? Use the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">Strategic Publishing Support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
-      <a href="/resources/tools/steam-wishlist-target-calculator.html" class="calc-step-link">← Previous step: Steam Wishlist Target Calculator</a>
+      <p class="deck">Predict Steam sales from your wishlist count with this free Steam sales and revenue calculator. Before launch: estimate Week 1, Month 1 and Year One copies sold from your wishlists. After launch: enter your actual Week 1 numbers and see how you track against benchmarks.</p>
+      <p class="calc-hint">The current median wishlist to sales conversion on Steam is about 0.20 copies per wishlist in Week 1 across all games (<a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>). For games with over 25,000 wishlists at launch it is 0.15 (<a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>). The calculator uses both figures.</p>
     </article>
   </div>
 
   <div class="calc-wrap">
     <div class="calculator">
 
-      <h2 class="calc-part-header">Pre-Launch Forecast</h2>
-      <p class="calc-part-sub">Estimate your launch sales from what you know today.</p>
+      <h2 class="calc-part-header">Pre-launch forecast</h2>
+      <p class="calc-part-sub calc-hint">Estimate your launch sales from what you know today. If you start from a revenue goal, work backwards: the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> turns the net revenue you need into copies to sell, and the <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam wishlist target calculator</a> turns those copies into the wishlists you need at launch.</p>
 
       <div class="calc-group">
-        <label class="calc-label" for="wishlists">Wishlists at Launch</label>
+        <label class="calc-label" for="wishlists">Wishlists at launch</label>
         <div class="calc-hint">How many wishlists you expect on launch day. Paste it from the <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam Wishlist Target Calculator</a> or enter your own number.</div>
         <div class="calc-input-wrap">
           <input type="text" id="wishlists" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
@@ -1486,7 +1539,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       </div>
 
       <div class="calc-group">
-        <label class="calc-label" for="price">Game Price at Launch</label>
+        <label class="calc-label" for="price">Game price at launch</label>
         <div class="calc-hint">The price on your Steam store page on launch day.</div>
         <div class="calc-hint" id="price-refine-hint" hidden>Enter a price to refine the estimate.</div>
         <div class="calc-input-wrap">
@@ -1502,7 +1555,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       </div>
 
       <div class="calc-group">
-        <label class="calc-label" for="launch-type">Launch Type</label>
+        <label class="calc-label" for="launch-type">Launch type</label>
         <div class="calc-hint">Early Access launches sell roughly a third fewer copies in Month 1.</div>
         <div class="toggle-pill-group" id="launch-type" role="radiogroup" aria-label="Launch type">
           <button type="button" class="toggle-pill is-active" data-launch="full" role="radio" aria-checked="true">Full Release</button>
@@ -1544,7 +1597,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <div class="expert-body">
           <p class="calc-part-note">This section requires real data from your Steamworks dashboard. Without actual numbers, the projections below aren't meaningful.</p>
           <div class="calc-group">
-            <label class="calc-label" for="actual-week1">Actual Week 1 Sales</label>
+            <label class="calc-label" for="actual-week1">Actual Week 1 sales</label>
             <div class="calc-hint">Total copies sold in the first 7 days from your Steamworks data.</div>
             <div class="calc-input-wrap">
               <input type="text" id="actual-week1" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
@@ -1553,7 +1606,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           </div>
 
           <div class="calc-group">
-            <label class="calc-label" for="post-wishlists">Wishlists at Launch</label>
+            <label class="calc-label" for="post-wishlists">Wishlists at launch</label>
             <div class="calc-hint">Used to calculate your actual conversion rate and compare it to the median for your price and launch type. Inherits the value from Part 1 if left empty.</div>
             <div class="calc-input-wrap">
               <input type="text" id="post-wishlists" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
@@ -1565,7 +1618,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
             <summary>Optional: cross-check with Week 1 reviews</summary>
             <div class="model-details-body">
           <div class="calc-group">
-            <label class="calc-label" for="actual-reviews">Week 1 Reviews</label>
+            <label class="calc-label" for="actual-reviews">Week 1 reviews</label>
             <div class="calc-hint">Public review count at end of Week 1. Rough cross-check only: the Boxleiter method multiplies reviews by 20x to 60x, but those multipliers describe lifetime review counts, work best with 50+ reviews and are least reliable for very new games.</div>
             <div class="calc-input-wrap">
               <input type="text" id="actual-reviews" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
@@ -1577,7 +1630,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
 
           <div class="calc-result-wrap">
             <div class="calc-result calc-result-muted" aria-live="polite" id="postlaunch-card">
-              <div class="calc-result-label">Post-Launch Projections</div>
+              <div class="calc-result-label">Post-launch projections</div>
               <div id="post-empty" class="calc-empty">Enter your Week 1 sales to see projections.</div>
               <div class="recoup-grid" id="post-grid" hidden>
                 <div class="recoup-tier">
@@ -1610,7 +1663,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <div class="expert-body">
           <h3 class="expert-h">Sanity-check against followers</h3>
           <div class="calc-group">
-            <label class="calc-label" for="followers">Steam Followers (optional)</label>
+            <label class="calc-label" for="followers">Steam followers (optional)</label>
             <div class="calc-hint">A sanity check, not an input to the sales numbers. GameDiscoverCo's 2023 survey (125+ games) puts the median at 12x for unreleased games, with 7x to 20x for the vast majority, and its May 2026 data puts games above 50,000 launch wishlists at a 16.1x median. Pick a game type below to narrow the range.</div>
             <div class="calc-input-wrap">
               <input type="text" id="followers" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
@@ -1679,7 +1732,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           <span class="cta-spotlight" aria-hidden="true"></span>
           <img width="1024" height="1024" class="context-cta-figure" src="/assets/miki-transparent.png" alt="Michele Di Nardo">
           <span class="context-cta-photo-mobile">
-            <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+            <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
           </span>
           <div class="context-cta-text">
             <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
@@ -1699,13 +1752,42 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
         <h2>How do I estimate first-month and first-year Steam sales?</h2>
         <p>Start from the Week 1 estimate. Month 1 is Week 1 times 1.33 (published range 1.23 to 1.47). Year One is a range from two methods: Week 1 times 3.16 (GameDiscoverCo's median Year 1 to Week 1 ratio, applied to units) and about 0.70 copies per wishlist (Chris Zukowski, 126 of 160 reader-submitted games, 2023 to 2025 launches). The page flags the result when the two differ by more than 2x.</p>
         <h2>What is a good wishlist to sales conversion rate on Steam?</h2>
-        <p>There is no single good rate, because it falls as wishlists grow. About 0.20 copies per wishlist in Week 1 is the all-game median, and 0.15 to 0.17 for larger launches (GameDiscoverCo). Recent releases convert about half as well as 2020 to 2022 ones: Chris Zukowski measured 0.22 copies per wishlist in the launch month for 2023 to 2025 releases against 0.45.</p>
+        <p>There is no single good rate, because it falls as wishlists grow. About 0.20 copies per wishlist in Week 1 is the all-game median, and 0.15 to 0.17 for larger launches (GameDiscoverCo). The benchmarks and where the sources disagree are in the <a href="/resources/steam-wishlist-conversion.html">guide to Steam wishlist conversion rates</a>.</p>
         <h2>How accurate is a Steam sales estimator?</h2>
         <p>Directional only. The best and worst performers differ by 10 to 20 times, and the games that outperform usually did so through things you can't model in advance, such as influencer virality, co-op word of mouth or being a major franchise. Check any estimate against your own Steamworks data before using it for a decision.</p>
+        <h2>How do I estimate Steam revenue from wishlists?</h2>
+        <p>Enter your launch price. The calculator multiplies the estimated copies by that price to give implied gross revenue for Week 1 and Year One, shown under Full breakdown. The figure comes before Steam's cut, refunds, taxes, regional pricing and discounts.</p>
+        <h2>Can this Steam revenue calculator check a released game?</h2>
+        <p>Only your own. Open After launch and enter your launch wishlists and Week 1 sales to see how you track against the benchmarks. You can add your Week 1 reviews as a rough cross-check. The tool does not look up what other games on Steam have earned.</p>
+        <h2>What do I need to use this Steam sales calculator?</h2>
+        <p>You need your wishlist count at launch, your launch price and your launch type. Your follower count is optional and works as a sanity check on the wishlist number. You do not have to sign up or leave an email address.</p>
+        <h2>How much of the estimated Steam revenue do I keep?</h2>
+        <p>You keep less than the figure shown, because this calculator gives gross revenue: copies times your launch price. It does not work out net revenue.</p>
+        <p>Net revenue is what is left after Steam's 30% cut, taxes and refunds. Regional pricing and sale discounts lower it too, because players in some countries, and anyone who buys in a sale, pay less than your launch price.</p>
+        <p>To estimate net revenue, enter your launch price in the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a>. It shows the average net per copy after the platform cut, regional pricing, taxes and refunds, and you can change each rate. Multiply that by the copies estimated here. If a publisher funds the game, recoupment and their revenue share also apply.</p>
       </section>
 
       <div class="calc-notes">
         <div class="calc-notes-label">Notes</div>
+        <p class="answer-lead"><strong>A Steam wishlist turns into about 0.15 to 0.20 copies sold in the first week at the median, and about 0.70 copies by the end of year one.</strong> The rate falls as the wishlist count grows, and individual games land 10 to 20 times above or below it. Use the benchmarks below as a starting point, then enter your own numbers.</p>
+        <div class="bench-wrap">
+          <table class="bench-table">
+            <caption>Steam wishlist to sales benchmarks used by this calculator</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Week 1 copies per wishlist, all games (used here under 10,000 wishlists)</th><td>0.20</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, all-game median</td></tr>
+              <tr><th scope="row">Week 1 copies per wishlist, over 10,000 wishlists (used here for 10,000 to 25,000)</th><td>0.17</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a></td></tr>
+              <tr><th scope="row">Week 1 copies per wishlist, over 25,000 wishlists</th><td>0.15</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a></td></tr>
+              <tr><th scope="row">Same, counting only games priced above $10</th><td>0.10</td><td><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>. The page does not say outright that this sits inside the 25,000+ group.</td></tr>
+              <tr><th scope="row">Month 1 copies compared with Week 1</th><td>1.33x (range 1.23 to 1.47)</td><td>This tool's base, inside the range. Low end from <a href="https://gamalytic.com/blog/exploring-steam-wishlist-sale-ratio" target="_blank" rel="noopener noreferrer">Gamalytic, April 2024</a> (27% against 22%). High end derived from <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>.</td></tr>
+              <tr><th scope="row">Year One revenue compared with Week 1 revenue (applied here to copies)</th><td>3.16x</td><td><a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>, 2020 to 2023 releases</td></tr>
+              <tr><th scope="row">Year One copies per wishlist, 2023 to 2025 releases</th><td>about 0.70</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>, 126 of 160 reader-submitted games. The figure is read from a chart.</td></tr>
+              <tr><th scope="row">Launch-month copies per wishlist, 2023 to 2025 against 2020 to 2022</th><td>0.22 against 0.45</td><td><a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, October 2026</a>. The figures are read from a chart.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Source pages last checked on 30 November 2026. The method, limits and every constant are under Advanced settings.</p>
+        <p>Planning launch week too? Use the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>.</p>
         <ul>
           <li><strong>Experimental tool.</strong> This calculator is based on publicly available industry data, but the underlying metrics are subject to significant variance, genre-specific differences, and market conditions that no dataset fully captures. Use it to explore possible scenarios and pressure-test assumptions. Don't use it as a basis for financial decisions without cross-referencing with your own data and professional advice.</li>
           <li><strong>Where the Week 1 conversion comes from.</strong> The calculator picks a median by wishlist tier: 0.20 copies per wishlist for under 10,000 wishlists (the all-games median, no tier-specific value exists), 0.17 for 10,000 to 25,000 (median for launches above 10,000 wishlists), and 0.15 for 25,000 and above. Sources: <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a> (100+ games) and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (partly paywalled; the points cited here are visible before the paywall)</a>. For games priced above $10 the October 2025 data gives 0.10 against 0.15 overall. No source gives a figure for cheaper games, so the sub-$10 value is unsourced, and the ease between $10 and $15 is this tool's own choice that avoids a jump at $10. Gamalytic found price effects confounded with wishlist count. The low case uses about 0.025, roughly one tenth of the median, from the 2024 poll range (about one tenth to ten times the median). Results between the worst and best performers still vary by 10 to 20x.</li>
@@ -1717,7 +1799,8 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
           <li><strong>Boxleiter cross-check.</strong> Steam Page Analyzer describes the Boxleiter method as reviews times a multiplier in a 20x to 60x range, with genre defaults of 30x to 55x, 35x for indie, and a stated accuracy of 30 to 50%. It is least reliable for very new games and works best with 50+ reviews. The multipliers describe review counts over a game's life, so a Week 1 review count is a rough cross-check only. The calculator shows the full 20x to 60x band and says whether your Week 1 figure falls inside it. Source: <a href="https://www.steampageanalyzer.com/blog/steam-sales-calculator" target="_blank" rel="noopener noreferrer">Steam Page Analyzer, 2026</a></li>
           <li><strong>Estimation only.</strong> Both sections give directional indicators for exploring scenarios. The actual outcome depends on your game quality, review scores (higher review scores convert better in Gamalytic's data), price point, genre, timing, and marketing execution. This tool has not been validated against real launches yet. Cross-check the results with your own data before any financial decision.</li>
         </ul>
-        <p class="calc-notes-meta">Last reviewed against the sources above: <time datetime="2026-11-23">9 Nov 2026</time></p>
+        <p class="calc-notes-meta">Last reviewed against the sources above: <time datetime="2026-11-30">30 Nov 2026</time></p>
+        <a href="/resources/tools/steam-wishlist-target-calculator.html" class="calc-step-link">← Previous step: Steam Wishlist Target Calculator</a>
       </div>
 
     </div>
@@ -1775,7 +1858,7 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

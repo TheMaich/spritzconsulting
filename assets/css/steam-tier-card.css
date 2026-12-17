@@ -19,6 +19,13 @@
 /* Solo Dev: on hover (or keyboard focus) the feature list dims and a panel says who the tier is for. On touch screens there is no hover, so the panel is always shown above the list. */
 .sa-body{ position: relative; display: flex; flex-direction: column; flex: 1; }
 .sa-body > ul{ transition: opacity .35s var(--ease), filter .35s var(--ease); }
+/* Paid tiers: a lead line heads the list and names the tier the card builds on, in the clay italic of the card titles. It dims with the list on hover and hides with it in the phone deck. */
+.sa-lead{ margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; line-height: 1.35; text-wrap: balance; color: var(--ink); transition: opacity .35s var(--ease), filter .35s var(--ease); }
+.sa-lead em{ font-style: italic; color: var(--clay); font-variation-settings: "opsz" 96; }
+.sa-tier:hover .sa-lead, .sa-tier:focus-within .sa-lead{ opacity: .06; filter: blur(2px); }
+@media (hover: none){ .sa-tier:hover .sa-lead, .sa-tier:focus-within .sa-lead{ opacity: 1; filter: none; } }
+.sa-body:has(> ul[hidden]) > .sa-lead{ display: none; }
+@media (prefers-reduced-motion: reduce){ .sa-lead{ transition: none; } }
 .sa-for{ position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding-top: 4px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
 .sa-for .hl{ color: var(--clay); font-weight: 650; }
 .sa-for .lbl{ font-family: var(--mono); font-size: 12px; letter-spacing: 0.065em; text-transform: uppercase; color: var(--clay); }
@@ -44,7 +51,8 @@
 .sa-buy{ align-self: stretch; border: 1px solid var(--clay); color: var(--clay); background: transparent; font-weight: 600; }
 .sa-buy:hover, .sa-buy:focus-visible{ background: var(--clay); color: var(--paper); border-color: var(--clay); transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay) 22%, transparent), 0 12px 28px -10px color-mix(in srgb, var(--clay) 60%, transparent); outline: none; }
 .sa-buy:active{ transform: translateY(0); }
-.sa-tier.pick .sa-buy{ background: var(--clay); color: var(--paper); }
+/* All three tier buttons are filled clay and get the Arrow Fill hover (assets/js/arrow-fill.js), decision 12 Dec 2026 */
+.sa-tier .sa-buy{ background: var(--clay); color: var(--paper); }
 @media (prefers-reduced-motion: reduce){ .sa-buy:hover, .sa-buy:focus-visible{ transform: none; } }
 .sa-tier ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 16px; line-height: 1.5; flex: 1; color: var(--ink); }
 .sa-amts .sep{ color: var(--ink-2); opacity: .5; font-style: normal; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-scale="header" lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="canonical" href="https://spritzconsulting.com/resources/tools/game-budget-calculator.html">
@@ -36,9 +36,55 @@
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
-<link rel="stylesheet" href="/assets/css/bg-shader.css">
-<link rel="stylesheet" href="/assets/css/breadcrumbs.css?v=20261205">
-<script src="/assets/js/bg-shader.js" defer></script>
+<link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
+<script>
+/* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
+   after the scripts run (measured on the homepage: load 843 ms, first paint 1068 ms), so the
+   entrance animations played before anything was on screen. html.fp-wait pauses them
+   (page-transition.css) until the first contentful paint; window.__firstPaint resolves then,
+   with its time. Falls back after 3 s. */
+(function(){
+  var html = document.documentElement; html.classList.add('fp-wait');
+  window.__firstPaint = new Promise(function(res){
+    var d = 0, done = function(t){ if (d) return; d = 1; res(t); requestAnimationFrame(function(){ html.classList.remove('fp-wait'); }); };
+    // After the first paint, wait until frames come through smoothly (four in a row under 25 ms,
+    // at most 1.2 s): while the browser starts up WebGL or decodes images it can stop showing
+    // frames for a moment, and an entrance started then has played before it is seen. The
+    // homepage also waits for the load event, after which its 3D badge and background start.
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    var smooth = function(){
+      var t0 = performance.now(), last = t0, run = 0;
+      var tick = function(now){
+        run = now - last < 25 ? run + 1 : 0; last = now;
+        if (run >= 4 || now - t0 > 1200) done(now); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    var painted = function(){
+      if (!home || document.readyState === 'complete') return smooth();
+      addEventListener('load', function(){ setTimeout(smooth, 0); }, { once: true });
+    };
+    var watch = function(){
+      var p = 0, once = function(){ if (!p) { p = 1; painted(); } };
+      try {
+        if (performance.getEntriesByName('first-contentful-paint')[0]) once();
+        else new PerformanceObserver(function(l){ if (l.getEntriesByName('first-contentful-paint')[0]) once(); }).observe({ type: 'paint', buffered: true });
+      } catch (err) {}
+      setTimeout(function(){ done(performance.now()); }, 3000);
+    };
+    // Chrome can prerender a page before it is shown (a bookmark under the mouse, a predicted
+    // link). Nothing is on screen then, so wait until the page is shown before watching.
+    if (document.prerendering) document.addEventListener('prerenderingchange', watch, { once: true });
+    else watch();
+  });
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
+<script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
+<script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
+<link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
+<script src="/assets/js/bg-shader.js?v=20261215" defer></script>
 
 <script>
   (function(){
@@ -577,21 +623,25 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   max-width: calc(1280px * var(--kz, 1));
   margin: 0 auto;
   margin-bottom: 0;
-  padding: 28px calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
+  padding: calc(clamp(16px, 2.4vw, 32px) + 16px) calc(clamp(20px, 4vw, 56px) * var(--kz, 1)) 0;
 }
 .article-wrap article{ font-size: 18px; line-height: 1.78; }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
   font-size: clamp(48px, 8vw, 104px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
   font-variation-settings: "opsz" 96;
   margin-bottom: 32px;
+  margin-top: 0; /* the wrap padding sets the gap under the header: same as /steam-analysis/ (decision 12 Dec 2026) */
   color: var(--ink);
   text-wrap: balance;
 }
-.article-wrap .meta-line{ margin: 0 0 32px; font-size: 14px; color: var(--ink-3); }
+.article-wrap .meta-line{ margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.article-wrap .byline{ margin: 0 0 32px; font-size: 14px; color: var(--ink-2); }
+.byline a{ color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.byline a:hover{ color: var(--clay); text-decoration-color: currentColor; }
 .article-wrap .deck{
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.5;
@@ -1126,7 +1176,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
   }
   .calc-result-wrap .calc-result-label {
-    font-size: clamp(11px, 2.8vw, 13px);
+    font-size: clamp(12px, 2.8vw, 13px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1242,6 +1292,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 @media (max-width: 640px) {
   .recoup-calc-wrap {
     justify-content: center;
+    padding: 0; /* the page already has side padding; 32px more pushed the page 8px sideways on a 375px phone (audit fix, 13 Dec 2026) */
   }
 }
 
@@ -1266,7 +1317,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   color: var(--ink-3);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calc-result-breakdown .row span:last-child{
   color: var(--ink);
@@ -1468,6 +1519,24 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .calc-notes a:hover, .calc-hint a:hover{ color: var(--clay-deep); }
 
 /* Quick answers: short direct answers to the questions this tool is built for. */
+.cost-link{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--clay); }
+.cost-section{ margin: 20px 0 8px; }
+.cost-section p{ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+.cost-section h2{ margin-top: 0; }
+.cost-section a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cost-section a:hover{ color: var(--clay-deep); }
+.cost-table-wrap{ margin: 6px 0 22px; overflow-x: auto; }
+.cost-table{ width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.cost-table caption{ text-align: left; font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--ink); padding: 0 0 8px; }
+.cost-table th, .cost-table td{ text-align: left; padding: 9px 24px 9px 0; border-top: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
+.cost-table th{ font-weight: 500; color: var(--ink); }
+.cost-table td:nth-child(2), .cost-table th:nth-child(2){ text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.cost-table td:last-child{ padding-right: 0; }
+@media (max-width: 640px){
+  .cost-table th, .cost-table td{ padding-right: 14px; }
+  .cost-table td:nth-child(2){ white-space: normal; }
+}
+.calc-faq a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
 .calc-faq p{ font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 12px; }
@@ -1528,7 +1597,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 .calc-floating-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.125em;
   color: var(--clay);
   text-transform: uppercase;
@@ -1572,7 +1641,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "datePublished": "2026-05-24",
-      "dateModified": "2026-10-23",
+      "dateModified": "2026-12-15",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1633,6 +1702,14 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How much does it cost to make an indie game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the postmortems cited here, totals run from about $1,000 for a part-time solo game with no wages counted (iZBOT postmortem, 2017) to $650,000 for a team of two to three over 40 months (Judgment postmortem, 2018). HushCrasher estimates that half of solo-scale games on Steam cost less than $65,000 (HushCrasher, November 2025), and the average for small and medium studios is about $885,000 (GameDev Reports on the HushCrasher study). With a publisher, the total also includes markup, marketing and services. Enter your own figures in the calculator on this page to add them up."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What goes into a game's budget in a publishing deal?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1663,6 +1740,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 </script>
 <link rel="stylesheet" href="/assets/css/book-call.css?v=20261201d">
+<link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
+<script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
 <style>
 /* Touch targets: on coarse pointers (touch, stylus) every control clears the
@@ -1677,21 +1756,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 <link rel="stylesheet" href="/assets/vendor/lenis-1.3.26.css">
 <script src="/assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="/assets/js/smooth-scroll.js" defer></script>
-<link rel="stylesheet" href="/assets/css/page-scale.css?v=20261205">
-<!-- Desktop: keep the page hidden until page-scale.js has set the header scale (same as the homepage), so the
-     first frame shown is already at the right size. Safety net: the page shows after 2.5 s whatever happens. -->
-<script>
-  (function(){
-    try {
-      var html = document.documentElement;
-      if (!matchMedia('(min-width: 901px) and (min-height: 560px)').matches || /[?&]fit=off/.test(location.search)) return;
-      html.classList.add('ff-wait');
-      setTimeout(function(){ html.classList.remove('ff-wait'); }, 2500);
-    } catch (e) {}
-  })();
-</script>
-<script src="/assets/js/page-scale-table.js?v=20261202" defer></script>
-<script src="/assets/js/page-scale.js?v=20261202" defer></script>
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -1714,9 +1778,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
     <div class="bar-right">
       <nav class="nav" aria-label="Primary">
         <a href="/about/"><span>About</span></a>
-        <a href="/#services"><span>Consulting services</span></a>
-        <a href="/#faq"><span>FAQ</span></a>
+        <a href="/freelance-game-producer/"><span>Consulting services</span></a>
+        <a href="/steam-analysis/"><span>Steam Analysis</span></a>
         <a href="/#testimonials"><span>Testimonials</span></a>
+        <a href="/#faq"><span>FAQ</span></a>
         <a href="/resources/" class="resources-link"><span>Resources</span></a>
         <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" class="book-call-cta" data-booking="tool_header"><span>Book a call</span></a>
       </nav>
@@ -1729,16 +1794,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
   <div class="top">
-    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span> Consulting</span></span>
+    <span class="wordmark"><span>Spritz<span class="dot" aria-hidden="true"></span>Consulting</span></span>
     <button class="menu-toggle" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <nav aria-label="Mobile">
+    <a href="/" data-menu-link><span>Home</span></a>
     <a href="/about/" data-menu-link><span>About</span></a>
-    <a href="/#services" data-menu-link><span>Consulting services</span></a>
-    <a href="/#faq" data-menu-link><span>FAQ</span></a>
+    <a href="/freelance-game-producer/" data-menu-link><span>Consulting services</span></a>
+    <a href="/steam-analysis/" data-menu-link><span>Steam Analysis</span></a>
     <a href="/#testimonials" data-menu-link><span>Testimonials</span></a>
+    <a href="/#faq" data-menu-link><span>FAQ</span></a>
     <a href="/resources/" class="resources-link" data-menu-link><span>Resources</span></a>
     <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-menu-link data-booking="tool_header"><span>Book a call</span></a>
   </nav>
@@ -1749,18 +1816,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
 <main id="main">
   <div class="article-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/resources/">Resources</a></li>
-        <li aria-current="page">Publisher's Game Budget Calculator</li>
-      </ol>
-    </nav>
     <article>
       <h1>Publisher's game budget calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-10-23">23 October 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2026-12-15">15 December 2026</time>.</p>
+      <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <p class="deck">Four inputs give you one total, built for the moment a publisher asks: <em>what's the all-in number</em>.</p>
-      <p>The total is the number for the ask slide in the <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a>. Publishers check it against what the game can realistically earn, as <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a> explains.</p>
+      <p>How much does it cost to make an indie game? Half of the solo-scale games on Steam cost less than $65,000, according to a model by <a class="cost-link" href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>, and published budgets for small teams reach $650,000. See the <a class="cost-link" href="#indie-game-cost">costs by team size</a>, or add up your own budget below.</p>
+      <p>The total is the number for the ask slide in the <a href="/resources/publisher-pitch-deck-template.html">Publisher Pitch Deck Template</a>. Publishers check it against what the game can realistically earn, as <a href="/resources/publisher-pitch-risks.html">what a publisher reads in your pitch deck</a> explains. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
     </article>
   </div>
 
@@ -1862,12 +1924,32 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       <div class="calc-result-breakdown" id="breakdown"></div>
       <p class="calc-result-note"><strong>Recoupment.</strong> As a general rule, the developer doesn't see a revenue share until net sales clear this total, but this isn't written in stone. Some deals carve out marketing, tier the recoupment, or apply different rules to different cost buckets. Read the recoupment clause before assuming anything.</p>
 
+      <section class="cost-section" id="indie-game-cost" aria-labelledby="indie-game-cost-title">
+        <h2 class="calc-notes-label" id="indie-game-cost-title">Indie game development costs by team size</h2>
+        <p>Most of the cost is people's time, so the total depends on team size, on how long the work takes and on whether the founders count their own wages. The table shows what developers reported and what one large study estimated.</p>
+        <div class="cost-table-wrap">
+          <table class="cost-table">
+            <caption>Published indie game budgets</caption>
+            <thead><tr><th scope="col">Team</th><th scope="col">Cost</th><th scope="col">What it covers, and source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Solo developer, part time, about 18 months</th><td>About $1,000</td><td>Art, ads, licences and fees. The developer did not count their own time. <a href="https://www.gamedeveloper.com/business/izbot-indie-game-postmortem" target="_blank" rel="noopener noreferrer">iZBOT postmortem, 2017</a>.</td></tr>
+              <tr><th scope="row">Solo developer or a few friends</th><td>Half under $65,000</td><td>Estimates from a model, for Steam games released from 2022 to 2025 with at least 10 reviews. <a href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>.</td></tr>
+              <tr><th scope="row">3 people, about 12 months</th><td>€125,935</td><td>Includes wages. Marketing was paid by the publisher and is not included. <a href="https://www.gamedeveloper.com/business/dead-in-bermuda-post-mortem-in-numbers-part-2" target="_blank" rel="noopener noreferrer">Dead In Bermuda postmortem, 2016</a>.</td></tr>
+              <tr><th scope="row">2 to 3 people, 40 months</th><td>$650,000</td><td>Includes $94,000 of marketing and the wages the team gave up to make the game. <a href="https://www.gamedeveloper.com/business/judging-judgment-analyzing-early-access-finances-of-our-first-indie-game" target="_blank" rel="noopener noreferrer">Judgment postmortem, 2018</a>.</td></tr>
+              <tr><th scope="row">Small or medium studio</th><td>About $885,000</td><td>Average from the same model. HushCrasher puts the median at 14 times a solo game. <a href="https://gamedevreports.substack.com/p/hushcrasher-80-games-released-on" target="_blank" rel="noopener noreferrer">GameDev Reports on the HushCrasher study</a>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For comparison, the indie fund <a href="https://www.innersloth.com/outersloth/" target="_blank" rel="noopener noreferrer">Outersloth</a> says it will most likely fund games with budgets between $50,000 and $2 million.</p>
+        <p>These are mostly development costs. A publisher also counts its markup, marketing and services such as porting, QA and localisation, and recoups all of them from sales. That is why the total in a funding ask is higher than the cost of development alone. Put the total in the ask slide of the <a href="/resources/publisher-pitch-deck-template.html">publisher pitch deck template</a>, then use the <a href="/resources/tools/publishing-break-even-calculator.html">publishing break-even calculator</a> to see how many copies would pay it back.</p>
+      </section>
+
       <div class="context-cta-shell">
         <div class="context-cta">
           <span class="cta-spotlight" aria-hidden="true"></span>
           <img width="400" height="400" class="context-cta-figure" src="/assets/miki-transparent.webp" alt="Michele Di Nardo" loading="lazy" decoding="async">
           <span class="context-cta-photo-mobile">
-            <img src="/assets/miki-portrait.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
+            <img src="/assets/miki-portrait-120.webp" alt="Michele Di Nardo" width="60" height="60" loading="lazy">
           </span>
           <div class="context-cta-text">
             <p class="context-cta-line">Hi, I'm Michele (or Miki for short).</p>
@@ -1889,6 +1971,8 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 
       <section class="calc-faq" aria-label="Quick answers">
         <div class="calc-notes-label">Quick answers</div>
+        <h2>How much does it cost to make an indie game?</h2>
+        <p>In the postmortems cited here, totals run from about $1,000 for a part-time solo game with no wages counted (<a href="https://www.gamedeveloper.com/business/izbot-indie-game-postmortem" target="_blank" rel="noopener noreferrer">iZBOT postmortem, 2017</a>) to $650,000 for a team of two to three over 40 months (<a href="https://www.gamedeveloper.com/business/judging-judgment-analyzing-early-access-finances-of-our-first-indie-game" target="_blank" rel="noopener noreferrer">Judgment postmortem, 2018</a>). HushCrasher estimates that half of solo-scale games on Steam cost less than $65,000 (<a href="https://newsletter.hushcrasher.com/p/how-much-does-it-cost-to-make-a-video" target="_blank" rel="noopener noreferrer">HushCrasher, November 2025</a>), and the average for small and medium studios is about $885,000 (<a href="https://gamedevreports.substack.com/p/hushcrasher-80-games-released-on" target="_blank" rel="noopener noreferrer">GameDev Reports on the HushCrasher study</a>). With a publisher, the total also includes markup, marketing and services. Enter your own figures in the calculator on this page to add them up.</p>
         <h2>What goes into a game's budget in a publishing deal?</h2>
         <p>Development budget, publisher markup, marketing and services (porting, QA and localisation). Development is usually dev months &times; monthly burn rate, plus 20% for contingency. In most deals the developer sees no revenue share until net sales clear this total.</p>
         <h2>How much should marketing and services cost?</h2>
@@ -1939,7 +2023,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   <div class="wrap footer-meta">
     <div class="links">
       <a href="/about/"><span>About</span></a>
-      <a href="/freelance-game-producer/"><span>Freelance producer</span></a>
+      <a href="/freelance-game-producer/"><span>Freelance game producer services</span></a>
       <a href="/privacy/"><span>Privacy</span></a>
       <a href="https://www.linkedin.com/company/115837121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
         <span>LinkedIn</span>

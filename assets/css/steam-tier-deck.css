@@ -9,6 +9,7 @@
 
 .sd-wrap{ position: relative; }
 .sa-more{ display: none; }
+.sa-s{ display: none; }   /* short wording, phones only (see the end of the file) */
 .sd-controls{ display: none; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }
 .sd-btn{
   all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
@@ -80,4 +81,20 @@
   .sd-wrap[data-layout="deck"] .sa-tier{ transition: none; }
   .sa-more svg{ transition: none; animation: none !important; }
   .sd-wrap[data-layout="deck"] .sa-body > :is(ul, .sa-for):not([hidden]){ animation: none; }
+}
+
+/* Phones: the whole card fits the screen, at the size of the homepage service cards (about 530px tall, Michele,
+   16 Dec 2026). The list keeps one line per item: .sa-x marks the words phones leave out, .sa-s a shorter wording. */
+@media (max-width: 767px){
+  .sa-x{ display: none; }
+  .sa-s{ display: inline; }
+  .sd-wrap .sa-tier{ padding: 22px 22px 54px; gap: 12px; }
+  .sd-wrap .sa-price, .sd-wrap .sa-price.is-plain{ padding: 0 0 14px; justify-content: center; }
+  .sd-wrap .sa-tier ul{ font-size: 15px; line-height: 1.35; gap: 5px; padding-bottom: 12px; }
+  .sd-wrap .sa-tier li{ gap: 8px; }
+  .sd-wrap .sa-lead{ font-size: 16px; margin-bottom: 10px; padding-bottom: 8px; }
+  .sd-wrap .sa-limit{ left: 22px; right: 22px; bottom: 12px; }
+  .sd-wrap[data-layout="deck"] .sa-more{ margin: auto 0 0; }
+  .sd-wrap[data-layout="deck"] .sa-for{ gap: 8px; }
+  .sd-wrap[data-layout="deck"] .sa-for p{ font-size: 17px; }
 }
