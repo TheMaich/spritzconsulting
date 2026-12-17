@@ -22,8 +22,9 @@ bundles it, so there is nothing to copy by hand.
 The three planners and the launch outlook depend on today's date. They work in UTC calendar
 days; the pages use the visitor's local calendar.
 
-As of 5 Dec 2026 production serves only the first three tools: the directory submission
-lists those three. The other five run on staging until the listing is approved.
+Production serves all eight tools since 17 Dec 2026, after the Claude directory approved the
+connector with the first three. Tool changes need no new submission: deploy, then edit the tool
+names on the listing in the directory dashboard.
 
 ## Transport
 
@@ -77,7 +78,7 @@ route on the site. It is gated by a bearer token, so only you can call it.
 Without the header the answer is `401`. Production has no `AUTH_TOKEN`, so it stays open.
 `workers_dev = false` at the top of `wrangler.toml` keeps the production Worker off `workers.dev`.
 
-## Deploy to production (not done yet)
+## Deploy to production
 
 1. From this folder: `npx wrangler deploy`. The routes in `wrangler.toml` claim
    `spritzconsulting.com/mcp*` and `www.spritzconsulting.com/mcp*`.

@@ -28,7 +28,7 @@ const SITE = 'https://spritzconsulting.com';
 const SERVER_INFO = {
   name: 'spritz-consulting',
   title: 'Game publishing tools - Spritz Consulting',
-  version: '0.2.0',
+  version: '0.3.0',
   // Shown by clients that read serverInfo.icons. The files are the site's own app icons.
   icons: [
     { src: SITE + '/android-chrome-512x512.png', mimeType: 'image/png', sizes: ['512x512'] },
@@ -441,8 +441,8 @@ function handleMessage(msg) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          'Calculators from Spritz Consulting for game publishing deals. All money is in USD. ' +
-          'Results are estimates from the factors you pass in, not forecasts of sales.',
+          'Calculators and planners from Spritz Consulting for game publishing deals, Steam wishlists and sales, and release schedules. All money is in USD. ' +
+          'Results are planning estimates from the factors you pass in, not guarantees of sales or dates.',
       });
     }
     case 'ping':
