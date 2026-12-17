@@ -145,7 +145,7 @@ const TOOLS = [
       '1.68 is the gap GameDiscoverCo measured between games with few and many wishlists per follower (May 2026). ' +
       'Applying it in both directions is an assumption, not a measured result. Also returns the 2020-22 curve for comparison. ' +
       'This is a planning target, not a sales forecast: quality, reviews, price, genre and timing are not modelled. ' +
-      'Pairs with calculate_publishing_break_even: its copies to recoup can be the unitsTarget here.',
+      'The copies needed to recoup a budget can be the target here.',
     inputSchema: {
       type: 'object',
       properties: {

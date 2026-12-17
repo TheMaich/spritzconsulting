@@ -169,6 +169,10 @@ await test('simship rejects an unknown platform, a bad date and a past date', as
     assert.equal(r.result.isError, true, JSON.stringify(args));
   }
 });
+await test('no tool description names another tool (Google Connected Apps policy)', async () => {
+  const { tools } = (await rpc('tools/list')).result;
+  for (const t of tools) for (const o of tools) if (o !== t) assert.ok(!t.description.includes(o.name), `${t.name} names ${o.name}`);
+});
 await test('launch week call adds the Steam deadlines only with Steam', async () => {
   const withSteam = await tool('plan_launch_week', { releaseDate: '2031-03-12', platforms: ['steam'] });
   const without = await tool('plan_launch_week', { releaseDate: '2031-03-12', platforms: ['xbox'] });
