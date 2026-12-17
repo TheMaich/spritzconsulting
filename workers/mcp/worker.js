@@ -5,7 +5,7 @@
  * GET  /mcp   405 (this server never opens a server-initiated stream).
  *
  * Tools: calculate_publishing_break_even, calculate_game_budget, calculate_steam_wishlist_target,
- * plan_simship_schedule, plan_console_physical_release, plan_launch_week,
+ * plan_simship_schedule, plan_launch_week,
  * project_steam_launch_wishlists, forecast_steam_sales.
  * The maths lives in shared/calc and mirrors the site pages. The two Steam projection tools call
  * assets/js/steam-models.js, the same file the pages load.
@@ -20,7 +20,6 @@ import { breakEven } from '../../shared/calc/break-even.mjs';
 import { gameBudget } from '../../shared/calc/game-budget.mjs';
 import { wishlistTarget } from '../../shared/calc/wishlist-target.mjs';
 import { simshipSchedule } from '../../shared/calc/simship.mjs';
-import { physicalReleasePlan, TERRITORIES } from '../../shared/calc/console-physical.mjs';
 import { launchWeekPlan } from '../../shared/calc/launch-week.mjs';
 import { launchOutlook, salesForecast, BUCKETS, BURST_TYPES } from '../../shared/calc/steam.mjs';
 
@@ -28,7 +27,7 @@ const SITE = 'https://spritzconsulting.com';
 const SERVER_INFO = {
   name: 'spritz-consulting',
   title: 'Game publishing tools - Spritz Consulting',
-  version: '0.3.0',
+  version: '0.4.0',
   // Shown by clients that read serverInfo.icons. The files are the site's own app icons.
   icons: [
     { src: SITE + '/android-chrome-512x512.png', mimeType: 'image/png', sizes: ['512x512'] },
@@ -205,31 +204,6 @@ const TOOLS = [
         return `Simship schedule for ${x.inputs.releaseDate}:` + (w.length ? ' Note: ' + w.join('; ') + '.' : '');
       },
       (m) => `${m.dateText}: ${m.label} (${m.platform})`),
-  },
-  {
-    name: 'plan_console_physical_release',
-    title: 'Console physical release planner',
-    description:
-      'Works back from a release date to the latest age rating submissions, the platform certification window, the physical gold master ' +
-      'and the start of manufacturing for a boxed console game. Same model as spritzconsulting.com/resources/tools/console-physical-release-planner.html. ' +
-      'Territories pick the rating bodies: eu-uk gives PEGI and USK, na gives ESRB, jp CERO, au ACB, kr GRAC, br DJCTQ. ' +
-      'Gold master is 35 working days before release, manufacturing starts 20 working days before, and the cert window is the 40 working days before the gold master. ' +
-      'Rating lead times and approval costs are indicative starting estimates, to confirm with each rating body. Dates are calendar dates in UTC.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        releaseDate: date('Release date of the boxed edition, YYYY-MM-DD. Must be today or later.'),
-        territories: listOf(TERRITORIES, 'Territories with a physical release: eu-uk, na (US and Canada), jp, au, kr, br.'),
-      },
-      required: ['releaseDate'],
-      additionalProperties: false,
-    },
-    annotations: { title: 'Console physical release planner', ...READ_ONLY_DATED },
-    run: (a) => physicalReleasePlan(a),
-    summarize: (r) => scheduleText(r,
-      (x) => `Physical release plan for ${x.inputs.releaseDate}` + (x.inputs.territories.length ? ` (${x.inputs.territories.join(', ')})` : ' (no territories, so no rating rows)') + ':' +
-        (x.warnings.passedDeadlines.length ? ` Some deadlines have already passed (${x.warnings.passedDeadlines.map((p) => p.label).join(', ')}): submit as soon as possible and ask each rating body for its current turnaround, or move the physical release later.` : ''),
-      (m) => `${m.dateText}: ${m.label}` + (m.approvalCost ? ` (approval cost ${m.approvalCost})` : '') + (m.passed ? ' [already passed]' : '')),
   },
   {
     name: 'plan_launch_week',

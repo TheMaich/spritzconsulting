@@ -4,7 +4,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { simshipSchedule } from './simship.mjs';
-import { physicalReleasePlan } from './console-physical.mjs';
 import { launchWeekPlan } from './launch-week.mjs';
 import { launchOutlook, salesForecast } from './steam.mjs';
 import { parseISODate } from './dates.mjs';
@@ -54,27 +53,6 @@ test('simship: four platforms, external QA, 7-8 languages match the page', () =>
 test('simship: refuses past dates and an empty platform list', () => {
   assert.equal(simshipSchedule({ releaseDate: '2026-01-01', platforms: ['pc'] }, T).valid, false);
   assert.equal(simshipSchedule({ releaseDate: '2027-10-14', platforms: [] }, T).valid, false);
-});
-
-test('console physical: EU/UK, NA, JP match the page', () => {
-  const r = physicalReleasePlan({ releaseDate: '2027-10-14', territories: ['eu-uk', 'na', 'jp'] }, T);
-  // Mar 26 is 49 calendar days before 14 May. Before PR 16 the page showed Mar 25 in
-  // time zones with a 28 Mar 2027 clock change.
-  assert.deepEqual(rows(r), [
-    'Mar 26, 2027 | CERO submission (JP)',
-    'Apr 9, 2027 | ESRB submission (NA)',
-    'Apr 23, 2027 | PEGI submission (EU)',
-    'Apr 30, 2027 | USK submission (DE)',
-    'May 14, 2027 to Jul 9, 2027 | Platform certification window',
-    'Jul 9, 2027 | Physical gold master ready',
-    'Sep 16, 2027 | Manufacturing',
-    'Oct 14, 2027 | Release date',
-  ]);
-  assert.deepEqual(r.warnings.passedDeadlines, []);
-  const near = physicalReleasePlan({ releaseDate: '2027-04-20', territories: ['eu-uk', 'na', 'jp'] }, T);
-  assert.deepEqual(near.warnings.passedDeadlines.map((p) => p.label + ' ' + p.date), [
-    'CERO submission (JP) 2026-10-27', 'ESRB submission (NA) 2026-11-10', 'PEGI submission (EU) 2026-11-24', 'USK submission (DE) 2026-12-01',
-  ]);
 });
 
 test('launch week: Steam + Switch, publisher, embargo, trailer not ready match the page', () => {
@@ -141,11 +119,6 @@ test('pages still use the constants these modules mirror', () => {
   assert.ok(s.includes('if (isSummer(d)) return 0.67;'));
   assert.ok(s.includes('var SWITCH_RELEASE_OK = 5;'));
   assert.ok(s.includes('Math.max(halfBuf, SWITCH_STORE_REVIEW + SWITCH_RELEASE_OK)'));
-  const c = page('console-physical-release-planner.html');
-  assert.ok(c.includes('var goldDate = subWorkdays(release, 35);'));
-  assert.ok(c.includes('var CERT_BUFFER_WD = 40;'));
-  assert.ok(c.includes('var past = rows.filter(function(r) { return r.date < midnightToday; });'));
-  assert.ok(c.includes("ratings.push({ region: 'JP', lead: 49,"));
   const l = page('launch-week-planner-helper.html');
   assert.ok(l.includes('var STEAM_BUILD_REVIEW_DAYS = 12;'));
   assert.ok(l.includes('addBusinessDays(addDays(rel, -14), -7)'));

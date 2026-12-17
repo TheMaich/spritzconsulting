@@ -46,7 +46,7 @@ await test('tools/list returns every tool without internals', async () => {
   const r = await rpc('tools/list');
   assert.deepEqual(r.result.tools.map((t) => t.name), [
     'calculate_publishing_break_even', 'calculate_game_budget', 'calculate_steam_wishlist_target',
-    'plan_simship_schedule', 'plan_console_physical_release', 'plan_launch_week',
+    'plan_simship_schedule', 'plan_launch_week',
     'project_steam_launch_wishlists', 'forecast_steam_sales',
   ]);
   for (const t of r.result.tools) {
@@ -168,12 +168,6 @@ await test('simship rejects an unknown platform, a bad date and a past date', as
     const r = await tool('plan_simship_schedule', args);
     assert.equal(r.result.isError, true, JSON.stringify(args));
   }
-});
-await test('physical release call lists the rating bodies for the territories', async () => {
-  const r = await tool('plan_console_physical_release', { releaseDate: '2031-10-14', territories: ['eu-uk', 'jp'] });
-  const labels = r.result.structuredContent.milestones.map((x) => x.label);
-  for (const l of ['CERO submission (JP)', 'PEGI submission (EU)', 'USK submission (DE)', 'Physical gold master ready']) assert.ok(labels.includes(l), l);
-  assert.ok(!labels.includes('ESRB submission (NA)'));
 });
 await test('launch week call adds the Steam deadlines only with Steam', async () => {
   const withSteam = await tool('plan_launch_week', { releaseDate: '2031-03-12', platforms: ['steam'] });

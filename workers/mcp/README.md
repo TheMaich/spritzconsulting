@@ -9,7 +9,6 @@ site's publishing calculators as tools so Claude and other MCP clients can call 
 | `calculate_game_budget` | `/resources/tools/game-budget-calculator.html` |
 | `calculate_steam_wishlist_target` | `/resources/tools/steam-wishlist-target-calculator.html` |
 | `plan_simship_schedule` | `/resources/tools/simship-calculator.html` |
-| `plan_console_physical_release` | `/resources/tools/console-physical-release-planner.html` |
 | `plan_launch_week` | `/resources/tools/launch-week-planner-helper.html` |
 | `project_steam_launch_wishlists` | `/resources/tools/steam-launch-outlook-calculator.html` |
 | `forecast_steam_sales` | `/resources/tools/steam-sales-forecast-calculator.html` |
@@ -19,10 +18,10 @@ The maths is in `shared/calc/` (pure modules, tested in `shared/calc/calc.test.m
 the file the pages load, through `shared/calc/steam.mjs`. The Worker imports all of it; wrangler
 bundles it, so there is nothing to copy by hand.
 
-The three planners and the launch outlook depend on today's date. They work in UTC calendar
+The two planners and the launch outlook depend on today's date. They work in UTC calendar
 days; the pages use the visitor's local calendar.
 
-Production serves all eight tools since 17 Dec 2026, after the Claude directory approved the
+Production serves seven tools since 17 Dec 2026, after the Claude directory approved the
 connector with the first three. Tool changes need no new submission: deploy, then edit the tool
 names on the listing in the directory dashboard.
 
