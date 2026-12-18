@@ -44,12 +44,6 @@
   }
 
   /* ---------- Deck ---------- */
-  function sizeDeck() {
-    wrap.style.removeProperty('--tc-deck-h');
-    var h = 0;
-    cards.forEach(function (c) { c.style.height = 'auto'; h = Math.max(h, c.offsetHeight); c.style.height = ''; });
-    if (h) wrap.style.setProperty('--tc-deck-h', h + 'px');
-  }
   function poseFor(k) {
     var m = Math.min(k, 2);
     return 'translate(calc(' + m + ' * var(--tc-dx)), calc(' + (-m) + ' * var(--tc-dy)))';
@@ -75,7 +69,6 @@
       c.style.removeProperty('--tc-pose'); c.style.zIndex = ''; c.style.opacity = '';
       c.classList.remove('is-front', 'is-out'); c.removeAttribute('aria-hidden'); c.inert = false;
     });
-    wrap.style.removeProperty('--tc-deck-h');
   }
   function step(dir) {
     if (layout() !== 'deck' || busy) return;
@@ -103,7 +96,7 @@
     var l = phone.matches ? 'deck' : 'marquee';
     wrap.setAttribute('data-layout', l);
     if (l === 'marquee') { clearDeck(); addClones(); bleed(); }
-    else { clearClones(); bleed(); sizeDeck(); pose(); }
+    else { clearClones(); bleed(); pose(); }
     restart();
   }
 
@@ -137,7 +130,7 @@
   }
   /* frame-fit.js changes the page scale on resize; re-measure after it. */
   var rz = 0, rw = innerWidth;
-  addEventListener('resize', function () { if (innerWidth === rw) return; rw = innerWidth; cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { bleed(); if (layout() === 'deck') sizeDeck(); }); });
+  addEventListener('resize', function () { if (innerWidth === rw) return; rw = innerWidth; cancelAnimationFrame(rz); rz = requestAnimationFrame(bleed); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { bleed(); }).observe(wrap.parentElement);
   phone.addEventListener('change', apply);
   reduce.addEventListener('change', function () { clearClones(); apply(); });

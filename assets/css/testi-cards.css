@@ -107,10 +107,11 @@ body.is-tab-hidden .tc-track{ animation-play-state: paused; }
 @keyframes tc-marquee{ to { transform: translateX(calc(-50% - var(--tc-gap) / 2)); } }
 
 /* ---------- Phone: deck ---------- */
-.tc-wrap[data-layout="deck"] .tc-track{ display: block; position: relative; overflow: visible; padding: 0; height: calc(var(--tc-deck-h, 420px) + 2 * var(--tc-dy) + 8px); touch-action: pan-y; }
+/* All the cards share one grid cell, so the tallest one always sets the height and no text is cut,
+   even when a font or a text size arrives late (18 Dec 2026; a script measured it once before). */
+.tc-wrap[data-layout="deck"] .tc-track{ display: grid; align-items: stretch; position: relative; overflow: visible; padding: calc(2 * var(--tc-dy)) 0 8px; touch-action: pan-y; }
 .tc-wrap[data-layout="deck"] .tc{
-  position: absolute; top: calc(2 * var(--tc-dy)); left: 0; width: calc(100% - 2 * var(--tc-dx));
-  height: var(--tc-deck-h, auto);
+  grid-area: 1 / 1; min-width: 0; width: calc(100% - 2 * var(--tc-dx));
   transition: transform var(--tc-dur) var(--ease), opacity var(--tc-dur) var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
   transform: var(--tc-pose);
 }
