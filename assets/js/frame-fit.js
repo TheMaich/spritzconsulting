@@ -242,7 +242,8 @@
     var vw = root.clientWidth, vh = innerHeight;
     var on = vw >= C.minW && vh >= C.minH;
     state = { on: on, pair: false };
-    if (!on) { root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops, groups: function () { return groups(); } }; dispatchEvent(new Event('framefit')); return; }
+    if (!on) { if (TS) TS.snap(document.body);            // the reset above must not outlast this pass: a late font left phones without the five steps
+      root.style.scrollPaddingTop = ''; window.__frameFit = { k: 1, on: false, apply: apply, stops: namedStops, groups: function () { return groups(); } }; dispatchEvent(new Event('framefit')); return; }
 
     // Fixed page scale (decision 12 Dec 2026): the page is never zoomed, so the header is the same size on every
     // page and never changes as you move between them. The hero still fits the window with the steps below.

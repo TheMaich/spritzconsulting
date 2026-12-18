@@ -128,6 +128,21 @@ body.is-tab-hidden .tc-track{ animation-play-state: paused; }
   .tc::before{ background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--clay) 12%, transparent), transparent 60%); }
 }
 
+/* Phones: the whole card and its arrows fit between the header and the Book a call bar (18 Dec 2026). */
+@media (max-width: 767px){
+  .tc{ --tc-photo: 72px; --tc-logo: 32px; padding: 20px var(--tc-pad) 18px; }
+  .tc .tc-media{ margin-bottom: 10px; }
+  .tc .tc-role{ margin-top: 2px; }
+  .tc .tc-quote{ margin-top: 12px; }
+  .tc-wrap .tc-controls{ margin-top: 14px; }
+}
+/* Very short screens (iPhone SE) */
+@media (max-width: 767px) and (max-height: 600px){
+  .tc{ --tc-photo: 44px; --tc-logo: 22px; padding-top: 14px; padding-bottom: 14px; }
+  .tc .tc-media{ margin-bottom: 6px; }
+  .tc .tc-quote{ margin-top: 8px; }
+}
+
 /* Safety net: anything in the deck that reaches past the side gutters is clipped at the window
    edge, so the phone page never scrolls sideways. */
 @media (max-width: 900px){ #testimonials{ overflow-x: clip; } }
