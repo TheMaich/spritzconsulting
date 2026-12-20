@@ -43,7 +43,8 @@
     return z;
   }
   // Dialogs (the Steam order modal, frozen with the checkout) and anything marked data-ts-skip keep their own sizes.
-  var SKIP = 'dialog, [data-ts-skip]';
+  // So does the logo: its size comes from fonts.css, the same on every page.
+  var SKIP = 'dialog, [data-ts-skip], .wordmark';
   function hasText(e) {
     for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return true;
     return false;

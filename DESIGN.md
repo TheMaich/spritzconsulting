@@ -250,7 +250,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 **Display Font:** Familjen Grotesk (variable, `wght` 400–700, real italic), self-hosted, `size-adjust: 105.6%` so its x-height matches the 0.528em of the Bricolage Grotesque it replaced.
 **Body Font:** Lato (self-hosted in assets/fonts, no request to Google; system stack as fallback chain). Static cuts 300/400/700/900 + 400/700 italic — Lato has no 500 or 600, so those weights resolve to 400 and 700.
 **Label/Mono Font:** Sofia Sans Extra Condensed 600 (condensed sans, used as monospace-role), self-hosted, one weight for every requested weight, `size-adjust: 106.9%` so its cap height matches the 0.70em of the Bebas Neue it replaced.
-**Wordmark Font:** Familjen Grotesk 500, the display face ("Spritz Display"); no separate font file.
+**Wordmark Font:** Familjen Grotesk 500, the display face ("Spritz Display"); no separate font file. The logo looks the same on every page (Michele, 20 Dec 2026): its whole style, `--fs-body` size included, is in `assets/css/fonts.css` and nowhere else. Never style `.wordmark` in a page.
 
 **Character:** Editorial pairing — a characterful grotesque for display does the heavy expression, Lato keeps body warm and legible, Sofia Sans Extra Condensed does meta/labels/numerals at small sizes with tight uppercase. Sofia is "mono" by role (tickers, kickers, nav, meta) even though it's a condensed sans — chosen for editorial weight, not for monospace fidelity.
 
