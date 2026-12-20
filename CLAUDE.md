@@ -9,6 +9,24 @@ Static site on GitHub Pages behind Cloudflare. The design system is `DESIGN.md`.
 3. When you touch a part of the site listed under §7 "Known breaks", fix that break in the same change if it is small, or tell Michele it is there.
 4. When a fix lands, remove its line from "Known breaks". When Michele makes a new design decision, write it into `DESIGN.md` in the same commit.
 
+## Text sizes: only these six
+
+Default for every new page and every change (Michele, 20 Dec 2026). The sizes live at the top of `assets/css/fonts.css`; DESIGN.md §3 "The six sizes" has the values and what each is for.
+
+| Variable | Desktop | Phone | Use |
+|---|---|---|---|
+| `--fs-display` | 96px | 48px | H1 only |
+| `--fs-title` | 48px | 34px | section headings |
+| `--fs-subtitle` | 28px | 24px | card and subsection headings |
+| `--fs-body` | 18px | 18px | paragraphs, form fields, large buttons |
+| `--fs-label` | 14px | 14px | nav, buttons, labels, tables |
+| `--fs-caption` | 12px | 12px | fine print (not on the homepage) |
+
+- Write `font-size: var(--fs-...)`, never a px, rem, em or `clamp()` size, and never add a seventh size. If text does not fit, change the copy, the spacing or the weight.
+- A new page links `assets/css/fonts.css`. Text drawn on a canvas is 12px or larger.
+- Run `node scripts/check-font-sizes.mjs` before every commit that touches a page or a stylesheet. It must print OK.
+- A different size needs Michele's yes in chat, and then goes into DESIGN.md and the script.
+
 ## Copy
 
 - Plain English. No em dashes or en dashes.
