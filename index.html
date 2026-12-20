@@ -1748,6 +1748,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   line-height: 1.55;
   color: var(--ink-3);
 }
+.rate-faq-link{ white-space: nowrap; }
 .capsule-note a{ color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
 /* Phones: the whole status card fits one screen under the header (Michele, 20 Dec 2026). The photo is a round
    crop from the cap to the collar, with the speech bubble beside it instead of over it; the rows are compact. */
@@ -1761,7 +1762,6 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .hero-right .capsule-meta{ gap: 10px; margin: 0; padding-top: 16px; }
   .hero-right .meta-row{ grid-template-columns: 52px 1fr; gap: 10px; line-height: 1.4; }
   .hero-right .meta-row dt, .hero-right .capsule-note{ color: var(--ink-2); }
-  .hero-right .rate-faq-link{ white-space: nowrap; }
   .hero-right .capsule-note{ margin: 0; line-height: 1.4; }
 }
 /* The tail is turned to the left there, so its own sideways axis is the bubble's up and down. */
@@ -2962,7 +2962,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
   gap: 16px;
   margin-top: 56px;   /* lower and larger buttons fill the band's free space (Michele, 13 Dec 2026) */
 }
-@media (max-width: 560px){
+@media (max-width: 720px){   /* side by side they need about 640px plus the margins */
   .sas-ctas{ grid-auto-flow: row; }
 }
 .sas-ctas .btn{ justify-content: center; padding: 19px 32px; font-size: var(--fs-body); }
@@ -3763,7 +3763,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
 <script src="/assets/js/frame-fit.js?v=20261220" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261218" defer></script>
-<script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
+<script type="module" src="/assets/js/lanyard.js?v=20261220"></script>
 <script>
 (() => {
   // Haptic pulse on mobile reload (pull-to-refresh or browser refresh).

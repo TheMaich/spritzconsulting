@@ -11,7 +11,7 @@
  *
  * Needs: /assets/img/lanyard/cards.json and card-en-{theme}.webp, made from
  * the live card (one per theme). Regenerate them whenever the card
- * text changes.
+ * text or style changes: node scripts/capture-badge.mjs
  * Off when: no WebGL, ?badge=off, or the modules fail to load.
  * Loading: an inline script in <head> sets html.lanyard-pending on desktop before the first
  * paint, so the HTML card is never seen while the badge loads (lanyard.css). The modules are
@@ -37,7 +37,7 @@ const THREE_URL = '/assets/vendor/three-0.170.0.module.min.js';
 const RAPIER_URL = '/assets/vendor/rapier3d-compat-0.14.0.es.js';
 const ASSETS = '/assets/img/lanyard/';
 // Bump whenever the card images or cards.json are regenerated, so browsers and the CDN fetch the new set.
-const ASSETS_V = '?v=20261008';
+const ASSETS_V = '?v=20261220';
 
 // Values tuned in the lanyard lab.
 // size: share of the HTML card's height. topGap and bottomGap (px, desktop) keep the whole badge inside the first screen.
