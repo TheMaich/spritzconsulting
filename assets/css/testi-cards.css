@@ -9,7 +9,7 @@
    light in both themes, so every logo stays legible. */
 :root{
   --tc-gap: 22px; --tc-w: 350px; --tc-pad: 28px; --tc-radius: 18px; --tc-ring: 2px;
-  --tc-photo: 146px; --tc-logo: 56px; --tc-name: 22px; --tc-role: 14px; --tc-q: 17px; --tc-lh: 1.5;
+  --tc-photo: 146px; --tc-logo: 56px; --tc-name: var(--fs-body); --tc-role: var(--fs-label); --tc-q: var(--fs-body); --tc-lh: 1.5;
   --tc-mq: 65s; --tc-dur: 300ms; --tc-shade-w: 30vw; --tc-shade: .85; --tc-dx: 14px; --tc-dy: 14px;
   --logo-tile: var(--ink);
 }
@@ -55,7 +55,7 @@ html[data-theme="light"]{ --logo-tile: var(--paper-3); }
   box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--clay) 55%, transparent);
 }
 .tc-photo img{ width: 100%; height: 100%; object-fit: cover; display: block; }
-.tc-initials{ font-family: var(--serif); font-weight: 500; font-size: calc(var(--tc-photo) * .3); letter-spacing: -0.045em; color: var(--ink-2); }
+.tc-initials{ font-family: var(--serif); font-weight: 500; font-size: var(--fs-subtitle); letter-spacing: -0.045em; color: var(--ink-2); }
 .tc-logo{
   box-sizing: border-box; display: grid; place-items: center; overflow: hidden;
   position: absolute; right: calc(var(--tc-logo) * -0.22); bottom: 0;
@@ -122,7 +122,7 @@ body.is-tab-hidden .tc-track{ animation-play-state: paused; }
 /* Phone cards: smaller portrait and badge, tighter text, so the card is shorter; the clay wash
    moves to the top centre, behind the portrait. */
 @media (max-width: 900px){
-  .tc{ --tc-photo: 96px; --tc-logo: 40px; --tc-name: 20px; --tc-q: 15px; --tc-pad: 22px; --tc-lh: 1.45; }
+  .tc{ --tc-photo: 96px; --tc-logo: 40px; --tc-q: var(--fs-label); --tc-pad: 22px; --tc-lh: 1.45; }
   .tc .tc-media{ margin-bottom: 14px; }
   .tc .tc-quote{ margin-top: 16px; }
   .tc::before{ background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--clay) 12%, transparent), transparent 60%); }

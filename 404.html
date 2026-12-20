@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-xcond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261220">
 <link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
 <script>
 /* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
@@ -136,7 +136,7 @@ html{ scroll-padding-top: var(--header-h, 75px); -webkit-text-size-adjust: 100%;
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family: var(--sans);
-  font-size: 17px; line-height: 1.55;
+  font-size: var(--fs-body); line-height: 1.55;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   isolation: isolate;
 }
@@ -171,7 +171,7 @@ html{
   position: absolute; left: -9999px; top: 12px;
   background: var(--ink); color: var(--paper);
   padding: 10px 14px; border-radius: 6px;
-  font: 500 13px/1 var(--sans); letter-spacing: 0.02em;
+  font: 500 var(--fs-label)/1 var(--sans); letter-spacing: 0.02em;
   z-index: 100;
 }
 .skip:focus{ left: 12px; }
@@ -222,7 +222,7 @@ html{
 .wordmark{
   display: inline-flex; align-items: baseline; gap: 10px;
   font-family: var(--serif);
-  font-weight: 500; font-size: 20px;
+  font-weight: 500; font-size: var(--fs-body);
   font-variation-settings: "opsz" 24;
   letter-spacing: -0.01em;
 }
@@ -254,7 +254,7 @@ html{
 }
 .wordmark .role{
   font-family: var(--mono);
-  font-size: 13.5px; font-weight: 400;
+  font-size: var(--fs-label); font-weight: 400;
   color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase;
   padding-left: 12px; margin-left: 2px;
   border-left: 1px solid var(--rule);
@@ -265,7 +265,7 @@ html{
 }
 .nav a{
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.025em;
+  font-size: var(--fs-label); letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--ink-2);
   padding: 8px 14px;
@@ -341,7 +341,7 @@ html{
   padding: 6px 12px;
   min-height: 38px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -385,14 +385,14 @@ html{
 .mobile-menu nav{
   display: flex; flex-direction: column; gap: 24px;
   font-family: var(--serif);
-  font-size: 36px; font-variation-settings: "opsz" 60;
+  font-size: var(--fs-title); font-variation-settings: "opsz" 60;
   letter-spacing: -0.045em; line-height: 1;
 }
 .mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
-.mobile-menu nav a .num{ font-family: var(--mono); text-transform: uppercase; font-size: 13px; color: var(--clay); letter-spacing: 0.045em; }
+.mobile-menu nav a .num{ font-family: var(--mono); text-transform: uppercase; font-size: var(--fs-label); color: var(--clay); letter-spacing: 0.045em; }
 .mobile-menu .foot{
   margin-top: auto;
-  font-family: var(--mono); font-size: 14px; color: var(--ink-2);
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-2);
   letter-spacing: 0.025em; text-transform: uppercase;
   display: flex; justify-content: center; padding: 32px 0 16px;
   border-top: 1px solid var(--rule);
@@ -401,7 +401,7 @@ html{
 .kicker{
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase;
   color: var(--clay);
 }
 
@@ -418,7 +418,7 @@ html{
 .say-hi{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 6vw, 96px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 80;
   line-height: 0.96;
   letter-spacing: -0.055em;
@@ -435,7 +435,7 @@ html{
   padding-top: 28px;
   border-top: 1px solid var(--rule);
   font-family: var(--mono);
-  font-size: 13px; letter-spacing: 0.045em; text-transform: uppercase;
+  font-size: var(--fs-caption); letter-spacing: 0.045em; text-transform: uppercase;
   color: var(--ink-2);
 }
 .footer-meta .links{
@@ -460,7 +460,7 @@ html{
 .resources-h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 5.4vw, 76px);
+  font-size: var(--fs-display);
   font-variation-settings: "opsz" 80;
   line-height: 1.0;
   letter-spacing: -0.055em;
@@ -470,7 +470,7 @@ html{
   max-width: 22ch;
 }
 .resources-deck{
-  font-size: clamp(16px, 1.2vw, 19px);
+  font-size: var(--fs-body);
   color: var(--ink-2);
   max-width: 62ch;
   line-height: 1.55;
@@ -499,7 +499,7 @@ html{
 .res-num{
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: var(--fs-subtitle);
   letter-spacing: 0.025em;
   color: var(--clay);
   padding-top: 6px;
@@ -512,7 +512,7 @@ html{
 .res-title{
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: var(--fs-subtitle);
   font-variation-settings: "opsz" 36;
   line-height: 1.15;
   letter-spacing: -0.04em;
@@ -522,7 +522,7 @@ html{
 }
 .res-card:hover .res-title{ color: var(--clay); }
 .res-desc{
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: var(--ink-2);
   line-height: 1.55;
   margin: 0;
@@ -530,7 +530,7 @@ html{
 }
 .res-link{
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: var(--fs-label);
   letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -558,7 +558,7 @@ html{
   .menu-toggle{ display: inline-flex; }
 }
 @media (max-width: 640px){
-  .footer-meta{ font-size: 12px; }
+  .footer-meta{ font-size: var(--fs-caption); }
 }
 
 /* Aurora — drifting lime washes behind content */
@@ -614,18 +614,18 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 /* Full width (DESIGN.md section 7, Page width): the box follows the header, which page-scale.js zooms by --kz,
    so the content edges line up with the logo and the Book a call button. */
 .article-wrap article p, .article-wrap article ul{ max-width: 72ch; }
-.article-wrap article{ font-size: 18px; line-height: 1.78; }
+.article-wrap article{ font-size: var(--fs-body); line-height: 1.78; }
 .article-wrap .category{
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.125em;
   color: var(--clay);
   margin-bottom: 20px;
 }
 .article-wrap h1{
   font-family: var(--serif, var(--sans));
-  font-size: clamp(48px, 8vw, 104px);
+  font-size: var(--fs-display);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.06em;
@@ -646,13 +646,13 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   margin-bottom: 44px;
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.065em;
   color: var(--ink-3);
 }
-.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: 12px; }
+.article-wrap .meta b{ color: var(--ink); font-weight: 400; font-size: var(--fs-caption); }
 .article-wrap .deck{
-  font-size: clamp(20px, 2.4vw, 28px);
+  font-size: var(--fs-body);
   line-height: 1.5;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -667,7 +667,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .article-wrap article p a:hover{ color: var(--clay-deep); }
 .article-wrap h2{
   font-family: var(--serif);
-  font-size: clamp(26px, 3.4vw, 40px);
+  font-size: var(--fs-title);
   font-weight: 600;
   letter-spacing: -0.05em;
   font-variation-settings: "opsz" 40;
@@ -680,7 +680,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 .article-wrap .note{
   font-family: var(--serif);
-  font-size: clamp(22px, 2.8vw, 32px);
+  font-size: var(--fs-subtitle);
   font-weight: 500;
   line-height: 1.32;
   letter-spacing: -0.045em;
@@ -705,7 +705,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   display: block;
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.145em;
   color: var(--ink-3);
   margin-bottom: 18px;
@@ -722,7 +722,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .related a {
   color: var(--ink);
   text-decoration: none;
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.5;
   border-bottom: 1px solid transparent;
   transition: color .2s var(--ease), border-color .2s var(--ease);
@@ -734,7 +734,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 .related .related-note {
   display: block;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--fs-label);
   line-height: 1.6;
   margin-top: 4px;
 }
@@ -750,7 +750,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   display: inline-block;
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.145em;
   color: var(--paper);
   background: var(--clay);
@@ -769,7 +769,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 
 .tldr li {
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-2);
   padding-left: 16px;
@@ -857,7 +857,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 }
 
 .cta-card-headline {
-  font-size: clamp(20px, 3vw, 28px);
+  font-size: var(--fs-subtitle);
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -879,7 +879,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   background: var(--clay);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--fs-label);
   font-weight: 600;
   padding: 14px 28px;
   border-radius: 100px;
@@ -929,7 +929,7 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
 /* Bolder pass: editorial amplification */
 .article-wrap .deck + p::first-letter{
   font-family: var(--serif);
-  font-size: 5.6em;
+  font-size: var(--fs-display);
   font-weight: 600;
   line-height: 0.74;
   float: left;

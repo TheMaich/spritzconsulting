@@ -1,3 +1,16 @@
+/* Text sizes: six for the whole site, defined only here (Michele, 20 Dec 2026). Every font-size on every page is one
+   of these variables; never write a px, rem, em or clamp() size in a page. Show hierarchy with weight, colour and spacing. */
+:root{
+  --fs-display: 96px;    /* hero headline only */
+  --fs-title: 48px;      /* page and section headings, the one large result of a calculator */
+  --fs-subtitle: 28px;   /* card and subsection headings, secondary figures */
+  --fs-body: 18px;       /* paragraphs and default text */
+  --fs-label: 14px;      /* nav, buttons, data labels, metadata, helper text */
+  --fs-caption: 12px;    /* footnotes, dates, fine print */
+}
+@media (max-width: 1199px){ :root{ --fs-display: 72px; } }
+@media (max-width: 767px){ :root{ --fs-display: 48px; --fs-title: 34px; --fs-subtitle: 24px; } }
+
 /* Self-hosted brand fonts. Display (--serif): Familjen Grotesk, scaled with size-adjust so its
    x-height matches the Bricolage Grotesque it replaced. Labels (--mono): Sofia Sans Extra Condensed
    600, scaled so its cap height matches the Bebas Neue it replaced; one weight covers every

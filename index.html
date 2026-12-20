@@ -56,7 +56,7 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-xcond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261220">
 <link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
 <script>
 /* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
@@ -101,13 +101,13 @@
 })();
 </script>
 <link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
-<script src="/assets/js/type-steps.js?v=20261217" defer></script>
+<script src="/assets/js/type-steps.js?v=20261220" defer></script>
 <script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
 <link rel="stylesheet" href="/assets/css/arrow-fill.css?v=20261212b">
 <script src="/assets/js/arrow-fill.js?v=20261212b" defer></script>
 <link rel="stylesheet" href="assets/vendor/lenis-1.3.26.css">
 <link rel="stylesheet" href="/assets/css/bg-shader.css?v=20261215">
-<link rel="stylesheet" href="/assets/css/lanyard.css?v=20261028">
+<link rel="stylesheet" href="/assets/css/lanyard.css?v=20261220">
 <!-- Lanyard badge, desktop only: fetch the 3D modules early, and keep the HTML card hidden until the badge is ready (assets/js/lanyard.js removes the class). Phones never run the badge, so they never fetch the modules. -->
 <script>
   (function(){
@@ -128,7 +128,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/assets/css/frame-fit.css?v=20261215b">
-<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261218b">
+<link rel="stylesheet" href="/assets/css/testi-cards.css?v=20261220">
 <!-- Desktop: keep the page hidden until frame-fit.js has set the page scale, so the first frame
      shown is already at the right size (frame-fit.js removes the class and fades the page in). -->
 <script>
@@ -223,7 +223,7 @@ html.lenis [data-lenis-prevent]{ overscroll-behavior: auto; }
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family: var(--sans);
-  font-size: 17px; line-height: 1.55;
+  font-size: var(--fs-body); line-height: 1.55;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   isolation: isolate;
 }
@@ -261,7 +261,7 @@ html{
   position: absolute; left: -9999px; top: 12px;
   background: var(--ink); color: var(--paper);
   padding: 10px 14px; border-radius: 6px;
-  font: 500 13px/1 var(--sans); letter-spacing: 0.02em;
+  font: 500 var(--fs-label)/1 var(--sans); letter-spacing: 0.02em;
   z-index: 100;
 }
 .skip:focus{ left: 12px; }
@@ -373,7 +373,7 @@ body.is-tab-hidden .dot{
 .wordmark{
   display: inline-flex; align-items: baseline; gap: 10px;
   font-family: var(--serif);
-  font-weight: 500; font-size: 20px;
+  font-weight: 500; font-size: var(--fs-body);
   font-variation-settings: "opsz" 24;
   letter-spacing: -0.01em;
 }
@@ -405,7 +405,7 @@ body.is-tab-hidden .dot{
 }
 .wordmark .role{
   font-family: var(--mono);
-  font-size: 13.5px; font-weight: 400;
+  font-size: var(--fs-label); font-weight: 400;
   color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase;
   padding-left: 12px; margin-left: 2px;
   border-left: 1px solid var(--rule);
@@ -415,7 +415,7 @@ body.is-tab-hidden .dot{
 }
 .nav a{
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.025em;
+  font-size: var(--fs-label); letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--ink-2);
   padding: 8px 14px;
@@ -495,7 +495,7 @@ body.is-tab-hidden .dot{
   padding: 6px 12px;
   min-height: 38px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -541,13 +541,13 @@ body.is-tab-hidden .dot{
 .mobile-menu nav{
   display: flex; flex-direction: column; gap: 24px;
   font-family: var(--serif);
-  font-size: 36px; font-variation-settings: "opsz" 60;
+  font-size: var(--fs-title); font-variation-settings: "opsz" 60;
   letter-spacing: -0.045em; line-height: 1;
 }
 .mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
 .mobile-menu .foot{
   margin-top: auto;
-  font-family: var(--mono); font-size: 14px; color: var(--ink-2);
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-2);
   letter-spacing: 0.025em; text-transform: uppercase;
   display: flex; justify-content: center; padding: 32px 0 16px;
   border-top: 1px solid var(--rule);
@@ -560,7 +560,7 @@ body.is-tab-hidden .dot{
   position: relative;
 }
 #consultancy{ padding-top: clamp(28px, 3.5vw, 56px); padding-bottom: clamp(32px, 4vw, 64px); }
-#consultancy .about-title{ font-size: clamp(28px, 3.4vw, 44px); }
+#consultancy .about-title{ font-size: var(--fs-title); }
 /* Phones and tablets: the photo starts tilted 7deg, which reached past the window and made the page wider than the screen. */
 @media (max-width: 899px){ #consultancy, .hero{ overflow-x: clip; } }   /* .hero: the tilted card, on the narrowest phones */
 #services{ padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(16px, 2vw, 28px); }
@@ -574,7 +574,7 @@ body.is-tab-hidden .dot{
 .kicker{
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase;
   color: var(--ink-2);
 }
 .kicker .bar{
@@ -621,7 +621,7 @@ body.is-tab-hidden .dot{
 }
 .hero-intro{
   max-width: 54ch;
-  font-size: clamp(16px, 1.35vw, 20px);
+  font-size: var(--fs-body);
   color: var(--ink-2);
   line-height: 1.6;
 }
@@ -659,7 +659,7 @@ body.is-tab-hidden .dot{
   padding: 14px 22px;
   font-family: var(--sans);
   font-weight: 500;
-  font-size: 14.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.01em;
   border-radius: 999px;
   border: 1px solid transparent;
@@ -682,7 +682,7 @@ body.is-tab-hidden .dot{
 }
 .btn-ghost:hover{ border-color: var(--clay); color: var(--clay); }
 /* Larger variant for the hero and closing CTAs only */
-.btn-lg{ padding: 18px 32px; font-size: 19px; gap: 12px; }
+.btn-lg{ padding: 18px 32px; font-size: var(--fs-body); gap: 12px; }
 /* Dark theme: text on mustard takes the palette's dark mustard instead of blue-black */
 html[data-theme="dark"] .btn-primary,
 html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
@@ -849,7 +849,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 .bubble-title{
   display: block;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--fs-label);
   white-space: nowrap;
   letter-spacing: -0.005em;
 }
@@ -859,7 +859,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   font-style: normal;
   font-variation-settings: "opsz" 36;
   font-weight: 500;
-  font-size: 18px;
+  font-size: var(--fs-body);
   margin-right: 2px;
   letter-spacing: -0.04em;
 }
@@ -867,7 +867,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   display: block;
   font-style: italic;
   font-weight: 500;
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   color: var(--ink-2);
   margin-top: 2px;
   white-space: nowrap;
@@ -905,9 +905,9 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 }
 @media (max-width: 420px){
   .speech-bubble{ right: -2%; bottom: 3%; max-width: 220px; }
-  .bubble-title{ font-size: 13.5px; }
-  .bubble-title .hola{ font-size: 16px; }
-  .bubble-sub{ font-size: 12px; }
+  .bubble-title{ font-size: var(--fs-label); }
+  .bubble-title .hola{ font-size: var(--fs-body); }
+  .bubble-sub{ font-size: var(--fs-label); }
 }
 .capsule-meta{
   display: grid; gap: 14px;
@@ -918,11 +918,11 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   display: grid;
   grid-template-columns: 110px 1fr;
   gap: 14px; align-items: baseline;
-  font-size: 14px;
+  font-size: var(--fs-label);
 }
 .meta-row dt{
   font-family: var(--mono);
-  font-size: 13px; letter-spacing: 0.045em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.045em; text-transform: uppercase;
   color: var(--ink-3);
 }
 .meta-row dd{ margin: 0; color: var(--ink); }
@@ -946,7 +946,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
 .marquee::after{  right: 0; background: linear-gradient(to left, color-mix(in srgb, var(--paper-2) 100%, transparent) 0.0%, color-mix(in srgb, var(--paper-2) 95.7%, transparent) 12.5%, color-mix(in srgb, var(--paper-2) 84.4%, transparent) 25.0%, color-mix(in srgb, var(--paper-2) 68.4%, transparent) 37.5%, color-mix(in srgb, var(--paper-2) 50.0%, transparent) 50.0%, color-mix(in srgb, var(--paper-2) 31.6%, transparent) 62.5%, color-mix(in srgb, var(--paper-2) 15.6%, transparent) 75.0%, color-mix(in srgb, var(--paper-2) 4.3%, transparent) 87.5%, color-mix(in srgb, var(--paper-2) 0%, transparent) 100.0%); }
 .marquee-kicker{
   display: flex; justify-content: space-between; align-items: center;
-  font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.065em;
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.065em;
   text-transform: uppercase; color: var(--ink-2);
   padding-bottom: 20px;
 }
@@ -965,7 +965,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   color: var(--paper);
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.025em;
   padding: 7px 11px;
   border-radius: 6px;
@@ -1009,7 +1009,7 @@ html[data-theme="dark"] .btn-primary:hover{ color: var(--clay-soft); }
   place-items: center;
   font-family: var(--mono);
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.025em;
   color: var(--paper);
   background: var(--clay);
@@ -1087,7 +1087,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .testimonials-head h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(32px, 4.4vw, 54px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   line-height: 1.04;
   letter-spacing: -0.05em;
@@ -1132,7 +1132,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(18px, 1.7vw, 22px);
+  font-size: var(--fs-body);
   line-height: 1.5;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -1141,7 +1141,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .testimonial blockquote::before{
   content: "\201C";
   color: var(--clay);
-  font-size: 1.6em;
+  font-size: inherit;
   line-height: 0;
   vertical-align: -0.25em;
   margin-right: 4px;
@@ -1149,7 +1149,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .testimonial blockquote::after{
   content: "\201D";
   color: var(--clay);
-  font-size: 1.6em;
+  font-size: inherit;
   line-height: 0;
   vertical-align: -0.25em;
   margin-left: 4px;
@@ -1157,7 +1157,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .testimonial cite{
   font-style: normal;
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1187,8 +1187,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   display: flex;
   align-items: baseline;
 }
-#consultancy .step-n{ font-size: 56px; flex: none; }
-#consultancy .step h3, #consultancy .step .step-label{ font-size: 19px; }
+#consultancy .step-n{ font-size: var(--fs-title); flex: none; }
+#consultancy .step h3, #consultancy .step .step-label{ font-size: var(--fs-body); }
 
 /* About photo — scroll-linked frame reveal */
 .about-photo{
@@ -1230,7 +1230,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .about-photo figcaption{
   margin-top: 18px;
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1256,14 +1256,15 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   gap: 14px;
   font-family: var(--sans);
   font-weight: 400;
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-2);
 }
 .about-prose p{ margin: 0; }
+#consultancy.is-tight .about-prose p{ font-size: var(--fs-label); }   /* set by frame-fit.js when the second screen is short of room */
 /* Centred under the counter, a step larger than the inline buttons (Michele, 15 Dec 2026). */
 .about-cta{ margin: 32px 0 0; text-align: center; }
-.about-cta .btn{ padding: 14px 26px; font-size: 18px; }
+.about-cta .btn{ padding: 14px 26px; font-size: var(--fs-body); }
 /* Screens up to 1080p: a slightly smaller button, so the section keeps room around it. */
 @media (min-width: 901px) and (max-height: 1000px){
   .about-cta .btn{ padding: 10px 22px; }
@@ -1278,7 +1279,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .about-title{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(32px, 4.4vw, 58px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   line-height: 1.02;
   letter-spacing: -0.05em;
@@ -1287,7 +1288,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .about-copy{
   max-width: 62ch;
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -1304,7 +1305,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .services-title{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles (11 Dec 2026) */
+  font-size: var(--fs-title);   /* same as the other section titles (11 Dec 2026) */
   font-variation-settings: "opsz" 96;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -1319,7 +1320,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .services-intro p{
   max-width: 52ch;
   color: var(--ink-2);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.6;
   margin-top: calc(14px * 1.5 + 18px);
 }
@@ -1350,7 +1351,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .step-n{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 72px;
+  font-size: var(--fs-display);
   font-variation-settings: "opsz" 96;
   letter-spacing: -0.065em;
   line-height: 0.8;
@@ -1375,7 +1376,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   color: inherit;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--fs-subtitle);
   font-variation-settings: "opsz" 36;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -1383,13 +1384,13 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .step p{
   color: var(--ink-2);
-  font-size: 14.5px;
+  font-size: var(--fs-label);
   line-height: 1.55;
   margin: 0;
 }
 .step-tag{
   font-family: var(--mono);
-  font-size: 13px; letter-spacing: 0.065em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase;
   color: var(--ink-3);
   align-self: end;
 }
@@ -1411,10 +1412,10 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   justify-items: start;
 }
 .process-rail--compact .step-n{
-  font-size: 52px;
+  font-size: var(--fs-title);
 }
 .process-rail--compact .step h3, .process-rail--compact .step .step-label{
-  font-size: 17px;
+  font-size: var(--fs-body);
 }
 @media (max-width: 760px){
   .process-rail--compact{ grid-template-columns: 1fr; }
@@ -1430,7 +1431,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .faq-head h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -1444,7 +1445,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .faq-head p{
   color: var(--ink-2);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 .faq-list{
@@ -1481,7 +1482,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   flex: 1;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: var(--fs-subtitle);
   font-variation-settings: "opsz" 48;
   line-height: 1.18;
   letter-spacing: -0.043em;
@@ -1515,7 +1516,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .faq-toggle:active{ transform: scale(0.95); }
 .faq-toggle .toggle-icon{
   color: var(--paper);
-  font-size: 1.4rem;
+  font-size: var(--fs-subtitle);
   font-weight: 600;
   line-height: 1;
   display: block;
@@ -1529,7 +1530,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .faq-answer p{
   margin: 0;
-  font-size: 15.5px;
+  font-size: var(--fs-body);
 }
 .faq-answer p + p{ margin-top: 0.9em; }
 .faq-answer:not([hidden]){
@@ -1563,7 +1564,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .contact-copy h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   line-height: 1.02;
   letter-spacing: -0.055em;
@@ -1581,7 +1582,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   padding-top: 24px;
   border-top: 1px solid var(--rule);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   color: var(--ink-2);
   letter-spacing: 0;
   line-height: 1.6;
@@ -1616,14 +1617,14 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .field.wide{ grid-column: 1 / -1; }
 .field label{
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
 .field label .req{ color: var(--clay); margin-left: 2px; }
 .field input, .field textarea{
-  font: 400 16px/1.4 var(--sans);
+  font: 400 var(--fs-body)/1.4 var(--sans);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--rule);
@@ -1648,7 +1649,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .field .err{
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.045em;
+  font-size: var(--fs-label); letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--danger);
   min-height: 14px;
@@ -1661,7 +1662,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .topic-pick legend{
   padding: 0; margin-bottom: 8px;
   font-family: var(--mono);
-  font-size: 13.5px; letter-spacing: 0.045em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.045em; text-transform: uppercase;
   color: var(--ink-2);
 }
 .topic-pick legend .opt{ color: var(--ink-3); margin-left: 6px; }
@@ -1674,7 +1675,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .chip span{
   display: inline-flex; align-items: center;
   min-height: 30px; padding: 4px 12px;
-  font: 400 14px/1.2 var(--sans);
+  font: 400 var(--fs-label)/1.2 var(--sans);
   color: var(--ink-2);
   background: var(--paper);
   border: 1px solid var(--rule);
@@ -1701,7 +1702,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .form-foot small{
   font-family: var(--mono);
-  font-size: 14.5px; color: var(--ink-3);
+  font-size: var(--fs-label); color: var(--ink-3);
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
@@ -1715,12 +1716,12 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .contact-booking p{
   margin: 0;
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--fs-body);
   color: var(--ink-2);
 }
 .form-gdpr{
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
   line-height: 1.5;
   margin: 14px 0 0;
@@ -1729,7 +1730,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .form-server-err{
   display: none;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--fs-label);
   color: var(--danger);
   margin: 14px 0 0;
 }
@@ -1745,13 +1746,13 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .form-done[data-visible="true"]{ display: block; }
 .form-done h3{
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: var(--fs-subtitle);
   margin: 0 0 10px;
   color: var(--ink);
 }
 .form-done p{
   margin: 0;
-  font-size: 15.5px;
+  font-size: var(--fs-body);
   color: var(--ink-2);
   line-height: 1.6;
 }
@@ -1766,7 +1767,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 }
 .noscript-contact{
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--fs-body);
   color: var(--ink-2);
   background: var(--paper-3);
   border: 1px solid var(--rule);
@@ -1778,7 +1779,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .capsule-note{
   margin: 10px 0 0;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   line-height: 1.55;
   color: var(--ink-3);
 }
@@ -1801,7 +1802,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .say-hi{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 5.2vw, 96px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   letter-spacing: -0.06em;
   line-height: 0.9;
@@ -1815,7 +1816,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .footer-meta .links{ display: flex; gap: 20px; flex-wrap: wrap; }
 .footer-meta a{
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.045em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.045em; text-transform: uppercase;
   color: var(--ink-2);
   display: inline-flex; align-items: center; gap: 8px;
   transition: color .2s var(--ease);
@@ -1825,7 +1826,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .footer-meta a:hover .arrow{ transform: translate(2px, -2px); }
 .footer-meta .copy{
   font-family: var(--mono);
-  font-size: 14.5px; color: var(--ink-3);
+  font-size: var(--fs-label); color: var(--ink-3);
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
@@ -1906,8 +1907,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .form-grid{ grid-template-columns: 1fr; }
   .hero{ min-height: auto; padding-top: 44px; padding-bottom: 64px; }
   .hero-right{ padding: 22px; }
-  .monogram{ font-size: 76px; }
-  body{ font-size: 16px; }
+  .monogram{ font-size: var(--fs-display); }
+  body{ font-size: var(--fs-body); }
 }
 @media (max-width: 768px){
   .process-rail{ display: none; }
@@ -2022,14 +2023,14 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 .testi-head p{
   margin: 18px 0 0;
   color: var(--ink-2);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 /* Heading sized like the sibling sections (mirrors .faq-head h2) */
 .testi-head h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 96;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -2248,7 +2249,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
 <link rel="stylesheet" href="/assets/css/mobile-menu.css?v=20261216">
 <script src="/assets/js/mobile-menu.js?v=20261216" defer></script>
 
-<link rel="stylesheet" href="/assets/css/book-bar.css?v=20261202">
+<link rel="stylesheet" href="/assets/css/book-bar.css?v=20261220">
 </head>
 <body>
 <canvas id="bgShader" aria-hidden="true"></canvas>
@@ -2550,15 +2551,15 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   border-color:color-mix(in srgb, var(--clay) 35%, var(--rule));
   box-shadow:var(--shadow-md), 0 0 0 1px color-mix(in srgb, var(--clay) 18%, transparent), 0 12px 40px -16px color-mix(in srgb, var(--clay) 30%, transparent);
 }
-.svc-card h3{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(26px, 2.4vw, 32px); line-height:1.1; letter-spacing:-0.04em; text-wrap:balance; }
-.svc-lede{ margin:14px 0 0; color:var(--ink-2); font-size:15.5px; line-height:1.55; }
+.svc-card h3{ margin:0; font-family:var(--serif); font-weight:500; font-size:var(--fs-subtitle); line-height:1.1; letter-spacing:-0.04em; text-wrap:balance; }
+.svc-lede{ margin:14px 0 0; color:var(--ink-2); font-size:var(--fs-label); line-height:1.55; }
 /* Situations on hover, as the "Made for" panel of the Steam Analysis tier cards
    (assets/css/steam-tier-card.css): the list fades and blurs, the panel rises over it. */
 .svc-body{ position:relative; margin-top:20px; }
 .svc-list{ list-style:none; margin:0; padding:0; }
 .svc-for{ position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; padding-top:4px; opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .35s var(--ease), transform .35s var(--ease); }
-.svc-for .lbl{ font-family:var(--mono); font-size:12px; line-height:1; letter-spacing:.065em; text-transform:uppercase; color:var(--clay); }
-.svc-for p{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(16px, 1.25vw, 18px); letter-spacing:-0.03em; line-height:1.25; color:var(--ink); }
+.svc-for .lbl{ font-family:var(--mono); font-size:var(--fs-label); line-height:1; letter-spacing:.065em; text-transform:uppercase; color:var(--clay); }
+.svc-for p{ margin:0; font-family:var(--serif); font-weight:500; font-size:var(--fs-body); letter-spacing:-0.03em; line-height:1.25; color:var(--ink); }
 .svc-for .hl{ color:var(--clay); }
 .svc-cards > li:hover .svc-for, .svc-cards > li:focus-within .svc-for{ opacity:1; transform:none; }
 /* Everything under the description fades: the list, the boxed edition note and the related links. */
@@ -2572,7 +2573,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
 }
 @media (prefers-reduced-motion: reduce){ .svc-for, .svc-body > *{ transition:none; } .svc-for{ transform:none; } }
-.svc-list li{ padding:8px 0; border-top:1px solid var(--rule); font-size:14.5px; line-height:1.4; color:var(--ink); }
+.svc-list li{ padding:8px 0; border-top:1px solid var(--rule); font-size:var(--fs-label); line-height:1.4; color:var(--ink); }
 .svc-list li:last-child{ border-bottom:1px solid var(--rule); }
 /* Related links: no card of their own. They slide out from under the service card when the
    slide is hovered or a link in it has keyboard focus. The slide spans the card and this row,
@@ -2602,8 +2603,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .svc-for, .svc-related{ display:none; }
   .svc-cards > li:hover .svc-body > :not(.svc-for), .svc-cards > li:focus-within .svc-body > :not(.svc-for){ opacity:1; filter:none; pointer-events:auto; }
 }
-.svc-related .related-label{ font-family:var(--mono); font-size:12px; letter-spacing:.125em; text-transform:uppercase; color:var(--ink-2); margin:2px 0 0; }
-.svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:14px; text-decoration:none; }
+.svc-related .related-label{ font-family:var(--mono); font-size:var(--fs-label); letter-spacing:.125em; text-transform:uppercase; color:var(--ink-2); margin:2px 0 0; }
+.svc-related a{ display:flex; justify-content:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:var(--fs-label); text-decoration:none; }
 .svc-related a:hover{ border-color:var(--clay); color:var(--clay); }
 /* Price and button sit at the bottom of every card, so the three line up. */
 /* The link to the full services page sits under the intro, outside the cards. */
@@ -2912,7 +2913,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
     <!-- Order modal, used as is (the files are frozen, see CLAUDE.md): data-order="free"
          on the button opens the Solo Dev form here instead of going to /steam-analysis/.
          The href stays as the fallback when the script does not run. -->
-    <link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261212">
+    <link rel="stylesheet" href="/assets/css/steam-tier-card.css?v=20261220">
     <link rel="stylesheet" href="/assets/css/steam-order-modal.css?v=20261201">
     <script src="/assets/js/steam-order-modal.js?v=20261206" defer></script>
     <style>
@@ -2944,7 +2945,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-copy h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);   /* same as the other section titles */
+  font-size: var(--fs-title);   /* same as the other section titles */
   font-variation-settings: "opsz" 96;
   /* At 64px the title needs about 740px for two lines ("Know where a game
      stands / with a Steam Analysis."); the column is 700, so the title runs
@@ -2958,7 +2959,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-copy h2 em{ font-style: normal; color: var(--clay); }
 .sas-copy p{
   color: var(--ink-2);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.6;
   margin: 24px 0 0;
   max-width: 32em;
@@ -2974,8 +2975,8 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 @media (max-width: 560px){
   .sas-ctas{ grid-auto-flow: row; }
 }
-.sas-ctas .btn{ justify-content: center; padding: 19px 32px; font-size: 17px; }
-@media (max-width: 389px){ .sas-ctas .btn{ padding-left: 24px; font-size: 14px; } }   /* narrow phones: the buttons stay inside the screen */
+.sas-ctas .btn{ justify-content: center; padding: 19px 32px; font-size: var(--fs-body); }
+@media (max-width: 389px){ .sas-ctas .btn{ padding-left: 24px; font-size: var(--fs-label); } }   /* narrow phones: the buttons stay inside the screen */
 @media (max-width: 359px){ main .services-producer-cta .btn{ max-width: 100%; white-space: normal; } }
 
 /* Slide wall. Columns of deck slides scroll up and down on a tilted plane.
@@ -3091,7 +3092,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-deck ul, .sas-deck ol{ list-style: none; margin: 0; padding: 0; }
 .sas-deck-tiers{ position: relative; height: 56px; }
 .sas-deck-tier, .sas-deck-feat{ position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; color: var(--clay); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
-.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: 20px; line-height: 1.2; }
+.sas-deck-tier{ bottom: 0; padding-bottom: 34px; font-size: var(--fs-body); line-height: 1.2; }
 .sas-deck-tier::after, .sas-deck-feat::before{ content: ""; position: absolute; left: 50%; width: 1px; background: var(--clay); }
 .sas-deck-tier::after{ bottom: 6px; height: 22px; }
 .sas-deck-end{ transform: translateX(calc(-100% + 2.5em)); }
@@ -3101,7 +3102,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 .sas-deck-reel img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-shadow: -6px 0 14px -6px rgba(0,0,0,.55); filter: brightness(.82); transition: filter .35s var(--ease); }
 .sas-deck:hover .sas-deck-reel img{ filter: none; }
 .sas-deck-feats{ position: relative; z-index: 1; height: 200px; }
-.sas-deck-feat{ top: 0; padding-top: 30px; font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 36; text-transform: none; letter-spacing: -0.03em; font-size: clamp(21px, 2vw, 28px); line-height: 1.05; pointer-events: none; color: transparent; transition: color .7s cubic-bezier(.4, 0, .2, 1) .08s; } /* fading out: slower and eased (Michele, 13 Dec 2026) */
+.sas-deck-feat{ top: 0; padding-top: 30px; font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 36; text-transform: none; letter-spacing: -0.03em; font-size: var(--fs-subtitle); line-height: 1.05; pointer-events: none; color: transparent; transition: color .7s cubic-bezier(.4, 0, .2, 1) .08s; } /* fading out: slower and eased (Michele, 13 Dec 2026) */
 .sas-deck-feat::before{ top: 6px; height: 18px; opacity: 0; transition: opacity .7s cubic-bezier(.4, 0, .2, 1) .08s; }
 .sas-deck-low{ padding-top: 124px; }
 .sas-deck-low::before{ height: 112px; }
@@ -3622,7 +3623,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 
   <style>
     .field select{
-      font: 400 16px/1.4 var(--sans);
+      font: 400 var(--fs-body)/1.4 var(--sans);
       color: var(--ink);
       background: var(--paper);
       border: 1px solid var(--rule);
@@ -3706,7 +3707,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
             </div>
             <div class="hp-field" aria-hidden="true">
               <label for="f-website" tabindex="-1">Website</label>
-              <input id="f-website" name="website" tabindex="-1" autocomplete="off" />
+              <input id="f-website" name="website" style="font-size:var(--fs-label)" tabindex="-1" autocomplete="off" />
             </div>
           </div>
           <div class="form-foot">
@@ -3770,7 +3771,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="assets/vendor/lenis-1.3.26.min.js" defer></script>
 <script src="assets/js/smooth-scroll.js" defer></script>
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
-<script src="/assets/js/frame-fit.js?v=20261218" defer></script>
+<script src="/assets/js/frame-fit.js?v=20261220" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261218" defer></script>
 <script type="module" src="/assets/js/lanyard.js?v=20261212c"></script>
 <script>

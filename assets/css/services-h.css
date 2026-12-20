@@ -25,7 +25,7 @@
   #svc-h .svc-h-heading{
     display: block; flex: none; margin: 0;
     font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 96;
-    font-size: var(--svc-heading, 48px); line-height: 1; letter-spacing: -0.055em;
+    font-size: var(--fs-title); line-height: 1; letter-spacing: -0.055em;
     color: var(--ink); text-wrap: balance;
   }
 
@@ -39,7 +39,7 @@
   #svc-h .services-tab{
     min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
     font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 96;
-    font-size: var(--svc-title, 40px); line-height: 1; letter-spacing: -0.05em;
+    font-size: var(--fs-title); line-height: 1; letter-spacing: -0.05em;
     color: var(--ink-3); cursor: pointer;
     transition: color .35s var(--ease), transform .18s var(--ease);
   }
@@ -118,7 +118,7 @@
     background-color: var(--paper-3);
     background-image: radial-gradient(120% 60% at 90% 0%, color-mix(in srgb, var(--clay) 12%, transparent), transparent 60%);
     box-shadow: var(--shadow-md);
-    font-size: calc(15px * var(--fs));
+    font-size: var(--fs-label);
     scale: 1; transform-origin: 50% 50%;      /* scale, not transform: the scroll reveal owns transform */
     transition: scale .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
   }
@@ -145,7 +145,7 @@
   #svc-h .services-panel .service-toggle{ display: none; }
   #svc-h .services-panel .service-head h3{
     margin: 0; font-weight: 500; font-variation-settings: "opsz" 24;
-    font-size: calc(21px * var(--fs)); line-height: 1.15; letter-spacing: -0.01em;
+    font-size: var(--fs-subtitle); line-height: 1.15; letter-spacing: -0.01em;
     text-box: trim-start cap alphabetic;            /* top of the capitals = top padding edge */
   }
   @supports not (text-box: trim-start cap alphabetic){
@@ -157,13 +157,13 @@
     grid-column: 1 / -1; grid-row: 3; align-self: start;
     display: grid !important; gap: calc(6px * var(--fs)); columns: auto;
     margin: 0; padding: calc(12px * var(--fs)) 0 0; border-top: 1px solid var(--rule);
-    font-size: .93em;
+    font-size: var(--fs-label);
   }
-  #svc-h .services-panel .service ul li{ padding: 0 0 0 16px; border: 0; font-size: 1em; line-height: 1.4; }
+  #svc-h .services-panel .service ul li{ padding: 0 0 0 16px; border: 0; font-size: var(--fs-label); line-height: 1.4; }
   #svc-h .services-panel .service ul li::before{ top: .7em; width: 8px; }
   #svc-h .services-panel .service-related{ grid-column: 1 / -1; grid-row: 4; align-self: end; margin: 0; gap: 6px; }
-  #svc-h .services-panel .service-related .related-label{ width: 100%; font-size: .8em; }
-  #svc-h .services-panel .service-related a{ white-space: normal; padding: 6px 11px; font-size: .86em; line-height: 1.3; }
+  #svc-h .services-panel .service-related .related-label{ width: 100%; font-size: var(--fs-label); }
+  #svc-h .services-panel .service-related a{ white-space: normal; padding: 6px 11px; font-size: var(--fs-label); line-height: 1.3; }
   #svc-h .services-panel .service.is-flash{ border-color: var(--clay); box-shadow: 0 0 0 2px color-mix(in srgb, var(--clay) 45%, transparent), var(--shadow-md); }
 }
 

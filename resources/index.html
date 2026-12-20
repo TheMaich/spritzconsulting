@@ -36,7 +36,7 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-xcond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261016">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261220">
 <link rel="stylesheet" href="/assets/css/page-transition.css?v=20261215f">
 <script>
 /* First paint gate (12 Dec 2026). On a cold visit from another site the browser can paint well
@@ -150,7 +150,7 @@ html{ scroll-padding-top: var(--header-h, 75px); -webkit-text-size-adjust: 100%;
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family: var(--sans);
-  font-size: 17px; line-height: 1.55;
+  font-size: var(--fs-body); line-height: 1.55;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   isolation: isolate;
 }
@@ -185,7 +185,7 @@ html{
   position: absolute; left: -9999px; top: 12px;
   background: var(--ink); color: var(--paper);
   padding: 10px 14px; border-radius: 6px;
-  font: 500 13px/1 var(--sans); letter-spacing: 0.02em;
+  font: 500 var(--fs-label)/1 var(--sans); letter-spacing: 0.02em;
   z-index: 100;
 }
 .skip:focus{ left: 12px; }
@@ -236,7 +236,7 @@ html{
 .wordmark{
   display: inline-flex; align-items: baseline; gap: 10px;
   font-family: var(--serif);
-  font-weight: 500; font-size: 20px;
+  font-weight: 500; font-size: var(--fs-body);
   font-variation-settings: "opsz" 24;
   letter-spacing: -0.01em;
 }
@@ -268,7 +268,7 @@ html{
 }
 .wordmark .role{
   font-family: var(--mono);
-  font-size: 13.5px; font-weight: 400;
+  font-size: var(--fs-label); font-weight: 400;
   color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase;
   padding-left: 12px; margin-left: 2px;
   border-left: 1px solid var(--rule);
@@ -279,7 +279,7 @@ html{
 }
 .nav a{
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.025em;
+  font-size: var(--fs-label); letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--ink-2);
   padding: 8px 14px;
@@ -329,7 +329,7 @@ html{
   padding: 6px 12px;
   min-height: 38px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -373,13 +373,13 @@ html{
 .mobile-menu nav{
   display: flex; flex-direction: column; gap: 24px;
   font-family: var(--serif);
-  font-size: 36px; font-variation-settings: "opsz" 60;
+  font-size: var(--fs-title); font-variation-settings: "opsz" 60;
   letter-spacing: -0.045em; line-height: 1;
 }
 .mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
 .mobile-menu .foot{
   margin-top: auto;
-  font-family: var(--mono); font-size: 14px; color: var(--ink-2);
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-2);
   letter-spacing: 0.025em; text-transform: uppercase;
   display: flex; justify-content: center; padding: 32px 0 16px;
   border-top: 1px solid var(--rule);
@@ -388,7 +388,7 @@ html{
 .kicker{
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono);
-  font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase;
   color: var(--clay);
 }
 
@@ -405,7 +405,7 @@ html{
 .say-hi{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: var(--fs-title);
   font-variation-settings: "opsz" 80;
   line-height: 0.96;
   letter-spacing: -0.055em;
@@ -422,7 +422,7 @@ html{
   padding-top: 28px;
   border-top: 1px solid var(--rule);
   font-family: var(--mono);
-  font-size: 13px; letter-spacing: 0.045em; text-transform: uppercase;
+  font-size: var(--fs-caption); letter-spacing: 0.045em; text-transform: uppercase;
   color: var(--ink-2);
 }
 .footer-meta .links{
@@ -444,7 +444,7 @@ html{
 .resources-h2{
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(48px, 8vw, 104px); /* same size as the other page H1s (decision 13 Dec 2026) */
+  font-size: var(--fs-display); /* same size as the other page H1s (decision 13 Dec 2026) */
   font-variation-settings: "opsz" 96;
   line-height: 0.94;
   letter-spacing: -0.06em;
@@ -454,7 +454,7 @@ html{
 }
 .resources-h2 em{ font-style: normal; color: var(--clay); }
 .resources-deck{
-  font-size: clamp(16px, 1.2vw, 19px);
+  font-size: var(--fs-body);
   color: var(--ink-2);
   line-height: 1.55;
   margin: 0;
@@ -469,8 +469,8 @@ html{
   content: ""; position: absolute; top: 0; height: 1px; background: var(--rule);
   left: calc(clamp(20px, 4vw, 56px) * var(--kz, 1)); right: calc(clamp(20px, 4vw, 56px) * var(--kz, 1));
 }
-.resources-about h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); margin: 0 0 14px; }
-.resources-about p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; }
+.resources-about h2{ font-family: var(--serif); font-size: var(--fs-subtitle); font-weight: 600; letter-spacing: -0.04em; line-height: 1.2; color: var(--ink); margin: 0 0 14px; }
+.resources-about p{ font-size: var(--fs-body); color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; }
 .resources-about a{ color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
 .resources-about a:hover{ color: var(--clay-deep); }
 
@@ -480,8 +480,8 @@ html{
   display: flex; flex-wrap: wrap; align-items: center; gap: 22px clamp(32px, 4vw, 64px);
   padding: clamp(24px, 3vw, 36px); background: var(--paper-2); border: 1px solid var(--rule); border-radius: 16px;
 }
-.res-connector h2{ font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
-.res-connector p{ font-size: clamp(15px, 1.1vw, 17px); color: var(--ink-2); line-height: 1.6; margin: 0; }
+.res-connector h2{ font-family: var(--serif); font-size: var(--fs-subtitle); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
+.res-connector p{ font-size: var(--fs-body); color: var(--ink-2); line-height: 1.6; margin: 0; }
 .res-connector-text{ flex: 1 1 360px; min-width: 0; }
 /* Address field and setup button form one column of equal width. */
 .res-connector .res-connector-actions{ flex: 0 1 auto; min-width: 0; flex-direction: column; align-items: stretch; gap: 12px; }
@@ -490,11 +490,11 @@ html{
 .res-ai-row{ flex: 1 1 100%; }
 .res-connector-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .res-copy-field{ display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
-.res-copy-field code{ flex: 1 1 auto; min-width: 0; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 15px; color: var(--ink); }
+.res-copy-field code{ flex: 1 1 auto; min-width: 0; white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: var(--fs-label); color: var(--ink); }
 .res-copy-btn{
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
   border: 1px solid var(--clay); background: var(--clay); color: var(--paper); cursor: pointer;
-  font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
   box-shadow: 0 1px 0 color-mix(in srgb, var(--clay) 45%, #000), 0 2px 8px -2px color-mix(in srgb, var(--clay) 30%, transparent); /* tinted with the clay, not black (audit fix, 13 Dec 2026) */
   transition: background .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -522,21 +522,21 @@ html{
 .res-setup-btn{
   display: inline-flex; align-items: center; min-height: 40px; padding: 10px 20px; border-radius: 999px;
   border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: transparent;
-  font-family: var(--mono); font-size: 14px; letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase; line-height: 1;
   transition: color .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .res-setup-btn:hover, .res-setup-btn:focus-visible{ color: var(--clay); border-color: var(--clay); }
 .res-setup-btn:focus-visible{ outline: 2px solid var(--clay); outline-offset: 2px; }
 .res-ai-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 20px; border-top: 1px solid var(--rule); }
-.res-ai-label{ font-family: var(--mono); font-size: 13px; letter-spacing: 0.125em; text-transform: uppercase; color: var(--ink-2); }
+.res-ai-label{ font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.125em; text-transform: uppercase; color: var(--ink-2); }
 .res-ai-logos{ display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .res-ai-logos li{ display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--paper-3); border: 1px solid var(--rule); }
 /* Each logo in its own brand colour; black and white brands use ink (DESIGN.md section 7). */
 .res-ai-logos svg{ width: 20px; height: 20px; fill: var(--brand, var(--ink)); }
-.res-ai-more{ font-size: 15px; color: var(--ink-2); }
+.res-ai-more{ font-size: var(--fs-label); color: var(--ink-2); }
 @media (max-width: 520px){
   .res-copy-field{ flex: 1 1 100%; min-width: 0; box-sizing: border-box; flex-direction: column; align-items: stretch; padding: 12px; }
-  .res-copy-field code{ white-space: normal; overflow-wrap: anywhere; font-size: 13px; text-align: center; }
+  .res-copy-field code{ white-space: normal; overflow-wrap: anywhere; font-size: var(--fs-label); text-align: center; }
   .res-copy-btn{ justify-content: center; min-height: 44px; }
 }
 @media (max-width: 520px){ .res-setup-btn{ flex: 1 1 100%; justify-content: center; min-height: 44px; } }
@@ -562,7 +562,7 @@ html{
   border-radius: 999px;
   cursor: pointer;
   letter-spacing: -0.005em;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   border: 1px solid var(--rule);
   transition: background 180ms ease,
@@ -598,7 +598,7 @@ html{
     flex: 1 1 auto;
     min-width: 0;
     padding: 12px 16px;
-    font-size: 14px;
+    font-size: var(--fs-label);
     text-align: center;
     white-space: nowrap;
   }
@@ -654,7 +654,7 @@ html{
 .res-title{
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: var(--fs-subtitle);
   font-variation-settings: "opsz" 36;
   line-height: 1.15;
   letter-spacing: -0.04em;
@@ -664,7 +664,7 @@ html{
 }
 .res-card:hover .res-title{ color: var(--clay); }
 .res-desc{
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: var(--ink-2);
   line-height: 1.55;
   margin: 0;
@@ -690,7 +690,7 @@ html{
   border-radius: 100px;
   padding: 12px 24px;
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--fs-label);
   font-weight: 600;
   white-space: nowrap;
   transform: translate(var(--mx, 0px), var(--my, 0px));
@@ -705,7 +705,7 @@ html{
 }
 .res-more{
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -723,7 +723,7 @@ html{
   background: var(--clay);
   color: var(--paper);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-caption);
   font-weight: 600;
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -758,7 +758,7 @@ html{
   .menu-toggle{ display: inline-flex; }
 }
 @media (max-width: 640px){
-  .footer-meta{ font-size: 12px; }
+  .footer-meta{ font-size: var(--fs-caption); }
 }
 
 /* Aurora — drifting lime washes behind content */

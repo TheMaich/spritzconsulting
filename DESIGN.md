@@ -33,28 +33,28 @@ colors:
 typography:
   display:
     fontFamily: "Familjen Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(44px, 7.4vw, 112px)"
+    fontSize: "96px"
     fontWeight: 400
     lineHeight: 0.94
     letterSpacing: "-0.06em"
     fontVariation: "normal"
   headline:
     fontFamily: "Familjen Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(40px, 5.4vw, 76px)"
+    fontSize: "48px"
     fontWeight: 400
     lineHeight: 1.0
     letterSpacing: "-0.055em"
     fontVariation: "normal"
   title:
     fontFamily: "Familjen Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(22px, 2.4vw, 32px)"
+    fontSize: "28px"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.04em"
     fontVariation: "normal"
   body:
     fontFamily: "Lato, -apple-system, BlinkMacSystemFont, Segoe UI Variable Text, system-ui, sans-serif"
-    fontSize: "17px"
+    fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "normal"
@@ -198,7 +198,7 @@ components:
 
 Voice of a producer who's also a typesetter. The site reads like a printed dossier — generous serif display, tabular monospace tickers, body in a system sans. Near-black surface lit from behind by a slow mustard aurora and a permanent 5% grain, signaling craft over template. The mustard (`#E5B415`) is the same hue as the founder's portrait backdrop, so the brand color is photographic in origin, not arbitrary.
 
-Density is editorial, not SaaS. Headlines breathe at `clamp(44px, 7.4vw, 112px)`, articles cap at 860px, body holds 65–75ch. Cards exist but are reserved for genuine containers (hero deck, result panel, TL;DR, CTA, calculator input groups); the resources list is a flat divided list, not a grid of icon-tiles. Magenta (`#FF2EC8`) is present but rare — kicker accents in light theme, danger states only.
+Density is editorial, not SaaS. Headlines breathe at 96px, articles cap at 860px, body holds 65–75ch. Cards exist but are reserved for genuine containers (hero deck, result panel, TL;DR, CTA, calculator input groups); the resources list is a flat divided list, not a grid of icon-tiles. Magenta (`#FF2EC8`) is present but rare — kicker accents in light theme, danger states only.
 
 Rejects: SaaS gradient buttons; navy-and-cyan B2B template; glassmorphism beyond the header backdrop-filter; neon-on-black "fintech for crypto" vibes; gradient text; identical icon-tile card grids; nested cards.
 
@@ -254,17 +254,32 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **Character:** Editorial pairing — a characterful grotesque for display does the heavy expression, Lato keeps body warm and legible, Sofia Sans Extra Condensed does meta/labels/numerals at small sizes with tight uppercase. Sofia is "mono" by role (tickers, kickers, nav, meta) even though it's a condensed sans — chosen for editorial weight, not for monospace fidelity.
 
+### The six sizes (decision 20 Dec 2026)
+
+The whole site uses six text sizes, defined once as variables at the top of `assets/css/fonts.css`. Every `font-size` on every page is one of them. Never write a px, rem, em or `clamp()` text size in a page, and never add a seventh size: show hierarchy with weight, colour and spacing. This wins over any older size in this file.
+
+| Variable | 1200px and wider | 768 to 1199px | Phones | Use |
+|---|---|---|---|---|
+| `--fs-display` | 96px | 72px | 48px | H1 of a page, nothing else |
+| `--fs-title` | 48px | 48px | 34px | section headings, article H2, the one large result of a calculator, the footer line |
+| `--fs-subtitle` | 28px | 28px | 24px | card and subsection headings, field names in calculators, FAQ questions, secondary figures |
+| `--fs-body` | 18px | 18px | 18px | paragraphs, article intros, form fields, large call-to-action buttons |
+| `--fs-label` | 14px | 14px | 14px | nav, buttons, labels, table text, helper text |
+| `--fs-caption` | 12px | 12px | 12px | footnotes, dates, fine print |
+
+Exceptions: the homepage headline is fitted to the window (48 to 96px, §7 "Homepage text sizes"), the homepage has no caption text (its floor is 14px), and the Steam order window keeps its own sizes because the checkout is frozen. Text drawn on a chart canvas uses 12px.
+
 ### Hierarchy
-- **Display** (Familjen 400, `clamp(44px, 7.4vw, 112px)`, lh 0.94, ls -0.06em): hero H1. The emphasized phrase is set upright in clay.
-- **Headline** (Familjen 400, `clamp(40px, 5.4vw, 76px)`, lh 1.0, ls -0.055em): resources hero, calculator hero.
-- **Article H1** (Familjen 400, `clamp(48px, 8vw, 104px)`, lh 0.94, ls -0.06em): the H1 of every inner page, `/steam-analysis/` included. Decision 12 Dec 2026: every H1 uses the homepage hero style (Familjen 400, opsz 96, lh 0.94, ls -0.06em); only the size differs (the homepage hero fits the window, `/resources/` is 76px at most). This is the default for any new H1: never set an H1 to weight 600 or the old lh 1.02 again. No page is zoomed, so the same size renders the same everywhere.
-- **Article H2** (Familjen 600, `clamp(26px, 3.4vw, 40px)`, lh 1.12, ls -0.05em): top border-rule above, no number.
-- **Title** (Familjen 500, `clamp(22px, 2.4vw, 32px)`, lh 1.15, ls -0.04em): resource card title, calculator input label.
-- **Deck/Lede** (Familjen 500, `clamp(20px, 2.4vw, 28px)`, lh 1.5, ls -0.04em): article deck under H1, with bottom rule.
-- **Body** (Lato 400, 17px, lh 1.55): default site copy.
-- **Body Article** (Lato 400, 18px, lh 1.78): long-form article prose, looser for read-through.
-- **Label** (Sofia XCond 400, 14px, ls 0.065em, UPPERCASE): nav, kickers, button text, preset chips.
-- **Meta** (Sofia XCond 400, 12–13px, ls 0.125em, UPPERCASE): byline, footer, breakdown rows, category tags.
+- **Display** (Familjen 400, `--fs-display`, lh 0.94, ls -0.06em): hero H1. The emphasized phrase is set upright in clay.
+- **Headline** (Familjen 400, `--fs-title`, lh 1.0, ls -0.055em): section headings.
+- **Article H1** (Familjen 400, `--fs-display`, lh 0.94, ls -0.06em): the H1 of every inner page, `/steam-analysis/` included. Decision 12 Dec 2026: every H1 uses the homepage hero style (Familjen 400, opsz 96, lh 0.94, ls -0.06em); at the same size (only the homepage hero is fitted to the window). This is the default for any new H1: never set an H1 to weight 600 or the old lh 1.02 again. No page is zoomed, so the same size renders the same everywhere.
+- **Article H2** (Familjen 600, `--fs-title`, lh 1.12, ls -0.05em): top border-rule above, no number.
+- **Subtitle** (Familjen 500, `--fs-subtitle`, lh 1.15, ls -0.04em): resource card title, calculator input label.
+- **Deck/Lede** (Familjen 500, `--fs-body`, lh 1.5, ls -0.04em): article deck under H1, with bottom rule.
+- **Body** (Lato 400, `--fs-body`, lh 1.55): default site copy.
+- **Body Article** (Lato 400, `--fs-body`, lh 1.78): long-form article prose, looser for read-through.
+- **Label** (Sofia XCond 400, `--fs-label`, ls 0.065em, UPPERCASE): nav, kickers, button text, preset chips.
+- **Meta** (Sofia XCond 400, `--fs-caption`, ls 0.125em, UPPERCASE): byline, footer, breakdown rows, category tags.
 
 ### Named Rules
 
@@ -276,7 +291,7 @@ The system runs on a single saturated brand color against a tinted near-black or
 
 **The Mono-For-Numbers Rule.** Any numeric value rendered in chrome (breakdown rows, calc result, prices) uses `font-variant-numeric: tabular-nums`.
 
-**The Five-Sizes Rule (homepage, 13 Dec 2026).** The homepage shows at most five text sizes on screen: 96px (hero headline, footer line), 48px (section titles), 28px (card titles, FAQ questions, numbers, names), 18px (body, intros, buttons) and 14px (nav, labels, small print; the smallest homepage text). New homepage text uses one of these steps; never add a sixth size. `assets/js/type-steps.js` snaps every text to its nearest step on screen, zoomed sections included, so a CSS size only picks the step. Dialogs and `data-ts-skip` elements are exempt. Details in §7 "Homepage text sizes".
+**The Five-Sizes Rule (homepage, 13 Dec 2026).** The homepage shows at most five text sizes on screen: 96px (hero headline), 48px (section titles, footer line), 28px (card titles, FAQ questions, numbers, names), 18px (body, intros, buttons) and 14px (nav, labels, small print; the smallest homepage text). These are the site's six sizes without caption, and phones use the phone values (48, 34, 24, 18, 14). New homepage text uses one of these steps; never add a sixth size. `assets/js/type-steps.js` snaps every text to its nearest step on screen, zoomed sections included, so a CSS size only picks the step. Dialogs and `data-ts-skip` elements are exempt. Details in §7 "Homepage text sizes".
 
 **The Label-Caps Rule.** Everything set in --mono is uppercase. Sofia Sans has lowercase glyphs (Bebas Neue had none), so every rule that sets font-family: var(--mono) also sets text-transform: uppercase; the form fields use --mono-data and keep the case the visitor types.
 
@@ -311,7 +326,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Filter Chips
 - **Container** (`.res-filters`): rule-bordered pill bar, paper-3 fill, 5px inner padding, holds chip group as a segmented control.
-- **Chip** (`.res-filter-btn`): pill, `12px 22px` (side padding about 1.8 times the vertical, §7 tip 13; was `13px 48px` until 5 Dec 2026), weight 600, 16px size. Default — transparent fill, rule border, ink text. Hover → border `ink-3`. Active → ink fill, paper text, ink border.
+- **Chip** (`.res-filter-btn`): pill, `12px 22px` (side padding about 1.8 times the vertical, §7 tip 13; was `13px 48px` until 5 Dec 2026), weight 600, `--fs-body` (`--fs-label` on phones). Default — transparent fill, rule border, ink text. Hover → border `ink-3`. Active → ink fill, paper text, ink border.
 - Mobile (`<768px`): chips flex to fill row, padding shrinks to `12px 16px`.
 
 ### Cards / Containers
@@ -319,13 +334,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **TL;DR card:** paper-2 fill, rule border, radius 14px, `padding: 32px 34px`. Label is a clay pill with paper text, 12px Sofia XCond, ls 0.145em. List items get a clay `·` bullet.
 - **CTA card:** paper-2 fill, rule border, radius 16px, `padding: 48px`. `::before` adds a soft clay radial wash at 100% 50%. Hover scales 1.025, clay-mix border, clay-tinted box-shadow; `::after` gradient frame fades in. The whole card is the hover target. (Single-column on mobile.)
 - **Resource card (`.res-card`):** flat divided row, `border-bottom: 1px solid rule`, 56px icon column + 1fr body, CTA pill on the right. Hover bg → 4%-mix clay tint, title color → clay, icon → clay-deep. Below 768px the icon is hidden and the row stacks.
-- **Topic card (`.topic-card`):** a link card that jumps to an H2 group on a long reference page, so the page opens on a few groups instead of a long list of single items. Paper-2 fill, rule border, radius 14px, `shadow-sm`, `padding: 22px 24px`; title in `--serif` 21px, one-sentence description in `ink-2`, term count as a `--mono` label at the bottom. Hover: clay-mix border, 4% clay tint, `shadow-md`, title turns clay. Two columns, one below 640px; no icons. Used on `/resources/publishing-deal-glossary.html` (decision 6 Dec 2026, Michele).
+- **Topic card (`.topic-card`):** a link card that jumps to an H2 group on a long reference page, so the page opens on a few groups instead of a long list of single items. Paper-2 fill, rule border, radius 14px, `shadow-sm`, `padding: 22px 24px`; title in `--serif` `--fs-subtitle`, one-sentence description in `ink-2`, term count as a `--mono` label at the bottom. Hover: clay-mix border, 4% clay tint, `shadow-md`, title turns clay. Two columns, one below 640px; no icons. Used on `/resources/publishing-deal-glossary.html` (decision 6 Dec 2026, Michele).
 - **Icon (`.res-icon`):** no box. A 44px slot holds a 36px clay line icon at 1.75 stroke-width. Each tool has its own icon; articles share a document icon and decks a screen icon, so the icon tells the type (decision 5 Dec 2026).
 
 ### Inputs
 - **Wrap** (`.calc-input-wrap`): paper-2 fill, rule border, radius 8px, overflow hidden so the prefix/suffix chips read as integral parts. Focus-within → clay border.
 - **Prefix/Suffix** (`.calc-currency`, `.calc-suffix`): paper-3 fill, ink-3 mono text, `padding: 14px 16px`, divided by 1px rule line.
-- **Input** (`.calc-input`): transparent fill, ink text, Lato 16px, padding `14px 16px`. Webkit spinners dimmed to opacity 0.3. Wheel-blur on number inputs (JS) to prevent scroll-jumping values.
+- **Input** (`.calc-input`): transparent fill, ink text, Lato `--fs-body`, padding `14px 16px`. Webkit spinners dimmed to opacity 0.3. Wheel-blur on number inputs (JS) to prevent scroll-jumping values.
 
 ### Checkbox
 - **Control:** the native `<input type="checkbox">`, never a custom replacement. `accent-color: clay`, 17px, `cursor: pointer`.
@@ -391,8 +406,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 
 ### Result Card
 - **Surface** (`.calc-result`): clay-mix paper-2 (6% clay tint), clay-mix rule border (28%), radius 14px, dual shadow (inner 1px clay highlight + soft drop).
-- **Label**: serif 500, opsz 36, sized `clamp(24px, 2.8vw, 32px)`, with an upright clay `Σ` prefix and a clay-tinted rule extending to the right.
-- **Value**: serif 600, `clamp(56px, 10vw, 104px)`, ls -0.045em, opsz 96, tabular-nums.
+- **Label**: serif 500, opsz 36, sized `--fs-subtitle`, with an upright clay `Σ` prefix and a clay-tinted rule extending to the right.
+- **Value**: serif 600, `--fs-title`, ls -0.045em, opsz 96, tabular-nums.
 - **Breakdown rows**: Sofia XCond 13px mono, ls 0.045em, tabular-nums, separated by 1px clay-tinted rule.
 
 ### Nav Hover
@@ -434,13 +449,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Bar:** sticky, `backdrop-filter: saturate(140%) blur(14px)`, paper at 82% opacity. Scrolled state → 92% opacity, rule-soft bottom border.
 - **Links:** Sofia XCond 14px ls 0.025em UPPERCASE, ink-2 default. Hover → text turns ink, no underline. Active → clay outline pill, clay text; only Book a call is filled.
 - **Header order (decision 3 Dec 2026, replacing the 2 Dec dropdown; Steam Analysis added and Testimonials moved before FAQ 11 Dec 2026):** About, Consulting services, Steam Analysis, Testimonials, FAQ, Resources, Book a call. On the homepage the Testimonials section also comes before the FAQ. "Steam Analysis" links to `/steam-analysis/` on every page and is the active pill there. With seven links the header nav gives way to the menu button below 860px on the homepage and below 960px on the other pages. "About" is a plain link to `/about/`; the page is called "About" in the header, mobile menu, footer and BreadcrumbList JSON-LD, and the homepage section links to it with the yellow button "See my experience", centred under the stats counter with an 18px label, 56px tall, or 48px tall in desktop windows up to 1000px high (decision 15 Dec 2026, in place of the "More about me" text link). No dropdown. Every page has the same header and mobile menu. On `/about/` the About pill is active.
-- **Resources H1 (decision 13 Dec 2026):** "Free publishing and production <em>resources</em>" uses the same size as the other page H1s (`clamp(48px, 8vw, 104px)`), sentence case and a clay accent word, like /steam-analysis/, /about/ and /freelance-game-producer/.
+- **Resources H1 (decision 13 Dec 2026):** "Free publishing and production <em>resources</em>" uses the same size as the other page H1s (`--fs-display`), sentence case and a clay accent word, like /steam-analysis/, /about/ and /freelance-game-producer/.
 - **Mobile menu Home link (decision 13 Dec 2026):** the mobile menu starts with "Home" on every page (`/`; `#top` with `aria-current="page"` on the homepage). The desktop header has no Home item: the wordmark leads home.
 - **Consulting services (decision 10 Dec 2026):** the header and mobile menu link "Consulting services" goes to `/freelance-game-producer/` on every page, the homepage included (it used to jump to `#services`). That page is named "Freelance game producer services" everywhere: H1 (clay on "game producer"), `<title>`, og and twitter titles, schema WebPage, Service and breadcrumb names, the breadcrumb, the footer link, and `llms.txt`. On the homepage the button under the services intro, outside the carousel, reads "See all the consulting services I offer" (Michele's decision 10 Dec 2026, an exception to the naming rule above). Never "Freelance producer" or "Freelance indie game producer". The URL stays. The homepage hero has no "See consulting services" button since 11 Dec 2026; its only button is "Book a 30-minute call". On `/freelance-game-producer/` the Consulting services pill is active.
 - **Resources link:** same colour as the other nav links.
 - **Book a call:** the one filled clay button in the nav (`assets/css/book-call.css`), with a pulse ring.
 - **Phone bottom bar:** 768px and narrower (`assets/css/book-bar.css`, `assets/js/book-bar.js`): a floating card in the style of the calculators' sticky result panel (small uppercase label over a large figure, with the button on the right), inside the page gutters, 24px above the bottom edge. Homepage: "Book a call", shown between the hero and the contact section. Steam Analysis: "Pick your tier", jumps to `#versions`, shown once the tier cards have scrolled away and kept to the end of the page.
-- **Mobile menu:** full-bleed paper overlay, serif 36px (opsz 60) nav list, no numbers. The menu button and its X are round, like the X of the Steam order window (decision 16 Dec 2026): 44px, rule border, no fill, clay on hover and keyboard focus. The menu opens and closes with that window's animations, 280ms on `--ease`: the sheet fades, the links rise 12px, and the X pops in with a quarter turn while the menu button turns away; closing plays them backwards. The X sits exactly where the menu button was. A link to another page closes the menu at once, so the page transition starts clean. Source: `assets/css/mobile-menu.css` and `assets/js/mobile-menu.js`, on every page with the menu, after `book-call.css`. Off under reduced motion.
+- **Mobile menu:** full-bleed paper overlay, serif `--fs-title` nav list, no numbers. The menu button and its X are round, like the X of the Steam order window (decision 16 Dec 2026): 44px, rule border, no fill, clay on hover and keyboard focus. The menu opens and closes with that window's animations, 280ms on `--ease`: the sheet fades, the links rise 12px, and the X pops in with a quarter turn while the menu button turns away; closing plays them backwards. The X sits exactly where the menu button was. A link to another page closes the menu at once, so the page transition starts clean. Source: `assets/css/mobile-menu.css` and `assets/js/mobile-menu.js`, on every page with the menu, after `book-call.css`. Off under reduced motion.
 
 ### Signature Components
 
@@ -485,7 +500,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Do** apply `font-variant-numeric: tabular-nums` to every chrome number (breakdown values, calculator results, prices).
 - **Do** colour the emphasized phrase in headlines clay (`<em>`) and keep it upright (`font-style: normal`).
 - **Do** keep CTA cards, TL;DR cards, and result cards at radius 14–18px; pills at 999px; inputs at 8px.
-- **Do** clamp display sizes (`clamp(44px, 7.4vw, 112px)`) and clamp section padding (`clamp(80px, 12vw, 160px)`).
+- **Do** take text sizes from the six `--fs-` variables and clamp section padding (`clamp(80px, 12vw, 160px)`).
 - **Do** keep grain + aurora running but barely visible (opacity 0.05 / 0.42). Pause on `prefers-reduced-motion` and `body.is-tab-hidden`.
 - **Do** tint shadows with clay at low alpha; black hairline grounds, clay glow signals brand.
 - **Do** apply `cubic-bezier(0.16, 1, 0.3, 1)` as the default ease for hover and state transitions.
@@ -596,19 +611,19 @@ Every framed section puts its title 40px under the header (Michele, 13 Dec 2026,
 
 The homepage shows five text sizes on screen and no more (Michele asked for at most five after a count found 29 at 1755 by 918). The steps:
 
-- **96px:** hero headline, the footer line "Say Ciao, anytime." On windows where a 96px headline does not fit, both take the fitted headline size instead (between 48 and 96px), so there are still five sizes.
-- **48px:** section titles (Experience, Services, Steam Analysis, Testimonials, FAQ, Contact).
+- **96px:** hero headline. On windows where a 96px headline does not fit, it takes the fitted size instead (between 48 and 96px), so there are still five sizes.
+- **48px:** section titles (Experience, Services, Steam Analysis, Testimonials, FAQ, Contact) and the footer line "Say Ciao, anytime." (was 96px until 20 Dec 2026).
 - **28px:** card titles, FAQ questions, Experience numbers, names.
 - **18px:** body text, intros, buttons, logo.
 - **14px:** nav, labels, small print. This is also the smallest text on the homepage.
 
-`assets/js/type-steps.js` moves every element with its own text to the step nearest (on a log scale) to the size its CSS gives it, on every page width. Inside a section that frame-fit.js zooms, the font size is the step divided by the zoom, so the text still shows at the step. The hero headline is fitted to the window first and then takes 96px, or its fitted size where 96px does not fit (up to 4% over still counts as 96px; the hero padding gives the few px back). Fixed 17 Dec 2026: before, it fell straight to 48px on windows such as 1233 by 843, where about 87px fits. On the second screen the My Experience zoom goes down until the strips and Experience fit with the text at its step. The CSS sizes in `index.html` stay as they are: they choose the step, the script sets the size. Dialogs keep their own sizes (the Steam order modal is frozen with the checkout), and so does anything marked `data-ts-skip`. The lanyard badge in the hero is a picture of the card (screenshots used as its texture), so its text keeps the sizes it had when the screenshots were taken until they are captured again.
+`assets/js/type-steps.js` reads the steps from the variables in `fonts.css` and moves every element with its own text to the step nearest (on a log scale) to the size its CSS gives it, on every page width. Inside a section that frame-fit.js zooms, the font size is the step divided by the zoom, so the text still shows at the step. The hero headline is fitted to the window first and then takes 96px, or its fitted size where 96px does not fit (up to 4% over still counts as 96px; the hero padding gives the few px back). Fixed 17 Dec 2026: before, it fell straight to 48px on windows such as 1233 by 843, where about 87px fits. On the second screen the My Experience zoom goes down until the strips and Experience fit with the text at its step. When even that leaves less than 30px to spare, frame-fit.js sets `is-tight` on My Experience and its paragraphs take 14px, so the title keeps its distance from the strip above. The CSS variable on an element chooses the step, the script sets the size. Dialogs keep their own sizes (the Steam order modal is frozen with the checkout), and so does anything marked `data-ts-skip`. The lanyard badge in the hero is a picture of the card (screenshots used as its texture), so its text keeps the sizes it had when the screenshots were taken until they are captured again.
 
 ### Homepage nav dot (decision 13 Dec 2026)
 
 On the homepage a 5px clay dot sits 4px under the nav link whose page matches the section on screen: About for My Experience, Consulting services for Services, Steam Analysis for Steam Analysis. From the top of My Experience to the end of Steam Analysis the dot belongs to the last of those sections whose top has crossed the line 45% down the frame, so the games strip between My Experience and Services never drops it. Sections without a page of their own (hero, Testimonials, FAQ, Contact) show no dot; Testimonials and FAQ keep their outline. Motion follows the animation principles (Michele, 13 Dec 2026): between links the head leaves first (`cubic-bezier(.3, 0, .1, 1.12)`, a hair of overshoot), the tail waits 10% of the move and catches up (`cubic-bezier(.65, 0, .25, 1)`), and the dot stretches into a thinner bar while it travels, keeping about the same area, then settles round; the move takes 400 to 640ms by distance. It pops in with overshoot over 440ms (`cubic-bezier(.34, 1.56, .64, 1)`) and shrinks out over 200ms. Reduced motion places it without motion.
 
-The Steam Analysis buttons sit 56px under the copy (was 32px) and are larger (17px text, 19px by 32px padding), to fill the band's free space.
+The Steam Analysis buttons sit 56px under the copy (was 32px) and are larger (18px text, 19px by 32px padding), to fill the band's free space.
 
 ### Polish rules (decision 13 Dec 2026)
 

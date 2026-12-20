@@ -140,7 +140,7 @@
     studios.style.paddingTop = ''; studios.style.paddingBottom = '';
     if (games) { games.style.paddingTop = ''; games.style.paddingBottom = ''; }
     [studios, games].forEach(function (s) { var k = s && s.querySelector('.marquee-kicker'); if (k) k.style.paddingBottom = ''; });
-    aboutGrid.style.zoom = ''; aboutGrid.style.gridTemplateColumns = '';
+    aboutGrid.style.zoom = ''; aboutGrid.style.gridTemplateColumns = ''; exp.classList.remove('is-tight');
     if (aboutPhoto) aboutPhoto.style.maxWidth = '';
     fitSecs.forEach(function (f) { if (f.part) { f.part.style.aspectRatio = ''; f.part.style.height = ''; f.part.style.alignItems = ''; } ['zoom', 'width', 'maxWidth', 'marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'minHeight'].forEach(function (p) { f.el.style[p] = ''; }); });
   }
@@ -348,6 +348,9 @@
         var blocks = function () { return studios.offsetHeight + exp.offsetHeight + (games ? games.offsetHeight : 0); };
         setPads(C.padMin);
         var z0 = parseFloat(aboutGrid.style.zoom) || 1;
+        // At body size the copy would push the title against the strip here: it takes the label step instead.
+        TS.snap(aboutGrid);
+        if (blocks() > avail - C.expRoom) { exp.classList.add('is-tight'); TS.snap(aboutGrid); }
         if (blocks() > avail) {
           var fitsZ = function (z) { aboutGrid.style.zoom = String(z); TS.snap(aboutGrid); return blocks() <= avail; };
           var lo4 = 0.5, hi4 = z0;

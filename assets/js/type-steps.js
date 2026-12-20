@@ -1,20 +1,29 @@
 /*!
  * type-steps.js: the homepage uses five text sizes on screen, no more (Michele, 13 Dec 2026).
  *
- * Steps: 14 (small text), 18 (body), 28 (card titles, questions), 48 (section titles) and 96px
- * (hero headline, footer line). Every element with its own text takes the step nearest (on a log
+ * Steps: the site sizes in assets/css/fonts.css (--fs-label, --fs-body, --fs-subtitle, --fs-title and
+ * --fs-display; the homepage has no caption text). On desktop the display step is 96px (hero headline). Every element with its own text takes the step nearest (on a log
  * scale) to the size its CSS gives it, as it shows on screen: inside a section that frame-fit.js
  * zooms, the font size is the step divided by the zoom, so the text still shows at the step.
  *
  * window.__typeSteps.snap(root) re-snaps the text under root (frame-fit calls it after each zoom
  * change, before measuring). fitTop(el) is for the hero headline after it is fitted to the window:
  * where 96px does not fit, the headline keeps its fitted size and that becomes the top step for the
- * whole page (the footer line takes it too), so there are still five sizes (17 Dec 2026; before, the
+ * whole page, so there are still five sizes (17 Dec 2026; before, the
  * headline fell to 48px as soon as 96px did not fit).
  */
 (function () {
   'use strict';
   var STEPS = [14, 18, 28, 48, 96];
+  // Title and subtitle are smaller on phones, so the steps are read again on every pass.
+  function readSteps() {
+    var cs = getComputedStyle(document.documentElement);
+    ['label', 'body', 'subtitle', 'title', 'display'].forEach(function (n, i) {
+      var v = parseFloat(cs.getPropertyValue('--fs-' + n));
+      if (v) STEPS[i] = v;
+    });
+    if (innerWidth >= 901) STEPS[4] = 96;       // desktop: frame-fit.js fits the headline to the window, up to 96px
+  }
   var top = 96;                               // the top step on this window: 96, or the fitted headline size
   var orig = new WeakMap();                   // inline font-size each element had before the first snap
 
@@ -47,6 +56,7 @@
   function snap(root) {
     root = root || document.body;
     if (!root) return;
+    readSteps();
     var list = [];
     if (root.nodeType === 1 && root.closest(SKIP)) return;
     if (root.nodeType === 1 && hasText(root) && !root.hasAttribute('data-ts-hold')) list.push(root);
@@ -61,15 +71,16 @@
       e.style.fontSize = orig.get(e);
       if (e.parentElement && e.parentElement.closest('[data-ts-hold]')) return;   // the clay words of the headline follow it
       var z = zoomOf(e), fs = parseFloat(getComputedStyle(e).fontSize);
-      if (fs > 0) { var s = nearest(fs * z); size(e, s === 96 ? top : s, z); }
+      if (fs > 0) { var s = Math.abs(fs - STEPS[3]) < 0.5 ? STEPS[3] : nearest(fs * z);   /* a section title keeps its step in a zoomed section */ size(e, s === STEPS[4] && s === 96 ? top : s, z); }
     });
   }
   function fitTop(el) {
     if (!el) return;
-    var z = zoomOf(el), fs = parseFloat(getComputedStyle(el).fontSize), step = below(fs * z);
+    readSteps();
+    var z = zoomOf(el), fs = parseFloat(getComputedStyle(el).fontSize), step = below(fs * z), title = STEPS[3];
     if (!(fs > 0)) return;
-    if (step === 48) step = Math.max(48, Math.floor(fs * z));
-    top = step > 48 ? step : 96;
+    if (step === title) step = Math.max(title, Math.floor(fs * z));
+    top = step > title ? step : 96;
     size(el, step, z);
     el.setAttribute('data-ts-hold', '');            // snap() leaves it alone until its owner clears this
   }
