@@ -1433,15 +1433,15 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   padding: clamp(20px, 2.4vw, 28px) 0;
   cursor: pointer;
 }
-.rate-faq-link{
+.rate-faq-link, .card-link{
   color: var(--clay);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
   transition: opacity 200ms ease;
 }
-.rate-faq-link:hover,
-.rate-faq-link:focus-visible{ opacity: 0.8; }
+.rate-faq-link:hover, .card-link:hover,
+.rate-faq-link:focus-visible, .card-link:focus-visible{ opacity: 0.8; }
 .faq-question{
   margin: 0;
   flex: 1;
@@ -1748,7 +1748,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   line-height: 1.55;
   color: var(--ink-3);
 }
-.rate-faq-link{ white-space: nowrap; }
+.rate-faq-link, .card-link{ white-space: nowrap; }
 .capsule-note a{ color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
 /* Phones: the whole status card fits one screen under the header (Michele, 20 Dec 2026). The photo is a round
    crop from the cap to the collar, with the speech bubble beside it instead of over it; the rows are compact. */
@@ -1760,7 +1760,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   .hero-right .speech-bubble{ left: min(calc(100% + 16px), calc(100vw - 228px)); right: auto; bottom: 28%; transform-origin: 0 50%; }
   .hero-right .bubble-tail{ left: -22px; top: calc(50% - 11px); rotate: -90deg; animation-name: bubble-bob-side; }
   .hero-right .capsule-meta{ gap: 10px; margin: 0; padding-top: 16px; }
-  .hero-right .meta-row{ grid-template-columns: 52px 1fr; gap: 10px; line-height: 1.4; }
+  .hero-right .meta-row{ grid-template-columns: 58px 1fr; gap: 8px; line-height: 1.4; }
   .hero-right .meta-row dt, .hero-right .capsule-note{ color: var(--ink-2); }
   .hero-right .capsule-note{ margin: 0; line-height: 1.4; }
 }
@@ -2345,8 +2345,8 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
                 <dd>10+ yrs across Raw Fury, Rebellion &amp; 34BigThings</dd>
               </div>
               <div class="meta-row">
-                <dt>Latest</dt>
-                <dd>Publishing services for Goldpact Goblins</dd>
+                <dt>Currently</dt>
+                <dd>Production for <a href="https://thesecretsauce.uk/" target="_blank" rel="noopener noreferrer" class="card-link">Secret Sauce</a></dd>
               </div>
               <div class="meta-row">
                 <dt>Based</dt>
@@ -3763,7 +3763,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
 <script src="/assets/js/frame-fit.js?v=20261220" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261218" defer></script>
-<script type="module" src="/assets/js/lanyard.js?v=20261220"></script>
+<script type="module" src="/assets/js/lanyard.js?v=20261220b"></script>
 <script>
 (() => {
   // Haptic pulse on mobile reload (pull-to-refresh or browser refresh).
