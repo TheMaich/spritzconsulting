@@ -605,15 +605,17 @@ body.is-tab-hidden .dot{
   main .services-producer-cta .btn-ghost:hover, main .contact-booking .btn-ghost:hover{ background: var(--clay-deep); color: var(--paper); }
   html[data-theme="dark"] main .services-producer-cta .btn-ghost, html[data-theme="dark"] main .contact-booking .btn-ghost{ color: var(--clay-soft); }
 }
-/* Phones: headline, short intro and button all fit the first screen, with the top of the status card
-   under them (Michele, 20 Dec 2026). The headline starts 32px under the header, as on the inner pages. */
+/* Phones: headline, intro, status card, then the button under the card (Michele, 20 Dec 2026). The left column
+   dissolves into the grid so the button can come last. The headline starts 32px under the header, as on the inner pages. */
 @media (max-width: 767px){
   .hero{ padding-top: 16px; }
   .hero-grid{ row-gap: 0; }
+  .hero-left{ display: contents; }
   .hero-left > * + *{ margin-top: 16px; }
   .hero-intro{ margin-bottom: 0; }
-  .hero-left .cta-row{ margin-top: 24px; padding-top: 0; }
-  .hero-deck{ margin-top: 36px; }
+  .hero-left .cta-row{ order: 1; margin-top: 32px; padding-top: 0; }
+  .hero-left .btn-lg{ padding-top: 12px; padding-bottom: 12px; padding-left: 26px; }
+  .hero-deck{ margin-top: 32px; }
   .hero-intro .wide-only{ display: none; }
 }
 .btn{
@@ -2305,7 +2307,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
           and <em>Publishing</em> <em>support</em> for the Game Industry
         </h1>
         <p class="hero-intro blur-reveal" style="animation-delay: 0.3s" data-reveal>
-          I&rsquo;m Michele Di Nardo<span class="wide-only">, and Spritz Consulting is my independent game production and publishing consultancy</span>. I help studios and publishers ship their games on schedule and within budget, from first build to release.<span class="wide-only"> No hiring round, no lengthy process, so we start solving problems straight away, not in two months.</span>
+          I&rsquo;m Michele Di Nardo<span class="wide-only">, and Spritz Consulting is my independent game production and publishing consultancy</span>. I help studios and publishers ship their games on schedule and within budget, from first build to release. No hiring round, no lengthy process, so we start solving problems straight away<span class="wide-only">, not in two months</span>.
         </p>
         <div class="cta-row" data-reveal>
           <a class="btn btn-primary btn-lg" href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="hero">
