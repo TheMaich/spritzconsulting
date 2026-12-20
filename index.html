@@ -1746,6 +1746,31 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   color: var(--ink-3);
 }
 .capsule-note a{ color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+/* Phones: the whole status card fits one screen under the header (Michele, 20 Dec 2026). The photo is a round
+   crop from the cap to the collar, with the speech bubble beside it instead of over it; the rows are compact. */
+@media (max-width: 767px){
+  .hero-card.hero-right{ padding: 16px; gap: 16px; margin-top: 0; }
+  .hero-right .portrait{ width: clamp(120px, 38vw, 200px); border-radius: 50%; }
+  .hero-right .portrait picture{ position: relative; border-radius: 50%; }
+  .hero-right .portrait img{ position: absolute; left: -25%; top: -10.7%; width: 146.3%; height: auto; max-width: none; border-radius: 0; }
+  .hero-right .speech-bubble{ left: min(calc(100% + 16px), calc(100vw - 228px)); right: auto; bottom: 28%; transform-origin: 0 50%; }
+  .hero-right .bubble-tail{ left: -22px; top: calc(50% - 11px); rotate: -90deg; animation-name: bubble-bob-side; }
+  .hero-right .capsule-meta{ gap: 10px; margin: 0; padding-top: 16px; }
+  .hero-right .meta-row{ grid-template-columns: 52px 1fr; gap: 10px; line-height: 1.4; }
+  .hero-right .meta-row dt, .hero-right .capsule-note{ color: var(--ink-2); }
+  .hero-right .rate-faq-link{ white-space: nowrap; }
+  .hero-right .capsule-note{ margin: 0; line-height: 1.4; }
+}
+/* The tail is turned to the left there, so its own sideways axis is the bubble's up and down. */
+@keyframes bubble-bob-side{ 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+/* The shortest phones (iPhone SE): less air, and the short version of the note. */
+@media (max-width: 767px) and (max-height: 600px){
+  .hero-card.hero-right{ gap: 10px; }
+  .hero-right .portrait{ width: 120px; }
+  .hero-right .capsule-meta{ gap: 6px; padding-top: 10px; }
+  .hero-right .capsule-note .wide-only{ display: none; }
+}
+@media (max-width: 350px){ .hero-right .portrait{ width: 96px; } }   /* the bubble stays off the face */
 
 /* Footer */
 .site-footer{
@@ -2332,7 +2357,7 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
                 <dd>€300/day or €3,500/month retainer (<a href="#faq-answer-1" class="rate-faq-link" aria-label="See rate FAQ">see FAQ</a>)</dd>
               </div>
             </dl>
-            <p class="capsule-note">Start smaller: a <a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="rate_line">free 30-minute discovery call</a>, or a €120 two-hour consultation for a sanity check on one decision.</p>
+            <p class="capsule-note">Start smaller: a <span class="wide-only"><a href="https://zcal.co/micheledinardo/30min" target="_blank" rel="noopener" data-booking="rate_line">free 30-minute discovery call</a>, or a </span>€120 two-hour consultation<span class="wide-only"> for a sanity check on one decision</span>.</p>
           </aside>
         </div>
       </div>
