@@ -1131,7 +1131,7 @@ html[data-theme="light"] .gc-logo img.gc-ink{ filter: brightness(0); }
 @media (min-width: 901px){
   /* Room for the tallest fanned stack (366px with its tilt, from 6px above the entry) plus the same 72px
      that text keeps before the next entry, so every entry is spaced the same (Michele, 21 Dec 2026). */
-  .about-timeline > li:has(> .game-stack){ min-height: 432px; }
+  .about-timeline > li:has(> .game-stack){ min-height: 432px; align-content: start; }   /* the extra height goes below the text, not between the rows */
   .game-stack{ position: absolute; top: -6px; width: 100%; height: 330px; }
   .about-timeline > li:nth-child(odd) > .game-stack{ left: calc(100% + 2 * var(--tl-gap)); }
   .about-timeline > li:nth-child(even) > .game-stack{ right: calc(100% + 2 * var(--tl-gap)); }
