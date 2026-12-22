@@ -96,3 +96,34 @@
   width: 27px; height: 27px; margin-top: -13.5px; border-radius: 50%;
   background: var(--paper);
 }
+
+/* Phones: one size for every yellow page button (Michele, 22 Dec 2026): 280 by 54px with an 18px label.
+   !important because each page's own styles come after this file; :where() so the exceptions below win by
+   order. arrow-fill.js sets the right padding from the height. Inside a card narrower than 280px the
+   button grows evenly into the card's side padding.
+   Left out: the bottom bar, the Steam order window (frozen), round toggles, copy buttons and calculator options. */
+@media (max-width: 767px){
+  :where(main .btn-primary, .sa-tier .sa-buy, .context-cta-btn, .cta-card-btn, .btn-download, .dir-btn, .calc-nav-btn, .recoup-calc-wrap > a, .contact-booking .btn, .sas-ctas .btn){
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    box-sizing: border-box !important; flex: none !important;
+    width: 280px !important; max-width: none !important;
+    height: 54px !important; min-height: 0 !important;
+    margin-left: min(0px, (100% - 280px) / 2) !important; margin-right: min(0px, (100% - 280px) / 2) !important;
+    padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 20px !important;
+    font-size: var(--fs-body) !important; line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  :where(.btn-download, .dir-btn, .contact-booking .btn, .sas-ctas .btn-ghost){ padding-right: 20px !important; }
+  :where(.context-cta-btn, .sa-tier .sa-buy){ justify-self: center !important; align-self: center !important; }
+  /* Links between calculators carry long tool names: 14px, and a name may take two lines. */
+  :where(.calc-nav-btn, .recoup-calc-wrap > a){ font-size: var(--fs-label) !important; white-space: normal !important; text-align: center; }
+  :where(.calc-nav-back){ padding-right: 20px !important; }
+  .btn-primary .wide-only, .btn-download .wide-only{ display: none; }
+}
+/* The narrowest phones: the button stays inside its card, and the label is 14px so it fits. */
+@media (max-width: 359px){
+  :where(main .btn-primary, .sa-tier .sa-buy, .context-cta-btn, .cta-card-btn, .btn-download, .dir-btn, .calc-nav-btn, .recoup-calc-wrap > a, .contact-booking .btn, .sas-ctas .btn){
+    width: 100% !important; max-width: 280px !important; margin-left: 0 !important; margin-right: 0 !important;
+    font-size: var(--fs-label) !important;
+  }
+}

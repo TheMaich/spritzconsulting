@@ -25,6 +25,8 @@
         if (n.nodeType !== 1) return;
         if (n.tagName === 'I' && /\baf-/.test(n.className)) return;
         if (n.tagName === 'svg' || n.getAttribute('aria-hidden') === 'true' || n.classList.contains('arrow')) return;
+        // Words left out on phones (.wide-only) stay out of the copy too.
+        if (n.classList.contains('wide-only') && getComputedStyle(n).display === 'none') return;
         walk(n);
       });
     })(btn);
@@ -60,10 +62,12 @@
     size(btn);
     if (ro) ro.observe(btn);
 
-    new MutationObserver(function () {
+    var relabel = function () {
       var t = labelText(btn);
       if (t && clone.textContent !== t) clone.textContent = t;
-    }).observe(btn, { childList: true, subtree: true, characterData: true });
+    };
+    new MutationObserver(relabel).observe(btn, { childList: true, subtree: true, characterData: true });
+    if (btn.querySelector('.wide-only')) window.matchMedia('(max-width: 767px)').addEventListener('change', relabel);
 
     // Touch: hold the fill for the length of the animation after a tap, as the original does.
     var timer = 0;
