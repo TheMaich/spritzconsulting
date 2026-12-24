@@ -520,6 +520,7 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Don't** use neutral grey shadows. Every shadow tints toward clay.
 - **Don't** load Bricolage Grotesque or Bebas Neue anywhere; display and labels go through `--serif` and `--mono`.
 - **Don't** use em dashes in UI copy or articles (project convention — commas/colons/parens instead).
+- **Don't** write balanced two-part sentences ("The game looks strong, but the deal does not"). They read as AI writing. Make one plain claim ("Sony's terms are the biggest risk"). Full rule in `CLAUDE.md`, Copy.
 - **Don't** let scroll-wheel change number-input values on the calculators. Blur on wheel.
 - **Don't** ship animations that ignore `prefers-reduced-motion`. Aurora, grain drift, dot pulse, and `.res-cta` magnetic transform all opt out correctly — keep that contract.
 

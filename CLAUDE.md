@@ -31,6 +31,7 @@ Default for every new page and every change (Michele, 20 Dec 2026). The sizes li
 
 - Plain English. No em dashes or en dashes.
 - No verbless fragments or runs of two word sentences; no "real" as an intensifier, no "quiet" as a mood word.
+- No balanced two-part sentences ("A looks X, but B does not", "A is X, the rest is Y"): they are used so much that they read as AI writing (Michele, 24 Dec 2026). Make one plain claim with a name, a number or an action. Swapping "and" for "but" does not fix one. When a contrast is the information, a plain "but" is fine; never join a contrast with "and".
 - Every number on the site has a source.
 
 ## Checkout is frozen
