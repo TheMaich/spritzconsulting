@@ -119,6 +119,8 @@ html.pre-show body > *:not(#bgShader):not(.bg-veil):not(.grain):not(#preloader){
     var outside = !internal && type !== 'reload' && type !== 'back_forward';
     if (!(outside || /[?&]drop\b/.test(q)) || location.hash || !window.Promise || !document.documentElement.animate ||
         /[?&](preloader|badge|fit)=off|[?&](tier|promo|order|session_id)=/.test(q) ||
+        // Ad clicks go straight to the page: Google and Microsoft click ids, or a paid utm_medium.
+        /[?&](gclid|gbraid|wbraid|gad_source|msclkid)=|[?&]utm_medium=(cpc|ppc|paid|ads?)([_-]|&|$)/i.test(q) ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var html = document.documentElement, open, over = false;
     var pre = window.__pre = { ready: window.__firstPaint, started: false };
