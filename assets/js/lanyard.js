@@ -704,6 +704,8 @@ async function start([THREE, RAPIERmod, CARDS]) {
     // start on screen. go2 runs go once both have happened.
     let loadT = null;
     const go2 = () => { if (loadT !== null) (window.__firstPaint || Promise.resolve(0)).then((p) => go(Math.max(loadT, p))); };
+    // With the preloader (index.html) the drop starts when its flight says so, never behind it.
+    if (window.__pre) { window.__firstPaint.then(go); return; }
     const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (document.readyState === 'complete') { loadT = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now(); go2(); }
     else {

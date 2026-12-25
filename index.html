@@ -100,6 +100,51 @@
   });
 })();
 </script>
+<!-- Preloader "Ciao!" (25 Dec 2026, DESIGN.md "Preloader"). This part decides if it plays and hides the content;
+     the script after .grain draws it. It plays when the visitor comes from outside the site, like the badge drop. -->
+<style>
+html.pre{ scrollbar-color: var(--paper) var(--paper); }
+html.pre body > *:not(#bgShader):not(.bg-veil):not(.grain):not(#preloader){ opacity: 0 !important; }
+html.pre-show body > *:not(#bgShader):not(.bg-veil):not(.grain):not(#preloader){ transition: opacity .35s cubic-bezier(.2,.6,.2,1) !important; }
+#preloader{ position: fixed; inset: 0; z-index: 2147483000; }
+#preloader canvas{ position: absolute; inset: 0; width: 100%; height: 100%; }
+#preloader svg{ position: absolute; max-width: none; overflow: visible; fill: var(--clay); }
+#preloader i{ position: absolute; background: var(--clay); }
+</style>
+<script>
+(function(){
+  try {
+    var q = location.search, nav = performance.getEntriesByType('navigation')[0], type = nav && nav.type;
+    var internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
+    var outside = !internal && type !== 'reload' && type !== 'back_forward';
+    if (!(outside || /[?&]drop\b/.test(q)) || location.hash || !window.Promise || !document.documentElement.animate ||
+        /[?&](preloader|badge|fit)=off|[?&](tier|promo|order|session_id)=/.test(q) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var html = document.documentElement, open, over = false;
+    var pre = window.__pre = { ready: window.__firstPaint, started: false };
+    // The headline reveal and the badge drop wait for window.__firstPaint: here the flight resolves it.
+    // Minus 500 ms, because lanyard.js adds its own 500 ms wait.
+    window.__firstPaint = new Promise(function(res){ open = res; });
+    pre.enter = function(){ open(performance.now() - 500); };
+    pre.show = function(){
+      if (over) return; over = true;
+      html.classList.add('pre-show'); html.classList.remove('pre');
+      setTimeout(function(){ html.classList.remove('pre-show'); }, 900);
+    };
+    pre.end = function(){ pre.enter(); pre.show(); pre.done = true; var o = document.getElementById('preloader'); if (o) o.remove(); };
+    html.classList.add('pre');
+    // Safety net: if the drawing has not started after 2.5 s, or has not ended after 5.5 s, the page shows anyway.
+    // The time counts from when the page is on screen (not in a background tab, not prerendered).
+    var arm = function(){
+      if (document.hidden || document.prerendering) return;
+      document.removeEventListener('visibilitychange', arm); document.removeEventListener('prerenderingchange', arm);
+      setTimeout(function(){ if (!pre.started && !pre.done) pre.end(); }, 2500);
+      setTimeout(function(){ if (!pre.done) pre.end(); }, 5500);
+    };
+    document.addEventListener('visibilitychange', arm); document.addEventListener('prerenderingchange', arm); arm();
+  } catch (e) { if (window.__pre && __pre.end) __pre.end(); }
+})();
+</script>
 <link rel="stylesheet" href="/assets/css/nav-hover.css?v=20261212">
 <script src="/assets/js/type-steps.js?v=20261220b" defer></script>
 <script src="/assets/js/nav-hover.js?v=20261212b" defer></script>
@@ -2252,6 +2297,152 @@ html[data-theme="light"] .logo-tile .logo-theme--light{ display: block; }
   <div class="blob blob-2"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
+<!-- Preloader, part 2 (part 1 is in <head>): "Ciao!" is typed on the moving background, then the camera flies
+     through the "a" while the hero badge drops. Inline, so on a slow connection it starts with the first
+     bytes of the page. Any click, key, wheel or touch skips it. -->
+<script>
+(function () {
+  'use strict';
+  var pre = window.__pre;
+  if (!pre || pre.done) return;
+  // Everything worth tuning. Times in ms.
+  var C = {
+    keys: [420, 560, 670, 800, 990], // when each key is hit; uneven, like a person typing
+    hold: 520,            // the cursor blinks once after the last key
+    flight: 800,          // camera move
+    drop: 0.3,            // point of the flight where the badge starts to fall and the headline to appear
+    show: 0.4,            // point of the flight where the page content starts to light up
+    litWait: 1000,        // longest wait for the background before typing
+    readyWait: 1200,      // longest wait for the page after typing
+    wide: 0.4, phone: 0.6 // width of the word against the window
+  };
+  // Outlines of Familjen Grotesk 700, overlaps removed. No font has to load first. Units: 1200 per em, y up.
+  var G = [
+    [0,   'M387 -15Q490 -15 562 24Q635 62 676 130Q717 198 724 286H557Q550 207 506 159Q461 111 386 111Q299 111 252 180Q204 250 204 389Q204 523 250 596Q296 669 387 669Q459 669 504 622Q549 576 557 494H724Q717 582 676 650Q635 718 562 756Q489 795 386 795Q214 795 122 687Q30 579 30 390Q30 199 124 92Q217 -15 387 -15Z'],
+    [750, 'M74 0H236V600H74ZM155 669Q198 669 220 692Q242 714 242 750Q242 786 220 808Q198 831 155 831Q112 831 90 808Q68 786 68 750Q68 714 90 692Q112 669 155 669Z'],
+    [1060,'M278 -12Q341 -12 381 14Q421 40 442 78H466V0H616V600H466V522H442Q421 563 380 588Q340 612 277 612Q195 612 141 573Q87 534 60 464Q34 394 34 301Q34 211 60 140Q86 69 140 28Q194 -12 278 -12ZM320 102Q265 102 234 152Q202 201 202 300Q202 399 234 448Q265 498 320 498Q381 498 418 445Q454 392 454 300Q454 209 418 156Q381 102 320 102Z'],
+    [1750,'M330 -15Q479 -15 552 70Q626 156 626 300Q626 444 552 530Q479 615 330 615Q181 615 108 530Q34 444 34 300Q34 156 108 70Q181 -15 330 -15ZM330 93Q264 93 233 145Q202 197 202 300Q202 404 233 456Q264 507 330 507Q396 507 427 456Q458 404 458 300Q458 197 427 145Q396 93 330 93Z'],
+    [2410,'M114 270H246L268 750V780H92V750ZM180 -6Q224 -6 247 19Q270 44 270 84Q270 125 247 150Q224 174 180 174Q137 174 114 150Q90 125 90 84Q90 44 114 19Q137 -6 180 -6Z']
+  ].map(function(g){ return { x: g[0], d: g[1] }; });
+  var ENDS = [750, 1060, 1750, 2410, 2770];              // where the cursor stands after each letter
+  var BOX = { l: 30, r: 2680, b: -15, t: 831 };
+  var MID = { x: (BOX.l + BOX.r) / 2, y: (BOX.b + BOX.t) / 2 };
+  var EYE = { x: 1060 + 328, y: 300, hw: 126, hh: 198 }; // the eye of the "a"
+  var WORD = new Path2D(), LETTER_A = new Path2D(G[2].d);
+  G.forEach(function(g){ WORD.addPath(new Path2D(g.d), new DOMMatrix([1, 0, 0, 1, g.x, 0])); });
+
+
+  var box = document.createElement('div'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  var W = innerWidth, H = innerHeight, D = Math.min(devicePixelRatio || 1, 2), U, SMAX, caret, run = null;
+  var face = getComputedStyle(document.documentElement).getPropertyValue('--clay').trim() || '#E5B415';
+
+  // Smallest zoom at which the whole window fits in the eye of the "a": the letter is off screen.
+  function clearZoom(){
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    function clear(s){
+      var hw = W / 2 / (U * s), hh = H / 2 / (U * s);
+      if (hw > EYE.hw || hh > EYE.hh) return false;
+      for (var i = 0; i <= 20; i++){
+        var f = i / 10 - 1;
+        var pts = [[f * hw, hh], [f * hw, -hh], [hw, f * hh], [-hw, f * hh]];
+        for (var j = 0; j < 4; j++) if (cx.isPointInPath(LETTER_A, EYE.x - G[2].x + pts[j][0], EYE.y + pts[j][1])) return false;
+      }
+      return true;
+    }
+    var lo = 1, hi = 400;
+    for (var n = 0; n < 24; n++){ var m = Math.sqrt(lo * hi); if (clear(m)) hi = m; else lo = m; }
+    return hi;
+  }
+
+
+  function build() {
+    box.id = 'preloader'; box.setAttribute('aria-hidden', 'true');
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    U = Math.min(W * (W < 768 ? C.phone : C.wide) / (BOX.r - BOX.l), H * 0.6 / (BOX.t - BOX.b));
+    SMAX = 1.03 * clearZoom();
+    var left = W / 2 - MID.x * U, top = H / 2 - (BOX.t - MID.y) * U;
+    box.innerHTML = G.map(function (g) {
+      return '<svg viewBox="0 0 800 846" style="opacity:0;left:' + (left + g.x * U) + 'px;top:' + top + 'px;width:' + 800 * U + 'px;height:' + 846 * U +
+        'px"><path transform="translate(0 831) scale(1 -1)" d="' + g.d + '"/></svg>';
+    }).join('') + '<i style="left:' + left + 'px;top:' + (H / 2 - (900 - MID.y) * U) + 'px;width:' + Math.max(2, 44 * U) + 'px;height:' + 1000 * U + 'px"></i>';
+    caret = box.lastChild;
+    box.appendChild(cv);
+    document.body.appendChild(box);
+  }
+  // Opacity and transform animations run off the main thread, so the typing keeps its rhythm while the page starts up.
+  function type() {
+    var total = C.keys[4] + C.hold;
+    [].forEach.call(box.querySelectorAll('svg'), function (el, i) {
+      el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.999 }, { opacity: 1 }], { duration: C.keys[i], fill: 'both' });
+    });
+    // The cursor jumps with each key, stays lit while typing, then blinks once and goes.
+    var at = [{ transform: 'translateX(0)', offset: 0, easing: 'step-end' }];
+    C.keys.forEach(function (k, i) { at.push({ transform: 'translateX(' + (ENDS[i] + 20) * U + 'px)', offset: k / total, easing: 'step-end' }); });
+    at.push({ transform: 'translateX(' + (ENDS[4] + 20) * U + 'px)', offset: 1 });
+    var on = [[0, 1], [(C.keys[4] + C.hold * 0.45) / total, 0], [(C.keys[4] + C.hold * 0.72) / total, 1], [1, 0]];
+    caret.animate(on.map(function (o) { return { opacity: o[1], offset: o[0], easing: 'step-end' }; }), { duration: total, fill: 'both' });
+    return caret.animate(at, { duration: total, fill: 'both' });
+  }
+  function fly(f) {
+    if (f >= C.drop) pre.enter();
+    if (f >= C.show) pre.show();
+    if (caret) { [].slice.call(box.children).forEach(function (el) { if (el !== cv) el.remove(); }); caret = null; }
+    // Flat letters: one fill, the zoom grows at an even rate. Soft start, leaves at speed.
+    var e = f * f * (1.6 - 0.6 * f), s = Math.pow(SMAX, e), k = U * s * D;
+    var pan = 1 - (1 - e) / s;                          // the eye of the "a" drifts to the centre of the window
+    var x = MID.x + (EYE.x - MID.x) * pan, y = MID.y + (EYE.y - MID.y) * pan;
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.clearRect(0, 0, cv.width, cv.height);
+    cx.setTransform(k, 0, 0, -k, W / 2 * D - x * k, H / 2 * D + y * k);
+    cx.fillStyle = face;
+    cx.fill(WORD);
+  }
+
+  var SKIP = ['pointerdown', 'wheel', 'touchstart', 'keydown'];
+  function end() {
+    SKIP.forEach(function (n) { removeEventListener(n, end, true); });
+    removeEventListener('resize', resized);
+    if (!pre.done) pre.end();
+  }
+  function resized() { if (innerWidth !== W) end(); }   // a phone's address bar changes only the height
+
+  function start() {
+    if (pre.done) return;
+    pre.started = true;
+    build();
+    SKIP.forEach(function (n) { addEventListener(n, end, { capture: true, passive: true }); });
+    addEventListener('resize', resized);
+    var ready = false, t0 = 0, typed = 0, flyAt = 0;
+    pre.ready.then(function () { ready = true; });
+    requestAnimationFrame(function step(now) {
+      if (pre.done) return end();
+      if (!t0) t0 = now;
+      if (!run) {
+        // The typing waits for the background, so the two never compete for the same frames.
+        if (document.documentElement.classList.contains('has-bg-shader') || document.readyState === 'complete' || now - t0 > C.litWait) run = type();
+      } else if (!flyAt) {
+        // The flight starts when the typing animation is over and the page is ready.
+        if (run.playState === 'finished') { typed = typed || now; if (ready || now - typed > C.readyWait) flyAt = now; }
+      }
+      if (flyAt) {
+        var f = (now - flyAt) / C.flight;
+        if (f >= 1) return end();
+        fly(f);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  // A page opened in a background tab plays it when the visitor gets there.
+  if (document.hidden || document.prerendering) {
+    var wait = function () {
+      if (document.hidden || document.prerendering) return;
+      document.removeEventListener('visibilitychange', wait); document.removeEventListener('prerenderingchange', wait);
+      start();
+    };
+    document.addEventListener('visibilitychange', wait); document.addEventListener('prerenderingchange', wait);
+  } else start();
+})();
+</script>
 
 <header class="site-header" id="site-header">
   <div class="wrap bar">
@@ -3765,7 +3956,7 @@ html.lenis .svc-viewport{ overscroll-behavior:auto; }
 <script src="/assets/js/book-bar.js?v=20261201b" defer></script>
 <script src="/assets/js/frame-fit.js?v=20261220" defer></script>
 <script src="/assets/js/testi-cards.js?v=20261218" defer></script>
-<script type="module" src="/assets/js/lanyard.js?v=20261225j"></script>
+<script type="module" src="/assets/js/lanyard.js?v=20261225k"></script>
 <script>
 (() => {
   // Haptic pulse on mobile reload (pull-to-refresh or browser refresh).
