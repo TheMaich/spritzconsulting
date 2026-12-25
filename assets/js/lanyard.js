@@ -20,11 +20,13 @@
  * then the HTML card fades in as the fallback.
  * Entrance: ENTER.delay ms after the page has loaded (or as soon as the badge is ready, if
  * that is later), the badge drops in from above the window. The strap's anchor falls with it
- * and stops at its place, so the strap catches the badge and it swings; then the damping comes
- * back up and the badge settles.
+ * and stops at its place, so the strap catches the badge and it bounces, swings and settles.
  * When (decision 12 Dec 2026): the drop plays on every arrival from outside the site. Coming to the
  * homepage from another page of the site, or reloading it, shows the badge already hanging, faded
  * in, with no wait. ?drop forces the drop for tuning.
+ * Baked (25 Dec 2026): the whole drop is simulated in one go, at 60 steps a second, before it is shown,
+ * and then played back (see bakeDrop). So at a given window size it is the same every time, whatever
+ * the frame rate. The live physics takes over at the end of it, or when someone grabs the badge.
  * Reduced motion: no drop-in, no idle sway, no tilt input. Drag still works.
  */
 const root = document.documentElement;
@@ -39,9 +41,9 @@ const ASSETS = '/assets/img/lanyard/';
 // Bump whenever the card images or cards.json are regenerated, so browsers and the CDN fetch the new set.
 const ASSETS_V = '?v=20261221';
 
-// Values tuned in the lanyard lab.
+// Values tuned in the lanyard lab, and again by Michele on 25 Dec 2026 (with ENTER below).
 // size: share of the HTML card's height. topGap and bottomGap (px, desktop) keep the whole badge inside the first screen.
-const C = { g: 40, damp: 4.8, yaw: 0.8, size: 0.94, topGap: 60, bottomGap: 40, holeW: 52, strapW: 34, sway: 0.18, tiltRest: -2.5, idle: 0.8, idleT: 5.5 };
+const C = { g: 40, damp: 3, yaw: 0.6, size: 0.94, topGap: 60, bottomGap: 40, holeW: 52, strapW: 42, sway: 0.18, tiltRest: -2.5, idle: 0.8, idleT: 5.5 };
 
 const PENDING_MAX = 6000;   // the longest the hero shows no card while the badge loads (ms)
 
@@ -49,14 +51,17 @@ const PENDING_MAX = 6000;   // the longest the hero shows no card while the badg
 // delay: wait after the load event (ms).
 // latest: a load event later than this (ms from navigation start) counts as this, so a slow
 //   image or script does not hold the badge back.
-// damp: linear damping while the badge falls and swings (C.damp afterwards).
-// settle: when the damping starts coming back (ms after the strap catches the badge).
-// ramp: how long it takes to get back to C.damp (ms).
+// damp: linear damping while the badge falls.
+// sway: "sway resistance", the damping from the moment the strap catches the badge. Higher stops the
+//   bounces and the swing sooner. The live badge (drag, idle sway) keeps C.damp.
+// calm: angular damping of the card over the same time. Higher keeps the card from wobbling on its slot.
+// settle: when the damping starts going to C.damp (ms after the catch).
+// ramp: how long that takes (ms). The live physics takes over at the end of it.
 // swing: the badge falls turned this far around the anchor (degrees), so it swings once caught.
 // spin: its turn around the vertical axis as it falls (rad/s).
 // brake: the anchor falls freely, then brakes to a stop at this many times gravity. Higher is a
 //   harder catch (a sudden stop makes the strap bounce the badge back up).
-// Try other values on any page with ?drop=delay,damp,swing,spin,brake (e.g. ?drop=600,0.6,-12,2.2,2.5).
+// Try other values on any page with ?drop=delay,sway,swing,spin,brake (e.g. ?drop=600,1.6,-5,-1.8,2.5).
 // The drop plays on every arrival from outside the site (a link on another site, a bookmark, a
 // typed address), and not when the visitor comes from another page of the site or reloads.
 // (Decision 12 Dec 2026, replacing once per browser session: coming back from another tab's
@@ -67,11 +72,11 @@ try {
   const internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
   dropOnce = !internal && !(nav && nav.type === 'reload');
 } catch (e) {}
-const ENTER = { delay: 500, latest: 3000, damp: 0.6, settle: 500, ramp: 900, swing: -12, spin: 2.2, brake: 2.5 };
+const ENTER = { delay: 500, latest: 3000, damp: 0.6, sway: 1.6, calm: 12.5, settle: 1000, ramp: 500, swing: -5, spin: -1.8, brake: 2.5 };
 if (params.has('drop')) {
   dropOnce = true;
   const v = params.get('drop').split(',').map(parseFloat);
-  ['delay', 'damp', 'swing', 'spin', 'brake'].forEach((k, i) => { if (Number.isFinite(v[i])) ENTER[k] = v[i]; });
+  ['delay', 'sway', 'swing', 'spin', 'brake'].forEach((k, i) => { if (Number.isFinite(v[i])) ENTER[k] = v[i]; });
 }
 
 // Strap stretch (slot-to-anchor distance over strap length) where it starts to straighten, and where it is fully straight.
@@ -301,7 +306,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
     const segLen = Math.max(0.08, (anchor.y - attachY) / 3);
     ropeLen = segLen * 3;
     // Drop: the whole rig, anchor included, starts higher by lift: on desktop the card's bottom
-    // edge starts just above the top of the window. The anchor then falls (see frame()).
+    // edge starts just above the top of the window. The anchor then falls (see fallStep()).
     const lift = drop ? (L.mobile ? h * 0.8 : (L.top - center.y) + h * 0.6) : 0;
     const damp = drop ? ENTER.damp : C.damp;
     fixed = world.createRigidBody((drop ? RAPIER.RigidBodyDesc.kinematicPositionBased() : RAPIER.RigidBodyDesc.fixed()).setTranslation(anchor.x, anchor.y + lift, 0));
@@ -364,6 +369,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
   function pointerWorld(e, z) { cast(e); plane.constant = -z; return ray.ray.intersectPlane(plane, hitP) ? hitP.clone() : null; }
 
   function beginDrag(e) {
+    goLive();
     const p = pointerWorld(e, card.translation().z);
     if (!p) { press = null; return; }
     const ct = card.translation();
@@ -399,6 +405,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
   addEventListener('pointerdown', (e) => {
     if (!active || e.button > 0) return;
     if (e.target.closest && e.target.closest('a, button, input, textarea, select, label, .site-header, .lanyard-chip')) return;
+    if (bake && bake.t < bake.landed) return;        // still falling
     const h = hitCard(e);
     if (!h) return;
     if (e.pointerType === 'mouse') e.preventDefault();
@@ -412,6 +419,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
     const l = linkAt(p.hit);
     if (l) { follow(l); return; }
     // A tap or click elsewhere on the badge gives it a small push.
+    goLive();
     const side = p.hit.point.x - card.translation().x >= 0 ? 1 : -1;
     card.applyImpulseAtPoint({ x: 0, y: 0, z: -0.05 * C.g / 40 }, { x: p.hit.point.x, y: p.hit.point.y, z: p.hit.point.z }, true);
     card.applyImpulse({ x: side * 0.03, y: 0, z: 0 }, true);
@@ -500,53 +508,118 @@ async function start([THREE, RAPIERmod, CARDS]) {
 
   /* ---------- Loop ---------- */
   let active = false, dirty = true, visible = true, acc = 0, lastT = performance.now(), idleClock = 0, raf = 0;
+
+  // Gravity sets the pose: a fixed lean, a slow idle sway, and the phone tilt on top.
+  function setGravity(idleOn, tilt) {
+    const w = (Math.PI * 2) / C.idleT, amp = THREE.MathUtils.degToRad(C.idle);
+    const idleA = idleOn ? amp * Math.sin(idleClock * w) : 0;
+    const idleZ = idleOn ? amp * 0.6 * Math.sin(idleClock * w * 0.73 + 1.1) : 0;
+    const ang = L.rest + idleA + tilt * C.sway;
+    world.gravity = { x: Math.sin(ang) * C.g, y: -Math.cos(ang) * C.g, z: idleZ * C.g };
+  }
+  // Turn the badge back towards the viewer, as the Vercel badge does.
+  function yawBack() {
+    const av = card.angvel(), rot = card.rotation();
+    card.setAngvel({ x: av.x, y: av.y - rot.y * C.yaw, z: av.z }, false);
+  }
+  // Smooth the two upper joints for drawing only, which hides solver jitter.
+  function smoothJoints(dt) {
+    for (let i = 0; i < 2; i++) {
+      const tr = j[i].translation(); tmp.set(tr.x, tr.y, tr.z);
+      const d = Math.max(0.1, Math.min(1, lerped[i].distanceTo(tmp)));
+      lerped[i].lerp(tmp, Math.min(1, dt * (10 + d * 40)));
+    }
+  }
+  function setDamping(lin, ang) {
+    card.setLinearDamping(lin); card.setAngularDamping(ang);
+    j.forEach((b) => { b.setLinearDamping(lin); b.setAngularDamping(ang); });
+  }
+
+  /* ---------- Baked drop ---------- */
+  // bake: the recorded drop being played (null otherwise). t is the time in it (s).
+  let bake = null;
+  const vec = (v) => ({ x: v.x, y: v.y, z: v.z }), quat = (q) => ({ x: q.x, y: q.y, z: q.z, w: q.w });
+  const mixV = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
+  // One step of the drop: the anchor falls freely, brakes and stops at its place; the card follows on
+  // its strap. From the catch on, the damping is the sway resistance, then it goes to C.damp.
+  function fallStep() {
+    const t = (fall.t += world.timestep), { y0, t1, t2, v, b } = fall, u = t - t1;
+    const y = t <= t1 ? y0 - 0.5 * C.g * t * t : t < t2 ? y0 - 0.5 * C.g * t1 * t1 - (v * u - 0.5 * b * u * u) : L.anchor.y;
+    if (t < t2 + 2 * world.timestep) fixed.setNextKinematicTranslation({ x: L.anchor.x, y, z: 0 });
+    if (t < t2) return;
+    const k = THREE.MathUtils.smoothstep(t, t2 + ENTER.settle / 1000, t2 + (ENTER.settle + ENTER.ramp) / 1000);
+    setDamping(ENTER.sway + (C.damp - ENTER.sway) * k, ENTER.calm + (C.damp - ENTER.calm) * k);
+  }
+  function snap() {
+    return {
+      p: vec(card.translation()), q: quat(card.rotation()), v: vec(card.linvel()), w: vec(card.angvel()),
+      j: j.map((b) => ({ p: vec(b.translation()), v: vec(b.linvel()) })), s: [vec(lerped[0]), vec(lerped[1])], a: vec(fixed.translation())
+    };
+  }
+  // Simulates the whole drop and records it. The world is left in the last pose, so the live physics
+  // carries on from there without a jump.
+  function bakeDrop() {
+    const ts = world.timestep, landed = fall.t2, end = landed + (ENTER.settle + ENTER.ramp) / 1000, clip = [snap()];
+    idleClock = 0;
+    for (let n = Math.ceil(end / ts); n > 0; n--) {
+      idleClock += ts; setGravity(C.idle > 0, 0);
+      fallStep(); yawBack(); world.step(); smoothJoints(ts);
+      clip.push(snap());
+    }
+    fall = null; setDamping(C.damp, C.damp); world.numSolverIterations = 8;
+    return { clip, ts, t: 0, landed, end: (clip.length - 1) * ts, started: false };
+  }
+  const qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+  function sampleBake() {
+    const x = Math.min(bake.t / bake.ts, bake.clip.length - 1), i = Math.min(Math.floor(x), bake.clip.length - 2), k = x - i;
+    const a = bake.clip[i], b = bake.clip[i + 1];
+    lerped.slice(0, 2).forEach((v, n) => v.copy(mixV(a.s[n], b.s[n], k)));
+    return { ct: mixV(a.p, b.p, k), cr: qa.copy(a.q).slerp(qb.copy(b.q), k), fa: mixV(a.a, b.a, k) };
+  }
+  // Someone took hold of the badge while the drop was playing: the live physics takes over from here.
+  function goLive() {
+    if (!bake) return;
+    const f = bake.clip[Math.min(Math.round(bake.t / bake.ts), bake.clip.length - 1)];
+    idleClock = bake.t;
+    card.setTranslation(f.p, true); card.setRotation(f.q, true); card.setLinvel(f.v, true); card.setAngvel(f.w, true);
+    j.forEach((b, i) => { b.setTranslation(f.j[i].p, true); b.setLinvel(f.j[i].v, true); });
+    bake = null; acc = 0;
+  }
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (!visible || document.hidden || root.classList.contains('lanyard-focus')) return;
 
-    // Gravity sets the pose: a fixed lean, a slow idle sway, and the phone tilt on top.
     tiltDeg += (tiltTarget - tiltDeg) * Math.min(1, dt * 6);
     const tilt = THREE.MathUtils.clamp(tiltDeg, -45, 45) / 45;
     const idleOn = C.idle > 0 && !reduce.matches && !drag;
-    if (idleOn) idleClock += dt;
-    const w = (Math.PI * 2) / C.idleT, amp = THREE.MathUtils.degToRad(C.idle);
-    const idleA = idleOn ? amp * Math.sin(idleClock * w) : 0;
-    const idleZ = idleOn ? amp * 0.6 * Math.sin(idleClock * w * 0.73 + 1.1) : 0;
-    const ang = L.rest + idleA + (reduce.matches ? 0 : tilt * C.sway);
-    world.gravity = { x: Math.sin(ang) * C.g, y: -Math.cos(ang) * C.g, z: idleZ * C.g };
+    if (idleOn && !bake) idleClock += dt;
+    setGravity(idleOn, reduce.matches ? 0 : tilt);
     if (idleOn || drag || Math.abs(tiltTarget - tiltDeg) > 0.2) wakeAll();
     if (drag) card.setNextKinematicTranslation({ x: drag.target.x, y: drag.target.y, z: drag.target.z });
 
-    if (!drag && !dirty && card.isSleeping() && j.every((b) => b.isSleeping())) return;
+    if (!bake && !drag && !dirty && card.isSleeping() && j.every((b) => b.isSleeping())) return;
     dirty = false;
 
-    // Drop: the anchor falls freely and stops at its place; the card follows on its strap. Then
-    // the damping comes back up to C.damp, so the swing settles.
-    if (fall) {
-      wakeAll();
-      const k = THREE.MathUtils.smoothstep(fall.t, fall.t2 + ENTER.settle / 1000, fall.t2 + (ENTER.settle + ENTER.ramp) / 1000);
-      const d = ENTER.damp + (C.damp - ENTER.damp) * k;
-      card.setLinearDamping(d); j.forEach((b) => b.setLinearDamping(d));
-      if (k >= 1) { fall = null; world.numSolverIterations = 8; }
-    }
-
-    acc += dt;
-    let n = 0;
-    while (acc >= world.timestep && n < 4) {
-      if (fall) {
-        const t = (fall.t += world.timestep), { y0, t1, t2, v, b } = fall, u = t - t1;
-        const y = t <= t1 ? y0 - 0.5 * C.g * t * t : t < t2 ? y0 - 0.5 * C.g * t1 * t1 - (v * u - 0.5 * b * u * u) : L.anchor.y;
-        if (t < t2 + 2 * world.timestep) fixed.setNextKinematicTranslation({ x: L.anchor.x, y, z: 0 });
+    let ct, cr, fa;
+    if (bake) {
+      // A long frame counts for 50 ms at most: the drop waits for it instead of skipping ahead.
+      // Never below zero: lastT can be a hair ahead of the frame's own time.
+      if (bake.started) bake.t += Math.max(0, Math.min(dt, 0.05));
+      bake.started = true;
+      ({ ct, cr, fa } = sampleBake());
+      if (bake.t >= bake.end) { bake = null; acc = 0; dirty = true; }
+    } else {
+      acc += dt;
+      let n = 0;
+      while (acc >= world.timestep && n < 4) {
+        if (!drag) yawBack();
+        world.step(); acc -= world.timestep; n++;
       }
-      // Turn the badge back towards the viewer, as the Vercel badge does.
-      const av = card.angvel(), rot = card.rotation();
-      if (!drag) card.setAngvel({ x: av.x, y: av.y - rot.y * C.yaw, z: av.z }, false);
-      world.step(); acc -= world.timestep; n++;
+      if (n === 4) acc = 0;
+      ct = card.translation(); cr = card.rotation(); fa = fixed.translation();
+      smoothJoints(dt);
     }
-    if (n === 4) acc = 0;
-
-    const ct = card.translation(), cr = card.rotation();
     badge.position.set(ct.x, ct.y, ct.z);
     badge.quaternion.set(cr.x, cr.y, cr.z, cr.w);
     // A little darker as it turns away, so it reads as an object.
@@ -554,14 +627,7 @@ async function start([THREE, RAPIERmod, CARDS]) {
     const f = 0.8 + 0.2 * Math.abs(up.z);
     cardFrontMat.color.setScalar(f); cardBackMat.color.setScalar(f);
 
-    // Smooth the two upper joints for drawing only, which hides solver jitter.
-    for (let i = 0; i < 2; i++) {
-      const tr = j[i].translation(); tmp.set(tr.x, tr.y, tr.z);
-      const d = Math.max(0.1, Math.min(1, lerped[i].distanceTo(tmp)));
-      lerped[i].lerp(tmp, Math.min(1, dt * (10 + d * 40)));
-    }
     slotPos.set(0, L.attach, 0).applyQuaternion(badge.quaternion).add(badge.position);
-    const fa = fixed.translation();
     curve.points[0].copy(slotPos);
     curve.points[1].copy(lerped[1]);
     curve.points[2].copy(lerped[0]);
@@ -580,7 +646,14 @@ async function start([THREE, RAPIERmod, CARDS]) {
     renderer.render(scene, camera);
   }
 
-  function rebuild(drop) { measure(); buildCard(); buildWorld(drop && !reduce.matches); dirty = true; }
+  // A new size while the drop is playing bakes it again for that size and carries on from the same moment.
+  function rebuild(drop) {
+    const at = bake; drop = (drop || !!at) && !reduce.matches; bake = null;
+    measure(); buildCard(); buildWorld(drop);
+    if (drop) bake = bakeDrop();
+    if (bake && at) { bake.t = at.t; bake.started = at.started; }
+    dirty = true;
+  }
 
   let rz;
   // Rebuild only when the hero really changed size: the observer also reports once when it starts
@@ -655,6 +728,6 @@ async function start([THREE, RAPIERmod, CARDS]) {
   let lastH = innerHeight;
   addEventListener('resize', () => { if (!active || L.mobile || Math.abs(innerHeight - lastH) < 2) return; lastH = innerHeight; clearTimeout(rz); rz = setTimeout(() => { if (!drag) rebuild(false); }, 120); });
   active = true;
-  window.__lanyard = { get card() { return card; }, get L() { return L; }, camera, front, linkAt, hitCard, teardown };
+  window.__lanyard = { get card() { return card; }, get L() { return L; }, get bake() { return bake; }, camera, front, linkAt, hitCard, teardown };
   raf = requestAnimationFrame((t) => { lastT = t; frame(t); });
 }
