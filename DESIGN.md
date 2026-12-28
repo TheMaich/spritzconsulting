@@ -426,7 +426,8 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 ### FAQ
 - **Where:** the homepage, `/steam-analysis/` and `/freelance-game-producer/` (decision 12 Dec 2026: the same accordion on all three).
 - **Head:** `.faq-head`, a two-column grid: the H2 on the left (Familjen 400, clay on one word), a short intro on the right; one column below 900px.
-- **List:** `.faq-list`, max 720px, rules between items. Each `.faq-item` has the question as an H3 and a 44px clay round `+` button (`aria-expanded`, `aria-controls`); the whole row toggles it. The answer is `hidden` until opened, then fades in over 0.25s.
+- **List:** `.faq-list`, max 720px, rules between items. Each `.faq-item` has the question as an H3 and a 44px clay round `+` button (`aria-expanded`, `aria-controls`); the whole row toggles it. The answer is `hidden` until opened.
+- **Motion (decision 28 Dec 2026):** `assets/js/faq.js` and `assets/css/faq.css`, shared by the three pages, desktop and phone. The answer opens by height with a fade in 420ms and closes in 300ms on `--ease`, the timing of the calculator panels, and the + turns into a −. A click halfway turns the movement around from where it is. Reduced motion: opens and closes at once.
 - **Schema:** each page keeps its FAQPage JSON-LD in step with the visible questions.
 - **Titles and split (decision 12 Dec 2026):** no "Questions, before..." titles. Home "The fine print" holds the general questions on working together (rate, NDA, IP, smallest engagement, how an engagement runs). Consulting services "Hiring a producer" holds the production questions (what a producer does, cost, team size, vendors, pre-funding studios, what I cannot promise, remote work). Steam Analysis "About the analysis" keeps its own. A question lives on one page only, apart from the rate, which the Consulting page restates in its cost answer.
 
