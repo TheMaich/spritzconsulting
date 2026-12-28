@@ -24,10 +24,10 @@
     box.hidden = false;
     var to = open ? now(box) : shut;
     box.style.overflow = 'hidden';
-    run = box.__faq = box.animate([from, to], { duration: open ? OPEN : CLOSE, easing: EASE });
+    run = box.__faq = box.animate([from, to], { duration: open ? OPEN : CLOSE, easing: EASE, fill: 'both' });     // fill: no frame at full height before the start or after the end
     run.onfinish = function () {
       if (box.__faq !== run) return;
-      box.__faq = null; box.hidden = !open; box.style.overflow = '';
+      box.__faq = null; box.hidden = !open; box.style.overflow = ''; run.cancel();
     };
   }
 
