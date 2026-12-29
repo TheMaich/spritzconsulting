@@ -2,6 +2,7 @@
 # public site: docs, design notes, Worker source, scripts and the design system.
 # The site pages themselves have no front matter, so Jekyll copies them unchanged.
 exclude:
+  - CLAUDE.md
   - DESIGN.md
   - DESIGN.json
   - skills-lock.json

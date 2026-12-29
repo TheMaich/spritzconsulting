@@ -19,7 +19,7 @@ from urllib.parse import urlparse, unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_HOST = "spritzconsulting.com"
-SKIP_DIRS = {".git", "assets-raw", "graphify-out", "node_modules", ".agents", "docs", "scripts"}
+SKIP_DIRS = {"assets-raw", "graphify-out", "node_modules", "docs", "scripts", "design-system"}
 
 HREF_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
 
@@ -27,7 +27,7 @@ HREF_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
 def html_files():
     out = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and d[0] not in "._"]  # Jekyll does not publish . and _ folders
         for f in filenames:
             if f.endswith(".html") and not f.endswith(".bak"):
                 out.append(os.path.join(dirpath, f))
@@ -90,7 +90,8 @@ def main():
             elif not os.path.exists(target):
                 broken.append((rel(f), raw))
 
-        # HTML sanity
+        # HTML sanity, without comments and scripts: they can mention a tag
+        text = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)
         for tag in ("html", "head", "body"):
             n = len(re.findall(r"<%s[\s>]" % tag, text, re.I))
             if n != 1:

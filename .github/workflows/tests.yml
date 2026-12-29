@@ -1,0 +1,30 @@
+# Runs every offline check on each push. Nothing here touches the live site, Stripe or KV.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node workers/checkout/test.mjs
+      - run: node workers/contact-form/test.mjs
+        if: always()
+      - run: node workers/mcp/test.mjs
+        if: always()
+      - run: node --test shared/calc/*.test.mjs
+        if: always()
+      - run: node scripts/check-font-sizes.mjs
+        if: always()
+      - run: python3 scripts/check_site.py
+        if: always()
