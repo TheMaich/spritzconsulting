@@ -73,8 +73,11 @@ async function workerSuite(label, worker) {
     async put(k, v, opts) { kv.set(k, v); kvTtl.set(k, opts && opts.expirationTtl); },
     async delete(k) { kv.delete(k); },
   };
+  const limited = new Map();
+  const PROMO_LIMITER = { async limit({ key }) { limited.set(key, (limited.get(key) || 0) + 1); return { success: limited.get(key) <= 20 }; } };
   const baseEnv = {
     CONTACT_SUBMISSIONS: KV,
+    PROMO_LIMITER,
     STRIPE_SECRET_KEY: 'sk_test_x',
     STRIPE_WEBHOOK_SECRET: 'whsec_test',
     EXPRESS_ENABLED: 'true',
@@ -356,6 +359,24 @@ async function workerSuite(label, worker) {
     const r = await call('/api/order/webhook', { method: 'POST', headers: signed(body), body });
     assert.equal((await r.json()).ignored, true);
     assert.equal(kv.has('order:paid:cs_x'), false);
+  });
+  await test(label + ' ' + 'webhook: a payment that clears later and a 100% code both mark the order paid', async () => {
+    for (const [sid, type, payment_status, amount_total, extra] of [
+      ['cs_late', 'checkout.session.async_payment_succeeded', 'paid', 9900, {}],
+      ['cs_zero', 'checkout.session.completed', 'no_payment_required', 0, { total_details: { amount_discount: 9900 } }],
+    ]) {
+      assert.equal((await post(order())).status, 200);
+      const id = [...kv.keys()].filter((k) => /^order:[0-9a-f-]{36}$/.test(k)).pop().slice(6);
+      const send = async (t, status) => {
+        const body = JSON.stringify({ type: t, created: 1, data: { object: { id: sid, payment_status: status, metadata: { order_id: id, tier: 'standard', express: 'false' }, amount_total, currency: 'eur', ...extra } } });
+        return (await call('/api/order/webhook', { method: 'POST', headers: signed(body), body })).json();
+      };
+      if (sid === 'cs_late') assert.equal((await send('checkout.session.completed', 'unpaid')).ignored, true);
+      await send(type, payment_status);
+      const rec = JSON.parse(kv.get('order:' + id));
+      assert.deepEqual([rec.status, rec.amountMatches], ['paid', true], sid);
+      assert.equal((await send(type, payment_status)).duplicate, true, sid);
+    }
   });
   await test(label + ' ' + 'webhook: old timestamp is refused', async () => {
     const body = '{}';
@@ -689,16 +710,17 @@ async function workerSuite(label, worker) {
       assert.deepEqual([rec.expectedTotal, rec.listTotal, rec.amountMatches], [29900, 29900, true]);
     }
   });
-  await test(label + ' ' + 'INDIE: promo rate limit is 20 checks per 10 minutes per IP, then 429 with no extra Stripe lookup', async () => {
+  await test(label + ' ' + 'INDIE: a promo check over the rate limit answers 429, with no Stripe lookup and no KV write', async () => {
     stripePromoCodes.clear();
     addPromo('INDIE-AB12CD34');
     const ip = '7.7.7.7';
+    const kvBefore = kv.size;
     stripeCalls = [];
     for (let i = 0; i < 20; i++) assert.equal((await promoGet('INDIE-AB12CD34', ip)).status, 200, 'check ' + (i + 1));
     assert.equal(lookups().length, 20);
     assert.equal((await promoGet('INDIE-AB12CD34', ip)).status, 429);
     assert.equal(lookups().length, 20, 'a rate limited check does not call Stripe');
-    assert.equal(kvTtl.get('order:rlp:' + ip), 600);
+    assert.equal(kv.size, kvBefore);
     // another IP has its own counter
     assert.equal((await promoGet('INDIE-AB12CD34', '7.7.7.8')).status, 200);
     // the order limit is a separate counter
@@ -1300,6 +1322,7 @@ await test('wrangler.toml holds the locked live configuration', async () => {
     INDIE_PUBLISHER_COUPON_ID: '"MiIhdJ7q"',
     INDIE_PUBLISHER_AMOUNTS: '{ eur = 190, usd = 209, gbp = 158 }',
   };
+  assert.ok(toml.includes('name = "PROMO_LIMITER"'), 'the promo rate limiter is bound');
   for (const [name, value] of Object.entries(locked)) assert.equal(line(name), value, name + ' differs from the locked live value');
 });
 

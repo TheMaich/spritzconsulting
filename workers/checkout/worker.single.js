@@ -175,7 +175,6 @@ const MIN_CHARGE_CENTS = { eur: 50, usd: 50, gbp: 30 };
 const ORDER_TTL_SECONDS = 30 * 24 * 60 * 60;
 const RATE_WINDOW_SECONDS = 600;
 const ORDERS_PER_WINDOW = 5;
-const PROMO_CHECKS_PER_WINDOW = 20;
 const WEBHOOK_TOLERANCE_SECONDS = 300;
 // Solo Dev (free) limits. The email and game counters live for a year, the day counter for two days.
 const FREE_PER_EMAIL = 3;
@@ -933,7 +932,8 @@ async function handlePromo(request, env) {
   const origin = request.headers.get('Origin') || '';
   if (origin && !ALLOWED_ORIGINS.includes(origin)) return json(403, { ok: false, error: 'origin_not_allowed' }, origin);
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (!(await checkRateLimit(env, ip, 'order:rlp:', PROMO_CHECKS_PER_WINDOW))) return json(429, { ok: false, error: 'rate_limited' }, origin);
+  // Cloudflare's rate limiter, not KV: these checks store nothing, and 20 a window from one address could use up the day's KV writes.
+  if (!(await env.PROMO_LIMITER.limit({ key: ip })).success) return json(429, { ok: false, error: 'rate_limited' }, origin);
   const promo = await resolvePromoAnyTier(env, new URL(request.url).searchParams.get('code'));
   if (!promo) return json(200, { valid: false }, origin);
   const pct = percentOff(env);
@@ -942,6 +942,11 @@ async function handlePromo(request, env) {
   for (const currency of CURRENCIES) cut[currency] = applyPercent(promo.amounts[currency], pct);
   return json(200, { valid: true, tier: promo.tier, amounts: cut, listAmounts: promo.amounts, percentOff: pct }, origin);
 }
+
+// A payment that clears later arrives unpaid in "completed" and paid in "async_payment_succeeded". A code that takes 100% off
+// arrives as "no_payment_required". The endpoint in Stripe must listen to both events.
+const PAID_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
+const PAID_STATUSES = ['paid', 'no_payment_required'];
 
 async function handleWebhook(request, env, ctx) {
   const raw = await request.text();
@@ -956,7 +961,7 @@ async function handleWebhook(request, env, ctx) {
   }
 
   const session = event && event.data && event.data.object;
-  if (!event || event.type !== 'checkout.session.completed' || !session || session.payment_status !== 'paid') {
+  if (!event || !PAID_EVENTS.includes(event.type) || !session || !PAID_STATUSES.includes(session.payment_status)) {
     return json(200, { ok: true, ignored: true }, '');
   }
 

@@ -8,7 +8,7 @@ Order backend for the Steam Analysis page. Indie and Publisher use `POST /api/or
 | `POST /api/order` | Validates the order, stores it in KV, creates a Stripe Checkout session, returns `{ url }`. |
 | `POST /api/order/webhook` | Stripe calls it when the session is paid. Marks the order paid and stores `due_date`. |
 | `POST /api/order/free` | Solo Dev. Validates the Steam link (it needs `/app/<id>/`) and the email, applies the free limits, stores the order, returns `{ ok: true }`. No Stripe, no waiver, no price. See "Solo Dev (free) orders". |
-| `GET /api/order/promo?code=` | Says whether a promotion code is valid: `{ valid, tier, amounts }`. A missing, wrong, used or switched-off code answers `{ valid: false }` with status 200. An `INDIE-` code is checked in Stripe (see "Indie to Publisher codes"); any other code is checked against `PROMOS` and never reaches Stripe. Rate limited per IP (20 per 10 minutes, own counter, also for `INDIE-` codes, because each check is a Stripe call). |
+| `GET /api/order/promo?code=` | Says whether a promotion code is valid: `{ valid, tier, amounts }`. A missing, wrong, used or switched-off code answers `{ valid: false }` with status 200. An `INDIE-` code is checked in Stripe (see "Indie to Publisher codes"); any other code is checked against `PROMOS` and never reaches Stripe. Rate limited per IP (20 per minute, counted by Cloudflare's rate limiter `PROMO_LIMITER`, not in KV; also for `INDIE-` codes, because each check is a Stripe call). |
 
 The Worker is named `checkout`. `contact-form` is untouched and keeps `/api/contact`.
 
@@ -33,7 +33,7 @@ From this folder:
    `keep_vars = true` keeps any dashboard-only variable, but a variable listed in the file always wins.
    Before every deploy run `node test.mjs`: it fails if a locked live value in `wrangler.toml` changed. Right after it run `node health.mjs`.
 4. In Stripe, add a webhook endpoint `https://spritzconsulting.com/api/order/webhook` listening to
-   `checkout.session.completed`. Test mode and live mode each have their own endpoint and secret.
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded` (a payment that clears later). Test mode and live mode each have their own endpoint and secret.
 
 ## Configuration (`wrangler.toml`, `[vars]`)
 
@@ -84,7 +84,7 @@ Each order also sends one notification email (see "Notification email"). KV stay
 The Worker sends one plain text email per order by posting to a Google Apps Script web app. The script mails you with `MailApp`.
 
 - Solo Dev: sent right after `order:<uuid>` is stored in `POST /api/order/free`. Subject `New Solo Dev order: app <appId>`.
-- Indie and Publisher: sent only from the webhook, when `checkout.session.completed` marks the order paid, and once per Checkout session (the `order:paid:<session id>` key stops a repeated delivery). Nothing is sent when an order is only started. Subject `New <Indie|Publisher> order paid: app <appId>`, plus ` + Express` when it applies.
+- Indie and Publisher: sent only from the webhook, when Stripe's paid event marks the order paid, and once per Checkout session (the `order:paid:<session id>` key stops a repeated delivery). Nothing is sent when an order is only started. Subject `New <Indie|Publisher> order paid: app <appId>`, plus ` + Express` when it applies.
 - The body has one field per line. Empty fields show `-`. The Steam link has its own line. The IP address is not included. The customer's address is the `replyTo`, so replying to the email writes to the customer.
 - The send runs in `ctx.waitUntil` and catches every error, so a failing script never changes the order response. The log carries only the status code or the script's one-word answer (`notification email failed: answer forbidden`), never the URL or the secret.
 

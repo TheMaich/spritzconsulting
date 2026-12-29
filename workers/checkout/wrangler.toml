@@ -20,6 +20,12 @@ routes = [
 binding = "CONTACT_SUBMISSIONS"
 id = "151a51cc4d7b4e0c827dce67a3b15813"
 
+# Promo code checks: 20 per minute per IP. Cloudflare counts these itself, so they use no KV writes.
+[[ratelimits]]
+name = "PROMO_LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
 [vars]
 # Notification email (see README, "Notification email"): NOTIFY_URL, NOTIFY_SECRET and NOTIFY_TO are not kept here.
 # They are Worker SECRETS (npx wrangler secret put NAME), which a deploy never touches. Without all three the Worker sends no email.
