@@ -1,5 +1,7 @@
 // Launch week planner: pure logic, no DOM.
-// Mirrors render() in resources/tools/launch-week-planner-helper.html: the actions around
+// Used by resources/tools/launch-week-planner-helper.html and by the AI connector.
+// After a change here, raise the ?v= on that page's import: browsers and Cloudflare keep the old file for hours.
+// The actions around
 // release day, with dates and owners. Steam lead times come from Valve's documentation
 // (store page and build reviews take 3 to 5 business days, submit at least 7 ahead) and
 // Valve's 3 Nov 2026 note that build reviews were taking up to 12 business days.

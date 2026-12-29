@@ -23,7 +23,7 @@ Default for every new page and every change (Michele, 20 Dec 2026). The sizes li
 | `--fs-caption` | 12px | 12px | fine print (not on the homepage) |
 
 - Write `font-size: var(--fs-...)`, never a px, rem, em or `clamp()` size, and never add a seventh size. If text does not fit, change the copy, the spacing or the weight.
-- A new page links `assets/css/fonts.css`. Text drawn on a canvas is 12px or larger.
+- A new page links `assets/css/fonts.css`, and loads `assets/css/site-base.css` and `assets/js/site-header.js` instead of pasting their code. Text drawn on a canvas is 12px or larger.
 - Run `node scripts/check-font-sizes.mjs` before every commit that touches a page or a stylesheet. It must print OK.
 - A different size needs Michele's yes in chat, and then goes into DESIGN.md and the script.
 

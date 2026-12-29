@@ -1,5 +1,6 @@
 // Game budget calculator: pure logic, no DOM.
-// Mirrors calculate() in resources/tools/game-budget-calculator.html.
+// Used by resources/tools/game-budget-calculator.html and by the AI connector.
+// After a change here, raise the ?v= on that page's import: browsers and Cloudflare keep the old file for hours.
 
 function readNum(v) {
   if (v === undefined || v === null || v === '') return 0;

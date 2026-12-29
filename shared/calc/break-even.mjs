@@ -1,6 +1,6 @@
 // Publishing break-even calculator: pure logic, no DOM.
-// Mirrors calculate() in resources/tools/publishing-break-even-calculator.html.
-// Keep both in step: shared/calc/calc.test.mjs checks the page still uses this formula.
+// Used by resources/tools/publishing-break-even-calculator.html and by the AI connector.
+// After a change here, raise the ?v= on that page's import: browsers and Cloudflare keep the old file for hours.
 
 export const BREAK_EVEN_DEFAULTS = Object.freeze({
   srp: 0,

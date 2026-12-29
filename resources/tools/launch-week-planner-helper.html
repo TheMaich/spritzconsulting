@@ -100,485 +100,11 @@
   })();
 </script>
 
+<link rel="stylesheet" href="/assets/css/site-base.css?v=20261229">
 <style>
 :root{
-  --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
-  --mono: "Spritz Label", "Arial Narrow", sans-serif;
   --mono-data: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  --serif: "Spritz Display", ui-sans-serif, system-ui, sans-serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --paper:#0A0B0E;
-  --paper-2:#12141A;
-  --paper-3:#1A1D25;
-  --ink:#ECEFF6;
-  --ink-2:#8E95A4;
-  --ink-3:#5C6272;
-  --rule:#262A33;
-  --rule-soft:#1C1F27;
-  --clay:#E5B415;
-  --clay-deep:#C4970A;
-  --clay-soft:#2A1F05;
-  --accent-2:#FF2EC8;
-  --grain-blend: screen;
-  --grain-opacity: 0.05;
-  --shadow-sm: 0 1px 0 rgba(0,0,0,0.55), 0 2px 8px -2px rgba(229,180,21,0.22);
-  --shadow-md: 0 1px 0 rgba(0,0,0,0.55), 0 20px 50px -20px rgba(229,180,21,0.26);
 }
-
-html[data-theme="light"]{
-  --paper:#F2F4F8;
-  --paper-2:#E7EAF1;
-  --paper-3:#FAFBFD;
-  --ink:#0A0B0E;
-  --ink-2:#4A4E58;
-  --ink-3:#5F6168;
-  --rule:#CDD2DC;
-  --rule-soft:#DBDFE7;
-  --clay:#8A6600;
-  --clay-deep:#6B5000;
-  --clay-soft:#F3E4A8;
-  --accent-2:#BE1383;
-  --grain-blend: multiply;
-  --grain-opacity: 0.05;
-  --shadow-sm: 0 1px 0 rgba(10,11,14,0.07), 0 2px 6px -2px rgba(138,102,0,0.12);
-  --shadow-md: 0 1px 0 rgba(10,11,14,0.07), 0 18px 40px -20px rgba(138,102,0,0.22);
-}
-
-html{ transition: background-color .4s var(--ease); }
-body{ transition: background-color .4s var(--ease), color .4s var(--ease); }
-
-*, *::before, *::after{ box-sizing: border-box; }
-html{ scroll-padding-top: var(--header-h, 75px); -webkit-text-size-adjust: 100%; }
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family: var(--sans);
-  font-size: var(--fs-body); line-height: 1.55;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  isolation: isolate;
-}
-img,svg{ display:block; max-width:100%; }
-a{ color:inherit; text-decoration: none; }
-button{ font: inherit; color: inherit; background:none; border:0; cursor:pointer; }
-
-::selection{ background: var(--clay); color: var(--paper); }
-
-html{
-  scrollbar-color: var(--clay) var(--paper-2);
-  scrollbar-width: thin;
-}
-::-webkit-scrollbar{ width: 12px; height: 12px; }
-::-webkit-scrollbar-track{ background: var(--paper-2); }
-::-webkit-scrollbar-thumb{
-  background: var(--clay);
-  border: 3px solid var(--paper-2);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover{ background: var(--clay-deep); }
-::-webkit-scrollbar-corner{ background: var(--paper-2); }
-
-:focus{ outline: 0; }
-:focus-visible{
-  outline: 2px solid var(--clay);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.skip{
-  position: absolute; left: -9999px; top: 12px;
-  background: var(--ink); color: var(--paper);
-  padding: 10px 14px; border-radius: 6px;
-  font: 500 var(--fs-label)/1 var(--sans); letter-spacing: 0.02em;
-  z-index: 100;
-}
-.skip:focus{ left: 12px; }
-
-.grain{
-  position: fixed; inset: -10%; pointer-events: none; z-index: 1;
-  opacity: var(--grain-opacity);
-  mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.70  0 0 0 0 0.66  0 0 0 0 0.58  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  animation: grain-drift 22s linear infinite;
-  will-change: background-position;
-}
-@keyframes grain-drift{
-  from { background-position: 0 0; }
-  to   { background-position: 140px 140px; }
-}
-@media (prefers-reduced-motion: reduce){
-  .grain{ animation: none; }
-}
-
-.wrap{
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-inline: clamp(20px, 4vw, 56px);
-  position: relative;
-}
-
-.site-header{
-  position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  backdrop-filter: saturate(140%) blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s var(--ease), background .3s var(--ease);
-}
-.site-header.is-scrolled{
-  border-bottom-color: var(--rule-soft);
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-}
-.site-header .bar{
-  display: flex; align-items: center; justify-content: space-between;
-  padding-block: 18px;
-  gap: 18px;
-}
-.bar-right{
-  display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px);
-}
-.nav{
-  display: flex; align-items: center; gap: 4px;
-}
-.nav a{
-  font-family: var(--mono);
-  font-size: var(--fs-label); letter-spacing: 0.025em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  padding: 8px 14px;
-  border-radius: 999px;
-  position: relative;
-  transition: color .25s var(--ease), background-color .25s var(--ease);
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-.nav a::after{
-  content: "";
-  position: absolute; left: 14px; right: 14px; bottom: 4px;
-  height: 1px; background: currentColor;
-  transform: scaleX(0); transform-origin: left;
-  transition: transform .35s var(--ease);
-}
-.nav a:hover{ color: var(--ink); }
-.nav a.is-active{
-  box-shadow: inset 0 0 0 1px var(--clay);
-  color: var(--clay);
-}
-.nav a.is-active .num{ color: var(--clay); }
-.nav a.is-active::after{ transform: scaleX(0); }
-.nav a .num{
-  color: var(--clay);
-  margin-right: 6px;
-  font-variant-numeric: tabular-nums;
-  transition: color .25s var(--ease);
-}
-
-.resources-arrow {
-  display: inline-block;
-  will-change: transform;
-  animation: resources-arrow-drift 2.4s ease-in-out infinite;
-  transition: transform .25s ease;
-}
-.resources-link:hover .resources-arrow {
-  animation: none;
-  transform: translate(3px, -3px);
-}
-@keyframes resources-arrow-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50%      { transform: translate(2px, -2px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .resources-arrow { animation: none; }
-  .resources-link:hover .resources-arrow { transform: none; }
-}
-
-.menu-toggle{
-  display: none;
-  width: 44px; height: 44px;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  align-items: center; justify-content: center;
-  background: var(--paper-3);
-}
-.menu-toggle svg{ width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; }
-
-.theme-toggle{
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  background: var(--paper-3);
-  border-radius: 999px;
-  position: relative;
-}
-.theme-toggle button{
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px;
-  min-height: 38px;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  border-radius: 999px;
-  transition: color .25s var(--ease), background .25s var(--ease);
-  white-space: nowrap;
-}
-.theme-toggle button svg{
-  width: 12px; height: 12px;
-  stroke: currentColor; stroke-width: 1.5;
-  fill: none; stroke-linecap: round; stroke-linejoin: round;
-}
-.theme-toggle button[aria-pressed="true"]{
-  background: var(--ink);
-  color: var(--paper);
-}
-.theme-toggle button:not([aria-pressed="true"]):hover{ color: var(--ink); }
-
-.footer-settings{
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-@media (max-width: 640px){
-  .footer-settings{ width: 100%; justify-content: flex-start; }
-}
-
-.mobile-menu{
-  position: fixed; inset: 0; z-index: 50;
-  background: var(--paper);
-  padding: 24px clamp(20px, 4vw, 56px);
-  display: none;
-  flex-direction: column;
-}
-.mobile-menu[data-open="true"]{ display: flex; }
-.mobile-menu .top{
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 48px;
-}
-.mobile-menu nav{
-  display: flex; flex-direction: column; gap: 24px;
-  font-family: var(--serif);
-  font-size: var(--fs-title); font-variation-settings: "opsz" 60;
-  letter-spacing: -0.045em; line-height: 1;
-}
-.mobile-menu nav a{ display: flex; align-items: baseline; gap: 16px; }
-.mobile-menu nav a .num{ font-family: var(--mono); text-transform: uppercase; font-size: var(--fs-label); color: var(--clay); letter-spacing: 0.045em; }
-.mobile-menu .foot{
-  margin-top: auto;
-  font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-2);
-  letter-spacing: 0.025em; text-transform: uppercase;
-  display: flex; justify-content: center; padding: 32px 0 16px;
-  border-top: 1px solid var(--rule);
-}
-
-.kicker{
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--mono);
-  font-size: var(--fs-label); letter-spacing: 0.065em; text-transform: uppercase;
-  color: var(--clay);
-}
-
-/* Footer */
-.site-footer{
-  border-top: 1px solid var(--rule);
-  padding-top: clamp(40px, 5vw, 56px);
-  padding-bottom: 40px;
-  margin-top: clamp(48px, 6vw, 72px);
-}
-.footer-grid{
-  padding-bottom: clamp(40px, 6vw, 72px);
-}
-.say-hi{
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: var(--fs-title);
-  font-variation-settings: "opsz" 80;
-  line-height: 0.96;
-  letter-spacing: -0.055em;
-  margin: 0;
-  text-wrap: balance;
-}
-.say-hi em{
-  font-style: normal;
-  color: var(--clay);
-}
-.footer-meta{
-  display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 18px;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: var(--fs-caption); letter-spacing: 0.045em; text-transform: uppercase;
-  color: var(--ink-2);
-}
-.footer-meta .links{
-  display: inline-flex; gap: 18px; flex-wrap: wrap;
-}
-.footer-meta .links a{
-  display: inline-flex; align-items: center; gap: 6px;
-  color: var(--ink-2);
-  transition: color .25s var(--ease);
-}
-.footer-meta .links a:hover{ color: var(--clay); }
-.footer-meta .copy{ color: var(--ink-3); }
-
-/* Resources page */
-.resources-hero{
-  padding-top: clamp(48px, 6vw, 88px);
-  padding-bottom: clamp(32px, 4vw, 56px);
-}
-.resources-hero .kicker{
-  margin-bottom: 22px;
-}
-.resources-h2{
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: var(--fs-display);
-  font-variation-settings: "opsz" 80;
-  line-height: 1.0;
-  letter-spacing: -0.055em;
-  color: var(--ink);
-  margin: 0 0 22px;
-  text-wrap: balance;
-  max-width: 22ch;
-}
-.resources-deck{
-  font-size: var(--fs-body);
-  color: var(--ink-2);
-  max-width: 62ch;
-  line-height: 1.55;
-  margin: 0;
-}
-
-.resources-list{
-  padding-top: clamp(24px, 3vw, 40px);
-  padding-bottom: clamp(60px, 9vw, 120px);
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--rule);
-}
-.res-card{
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: clamp(16px, 3vw, 36px);
-  padding: clamp(28px, 4vw, 44px) 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: start;
-  transition: background-color .25s var(--ease);
-}
-.res-card:hover{
-  background-color: color-mix(in srgb, var(--clay) 4%, transparent);
-}
-.res-num{
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: var(--fs-subtitle);
-  letter-spacing: 0.025em;
-  color: var(--clay);
-  padding-top: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.res-body{
-  display: flex; flex-direction: column; gap: 12px;
-  min-width: 0;
-}
-.res-title{
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: var(--fs-subtitle);
-  font-variation-settings: "opsz" 36;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  margin: 0;
-  transition: color .25s var(--ease);
-}
-.res-card:hover .res-title{ color: var(--clay); }
-.res-desc{
-  font-size: var(--fs-body);
-  color: var(--ink-2);
-  line-height: 1.55;
-  margin: 0;
-  max-width: 70ch;
-}
-.res-link{
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  margin-top: 4px;
-  transition: color .25s var(--ease), transform .25s var(--ease);
-  display: inline-block;
-}
-.res-card:hover .res-link{
-  color: var(--clay);
-  transform: translateX(3px);
-}
-
-@media (max-width: 720px){
-  .res-card{
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 28px 0;
-  }
-  .res-num{ padding-top: 0; }
-}
-
-/* Header responsive */
-@media (max-width: 960px){
-  .nav{ display: none; }
-  .menu-toggle{ display: inline-flex; }
-}
-@media (max-width: 640px){
-  .footer-meta{ font-size: var(--fs-caption); }
-}
-
-/* Aurora, drifting lime washes behind content */
-.bg-aurora{
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.bg-aurora .blob{
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-  opacity: 0.55;
-}
-.bg-aurora .blob-1{
-  width: 82vmax; height: 52vmax;
-  left: -24vmax; top: -22vmax;
-  background: radial-gradient(ellipse 60% 50% at center, color-mix(in srgb, var(--clay) 65%, transparent), transparent 68%);
-  animation: aurora-1 34s ease-in-out infinite alternate;
-}
-.bg-aurora .blob-2{
-  width: 50vmax; height: 72vmax;
-  right: -18vmax; bottom: -20vmax;
-  background: radial-gradient(ellipse 50% 60% at center, color-mix(in srgb, var(--clay) 48%, transparent), transparent 70%);
-  animation: aurora-2 44s ease-in-out infinite alternate;
-  opacity: 0.45;
-}
-html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
-@keyframes aurora-1{
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-  100% { transform: translate(28vw, 18vh) rotate(32deg) scale(1.15); }
-}
-@keyframes aurora-2{
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-  100% { transform: translate(-22vw, -14vh) rotate(-40deg) scale(1.2); }
-}
-@media (prefers-reduced-motion: reduce){
-  .bg-aurora .blob{ animation: none; }
-}
-/* Hidden: its gold washes put --ink-2 body text under 4.5:1 (with or without
-   the shader). Markup and rules kept; delete this line to bring it back. */
-.bg-aurora{ display: none; }
 </style>
 <style>
 .article-wrap{
@@ -2242,75 +1768,10 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   </div>
 </footer>
 
-<script>
-(() => {
-  // Theme toggle
-  const THEME_KEY = 'mdn-theme';
-  const themeButtons = document.querySelectorAll('[data-theme-target]');
-  const applyTheme = (t) => {
-    const theme = (t === 'light' || t === 'dark') ? t : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-    themeButtons.forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.themeTarget === theme));
-    });
-  };
-  applyTheme(document.documentElement.getAttribute('data-theme'));
-  themeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tgt = btn.dataset.themeTarget;
-      try { localStorage.setItem(THEME_KEY, tgt); } catch (e) {}
-      applyTheme(tgt);
-    });
-  });
+<script src="/assets/js/site-header.js?v=20261229"></script>
 
-  // Sticky header shadow on scroll
-  const header = document.getElementById('site-header');
-  const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Reading progress bar
-  const progressBar = document.querySelector('.reading-progress span');
-  if (progressBar) {
-    const updateProgress = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      progressBar.style.transform = 'scaleX(' + p + ')';
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-  }
-
-  // Mobile menu
-  const openBtn = document.getElementById('menu-open');
-  const closeBtn = document.getElementById('menu-close');
-  const menu = document.getElementById('mobile-menu');
-  const setMenu = (open) => {
-    menu.dataset.open = String(open);
-    menu.setAttribute('aria-hidden', String(!open));
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) {
-      closeBtn.focus();
-    } else {
-      openBtn.focus();
-    }
-  };
-  openBtn.addEventListener('click', () => setMenu(true));
-  closeBtn.addEventListener('click', () => setMenu(false));
-  document.querySelectorAll('[data-menu-link]').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.dataset.open === 'true') setMenu(false);
-  });
-
-})();
-</script>
-
-<script>
+<script type="module">
+import { launchWeekPlan } from '/shared/calc/launch-week.mjs?v=20261229';
 (function() {
   var releaseInput   = document.getElementById('release-date');
   var embargoInput   = document.getElementById('embargo-date');
@@ -2323,7 +1784,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   var emptyMsg       = document.getElementById('timeline-empty');
   var copyBtn        = document.getElementById('lwt-copy-btn');
 
-  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var COPY_ICON = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
   var lastTSV = '';
 
@@ -2335,35 +1795,12 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   };
 
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function fmtDate(d){ return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
 
   // The custom picker stores the canonical date in input.dataset.iso (YYYY-MM-DD).
   // Empty dataset.iso means "not set".
   function readISO(el){
     var iso = el.dataset.iso || '';
     return iso ? new Date(iso + 'T00:00:00') : null;
-  }
-  function addDays(d, n){
-    var x = new Date(d.getTime());
-    x.setDate(x.getDate() + n);
-    return x;
-  }
-  // Business days Steam build review can take (Valve, 3 Nov 2026: up to 12).
-  var STEAM_BUILD_REVIEW_DAYS = 12;
-  // Counts weekdays only (Monday to Friday). Public holidays are not skipped.
-  function addBusinessDays(d, n){
-    var x = new Date(d.getTime()), step = n < 0 ? -1 : 1, left = Math.abs(n);
-    while (left > 0){
-      x.setDate(x.getDate() + step);
-      var w = x.getDay();
-      if (w !== 0 && w !== 6) left--;
-    }
-    return x;
-  }
-  // End-of-year freeze: 20 Dec to 10 Jan, spanning the year boundary.
-  function isHolidayFreeze(d){
-    var m = d.getMonth(), day = d.getDate();
-    return (m === 11 && day >= 20) || (m === 0 && day <= 10);
   }
   function isoOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function isoToDisplay(iso){ var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -2399,21 +1836,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   function platformOn(name){
     var btn = document.querySelector('[data-platform="' + name + '"]');
     return !!btn && btn.getAttribute('aria-pressed') === 'true';
-  }
-
-  // Resolve owner roles against who is actually involved. Publisher / PR Agency
-  // collapse to Developer when that party is not on the project.
-  function resolveOwner(roles, hasPub, hasPR){
-    var out = [];
-    roles.forEach(function(r){
-      if (r === 'Developer') out.push('Developer');
-      else if (r === 'Publisher' && hasPub) out.push('Publisher');
-      else if (r === 'PRAgency' && hasPR) out.push('PR Agency');
-    });
-    if (!out.length) out = ['Developer'];
-    var seen = {};
-    out = out.filter(function(x){ if (seen[x]) return false; seen[x] = true; return true; });
-    return out.join(' / ');
   }
 
   function clearOutput(){
@@ -2468,62 +1890,21 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
       }
     }
 
-    var steam = platformOn('steam');
-    var anyConsole = platformOn('switch') || platformOn('playstation') || platformOn('xbox');
-
-    var actions = [];
-    function add(label, date, roles, order, opts){
-      actions.push({
-        label: label, date: date, roles: roles, order: order,
-        launch: !!(opts && opts.launch),
-        dateNote: opts && opts.dateNote
-      });
-    }
-
-    // Press keys go out a week before launch. Particularly long games (RPGs,
-    // story-heavy titles) may bump this to 10 so reviewers can finish in time.
-    var PRESS_KEYS_LEAD_DAYS = 7;
-    add('Send the first wave of press review keys', addDays(rel, -PRESS_KEYS_LEAD_DAYS), ['PRAgency','Publisher'], 1);
-    add('Store page updated: copy, screenshots, and launch trailer', addDays(rel, -14), hasPub ? ['Publisher'] : ['Developer'], 2);
-    if (embargoOn) add('Review embargo lifts', emb, ['PRAgency'], 4);
-    // If the trailer is not ready, it has to be finished before the first place that needs it:
-    // the store page update (release minus 14 days) or the embargo lift, whichever comes first.
-    if (!trailerReady) {
-      var trailerDue = addDays(rel, -14);
-      if (embargoOn && emb < trailerDue) trailerDue = emb;
-      add('Finish the launch trailer', trailerDue, ['Developer'], 0);
-    }
-    add('Start the social content calendar', addDays(rel, -7), ['Developer','Publisher'], 6);
-    add('Send the second wave of keys to creators', addDays(rel, -5), ['PRAgency','Publisher'], 7);
-    if (steam) add('Turn on the Steam broadcast and widget', addDays(rel, -3), hasPub ? ['Publisher'] : ['Developer'], 8);
-    // Steam reviews the store page and the build before release. Valve's docs say each review
-    // takes 3 to 5 business days and ask for at least 7. On 3 Nov 2026 Valve said build reviews
-    // were running up to 12 business days, so the build deadline uses STEAM_BUILD_REVIEW_DAYS.
-    // The page must be public as Coming Soon for 2 weeks before release, so its deadline counts
-    // back from release minus 14 days (store page review keeps the documented 7 business days).
-    if (steam) add('Latest date to submit the Steam store page for review', addBusinessDays(addDays(rel, -14), -7), hasPub ? ['Publisher'] : ['Developer'], 19);
-    if (steam) add('Latest date to submit the Steam build for review', addBusinessDays(rel, -STEAM_BUILD_REVIEW_DAYS), hasPub ? ['Developer','Publisher'] : ['Developer'], 20);
-    if (anyConsole) add('Check the console store pages are live', addDays(rel, -3), hasPub ? ['Publisher'] : ['Developer'], 9);
-    add('Upload and verify the launch build', addDays(rel, -2), hasPub ? ['Developer','Publisher'] : ['Developer'], 10);
-    add('Schedule the day-zero social posts', addDays(rel, -1), ['Developer','Publisher'], 11);
-    add('Go-live check: store pages and pricing', rel, hasPub ? ['Developer','Publisher'] : ['Developer'], 12, { launch: true, dateNote: 'morning' });
-    add('Launch day social push', rel, ['Developer','Publisher'], 13, { launch: true });
-    add('Day-one patch window closes', addDays(rel, 3), hasPub ? ['Developer','Publisher'] : ['Developer'], 14);
-    add('Round up the post-launch reviews', addDays(rel, 7), ['PRAgency','Publisher'], 15);
-    add('Pricing and launch discount set', addDays(rel, -14), ['Developer','Publisher'], 16);
-    add('Press release sent', embargoOn ? emb : rel, ['PRAgency','Publisher'], 17);
-    add('Launch announcement posted (Steam news, Discord)', rel, ['Developer','Publisher'], 18);
-
-    actions.sort(function(a, b){ return (a.date.getTime() - b.date.getTime()) || (a.order - b.order); });
-
-    var rowObjs = actions.map(function(a){
+    // Actions, dates and owners come from the module the AI connector uses too.
+    var plan = launchWeekPlan({
+      releaseDate: releaseInput.dataset.iso,
+      platforms: ['steam', 'switch', 'playstation', 'xbox'].filter(platformOn),
+      publisher: hasPub, prAgency: hasPR, trailerReady: trailerReady,
+      embargoDate: embargoOn ? embargoInput.dataset.iso : ''
+    });
+    var rowObjs = plan.actions.map(function(a){
       return {
-        label: a.label,
-        launch: a.launch,
-        dateTxt: fmtDate(a.date) + (a.dateNote ? (' · ' + a.dateNote) : ''),
-        dateClean: fmtDate(a.date),
-        owner: resolveOwner(a.roles, hasPub, hasPR),
-        risk: isHolidayFreeze(a.date)
+        label: a.action,
+        launch: a.launchDay,
+        dateTxt: a.dateText.replace(/ \((.*)\)$/, ' · $1'),
+        dateClean: a.dateText.replace(/ \(.*$/, ''),
+        owner: a.owner,
+        risk: a.endOfYearFreeze
       };
     });
 

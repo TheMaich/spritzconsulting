@@ -3,7 +3,7 @@
 Public, read only MCP server at `https://spritzconsulting.com/mcp`. It exposes the
 site's publishing calculators as tools so Claude and other MCP clients can call them.
 
-| Tool | Page it mirrors |
+| Tool | Page with the same maths |
 | --- | --- |
 | `calculate_publishing_break_even` | `/resources/tools/publishing-break-even-calculator.html` |
 | `calculate_game_budget` | `/resources/tools/game-budget-calculator.html` |
@@ -98,5 +98,5 @@ free of claims that have no source.
 
 ## Known gaps
 
-- Pages still carry their own copy of each formula. The drift test in
-  `shared/calc/calc.test.mjs` fails if the page and the module disagree.
+- The pages import the same modules. After a change in `shared/calc/`, raise the `?v=` on
+  the page's import and deploy this Worker.

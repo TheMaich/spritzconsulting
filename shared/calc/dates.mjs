@@ -1,6 +1,6 @@
 // Date helpers shared by the schedule calculators. All dates are UTC midnight so a
 // schedule does not depend on the time zone of the machine that runs it.
-// The site pages use the visitor's local calendar; the day arithmetic is the same.
+// shortcut: imported without a ?v=, so a change to an existing export here needs a new file name.
 
 export const DAY = 86400000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

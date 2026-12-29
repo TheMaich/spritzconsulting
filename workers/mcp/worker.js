@@ -7,7 +7,7 @@
  * Tools: calculate_publishing_break_even, calculate_game_budget, calculate_steam_wishlist_target,
  * plan_simship_schedule, plan_launch_week,
  * project_steam_launch_wishlists, forecast_steam_sales.
- * The maths lives in shared/calc and mirrors the site pages. The two Steam projection tools call
+ * The maths lives in shared/calc, which the site pages import too. The two Steam projection tools call
  * assets/js/steam-models.js, the same file the pages load.
  *
  * Privacy: no KV, no logging of request bodies, no cookies. Nothing is stored.

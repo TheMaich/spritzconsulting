@@ -1,5 +1,6 @@
 // Steam wishlist target calculator: pure logic, no DOM.
-// Mirrors calculate() in resources/tools/steam-wishlist-target-calculator.html.
+// Used by resources/tools/steam-wishlist-target-calculator.html and by the AI connector.
+// After a change here, raise the ?v= on that page's import: browsers and Cloudflare keep the old file for hours.
 // Sources (cited on the page): Chris Zukowski, How to Market a Game, launch data from
 // 160 games (34 released 2020-22, 126 released 2023-25), Oct 2026; GameDiscoverCo, May 2026
 // for the 1.68 gap between low and high wishlists-per-follower games.

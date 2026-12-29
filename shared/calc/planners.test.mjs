@@ -111,18 +111,12 @@ test('sales forecast: tier, price factor and both Year One methods', () => {
   assert.equal(salesForecast({ wishlists: 5000, launchType: 'ea' }).preLaunch.week1, Math.round(5000 * 0.20 * 0.67));
 });
 
-test('pages still use the constants these modules mirror', () => {
-  const s = page('simship-calculator.html');
-  assert.ok(s.includes('var STEAM_BUILD_REVIEW = 12;'));
-  assert.ok(s.includes("var LOC_LEAD = { 'efigs': 14, '7-8': 21, '10+': 35 };"));
-  assert.ok(s.includes("ps:     { name: 'PlayStation',     store: 28, cert: { check: 5,  fix: 5, last: 3 } },"));
-  assert.ok(s.includes('if (isSummer(d)) return 0.67;'));
-  assert.ok(s.includes('var SWITCH_RELEASE_OK = 5;'));
-  assert.ok(s.includes('Math.max(halfBuf, SWITCH_STORE_REVIEW + SWITCH_RELEASE_OK)'));
-  const l = page('launch-week-planner-helper.html');
-  assert.ok(l.includes('var STEAM_BUILD_REVIEW_DAYS = 12;'));
-  assert.ok(l.includes('addBusinessDays(addDays(rel, -14), -7)'));
-  assert.ok(l.includes("add('Finish the launch trailer', trailerDue, ['Developer'], 0);"));
+test('every calculator page takes its numbers from the shared code', () => {
+  for (const [name, module] of [
+    ['publishing-break-even-calculator', 'break-even'], ['game-budget-calculator', 'game-budget'],
+    ['steam-wishlist-target-calculator', 'wishlist-target'], ['simship-calculator', 'simship'],
+    ['launch-week-planner-helper', 'launch-week'],
+  ]) assert.ok(page(name + '.html').includes(`from '/shared/calc/${module}.mjs?v=`), name);
   for (const p of ['steam-launch-outlook-calculator.html', 'steam-sales-forecast-calculator.html']) {
     assert.ok(page(p).includes('<script src="/assets/js/steam-models.js"></script>'), p);
   }

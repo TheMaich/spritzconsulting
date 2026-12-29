@@ -85,16 +85,8 @@ test('game budget: no development budget, no estimates', () => {
   assert.equal(gameBudget({}).estimates, undefined);
 });
 
-// Drift guard: if the page formula changes, this fails and the modules must follow.
-test('pages still use the formulas these modules mirror', () => {
-  const be = readFileSync(new URL('../../resources/tools/publishing-break-even-calculator.html', import.meta.url), 'utf8');
-  assert.ok(be.includes('var net = srp * adj * plat * tax * ret * licMul;'));
-  assert.ok(be.includes('var licMul = 1 - (lic / 100);'));
-  assert.ok(be.includes('Math.ceil((budget * 2) / net)'));
+test('the estimate shares match what the game budget page says', () => {
   const gb = readFileSync(new URL('../../resources/tools/game-budget-calculator.html', import.meta.url), 'utf8');
-  assert.ok(gb.includes('var total = dev + markupAmt + marketing + services;'));
-  assert.ok(gb.includes('var markupAmt = dev * (markupPct / 100);'));
-  // The estimate shares come from this sentence on the page.
   assert.ok(gb.includes('marketing lands at 20 to 50% of the development budget, most often about a third'));
   assert.ok(gb.includes('Services usually run 25 to 35%'));
 });
@@ -135,13 +127,4 @@ test('wishlist target: gap, reached and prelaunch', () => {
 test('wishlist target: months below 1 clamp to 1, beyond 12 flagged', () => {
   assert.equal(wishlistTarget({ unitsTarget: 1000, months: 0 }).inputs.months, 1);
   assert.equal(wishlistTarget({ unitsTarget: 1000, months: 24 }).beyondCurve, true);
-});
-
-test('wishlist page still uses the curves this module mirrors', () => {
-  const p = readFileSync(new URL('../../resources/tools/steam-wishlist-target-calculator.html', import.meta.url), 'utf8');
-  assert.ok(p.includes('var NEW_CURVE = { 1: 0.22, 6: 0.43, 12: 0.70 };'));
-  assert.ok(p.includes('var OLD_CURVE = { 1: 0.45, 6: 0.82, 12: 0.99 };'));
-  assert.ok(p.includes('var QUALITY_GAP = 1.68;'));
-  assert.ok(p.includes('if (months <= 6) return c[1] + (c[6] - c[1]) * (months - 1) / 5;'));
-  assert.ok(p.includes('var months = Math.max(1, num(monthsInput, 5));'));
 });
