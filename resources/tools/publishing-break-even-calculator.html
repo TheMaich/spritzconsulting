@@ -2107,7 +2107,7 @@ import { breakEven } from '/shared/calc/break-even.mjs?v=20261229';
     btn.addEventListener('click', function() {
       var u = btn.dataset.units;
       if (!u) return;
-      window.location.href = '/resources/tools/steam-wishlist-target-calculator.html?units=' + encodeURIComponent(u);
+      window.location.href = '/resources/tools/steam-wishlist-target-calculator.html?units=' + encodeURIComponent(u) + '&price=' + encodeURIComponent(document.getElementById('srp').value);
     });
   });
 

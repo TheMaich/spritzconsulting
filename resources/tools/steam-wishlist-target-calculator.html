@@ -1106,11 +1106,11 @@
       "@id": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html#app",
       "name": "Steam wishlist calculator: how many wishlists you need",
       "url": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html",
-      "description": "Work out how many Steam wishlists you need, working back from your recoup target with a 2023-25 conversion curve in Weak, Typical and Strong tiers. The calculator is free and needs no signup.",
+      "description": "Work out how many Steam wishlists you need, working back from your recoup target and price in Weak, Typical and Strong tiers. The calculator is free and needs no signup.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "featureList": ["Wishlists needed at launch from a unit recoup target", "Weak, Typical and Strong conversion tiers", "Recoup window from 1 to 12 months", "Comparison with the 2020-22 conversion curve"],
+      "featureList": ["Wishlists needed at launch from a unit recoup target and price", "Weak, Typical and Strong conversion tiers", "Recoup window from 1 to 12 months", "Comparison with the 2020-22 conversion curve"],
       "isAccessibleForFree": true,
       "datePublished": "2026-05-24",
       "offers": {
@@ -1140,7 +1140,7 @@
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-29",
       "inLanguage": "en"
     },
     {
@@ -1177,7 +1177,7 @@
           "name": "How many Steam wishlists do I need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide the copies you need to sell by the copies each wishlist turns into over your sales window. For 2023–25 releases each wishlist turned into about 0.22 copies after one month, 0.43 after six months and 0.70 after a year (Chris Zukowski, 126 of 160 games). Selling 10,000 copies in the first month takes about 45,000 wishlists at launch."
+            "text": "The calculator runs the Steam Sales Predictor in reverse: it finds the wishlist count whose estimated copies reach your target at your price. At $19.99, selling 10,000 copies takes about 19,000 wishlists over a year and about 75,000 in the first month. These are median conversion rates, and single games land far above or below them."
           }
         },
         {
@@ -1193,7 +1193,7 @@
           "name": "How many copies do 10,000 Steam wishlists sell?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On the 2023-25 curve, about 2,200 copies in the first month, 4,300 by month six and 7,000 by the end of year one. Games from 2020-22 sold about twice that from the same wishlists."
+            "text": "At $19.99, about 1,800 copies in the first month, 3,500 by month six and 5,600 by the end of year one. At $9.99 the same wishlists give about 2,700, 4,400 and 6,700. These come from the Steam Sales Predictor model, which uses median conversion rates."
           }
         }
       ],
@@ -1291,9 +1291,9 @@
   <div class="article-wrap">
     <article>
       <h1>Steam wishlist calculator: how many wishlists you need</h1>
-      <p class="meta-line">Updated <time datetime="2026-12-06">6 December 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2026-12-29">29 December 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
-      <p class="deck">Start from a unit recoup target and work back to the wishlist count you need on Steam. The calculator shows <em>Weak</em>, <em>Typical</em> and <em>Strong</em> tiers on a 2023-25 conversion curve.</p>
+      <p class="deck">Start from a unit recoup target and work back to the wishlist count you need on Steam. The calculator shows <em>Weak</em>, <em>Typical</em> and <em>Strong</em> tiers, with the same model as the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a>.</p>
       <p>Already have wishlists? <a href="/resources/tools/steam-sales-forecast-calculator.html">Predict your Steam sales from your wishlist count</a>. Still building wishlists? The <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a> projects where you will be at launch. Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
     </article>
   </div>
@@ -1317,8 +1317,30 @@
       </div>
 
       <div class="calc-group">
+        <label class="calc-label" for="price">Game price at launch</label>
+        <div class="calc-hint">The price on your Steam store page on launch day. Games above $10 sell fewer copies per wishlist.</div>
+        <div class="calc-caution" id="price-hint" hidden>No price entered, so the result uses the rates for games at $10 or less.</div>
+        <div class="calc-input-wrap">
+          <span class="calc-currency">$</span>
+          <input type="text" id="price" class="calc-input" inputmode="decimal" autocomplete="off" placeholder="0">
+        </div>
+        <div class="calc-presets" data-target="price">
+          <button type="button" class="preset-btn" data-value="9.99">$9.99</button>
+          <button type="button" class="preset-btn" data-value="19.99">$19.99</button>
+          <button type="button" class="preset-btn" data-value="29.99">$29.99</button>
+          <button type="button" class="preset-btn" data-value="39.99">$39.99</button>
+        </div>
+        <div class="calc-toggle-row">
+          <button type="button" class="calc-toggle-btn" id="ea-toggle" aria-pressed="false">
+            <span class="calc-toggle-dot" aria-hidden="true"></span>
+            Launching in Early Access
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-group">
         <label class="calc-label" for="months">Months to recoup</label>
-        <div class="calc-hint">Enter how many months you give the launch window to clear the unit target. Default <strong>5 months</strong>. Month 1 holds about 57% of five-month sales for recent releases, and only about 31% of a full year.</div>
+        <div class="calc-hint">Enter how many months you give the launch window to clear the unit target. Default <strong>5 months</strong>. For a $19.99 game with 10,000 wishlists, month 1 brings about 57% of five-month sales and 32% of a full year.</div>
         <div class="calc-input-wrap">
           <input type="number" id="months" class="calc-input" placeholder="5" min="1" max="52" step="1" value="5">
           <span class="calc-suffix">months</span>
@@ -1361,7 +1383,7 @@
             <div class="recoup-tier scenario-median">
               <div class="recoup-tier-label">Typical wishlist conversion</div>
               <div class="recoup-tier-value" id="wishlists-typical">0</div>
-              <div class="recoup-tier-sub">Your wishlists convert like the median 2023-25 release.</div>
+              <div class="recoup-tier-sub">Your wishlists convert at the median rate for your price.</div>
               <button class="calc-copy-btn" data-copy-target="wishlists-typical" aria-label="Copy Typical wishlists to clipboard">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -1401,7 +1423,7 @@
       <div class="calc-result-notes">
         <p id="old-cohort">Same game, 2020-22 cohort: 0 wishlists</p>
         <p class="calc-caution" id="months-caution" hidden>The data stops at 12 months, so the calculator holds the month 12 rate past that point.</p>
-        <p>Model updated on 18 Oct 2026. Results differ from earlier versions of this page.</p>
+        <p>Model updated on 29 Dec 2026: it now uses your price and the same maths as the Steam Sales Predictor. Results differ from earlier versions of this page.</p>
       </div>
 
       <div class="context-cta-shell">
@@ -1431,7 +1453,7 @@
       <section class="calc-faq" aria-label="Quick answers">
         <div class="calc-notes-label">Quick answers</div>
         <h2>How many Steam wishlists do I need?</h2>
-        <p>Divide the copies you need to sell by the copies each wishlist turns into over your sales window. For 2023&ndash;25 releases each wishlist turned into about 0.22 copies after one month, 0.43 after six months and 0.70 after a year (Chris Zukowski, 126 of 160 games). Selling 10,000 copies in the first month takes about 45,000 wishlists at launch.</p>
+        <p>The calculator runs the Steam Sales Predictor in reverse: it finds the wishlist count whose estimated copies reach your target at your price. At $19.99, selling 10,000 copies takes about 19,000 wishlists over a year and about 75,000 in the first month. These are median conversion rates, and single games land far above or below them.</p>
         <div class="calc-faq-table"><table>
           <tr><th>After launch</th><th>Copies per wishlist, 2023&ndash;25</th><th>2020&ndash;22</th></tr>
           <tr><td>1 month</td><td>0.22</td><td>0.45</td></tr>
@@ -1441,16 +1463,17 @@
         <h2>Do all wishlists convert the same?</h2>
         <p>No. Wishlists from engaged players convert better than ones driven by paid ads or broad calls to action. GameDiscoverCo found that the games with the fewest wishlists per Steam follower converted about 68% better at launch than the games with the most, so plan with a lower rate if you bought your wishlists.</p>
         <h2>How many copies do 10,000 Steam wishlists sell?</h2>
-        <p>On the 2023&ndash;25 curve, about 2,200 copies in the first month, 4,300 by month six and 7,000 by the end of year one. Games from 2020&ndash;22 sold about twice that from the same wishlists.</p>
+        <p>At $19.99, about 1,800 copies in the first month, 3,500 by month six and 5,600 by the end of year one. At $9.99 the same wishlists give about 2,700, 4,400 and 6,700. These come from the Steam Sales Predictor model, which uses median conversion rates.</p>
       </section>
 
       <div class="calc-notes">
         <div class="calc-notes-label">Notes</div>
         <ul>
-          <li><strong>Conversion depends on when a game launched.</strong> Chris Zukowski collected launch data from 160 games: 34 released in 2020-22 and 126 released in 2023-25. For the recent group, each wishlist turned into about 0.22 copies after one month, 0.43 after six months and 0.70 after a year. Games from 2020-22 reached 0.45, 0.82 and 0.99 at the same points. The calculator uses the 2023-25 curve and draws a straight line between those points. Readers submitted the data themselves, so treat it as directional. GameDiscoverCo found a week 1 median of 0.17x for 2024-25 launches, and that figure lines up with the Typical tier (0.22 &times; 0.75 is about 0.165). It serves as background here, and the model doesn't rest on it. Sources: <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a>, <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer, 15 Oct 2026</a>, <a href="https://invenglobal.com/articles/27273/steam-wishlist-inflation-value-of-1-wishlist-cut-in-half-but-predictive-power-remains-unchanged" target="_blank" rel="noopener noreferrer">Inven Global (secondary coverage)</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025</a></li>
+          <li><strong>How the target is worked out.</strong> The calculator runs the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a> in reverse. Week 1 conversion comes from GameDiscoverCo's medians (0.20 copies per wishlist, 0.17 above 10,000 wishlists, 0.15 above 25,000, and lower for games above $10). Month 1 is Week 1 times 1.33. Year One is the average of Week 1 times 3.16 and 0.70 copies per wishlist. Between month 1 and month 12 the sales follow the shape of the 2023-25 curve below, with straight lines between its points. That last step is my choice, and the whole model has not been checked against actual launches. For Early Access it uses the same 0.67 factor as the Sales Predictor.</li>
+          <li><strong>Conversion depends on when a game launched.</strong> Chris Zukowski collected launch data from 160 games: 34 released in 2020-22 and 126 released in 2023-25. For the recent group, each wishlist turned into about 0.22 copies after one month, 0.43 after six months and 0.70 after a year. Games from 2020-22 reached 0.45, 0.82 and 0.99 at the same points. Readers submitted the data themselves, so treat it as directional. Sources: <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a>, <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer, 15 Oct 2026</a>, <a href="https://invenglobal.com/articles/27273/steam-wishlist-inflation-value-of-1-wishlist-cut-in-half-but-predictive-power-remains-unchanged" target="_blank" rel="noopener noreferrer">Inven Global (secondary coverage)</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025</a></li>
           <li><strong>Wishlists without a follow convert worse.</strong> GameDiscoverCo looked at 600+ games with over 50,000 launch wishlists and compared how many wishlists each had per Steam follower. The 100 games with the most wishlists per follower turned launch wishlists into month-one sales at a median of 0.22x. The 100 with the fewest reached 0.37x, which is 68% better. A wishlist without a follow is more likely to be casual, and most paid or broad calls to action now ask only for the wishlist. The Strong tier divides the Typical target by 1.68 to reflect it. The Weak tier multiplies by the same factor. That symmetry is my assumption, and no study has measured it. If you run paid acquisition or broad social campaigns to drive wishlists, plan with the Weak tier. Source: <a href="https://newsletter.gamediscover.co/p/launch-success-on-steam-are-there" target="_blank" rel="noopener noreferrer">GameDiscoverCo, May 2026</a></li>
           <li><strong>Recent wishlist velocity works as a flag.</strong> Velocity here means the wishlists you added in the last 30 days. In the same analysis, a model that combined velocity with the total reached an R&sup2; of 0.75, and the pooled total alone reached 0.73. Velocity therefore adds little over the total. It still helps as a warning: when your recent adds trail far behind your total, the total probably overstates real interest. A strong launch moment converts wishlists: a discount, a demo, festival visibility, influencer coverage, or a content drop.</li>
-          <li><strong>Estimation only.</strong> This calculator gives you a planning target. It doesn't forecast sales. The actual outcome will depend on your game quality, review scores, price point, genre, timing, and marketing execution, and this tool models none of them. Use it to stress-test your recoup assumptions.</li>
+          <li><strong>Estimation only.</strong> This calculator gives you a planning target. It doesn't forecast sales. The actual outcome will depend on your game quality, review scores, genre, timing, and marketing execution, and this tool models none of them. Use it to stress-test your recoup assumptions.</li>
         </ul>
         <p class="calc-notes-meta">Last reviewed against the sources above: <time datetime="2026-10-18">18 Oct 2026</time></p>
       </div>
@@ -1508,11 +1531,14 @@
 
 <script src="/assets/js/site-header.js?v=20261229"></script>
 
+<script src="/assets/js/steam-models.js?v=20261229b"></script>
 <script type="module">
-import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=20261229';
+import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=20261229b';
 (function() {
   var unitsInput = document.getElementById('units');
   var monthsInput = document.getElementById('months');
+  var priceInput = document.getElementById('price');
+  var priceHintEl = document.getElementById('price-hint');
 
   var typicalEl = document.getElementById('wishlists-typical');
   var strongEl = document.getElementById('wishlists-strong');
@@ -1522,6 +1548,7 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
   var breakdownEl = document.getElementById('breakdown');
   var currentInput = document.getElementById('current-wishlists');
   var prelaunchToggle = document.getElementById('prelaunch-toggle');
+  var eaToggle = document.getElementById('ea-toggle');
   var currentGroup = document.getElementById('current-wishlists-group');
   var gapEl = document.getElementById('wishlist-gap');
 
@@ -1564,7 +1591,8 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     el._rollRAF = requestAnimationFrame(tick);
   }
   function calculate() {
-    var result = wishlistTarget({ unitsTarget: unitsInput.value, months: monthsInput.value, currentWishlists: currentInput.value, prelaunch: isPrelaunch() });
+    var result = wishlistTarget({ unitsTarget: unitsInput.value, price: priceInput.value, launchType: eaToggle.getAttribute('aria-pressed') === 'true' ? 'ea' : 'full', months: monthsInput.value, currentWishlists: currentInput.value, prelaunch: isPrelaunch() }, window.SteamModels);
+    priceHintEl.hidden = !!result.inputs.price;
     var need = result.wishlistsNeeded, rate = result.copiesPerWishlist, gap = result.gap;
 
     rollTo(typicalEl, need.typical, intFmt);
@@ -1586,14 +1614,16 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     var lines = [];
     lines.push(row('Recoup target', intFmt(result.inputs.unitsTarget) + ' units'));
     lines.push(row('Months', result.inputs.months + ' months'));
-    lines.push(row('Copies per wishlist (2023-25 curve)', rate.toFixed(3)));
+    if (result.inputs.price) lines.push(row('Price', '$' + result.inputs.price.toFixed(2)));
+    if (result.inputs.launchType === 'ea') lines.push(row('Launch type', 'Early Access'));
+    lines.push(row('Copies per wishlist by then', rate.toFixed(3)));
     lines.push(row('Typical (target ÷ ' + rate.toFixed(3) + ')', intFmt(need.typical) + ' wishlists'));
     lines.push(row('Strong (Typical ÷ ' + QUALITY_GAP + ')', intFmt(need.strong) + ' wishlists'));
     lines.push(row('Weak (Typical × ' + QUALITY_GAP + ')', intFmt(need.weak) + ' wishlists'));
     breakdownEl.innerHTML = lines.join('');
   }
 
-  var allInputs = [unitsInput, monthsInput, currentInput];
+  var allInputs = [unitsInput, priceInput, monthsInput, currentInput];
   allInputs.forEach(function(el) {
     ['input', 'change', 'touchend'].forEach(function(evt) {
       el.addEventListener(evt, calculate);
@@ -1607,6 +1637,11 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     prelaunchToggle.setAttribute('aria-pressed', next ? 'true' : 'false');
     currentGroup.classList.toggle('is-disabled', next);
     currentInput.disabled = next;
+    calculate();
+  });
+
+  eaToggle.addEventListener('click', function() {
+    eaToggle.setAttribute('aria-pressed', eaToggle.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     calculate();
   });
 
@@ -1625,9 +1660,9 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     }
   }
   function unformatThousands(el) {
-    // Keep the integer wishlist field as type="text" with inputmode="numeric";
+    // Keep the wishlist and price fields as type="text" with their inputmode;
     // never flip it to type="number" on preset tap. Value still applies normally.
-    if (el.id === 'current-wishlists') return;
+    if (el.id === 'current-wishlists' || el.id === 'price') return;
     if (el.type === 'text') {
       var raw = el.value.replace(/[^0-9.]/g, '');
       el.type = 'number';
@@ -1692,8 +1727,10 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     }, { passive: false });
   });
 
-  // Read incoming units from URL param (?units=N).
-  var incoming = new URLSearchParams(window.location.search).get('units');
+  // Read incoming units and price from the URL (?units=N&price=N).
+  var params = new URLSearchParams(window.location.search);
+  var incoming = params.get('units');
+  priceInput.value = (params.get('price') || '').replace(/[^0-9.]/g, '');
   if (incoming) {
     var clean = incoming.replace(/[^0-9.]/g, '');
     if (clean) unitsInput.value = clean;

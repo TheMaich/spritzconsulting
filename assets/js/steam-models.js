@@ -1,7 +1,9 @@
 /*
  * Steam calculator models (Spritz Consulting).
- * Shared by steam-launch-outlook-calculator.html, steam-sales-forecast-calculator.html
- * and scripts/validate-steam-models.mjs. Pure functions, no DOM access.
+ * Shared by steam-launch-outlook-calculator.html, steam-sales-forecast-calculator.html,
+ * steam-wishlist-target-calculator.html, the AI connector and scripts/validate-steam-models.mjs.
+ * The Steam decks use the same wishlist method (scripts/scenarios.py in the deck skills): change both together.
+ * Pure functions, no DOM access. Raise the ?v= on the three pages after a change here.
  *
  * Every constant carries its source in a comment. Anything marked UNSOURCED is an
  * assumption made by this tool, not a published figure, and is shown as such on the pages.
@@ -32,7 +34,8 @@
               source: 'GameDiscoverCo, Jun 2023: median 12x, 7x to 20x for the vast majority (125+ games, all sizes)' }
   };
   // GameDiscoverCo, 12 May 2026: median 16.1x for games released in the last 12 months with
-  // more than 50,000 launch wishlists (biggest outliers removed).
+  // more than 50,000 launch wishlists (biggest outliers removed). A note only: the ratio in use never
+  // depends on the target, same as in the Steam decks (Michele, 29 Dec 2026).
   var BIG_TIER = { minWishlists: 50000, base: 16.1 };
   // GameDiscoverCo, 12 May 2026, 600+ games with more than 50k launch wishlists: the 100 highest-multiplier
   // games converted launch wishlist balance to Month 1 sales at a median 0.22x, the 100 lowest at 0.37x.
@@ -43,15 +46,7 @@
     var key = BUCKETS[bucket] ? bucket : 'unsure';
     var low = b.low, base = b.base, high = b.high;
     var notes = [];
-    var bigTier = targetWishlists > BIG_TIER.minWishlists;
-    if (bigTier) {
-      if (key === 'unsure') {
-        base = BIG_TIER.base;
-        notes.push('big-tier');
-      } else {
-        notes.push('big-tier-bucket');
-      }
-    }
+    if (targetWishlists > BIG_TIER.minWishlists) notes.push('big-tier');
     var overridden = false;
     var measured = false;
     // Measured ratio (actual wishlists / followers): replaces the survey bucket, with a symmetric spread.
@@ -72,7 +67,7 @@
     }
     return {
       bucket: key, label: b.label, low: low, base: base, high: high,
-      bigTier: bigTier && !measured, overridden: overridden, measured: measured, notes: notes, source: b.source,
+      overridden: overridden, measured: measured, notes: notes, source: b.source,
       highMultWarning: base > HIGH_MULT_WARN
     };
   }
@@ -80,18 +75,18 @@
   // ---------------------------------------------------------------------------
   // Launch Outlook: follower trajectory
   // ---------------------------------------------------------------------------
-  // UNSOURCED assumptions. No published source gives follower decay constants or the spread of
-  // follower pace; these are visible, adjustable inputs on the page.
+  // Straight line: the page's own average follower pace goes on until launch.
+  // UNSOURCED assumptions. No published source gives the spread of follower pace; these are
+  // visible, adjustable inputs on the page.
   var DEFAULT_ASSUMPTIONS = {
-    halfLifeDays: 90,   // UNSOURCED: days for the decaying part of the follower pace to halve
-    floorPct: 30,       // UNSOURCED: share of today's pace that persists (does not decay)
-    paceLowPct: 50,     // UNSOURCED: low scenario = this share of today's pace
-    paceHighPct: 150,   // UNSOURCED: high scenario = this share of today's pace
+    paceHighPct: 150,   // UNSOURCED: high scenario = this share of the average pace
     burstLowPct: 50,    // UNSOURCED: low scenario realises this share of each planned burst
     burstCapPct: 100,   // UNSOURCED: one burst is capped at this % of followers today...
     burstCapFloor: 1000, // UNSOURCED: ...but never below this many followers
-    measuredSpreadPct: 25 // UNSOURCED: floor/ceiling vary a measured wishlist-per-follower ratio by this %
+    measuredSpreadPct: 25 // UNSOURCED: floor/ceiling vary the wishlists each new follower brings by this %
   };
+  // Under this many wishlists today the high scenario keeps the average pace (deck rule, 1 Dec 2026).
+  var LOW_BASE = 5000;
   var RAMP_DAYS = 5;               // each burst ramps in linearly over 5 days (existing behaviour)
   var BURST_TYPES = ['next-fest', 'demo', 'trailer', 'press', 'page-launch', 'custom'];
 
@@ -107,8 +102,6 @@
     var out = {}, k;
     for (k in DEFAULT_ASSUMPTIONS) out[k] = DEFAULT_ASSUMPTIONS[k];
     if (a) for (k in a) if (typeof a[k] === 'number' && isFinite(a[k]) && a[k] >= 0) out[k] = a[k];
-    if (out.halfLifeDays < 1) out.halfLifeDays = 1;
-    if (out.floorPct > 100) out.floorPct = 100;
     return out;
   }
 
@@ -149,25 +142,41 @@
 
     var start = Math.max(0, input.startFollowers || 0); // followers on the day the page opened (usually ~0)
     var lifetimePace = daysSinceOpen > 0 ? Math.max(0, current - start - pastBoostAll) / daysSinceOpen : 0;
-    var v0, paceSource;
-    var burstsRemoved = 0;
+    var burstsRemoved = 0, recentPace = null;
     if (hasLast30) {
-      paceSource = 'last30';
       burstsRemoved = Math.min(last30, pastBoostInWindow);
-      v0 = (last30 - burstsRemoved) / 30;
+      recentPace = (last30 - burstsRemoved) / 30;
       if (last30 > current && current > 0) warnings.push('last30-exceeds-current');
       if (last30 === 0) warnings.push('zero-last30');
-      if (lifetimePace > 0 && last30 / 30 > 2 * lifetimePace) warnings.push('recent-pace-over-2x');
-    } else if (daysSinceOpen > 0) {
+    }
+    var pace, paceSource;
+    if (daysSinceOpen > 0) {
       paceSource = 'lifetime';
-      v0 = lifetimePace;
+      pace = lifetimePace;
       if (daysSinceOpen < 30) warnings.push('young-page');
+      if (hasLast30 && pace > 0 && recentPace > 2 * pace) warnings.push('recent-pace-over-2x');
+      if (hasLast30 && recentPace < pace / 2) warnings.push('recent-pace-under-half');
+    } else if (hasLast30) {
+      paceSource = 'last30';
+      pace = recentPace;
     } else {
       paceSource = 'none';
-      v0 = 0;
+      pace = 0;
       warnings.push('page-opened-today');
     }
     if (daysSinceOpen > 365) warnings.push('old-page');
+
+    // Today's wishlists are the start of every scenario and are never lowered: only the followers
+    // gained from now on use the scenario's ratio.
+    var measuredWl = profile.measured ? input.measuredWishlists : 0;
+    var wlToday = measuredWl || current * profile.base;
+    var lowBase = wlToday > 0 && wlToday < LOW_BASE;
+    if (lowBase) warnings.push('low-base');
+    var paces = {
+      low: recentPace === null ? pace : Math.min(recentPace, pace),
+      base: pace,
+      high: lowBase ? pace : pace * A.paceHighPct / 100
+    };
 
     // Future bursts, capped.
     var cap = Math.max(A.burstCapFloor, (A.burstCapPct / 100) * current);
@@ -184,35 +193,22 @@
     if (cappedAny) warnings.push('burst-capped');
     if (beyondLaunch) warnings.push('burst-after-launch');
 
-    var tau = A.halfLifeDays / Math.LN2;
-    var floor = A.floorPct / 100;
-    // Cumulative organic followers over t days for a pace of v0 today:
-    // pace(t) = v0 * (floor + (1 - floor) * exp(-t / tau))
-    function cumBase(t, v) {
-      if (t <= 0) return 0;
-      return v * (floor * t + (1 - floor) * tau * (1 - Math.exp(-t / tau)));
-    }
+    var spread = Math.min(A.measuredSpreadPct, 95) / 100;
     var scen = {
-      low:  { pace: A.paceLowPct / 100,  burst: A.burstLowPct / 100, mult: profile.low },
-      base: { pace: 1,                   burst: 1,                   mult: profile.base },
-      high: { pace: A.paceHighPct / 100, burst: 1,                   mult: profile.high }
+      low:  { burst: A.burstLowPct / 100, mult: profile.base * (1 - spread) },
+      base: { burst: 1,                   mult: profile.base },
+      high: { burst: 1,                   mult: profile.base * (1 + spread) }
     };
     function followersAt(day, which) {
-      var s = scen[which || 'base'];
-      return current + s.pace * cumBase(day, v0) + s.burst * rampedBoost(bursts, day);
-    }
-    // With a measured wishlist count, today's wishlists are a fact: the floor/ceiling ratio
-    // spread applies only to followers gained from now on, never to the wishlists already earned.
-    var measuredWl = profile.measured ? input.measuredWishlists : 0;
-    function wishlistsFor(f, mult) {
-      return measuredWl ? measuredWl + Math.max(0, f - current) * mult : f * mult;
+      var k = which || 'base';
+      return current + paces[k] * day + scen[k].burst * rampedBoost(bursts, day);
     }
     var out = {};
     ['low', 'base', 'high'].forEach(function (k) {
       var f = followersAt(daysToLaunch, k);
-      out[k] = { followers: f, multiplier: scen[k].mult, wishlists: wishlistsFor(f, scen[k].mult) };
+      out[k] = { followers: f, multiplier: scen[k].mult, wishlists: wlToday + (f - current) * scen[k].mult };
     });
-    var organicBase = cumBase(daysToLaunch, v0);
+    var organicBase = pace * daysToLaunch;
     var burstBase = rampedBoost(bursts, daysToLaunch);
     var growth = organicBase + burstBase;
 
@@ -220,7 +216,7 @@
       valid: true,
       profile: profile, assumptions: A,
       current: current, daysSinceOpen: daysSinceOpen, daysToLaunch: daysToLaunch,
-      paceSource: paceSource, pace: v0, lifetimePace: lifetimePace, burstsRemovedFromPace: burstsRemoved,
+      paceSource: paceSource, pace: pace, paces: paces, recentPace: recentPace, lowBase: lowBase, lifetimePace: lifetimePace, burstsRemovedFromPace: burstsRemoved,
       bursts: bursts, burstCap: cap, organicGrowth: organicBase, burstGrowth: burstBase,
       burstShare: growth > 0 ? burstBase / growth : 0,
       scenarios: out, followersAt: followersAt, warnings: warnings,
@@ -248,7 +244,7 @@
     // above today's count has to come from new followers.
     var mw = res.measuredWishlists || 0;
     var reqBase = mw ? res.current + Math.max(0, target - mw) / sc.base.multiplier : target / sc.base.multiplier;
-    var reqLow = mw ? res.current + Math.max(0, target - mw) / sc.low.multiplier : target / sc.low.multiplier;
+    var reqLow = res.current + Math.max(0, target - res.wishlistsToday.base) / sc.low.multiplier;
     var extraBase = Math.max(0, reqBase - sc.base.followers);
     var extraLow = Math.max(0, reqLow - sc.base.followers);
     var weeks = res.daysToLaunch / 7;
@@ -313,12 +309,17 @@
     var t = (price - SALES.priceRampFrom) / (SALES.priceRampTo - SALES.priceRampFrom);
     return 1 - t * (1 - SALES.priceOver10Ratio);
   }
-  // Week 1 conversion (units per wishlist) for these inputs.
+  // Week 1 conversion (units per wishlist) for these inputs. A bigger wishlist count never sells fewer
+  // copies: just above a tier limit, sales hold at the lower tier's top until the new rate passes it.
   function conversion(wishlists, price, launchType) {
     var tier = tierFor(wishlists);
+    var tierRate = tier.rate;
+    SALES.tiers.forEach(function (t) {
+      if (t.max <= wishlists) tierRate = Math.max(tierRate, t.max * t.rate / wishlists);
+    });
     var pf = priceFactor(price);
     var ea = launchType === 'ea' ? SALES.eaFactor : 1;
-    return { rate: tier.rate * pf * ea, low: SALES.lowRate * pf * ea, tier: tier, priceFactor: pf, eaFactor: ea };
+    return { rate: tierRate * pf * ea, tierRate: tierRate, held: tierRate > tier.rate, low: SALES.lowRate * pf * ea, tier: tier, priceFactor: pf, eaFactor: ea };
   }
 
   function forecastSales(input) {
@@ -334,7 +335,7 @@
     var disagree = lo > 0 && hi / lo > SALES.yearDisagreeRatio;
     return {
       conv: conv, week1: week1, lowCase: lowCase, month1: month1,
-      year1: { methodA: yearA, methodB: yearB, low: lo, high: hi, disagree: disagree,
+      year1: { methodA: yearA, methodB: yearB, low: lo, base: (lo + hi) / 2, high: hi, disagree: disagree,
                ratioRange: [week1 * SALES.yearOverWeekLow, week1 * SALES.yearOverWeekHigh] }
     };
   }
@@ -355,7 +356,7 @@
   return {
     VALIDATION: VALIDATION,
     BUCKETS: BUCKETS, BIG_TIER: BIG_TIER, HIGH_MULT_WARN: HIGH_MULT_WARN,
-    DEFAULT_ASSUMPTIONS: DEFAULT_ASSUMPTIONS, RAMP_DAYS: RAMP_DAYS, BURST_TYPES: BURST_TYPES,
+    DEFAULT_ASSUMPTIONS: DEFAULT_ASSUMPTIONS, LOW_BASE: LOW_BASE, RAMP_DAYS: RAMP_DAYS, BURST_TYPES: BURST_TYPES,
     multiplierProfile: multiplierProfile, rampedBoost: rampedBoost,
     projectLaunch: projectLaunch, gapToTarget: gapToTarget,
     SALES: SALES, tierFor: tierFor, priceFactor: priceFactor, conversion: conversion,

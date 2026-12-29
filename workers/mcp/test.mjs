@@ -139,11 +139,10 @@ await test('without AUTH_TOKEN the endpoint is open', async () => {
 });
 
 await test('wishlist target call matches the page model', async () => {
-  const r = await rpc('tools/call', { name: 'calculate_steam_wishlist_target', arguments: { unitsTarget: 10447, months: 5, currentWishlists: 8000 } });
+  const r = await rpc('tools/call', { name: 'calculate_steam_wishlist_target', arguments: { unitsTarget: 10000, price: 19.99, months: 12, currentWishlists: 8000 } });
   const sc = r.result.structuredContent;
-  const rate = 0.22 + 0.21 * 4 / 5;
-  assert.equal(sc.wishlistsNeeded.typical, Math.ceil(10447 / rate));
-  assert.equal(sc.gap.remaining, Math.ceil(10447 / rate - 8000));
+  assert.equal(sc.wishlistsNeeded.typical, 18902);
+  assert.equal(sc.gap.remaining, 10902);
   assert.match(r.result.content[0].text, /launch wishlists \(typical\)/);
 });
 await test('wishlist target rejects a non boolean prelaunch and months over 52', async () => {
@@ -181,7 +180,7 @@ await test('launch week call adds the Steam deadlines only with Steam', async ()
   assert.equal(has(without), false);
 });
 await test('launch outlook call validates bursts and returns three scenarios', async () => {
-  const ok = await tool('project_steam_launch_wishlists', { followers: 3000, launchDate: '2031-05-01', followersLast30: 300, wishlistTarget: 50000, bursts: [{ date: '2031-02-20', followers: 2000, type: 'next-fest' }] });
+  const ok = await tool('project_steam_launch_wishlists', { followers: 3000, launchDate: '2031-05-01', pageOpenDate: '2026-01-01', followersLast30: 30, wishlistTarget: 50000, bursts: [{ date: '2031-02-20', followers: 2000, type: 'next-fest' }] });
   const sc = ok.result.structuredContent.scenarios;
   assert.ok(sc.low.wishlists < sc.base.wishlists && sc.base.wishlists < sc.high.wishlists);
   const bad = await tool('project_steam_launch_wishlists', { followers: 3000, launchDate: '2031-05-01', bursts: [{ date: '2031-02-20', followers: 2000, type: 'rocket' }] });

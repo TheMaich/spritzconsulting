@@ -92,7 +92,9 @@ test('the estimate shares match what the game budget page says', () => {
 });
 
 // ---- Steam wishlist target ----
-import { wishlistTarget, copiesPerWishlist, NEW_CURVE } from './wishlist-target.mjs';
+import SM from '../../assets/js/steam-models.js';
+import { wishlistTarget as target, copiesByMonth, copiesPerWishlist, NEW_CURVE } from './wishlist-target.mjs';
+const wishlistTarget = (i) => target(i, SM);
 
 test('wishlist curve hits the anchors and interpolates', () => {
   close(copiesPerWishlist(NEW_CURVE, 1), 0.22);
@@ -103,21 +105,25 @@ test('wishlist curve hits the anchors and interpolates', () => {
   close(copiesPerWishlist(NEW_CURVE, 30), 0.70);
 });
 
-test('wishlist target: page defaults, 50,000 units in 5 months', () => {
-  const r = wishlistTarget({ unitsTarget: 50000 });
-  const rate = 0.22 + 0.21 * 4 / 5;
-  assert.equal(r.inputs.months, 5);
-  assert.equal(r.wishlistsNeeded.typical, Math.ceil(50000 / rate));
-  assert.equal(r.wishlistsNeeded.strong, Math.ceil(50000 / rate / 1.68));
-  assert.equal(r.wishlistsNeeded.weak, Math.ceil(50000 / rate * 1.68));
-  assert.equal(r.beyondCurve, false);
-  assert.equal(r.gap, null);
+test('wishlist target is the sales forecast in reverse', () => {
+  for (const price of [0, 9.99, 12.5, 19.99]) for (const months of [1, 5, 12]) for (const unitsTarget of [1, 1900, 10000, 250000]) {
+    const { typical, strong, weak } = wishlistTarget({ unitsTarget, price, months }).wishlistsNeeded;
+    assert.ok(copiesByMonth(SM, typical, price, months) >= unitsTarget - 1e-6);
+    assert.ok(copiesByMonth(SM, typical - 1, price, months) < unitsTarget);
+    assert.equal(strong, Math.ceil(typical / 1.68));
+    assert.equal(weak, Math.ceil(typical * 1.68));
+  }
+  const year = SM.forecastSales({ wishlists: wishlistTarget({ unitsTarget: 10000, price: 19.99, months: 12 }).wishlistsNeeded.typical, price: 19.99 }).year1.base;
+  assert.equal(Math.round(year), 10000);
+  const ea = wishlistTarget({ unitsTarget: 10000, price: 19.99, months: 12, launchType: 'ea' }).wishlistsNeeded.typical;
+  assert.equal(Math.round(SM.forecastSales({ wishlists: ea, price: 19.99, launchType: 'ea' }).year1.base), 10000);
+  assert.equal(wishlistTarget({ unitsTarget: 0 }).wishlistsNeeded.typical, 0);
+  assert.equal(wishlistTarget({ unitsTarget: 50000 }).inputs.months, 5);
 });
 
 test('wishlist target: gap, reached and prelaunch', () => {
   const t = wishlistTarget({ unitsTarget: 10000, months: 12 }).wishlistsNeeded.typical;
-  assert.equal(t, Math.ceil(10000 / 0.70));
-  assert.equal(wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 5000 }).gap.remaining, Math.ceil(10000 / 0.70 - 5000));
+  assert.equal(wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 5000 }).gap.remaining, t - 5000);
   assert.equal(wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 20000 }).gap.reached, true);
   const pre = wishlistTarget({ unitsTarget: 10000, months: 12, currentWishlists: 20000, prelaunch: true });
   assert.equal(pre.inputs.currentWishlists, 0);

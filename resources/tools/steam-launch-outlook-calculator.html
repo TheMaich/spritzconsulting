@@ -1803,7 +1803,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-29",
       "inLanguage": "en"
     },
     {
@@ -1824,7 +1824,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           "name": "How many wishlists will my game have at launch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The calculator multiplies your followers by a ratio. GameDiscoverCo's surveys put the median at 12 wishlists per follower in 2023 (125+ unreleased games, range 7 to 20), and 16.1 for games above 50,000 wishlists in May 2026. It shows a floor, middle and ceiling case: deep / systemic games sit around 7.5x to 9.5x, casual / narrative games around 13x to 16x (small samples), and 12x with a 7x to 20x range if you are not sure. The 16.1x figure is used only for targets above 50,000 wishlists."
+            "text": "The calculator multiplies your followers by a ratio. GameDiscoverCo's surveys put the median at 12 wishlists per follower in 2023 (125+ unreleased games, range 7 to 20), and 16.1 for games above 50,000 wishlists in May 2026. New followers are added at your page's average pace, and a floor, middle and ceiling case show the spread. The ratio depends on the game type: deep / systemic games sit around 7.5x to 9.5x, casual / narrative games around 13x to 16x (small samples), and 12x with a 7x to 20x range if you are not sure. The calculator does not use the 16.1 figure."
           }
         },
         {
@@ -1832,7 +1832,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           "name": "Does recent follower growth predict launch sales better than the total?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not on its own. In Chris Zukowski's October 2026 analysis of 160 games, total launch wishlists reached an R-squared of 0.73, wishlist adds in the last 30 days 0.72, and the two combined 0.75. Those figures measure wishlist adds, not follower adds, and follower velocity has not been tested in any cited source. Recent pace still shows momentum, so the calculator uses your last 30 days as today's pace and lets it decay."
+            "text": "Not on its own. In Chris Zukowski's October 2026 analysis of 160 games, total launch wishlists reached an R-squared of 0.73, wishlist adds in the last 30 days 0.72, and the two combined 0.75. Those figures measure wishlist adds, not follower adds, and follower velocity has not been tested in any cited source. Recent pace still shows momentum, so when your last 30 days are slower than the page's average, the floor uses them."
           }
         },
         {
@@ -1951,7 +1951,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
   <div class="article-wrap">
     <article>
       <h1>Steam followers to wishlist ratio calculator</h1>
-      <p class="meta-line">Updated <time datetime="2026-12-20">20 December 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2026-12-29">29 December 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
       <div class="experimental-badge">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -2100,7 +2100,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           <div class="scenario-cell scenario-base"><div class="scenario-name">Middle <span class="scenario-tag">of the scenario</span></div><div class="scenario-value" id="sc-base">&ndash;</div><div class="scenario-sub" id="sc-base-sub">wishlists at launch</div></div>
           <div class="scenario-cell scenario-ceiling"><div class="scenario-name">Ceiling <span class="scenario-tag">of the scenario</span></div><div class="scenario-value" id="sc-high">&ndash;</div><div class="scenario-sub" id="sc-high-sub">wishlists at launch</div></div>
         </div>
-        <p class="scenario-note">Each card is your <strong>estimated wishlists at launch</strong> under a different scenario. Two things change between them: how fast followers grow, and how many wishlists each follower turns into (the "x" ratio in small print). <strong>Floor</strong>: half of today's follower pace and a low ratio. <strong>Middle</strong>: today's pace, fading over time, and a typical ratio. <strong>Ceiling</strong>: faster growth and a high ratio. They are a plausible range, not a probability, and reality can land outside it.</p>
+        <p class="scenario-note">Each card is your <strong>estimated wishlists at launch</strong> under a different scenario. All three start from your wishlists today and add the followers still to come. <strong>Middle</strong>: your page's average pace, in a straight line to launch. <strong>Floor</strong>: the slower of that pace and your last 30 days, with 25% fewer wishlists per new follower. <strong>Ceiling</strong>: 1.5 times the average pace, with 25% more wishlists per new follower. They are scenarios, not a probability, and reality can land outside them. <span id="today-spread" hidden></span></p>
         <div class="outlook-window">
           <div class="outlook-window-title">Gap to target</div>
           <div class="gap-headline" id="gap-headline"></div>
@@ -2118,7 +2118,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           <div class="calc-row calc-row-2">
       <div class="calc-group">
         <label class="calc-label" for="followers-last-30">Followers Gained in Last 30 Days</label>
-        <div class="calc-hint">Optional. Pull this from your Steamworks follower report. If you fill this in (0 counts as a real answer), the projection uses your recent pace instead of your lifetime average. Recent pace shows momentum. The one public test of recent pace (Chris Zukowski, 160 games) measured wishlist adds, not follower adds, and found it added little over the total. Follower velocity has not been tested in any cited source, so read it as a growth rate.</div>
+        <div class="calc-hint">Optional. Pull this from your Steamworks follower report. If you fill this in (0 counts as an answer), the floor uses your recent pace when it is slower than your page's average. The middle and ceiling stay on the average. The one public test of recent pace (Chris Zukowski, 160 games) measured wishlist adds, not follower adds, and found it added little over the total. Follower velocity has not been tested in any cited source, so read it as a growth rate.</div>
         <div class="calc-input-wrap">
           <input type="text" id="followers-last-30" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="0">
           <span class="calc-suffix">FOLLOWERS</span>
@@ -2129,11 +2129,11 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           <button type="button" class="preset-btn" data-value="1000">1K</button>
           <button type="button" class="preset-btn" data-value="3000">3K</button>
         </div>
-        <div class="calc-caution" id="last30-event-hint" hidden>An event falls inside your last 30 days. The model takes its followers out of the 30-day pace so they are not extrapolated, and models the event as a burst instead.</div>
+        <div class="calc-caution" id="last30-event-hint" hidden>An event falls inside your last 30 days. The model takes its followers out of the pace so they are not extrapolated, and models the event as a burst instead.</div>
       </div>
         <div class="calc-group">
           <label class="calc-label" for="multiplier">Follower to Wishlist Multiplier (optional override)</label>
-          <div class="calc-hint" id="mult-hint">Leave blank to use the bucket above: low, base and high are all shown. The 16.1x median (games released in the last 12 months with more than 50,000 launch wishlists, May 2026) is only used when your wishlist target is above 50,000 and the bucket is "Not sure". The 12x default comes from a 2023 survey of unreleased games of all sizes. Typing a value sets the base case only.</div>
+          <div class="calc-hint" id="mult-hint">Leave blank to use the game type above. The 12x default comes from a 2023 survey of unreleased games of all sizes. Typing a value replaces it.</div>
           <div class="calc-input-wrap">
             <input type="text" id="multiplier" class="calc-input" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="auto">
             <span class="calc-suffix">X</span>
@@ -2149,7 +2149,7 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
           <details class="model-details" id="bucket-sources">
             <summary>Where the game-type multipliers come from</summary>
             <div class="model-details-body">
-              <p>Two coarse buckets built from six tag averages in GameDiscoverCo's 2023 survey of 125+ games (small samples): deep / systemic games (4X 7.5x, turn-based strategy 9.0x, survival 9.5x) sit around 7.5x to 9.5x, casual / narrative games (story-rich 13.2x, relaxing 15.7x, puzzle 15.9x) around 13x to 16x. If unsure, the all-game median of 12x (7x to 20x for the vast majority) is used. The 16.1x median (games released in the last 12 months with more than 50,000 launch wishlists, May 2026) is only used when the wishlist target is above 50,000 and the bucket is "Not sure".</p>
+              <p>Two coarse buckets built from six tag averages in GameDiscoverCo's 2023 survey of 125+ games (small samples): deep / systemic games (4X 7.5x, turn-based strategy 9.0x, survival 9.5x) sit around 7.5x to 9.5x, casual / narrative games (story-rich 13.2x, relaxing 15.7x, puzzle 15.9x) around 13x to 16x. If unsure, the all-game median of 12x (7x to 20x for the vast majority) is used. The 16.1x median (games released in the last 12 months with more than 50,000 launch wishlists, May 2026) is not used here: a large target does not change today's ratio.</p>
             </div>
           </details>
 
@@ -2184,16 +2184,13 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
       <details class="model-details" id="assumptions-panel">
         <summary>Model assumptions you can change (unsourced)</summary>
         <div class="model-details-body">
-          <p>No published source gives follower decay constants or the spread of follower pace. These eight values are this tool's own assumptions, not data. They set the shape of the baseline and the width of the low and high cases. Change them to see how much the answer depends on them.</p>
+          <p>No published source gives the spread of follower pace. These five values are this tool's own assumptions, not data. They set the width of the low and high cases. Change them to see how much the answer depends on them.</p>
           <div class="assump-grid">
-            <label><span class="assump-tag">unsourced assumption</span>Half-life of the decaying pace (days)<input type="number" id="as-half" min="1" step="5" value="90"></label>
-            <label><span class="assump-tag">unsourced assumption</span>Share of today's pace that persists (%)<input type="number" id="as-floor" min="0" max="100" step="5" value="30"></label>
-            <label><span class="assump-tag">unsourced assumption</span>Low case pace (% of today's)<input type="number" id="as-pacelo" min="0" step="5" value="50"></label>
-            <label><span class="assump-tag">unsourced assumption</span>High case pace (% of today's)<input type="number" id="as-pacehi" min="0" step="5" value="150"></label>
+            <label><span class="assump-tag">unsourced assumption</span>High case pace (% of the average)<input type="number" id="as-pacehi" min="0" step="5" value="150"></label>
             <label><span class="assump-tag">unsourced assumption</span>Low case: share of each burst that lands (%)<input type="number" id="as-burstlo" min="0" step="5" value="50"></label>
             <label><span class="assump-tag">unsourced assumption</span>Burst cap (% of followers today)<input type="number" id="as-capPct" min="0" step="10" value="100"></label>
             <label><span class="assump-tag">unsourced assumption</span>Burst cap floor (followers)<input type="number" id="as-capFloor" min="0" step="100" value="1000"></label>
-            <label><span class="assump-tag">unsourced assumption</span>Spread around your real wishlist ratio (%)<input type="number" id="as-measspread" min="0" max="95" step="5" value="25"></label>
+            <label><span class="assump-tag">unsourced assumption</span>Spread of wishlists per new follower (%)<input type="number" id="as-measspread" min="0" max="95" step="5" value="25"></label>
           </div>
         </div>
       </details>
@@ -2202,22 +2199,21 @@ details.expert-panel, details.model-details { box-sizing: border-box; overflow: 
         <summary>Formulas and constants</summary>
         <div class="model-details-body">
           <p>Everything below is what the code does. The constants marked "unsourced" are this tool's own assumptions.</p>
-          <pre>pace0        = last-30-day followers / 30        (if entered; bursts inside that window are removed)
-             = (followers - past bursts) / days since page open   (otherwise)
-tau          = half-life / ln 2
-pace(t)      = pace0 x (floor + (1 - floor) x e^(-t / tau))
-organic(T)   = pace0 x (floor x T + (1 - floor) x tau x (1 - e^(-T / tau)))
+          <pre>average pace = (followers - past bursts) / days since page open
+recent pace  = last-30-day followers / 30        (if entered; bursts inside that window are removed)
+floor pace   = the slower of average pace and recent pace
+ceiling pace = average pace x high %             (just the average pace under 5,000 wishlists today)
 burst(T)     = sum of capped boost x min(1, (T - burst day) / 5)         (5-day linear ramp)
-followers(T) = followers today + pace scale x organic(T) + burst scale x burst(T)
-wishlists    = followers(T) x multiplier
-low  = pace x low %, bursts x low %, low multiplier
-ratio        = actual wishlists / followers today (if entered; floor and ceiling = ratio -/+ spread %)
-base = pace x 100%, bursts x 100%, base multiplier
-high = pace x high %, bursts x 100%, high multiplier
-gap          = base wishlists - target
-followers needed = target / multiplier;  extra per week = (needed - projected base) / (days to launch / 7)</pre>
+new followers= pace x T + burst scale x burst(T)
+ratio        = multiplier, or actual wishlists / followers today (if entered)
+today        = actual wishlists, or followers today x ratio
+floor        = today + new followers at floor pace x (ratio - spread %)      bursts x low %
+middle       = today + new followers at average pace x ratio
+ceiling      = today + new followers at ceiling pace x (ratio + spread %)
+gap          = middle wishlists - target
+extra per week = (followers needed - projected middle) / (days to launch / 7)</pre>
           <ul id="formula-constants"></ul>
-          <p>Low and high stack every pessimistic or optimistic assumption together. They are a spread of scenarios, not a probability interval.</p>
+          <p>Low and high change the pace, the bursts and the wishlists per new follower together. They keep today's wishlist count fixed, so without your Steamworks number the true spread is wider. They are scenarios, not a probability interval.</p>
         </div>
       </details>
         </div>
@@ -2251,9 +2247,9 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
         <h2>What is a good Steam followers to wishlist ratio?</h2>
         <p>A typical ratio is about 12 wishlists per Steam follower, with most games between 7 and 20. That is GameDiscoverCo's 2023 survey of 125+ unreleased games. For games above 50,000 wishlists the median was 16.1 per follower in May 2026, so a higher ratio is normal at larger scale.</p>
         <h2>How many wishlists will my game have at launch?</h2>
-        <p>The calculator multiplies your followers by a ratio. GameDiscoverCo's surveys put the median at 12 wishlists per follower in 2023 (125+ unreleased games, range 7 to 20), and 16.1 for games above 50,000 wishlists in May 2026. It shows a floor, middle and ceiling case: deep / systemic games sit around 7.5x to 9.5x, casual / narrative games around 13x to 16x (small samples), and 12x with a 7x to 20x range if you are not sure. The 16.1x figure is used only for targets above 50,000 wishlists.</p>
+        <p>The calculator multiplies your followers by a ratio. GameDiscoverCo's surveys put the median at 12 wishlists per follower in 2023 (125+ unreleased games, range 7 to 20), and 16.1 for games above 50,000 wishlists in May 2026. New followers are added at your page's average pace, and a floor, middle and ceiling case show the spread. The ratio depends on the game type: deep / systemic games sit around 7.5x to 9.5x, casual / narrative games around 13x to 16x (small samples), and 12x with a 7x to 20x range if you are not sure. The calculator does not use the 16.1 figure.</p>
         <h2>Does recent follower growth predict launch sales better than the total?</h2>
-        <p>Not on its own. In Chris Zukowski's October 2026 analysis of 160 games, total launch wishlists reached an R-squared of 0.73, wishlist adds in the last 30 days 0.72, and the two combined 0.75. Those figures measure wishlist adds, not follower adds, and follower velocity has not been tested in any cited source. Recent pace still shows momentum, so the calculator uses your last 30 days as today's pace and lets it decay.</p>
+        <p>Not on its own. In Chris Zukowski's October 2026 analysis of 160 games, total launch wishlists reached an R-squared of 0.73, wishlist adds in the last 30 days 0.72, and the two combined 0.75. Those figures measure wishlist adds, not follower adds, and follower velocity has not been tested in any cited source. Recent pace still shows momentum, so when your last 30 days are slower than the page's average, the floor uses them.</p>
         <h2>Is a wishlist worth as much as it used to be?</h2>
         <p>No. In Chris Zukowski's October 2026 data on 160 reader-submitted games, wishlists for 2023 to 2025 releases convert to sales at about half the rate of 2020 to 2022 releases. Festival and tooltip wishlisting explain part of the drop. Treat it as directional, since readers submitted the sample.</p>
       </section>
@@ -2265,7 +2261,7 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
           <li><strong>Wishlist estimates are approximations.</strong> The follower to wishlist ratio varies by genre, festival participation, and how long the page has been open. It has also risen over time, because marketers now push wishlist calls-to-action harder than follows. GameDiscoverCo surveys of unreleased games put the median at 9.6x in 2021 (range 5x to 14x) and at 12x in 2023 (range 7x to 20x, 125+ games, unreleased titles of all sizes). For games released in the previous 12 months with more than 50,000 launch wishlists (biggest outliers removed), the May 2026 median reached 16.1x. In a 600+ game sample of that size class, the 100 highest-multiplier games converted their launch wishlist balance to Month 1 sales at a median 0.22x, against 0.37x for the 100 lowest (68% better). GameDiscoverCo says too many variables are involved to read that as cause and effect, and expects casual or crew-style games to sit above the median. The 12x all-game median and the 7x to 20x range on this page come from the 2023 data (unreleased games of all sizes). The two game-type buckets average only six tags from that survey, so treat them as a rough lean, not a prediction. Games with recent Next Fest or demo exposure tend to sit higher. Sources: <a href="https://newsletter.gamediscover.co/p/call-for-data-your-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, 2021</a> &middot; <a href="https://newsletter.gamediscover.co/p/why-your-steam-follower-to-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Jun 2023</a> &middot; <a href="https://impress.games/blog/steam-benchmarks-and-estimates-analysis" target="_blank" rel="noopener noreferrer">Impress Games, 2023</a> &middot; <a href="https://newsletter.gamediscover.co/p/launch-success-on-steam-are-there" target="_blank" rel="noopener noreferrer">GameDiscoverCo, May 2026</a></li>
           <li><strong>Recent pace shows momentum.</strong> A page that gained 200 followers last month shows more momentum than one that collected 10,000 over three years and has since gone quiet. GameDiscoverCo compared a hand-picked set of under-converting titles with a hand-picked top 20 and found the under-converters had spent far longer in pre-release, an average of 411 days against 214 (median 7-day review score 67% against 91%). That is a comparison of two chosen groups, not a general rule. On recent pace, Chris Zukowski's October 2026 analysis of 160 games found, pooled across eras and on a log-log basis, that total wishlists at launch reached an R&sup2; of 0.73, wishlist adds in the last 30 days 0.72, 7-day adds 0.68, and total plus 30-day adds 0.75 (<a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">primary post</a>). Those figures measure wishlist adds, not follower adds. Follower velocity has not been tested in any cited source. The calculator uses your last 30 days as a growth rate when you enter them. Sources: <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025 (paywalled)</a>, <a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Apr 2024</a> and <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer, 15 Oct 2026</a>.</li>
           <li><strong>Inflation changed what a wishlist is worth.</strong> Wishlists for recent releases convert to sales at about half the rate they did for 2020-22 releases, according to Chris Zukowski's Oct 2026 data on 160 reader-submitted games (34 from 2020 to 2022, 126 from 2023 to 2025), so treat the figure as directional. Festival and tooltip wishlisting drive part of that drop. The sources disagree: GameDiscoverCo (Oct 2025, partly paywalled) reports no evidence that conversion is degrading over time, while Zukowski reports it halved. They use different samples and definitions, and this page does not resolve the conflict. Sources: <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer analysis</a> and <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a>.</li>
-          <li><strong>How the projection works.</strong> Followers are projected with a pace that decays over time plus separately labelled bursts (Next Fest, demo, trailer, press), each capped. No source gives follower decay constants, burst sizes or the spread of follower pace, so those values are this tool's own adjustable assumptions, shown under "Model assumptions" and in "Formulas and constants". The low, high and gap figures stack assumptions in one direction. They are scenarios, not a tested error band, and this page has not been validated against real launches.</li>
+          <li><strong>How the projection works.</strong> Followers grow in a straight line at your page's average pace, plus separately labelled bursts (Next Fest, demo, trailer, press), each capped. A straight line runs high for a page whose growth is fading, so enter your last 30 days and read the floor. My Steam Analysis decks use the same method. No source gives burst sizes or the spread of follower pace, so those values are this tool's own adjustable assumptions, shown under "Model assumptions" and in "Formulas and constants". The low and high cases keep today's wishlist count fixed, so the true spread is wider when that count is an estimate. They are scenarios, not a tested error band, and this page has not been validated against real launches.</li>
           <li><strong>Spikes aren't guaranteed.</strong> Next Fest, demos, and trailers can produce large follower boosts, but results vary enormously by genre, timing, and execution. Use spike estimates conservatively.</li>
           <li><strong>Estimation only.</strong> Directional indicator, not a forecast. Real planning needs your actual Steamworks data.</li>
           <li><strong>Next step.</strong> Once you have a wishlist target in mind, run it through the <a href="/resources/tools/steam-wishlist-target-calculator.html">Steam Wishlist Target Calculator</a> to size your launch.</li>
@@ -2417,7 +2413,7 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
 })();
 </script>
 
-<script src="/assets/js/steam-models.js"></script>
+<script src="/assets/js/steam-models.js?v=20261229b"></script>
 <script>
 (function() {
   var SM = window.SteamModels;
@@ -2438,7 +2434,7 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
   var validationEl = document.getElementById('validation-notice');
   var bucketGroup = document.getElementById('bucket-group');
   var bucket = 'unsure';
-  var ASSUMP_IDS = { halfLifeDays: 'as-half', floorPct: 'as-floor', paceLowPct: 'as-pacelo', paceHighPct: 'as-pacehi', burstLowPct: 'as-burstlo', burstCapPct: 'as-capPct', burstCapFloor: 'as-capFloor', measuredSpreadPct: 'as-measspread' };
+  var ASSUMP_IDS = { paceHighPct: 'as-pacehi', burstLowPct: 'as-burstlo', burstCapPct: 'as-capPct', burstCapFloor: 'as-capFloor', measuredSpreadPct: 'as-measspread' };
   function readAssumptions() {
     var out = {};
     Object.keys(ASSUMP_IDS).forEach(function(k) {
@@ -2465,8 +2461,8 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
     var defs = [
       ['current',    'Current followers'],
       ['daysOpen',   'Days since page open'],
-      ['velocity',   'Followers / day today'],
-      ['paceSource', 'Pace taken from'],
+      ['velocity',   'Followers / day, average'],
+      ['paceSource', 'Followers / day, floor / middle / ceiling'],
       ['wlToday',    'Estimated wishlists today'],
       ['range',      'Wishlist range today'],
       ['daysLaunch', 'Days to launch'],
@@ -2474,7 +2470,7 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
       ['eventShare', 'Growth from bursts'],
       ['projected',  'Projected followers at launch (base)'],
       ['fRange',     'Followers at launch, low to high'],
-      ['mult',       'Multiplier low / base / high'],
+      ['mult',       'Wishlists per new follower, low / base / high'],
       ['wlLow',      'Wishlists at launch, low'],
       ['wlLaunch',   'Wishlists at launch, base'],
       ['wlHigh',     'Wishlists at launch, high'],
@@ -3323,10 +3319,12 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
   }
 
   var WARN_TEXT = {
-    'recent-pace-over-2x': 'Your last-30-day pace is more than 2x your lifetime pace. One festival, trailer or press hit can cause that, and the model lets the pace decay, but the base case may still be optimistic.',
-    'zero-last30': 'You entered 0 followers for the last 30 days. The model projects no organic growth; only planned bursts add followers.',
+    'recent-pace-over-2x': 'Your last-30-day pace is more than 2x your page\'s average. One festival, trailer or press hit can cause that. The middle stays on the average, so it is low if the new pace holds.',
+    'recent-pace-under-half': 'Your last-30-day pace is less than half of your page\'s average. The middle and ceiling stay on the average, so they run high if growth keeps fading. Plan on the floor.',
+    'zero-last30': 'You entered 0 followers for the last 30 days. The floor projects no organic growth; only planned bursts add followers to it.',
+    'low-base': 'You have under 5,000 wishlists today, so the ceiling keeps your average follower pace instead of 1.5 times that pace.',
     'last30-exceeds-current': 'Followers gained in the last 30 days are higher than your current total. Check both figures.',
-    'young-page': 'The page is under 30 days old. Its lifetime average includes the page-open burst, so it overstates a steady pace. Enter your last-30-day figure if you can.',
+    'young-page': 'The page is under 30 days old. Its lifetime average includes the page-open burst, so it overstates a steady pace. Enter your last-30-day figure if you can, and read the floor.',
     'page-opened-today': 'The page opened today, so there is no pace to measure. Only planned bursts will add followers until you enter a 30-day figure.',
     'old-page': 'The page has been open for over a year. In GameDiscoverCo\'s Oct 2025 comparison of two hand-picked groups, under-converting launches had averaged 411 days on Steam against 214 for the top 20. That is not a general rule, and this model does not adjust for it.'
   };
@@ -3343,15 +3341,12 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
         out.push(WARN_TEXT[w]);
       }
     });
-    if (res.paceSource === 'lifetime') {
-      out.push('No 30-day figure entered, so your lifetime average stands in for today\'s pace. After the page-open burst the real pace is usually lower, which is why the floor runs at ' + fmtPct(res.assumptions.paceLowPct) + ' of it.');
+    if (res.recentPace === null && res.daysSinceOpen > 0) {
+      out.push('No 30-day figure entered, so the floor and the middle share the same follower pace. Growth is often slower than the average after the first weeks. Add your last 30 days under Advanced settings for a better floor.');
     }
     var p = res.profile;
     if (p.notes.indexOf('big-tier') !== -1) {
-      out.push('Your target is above 50,000 wishlists, so the base multiplier is the 16.1x median for games released in the last 12 months with more than 50,000 launch wishlists (May 2026). The low and high ends stay at the 2023 all-size range, 7x to 20x.');
-    }
-    if (p.notes.indexOf('big-tier-bucket') !== -1) {
-      out.push('Games that reach more than 50,000 launch wishlists ran at a 16.1x median in May 2026, above the tag-based range for your bucket (which comes from small samples).');
+      out.push('Games that reach more than 50,000 launch wishlists had a median of 16.1 wishlists per follower in May 2026 (GameDiscoverCo). The projection stays on the ratio for your game type, so it can be low if your game reaches that size.');
     }
     if (p.highMultWarning) {
       out.push('A base multiplier above about 16x is not free upside. In GameDiscoverCo\'s May 2026 sample of 600+ games with more than 50,000 launch wishlists, the 100 highest-multiplier games converted their launch wishlist balance to Month 1 sales at a median 0.22x, against 0.37x for the 100 lowest (68% better). GameDiscoverCo says too many variables are involved to read that as cause and effect.');
@@ -3377,23 +3372,23 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
     }
     outlookEmptyEl.style.display = 'none';
     var POS = {
-      'below-low': 'Target ' + fmtNum(gap.target) + ' is below the floor (' + fmtNum(gap.low) + '). Reached even if pace and multiplier land at the low end.',
+      'below-low': 'Target ' + fmtNum(gap.target) + ' is below the floor (' + fmtNum(gap.low) + '). All three cases reach it' + (res.profile.measured ? '.' : ', as long as today\'s wishlist estimate holds.'),
       'low-to-base': 'Target ' + fmtNum(gap.target) + ' sits between the floor (' + fmtNum(gap.low) + ') and the middle (' + fmtNum(gap.base) + ').',
       'base-to-high': 'Target ' + fmtNum(gap.target) + ' sits between the middle (' + fmtNum(gap.base) + ') and the ceiling (' + fmtNum(gap.high) + '). It needs better-than-middle pace or a higher multiplier.',
-      'above-high': 'Target ' + fmtNum(gap.target) + ' is above the ceiling (' + fmtNum(gap.high) + '). The stated pace, bursts and multiplier do not get there.'
+      'above-high': 'Target ' + fmtNum(gap.target) + ' is above the ceiling (' + fmtNum(gap.high) + '). The stated pace, bursts and multiplier do not get there' + (res.profile.measured ? '.' : ', if today\'s wishlist estimate holds.')
     };
     gapHeadlineEl.textContent = POS[gap.position];
     var ratio = isFinite(gap.highToLowRatio) ? gap.highToLowRatio.toFixed(1) + 'x' : 'a very wide';
-    gapUncertaintyEl.innerHTML = '<strong>Wide uncertainty: treat the base as \u00b1' + gap.uncertaintyPct + '% or more.</strong> High is ' + ratio + ' low. These cases stack every assumption in one direction; they are not a probability interval.';
+    gapUncertaintyEl.innerHTML = '<strong>Wide uncertainty: treat the base as \u00b1' + gap.uncertaintyPct + '% or more.</strong> High is ' + ratio + ' low. These cases change the pace, the bursts and the wishlists per new follower' + (res.profile.measured ? '' : ', and keep today\'s estimate fixed') + '. They are not a probability interval.';
     var sc = res.scenarios;
     var html;
     if (gap.extraFollowersBase <= 0) {
       html = '<strong>To close it:</strong> nothing extra at the middle multiplier. You need about ' + fmtNum(gap.requiredFollowersBase) + ' followers at ' + fx(sc.base.multiplier) + 'x and the middle projects ' + fmtNum(sc.base.followers) + '.';
     } else {
-      var perWeek = isFinite(gap.extraPerWeekBase) ? '<strong>' + fmtNum(gap.extraPerWeekBase) + ' extra followers per week</strong> until launch (on top of the roughly ' + fmtNum(gap.currentWeeklyPace) + ' per week the model starts from), or one additional burst of <strong>' + fmtNum(gap.extraFollowersBase) + '</strong>' : 'one additional burst of <strong>' + fmtNum(gap.extraFollowersBase) + '</strong> (launch is today)';
+      var perWeek = isFinite(gap.extraPerWeekBase) ? '<strong>' + fmtNum(gap.extraPerWeekBase) + ' extra followers per week</strong> until launch (on top of the roughly ' + fmtNum(gap.currentWeeklyPace) + ' per week in the middle case), or one additional burst of <strong>' + fmtNum(gap.extraFollowersBase) + '</strong>' : 'one additional burst of <strong>' + fmtNum(gap.extraFollowersBase) + '</strong> (launch is today)';
       html = '<strong>To close it:</strong> at ' + fx(sc.base.multiplier) + 'x you need about ' + fmtNum(gap.requiredFollowersBase) + ' followers at launch, ' + fmtNum(gap.extraFollowersBase) + ' more than the middle. That is ' + perWeek + '.';
       if (gap.extraFollowersLow > gap.extraFollowersBase) {
-        html += ' If the multiplier lands at the low end (' + fx(sc.low.multiplier) + 'x) you need ' + fmtNum(gap.requiredFollowersLow) + ' (' + fmtNum(gap.extraFollowersLow) + ' more).';
+        html += ' If new followers bring only the low ratio (' + fx(sc.low.multiplier) + 'x) you need ' + fmtNum(gap.requiredFollowersLow) + ' (' + fmtNum(gap.extraFollowersLow) + ' more).';
       }
     }
     gapCloseEl.innerHTML = html;
@@ -3423,10 +3418,10 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
       var b = SM.BUCKETS[k];
       items.push(b.label + ': ' + b.low + 'x / ' + b.base + 'x / ' + b.high + 'x (low / base / high). ' + b.source + '.');
     });
-    items.push('Big-tier base: ' + SM.BIG_TIER.base + 'x when the target is above ' + fmtNum(SM.BIG_TIER.minWishlists) + ' wishlists and the bucket is "Not sure" (GameDiscoverCo, 12 May 2026).');
+    items.push('Not used, for reference: ' + SM.BIG_TIER.base + 'x median for games with more than ' + fmtNum(SM.BIG_TIER.minWishlists) + ' launch wishlists (GameDiscoverCo, 12 May 2026).');
     items.push('High-multiplier warning above ' + SM.HIGH_MULT_WARN + 'x (GameDiscoverCo, 12 May 2026: 0.22x vs 0.37x month-1 conversion, top vs bottom 100 of 600+ games).');
     items.push('Burst ramp: ' + SM.RAMP_DAYS + ' days, linear (this tool\'s choice, unsourced).');
-    items.push('Decay half-life, persistent share, pace spread, burst realisation and burst cap: the eight adjustable assumptions above, all unsourced. Defaults: ' + Object.keys(SM.DEFAULT_ASSUMPTIONS).map(function(k) { return k + ' ' + SM.DEFAULT_ASSUMPTIONS[k]; }).join(', ') + '.');
+    items.push('Ceiling pace, ratio spread, burst realisation and burst cap: the five adjustable assumptions above, all unsourced. Defaults: ' + Object.keys(SM.DEFAULT_ASSUMPTIONS).map(function(k) { return k + ' ' + SM.DEFAULT_ASSUMPTIONS[k]; }).join(', ') + '.');
     ul.innerHTML = items.map(function(t) { return '<li>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('');
   }
 
@@ -3503,16 +3498,20 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
       ? 'your real count · new followers at ' + fx(profile.low) + 'x to ' + fx(profile.high) + 'x'
       : 'range: ' + todayRange;
 
+    var spreadEl = document.getElementById('today-spread');
+    spreadEl.hidden = profile.measured || current <= 0;
+    spreadEl.textContent = 'They take today\'s estimate of ' + fmtNum(wlToday.base) + ' as given. Your true count can be anywhere from ' + fmtNum(wlToday.low) + ' to ' + fmtNum(wlToday.high) + ', so enter it above if you have it.';
+
     if (!bdBuilt) buildBreakdown();
     bdRefs.wlToday.label.textContent = profile.measured ? 'Your wishlists today (measured, x' + fx(profile.base) + ')' : 'Estimated wishlists today (x' + fx(profile.base) + ')';
-    bdRefs.wlLow.label.textContent = 'Wishlists at launch, low (x' + fx(profile.low) + ')';
-    bdRefs.wlLaunch.label.textContent = 'Wishlists at launch, base (x' + fx(profile.base) + ')';
-    bdRefs.wlHigh.label.textContent = 'Wishlists at launch, high (x' + fx(profile.high) + ')';
+    bdRefs.wlLow.label.textContent = 'Wishlists at launch, low (new followers x' + fx(sc.low.multiplier) + ')';
+    bdRefs.wlLaunch.label.textContent = 'Wishlists at launch, base (new followers x' + fx(sc.base.multiplier) + ')';
+    bdRefs.wlHigh.label.textContent = 'Wishlists at launch, high (new followers x' + fx(sc.high.multiplier) + ')';
 
     setBdNum('current', current, fmtNum);
     setBdNum('daysOpen', daysSinceOpen, fmtNum);
     setBdNum('velocity', velocity, fmtDecimal);
-    bdRefs.paceSource.val.textContent = res.paceSource === 'last30' ? 'last 30 days' : (res.paceSource === 'lifetime' ? 'lifetime average' : 'nothing yet');
+    bdRefs.paceSource.val.textContent = [res.paces.low, res.paces.base, res.paces.high].map(fmtDecimal).join(' / ');
     setBdNum('wlToday', wlToday.base, fmtNum);
     bdRefs.range.val.textContent = todayRange;
     setBdNum('daysLaunch', daysToLaunch, fmtNum);
@@ -3526,14 +3525,14 @@ followers needed = target / multiplier;  extra per week = (needed - projected ba
     setBdNum('eventShare', eventShare * 100, function(v){ return Math.round(v) + '%'; });
     setBdNum('projected', projected, fmtNum);
     bdRefs.fRange.val.textContent = fmtNum(sc.low.followers) + ' to ' + fmtNum(sc.high.followers);
-    bdRefs.mult.val.textContent = fx(profile.low) + 'x / ' + fx(profile.base) + 'x / ' + fx(profile.high) + 'x';
+    bdRefs.mult.val.textContent = fx(sc.low.multiplier) + 'x / ' + fx(sc.base.multiplier) + 'x / ' + fx(sc.high.multiplier) + 'x';
     setBdNum('wlLow', sc.low.wishlists, fmtNum);
     setBdNum('wlLaunch', sc.base.wishlists, fmtNum);
     setBdNum('wlHigh', sc.high.wishlists, fmtNum);
     var showSc = !!pageOpen && !!launch && !pastLaunch;
     [['low', sc.low], ['base', sc.base], ['high', sc.high]].forEach(function(p) {
       var vEl = document.getElementById('sc-' + p[0]);
-      document.getElementById('sc-' + p[0] + '-sub').textContent = showSc ? (res.measuredWishlists ? 'wishlists at launch, new followers at ' + fx(p[1].multiplier) + 'x' : 'wishlists at launch, ' + fx(p[1].multiplier) + 'x per follower') : 'wishlists at launch';
+      document.getElementById('sc-' + p[0] + '-sub').textContent = showSc ? 'wishlists at launch, new followers at ' + fx(p[1].multiplier) + 'x' : 'wishlists at launch';
       if (showSc) rollTo(vEl, p[1].wishlists, fmtNum); else vEl.textContent = '–';
     });
     var exN = 0;

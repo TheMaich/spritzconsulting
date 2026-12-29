@@ -18,6 +18,8 @@
  *   on the stored record. If KV refuses the save (for example the free plan's
  *   daily write limit), the visitor waits for the email instead and gets a
  *   success only when it went out.
+ * - Once a day (cron in wrangler.toml) it looks for order emails the checkout Worker could not send
+ *   (order:unsent: keys, same KV) and mails the owner one list. Keys go only after that mail went out.
  * - CORS: only the production origins may POST.
  */
 
@@ -95,7 +97,7 @@ function buildNotificationText(submission) {
 // notify.gs) that sends the mail from the owner's Google account. The Worker
 // calls it with NOTIFY_WEBHOOK_URL and proves itself with NOTIFY_SECRET. The
 // script sets reply-to to the visitor's address.
-async function sendNotification(env, submission) {
+async function sendMail(env, mail) {
   if (!env.NOTIFY_WEBHOOK_URL || !env.NOTIFY_SECRET) {
     throw new Error('notify_config_missing');
   }
@@ -104,12 +106,7 @@ async function sendNotification(env, submission) {
     signal: AbortSignal.timeout(20000), // the runtime ends background work about 30 s after the answer; leave time to record a failure
     redirect: 'follow', // Apps Script answers POSTs through a 302
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      secret: env.NOTIFY_SECRET,
-      email: submission.email,
-      subject: 'New contact form submission',
-      text: buildNotificationText(submission),
-    }),
+    body: JSON.stringify({ secret: env.NOTIFY_SECRET, ...mail }),
   });
   const detail = await response.text();
   let result = null;
@@ -119,7 +116,28 @@ async function sendNotification(env, submission) {
   }
 }
 
+function sendNotification(env, submission) {
+  return sendMail(env, { email: submission.email, subject: 'New contact form submission', text: buildNotificationText(submission) });
+}
+
+const UNSENT_PREFIX = 'order:unsent:';
+
 export default {
+  async scheduled(event, env) {
+    // shortcut: one page of keys (up to 1,000); the rest go out the next day.
+    const { keys } = await env.CONTACT_SUBMISSIONS.list({ prefix: UNSENT_PREFIX });
+    if (!keys.length) return;
+    const lines = await Promise.all(keys.map(async ({ name }) => {
+      const [mail, ...id] = name.slice(UNSENT_PREFIX.length).split(':');
+      return (mail === 'confirm' ? 'Confirmation to the customer' : 'Order notice to you') + ', order ' + id.join(':') + ': ' + (await env.CONTACT_SUBMISSIONS.get(name));
+    }));
+    await sendMail(env, {
+      subject: 'Steam Analysis: ' + keys.length + ' order email(s) not sent',
+      text: 'These order emails failed. The orders are saved in Cloudflare KV under order:<order id>, and the payments are in Stripe.\n\n' + lines.join('\n'),
+    });
+    for (const { name } of keys) await env.CONTACT_SUBMISSIONS.delete(name);
+  },
+
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
 

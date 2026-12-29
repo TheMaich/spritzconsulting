@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { simshipSchedule } from './simship.mjs';
 import { launchWeekPlan } from './launch-week.mjs';
+import SM from '../../assets/js/steam-models.js';
 import { launchOutlook, salesForecast } from './steam.mjs';
 import { parseISODate } from './dates.mjs';
 
@@ -87,11 +88,11 @@ test('launch week: embargo on or after release is refused, earlier month is clam
   assert.equal(r.warnings.embargoMovedToLaunchMonth, true);
 });
 
-test('launch outlook: no bursts matches the page (4,969 followers needed, 7,114 base)', () => {
+test('launch outlook: straight line at the average pace, 187 days old page', () => {
   const r = launchOutlook({ followers: 5000, launchDate: '2027-05-01', pageOpenDate: '2026-06-01', followersLast30: 600, wishlistTarget: 80000 }, T);
-  assert.equal(r.scenarios.base.followers, 7114);
-  assert.equal(r.gap.followersNeededBase, 4969);
-  assert.equal(r.scenarios.base.multiplier, 16.1);
+  assert.equal(r.scenarios.base.followers, Math.round(5000 + 5000 / r.inputs.daysSinceOpen * 147));
+  assert.equal(r.gap.followersNeededBase, Math.ceil(80000 / 12));
+  assert.equal(r.scenarios.base.multiplier, 12);
   assert.equal(r.inputs.daysToLaunch, 147);
 });
 
@@ -100,6 +101,30 @@ test('launch outlook: a future burst adds followers, a past launch is refused', 
   const withBurst = launchOutlook({ followers: 5000, launchDate: '2027-05-01', followersLast30: 600, bursts: [{ date: '2027-02-23', followers: 4000, type: 'next-fest' }] }, T);
   assert.equal(withBurst.scenarios.base.followers - base.scenarios.base.followers, 4000);
   assert.equal(launchOutlook({ followers: 5000, launchDate: '2026-11-01' }, T).valid, false);
+});
+
+// The same cases through scripts/scenarios.py of the Steam deck skills give these numbers.
+test('launch outlook matches the deck method', () => {
+  const wl = (current, measuredWishlists, daysSinceOpen, last30, daysToLaunch) => {
+    const s = SM.projectLaunch({ current, measuredWishlists, daysSinceOpen, last30, daysToLaunch }).scenarios;
+    return [s.low, s.base, s.high].map((x) => Math.round(x.wishlists));
+  };
+  assert.deepEqual(wl(4000, 0, 500, 300, 180), [60960, 65280, 80400]);
+  assert.deepEqual(wl(4000, 0, 500, 120, 180), [54480, 65280, 80400]);
+  assert.deepEqual(wl(5000, 40000, 500, 300, 180), [50800, 54400, 67000]);
+  assert.deepEqual(wl(300, 0, 300, 15, 180), [4410, 5760, 6300]); // under 5,000 wishlists today
+});
+
+test('sales never fall when wishlists grow', () => {
+  for (const price of [0, 12, 19.99]) for (const launchType of ['full', 'ea']) {
+    let last = 0;
+    for (let wishlists = 1; wishlists < 40000; wishlists++) {
+      const w = SM.forecastSales({ wishlists, price, launchType }).week1;
+      assert.ok(w >= last - 1e-9, `${wishlists} at $${price}`);
+      last = w;
+    }
+  }
+  assert.equal(Math.round(SM.forecastSales({ wishlists: 10000, price: 0 }).week1), 2000);
 });
 
 test('sales forecast: tier, price factor and both Year One methods', () => {
@@ -117,7 +142,7 @@ test('every calculator page takes its numbers from the shared code', () => {
     ['steam-wishlist-target-calculator', 'wishlist-target'], ['simship-calculator', 'simship'],
     ['launch-week-planner-helper', 'launch-week'],
   ]) assert.ok(page(name + '.html').includes(`from '/shared/calc/${module}.mjs?v=`), name);
-  for (const p of ['steam-launch-outlook-calculator.html', 'steam-sales-forecast-calculator.html']) {
-    assert.ok(page(p).includes('<script src="/assets/js/steam-models.js"></script>'), p);
+  for (const p of ['steam-launch-outlook-calculator.html', 'steam-sales-forecast-calculator.html', 'steam-wishlist-target-calculator.html']) {
+    assert.ok(page(p).includes('<script src="/assets/js/steam-models.js?v='), p);
   }
 });

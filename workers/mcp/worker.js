@@ -18,6 +18,7 @@
 
 import { breakEven } from '../../shared/calc/break-even.mjs';
 import { gameBudget } from '../../shared/calc/game-budget.mjs';
+import SM from '../../assets/js/steam-models.js';
 import { wishlistTarget } from '../../shared/calc/wishlist-target.mjs';
 import { simshipSchedule } from '../../shared/calc/simship.mjs';
 import { launchWeekPlan } from '../../shared/calc/launch-week.mjs';
@@ -139,17 +140,19 @@ const TOOLS = [
       'Works out how many Steam wishlists a game needs at launch to sell a target number of copies within a given ' +
       'number of months, in three tiers: typical, strong and weak. Same model as ' +
       'spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html. ' +
-      'Typical uses the copies-per-wishlist curve for 2023-25 launches from Chris Zukowski (How to Market a Game, ' +
-      'launch data that readers submitted for 160 games, Oct 2026): 0.22 copies per wishlist after 1 month, 0.43 after 6, 0.70 after 12, ' +
-      'straight lines in between and flat after month 12. Strong divides Typical by 1.68 and Weak multiplies by 1.68; ' +
+      'Typical runs the Spritz Steam sales model in reverse: the smallest wishlist count whose estimated copies reach the target at the given price. ' +
+      'Between Month 1 and Year One, sales follow the shape of the 2023-25 curve from Chris Zukowski (How to Market a Game, ' +
+      'launch data that readers submitted for 160 games, Oct 2026), flat after month 12. Strong divides Typical by 1.68 and Weak multiplies by 1.68; ' +
       '1.68 is the gap GameDiscoverCo measured between games with few and many wishlists per follower (May 2026). ' +
-      'Applying it in both directions is an assumption, not a measured result. Also returns the 2020-22 curve for comparison. ' +
-      'This is a planning target, not a sales forecast: quality, reviews, price, genre and timing are not modelled. ' +
+      'Applying it in both directions is an assumption, not a measured result. Also returns the 2020-22 cohort for comparison. ' +
+      'This is a planning target, not a sales forecast: quality, reviews, genre and timing are not modelled. ' +
       'The copies needed to recoup a budget can be the target here.',
     inputSchema: {
       type: 'object',
       properties: {
         unitsTarget: num('Copies the game must sell, for example the copies needed to recoup a budget.', 0, 1e8),
+        price: num('Launch price in USD. Games above $10 sell fewer copies per wishlist, so without a price the result is optimistic for them.', 0, 1000),
+        launchType: oneOf(['full', 'ea'], 'full (default) or ea for Early Access, which sells about a third fewer copies.'),
         months: num('Months after launch by which the copies must be sold, 1 to 52. Default 5. The curve has data only up to 12.', 1, 52),
         currentWishlists: num('Wishlists the game has today. Leave out if unknown.', 0, 1e9),
         prelaunch: { type: 'boolean', description: 'True if the Steam page is not live yet, so the game starts from zero wishlists.' },
@@ -158,12 +161,13 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { title: 'Steam wishlist target calculator', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    run: (a) => wishlistTarget(a),
+    run: (a) => wishlistTarget(a, SM),
     summarize: (r) => {
       const f = (n) => n.toLocaleString('en-US');
       const w = r.wishlistsNeeded;
       let t = `To sell ${f(r.inputs.unitsTarget)} copies within ${r.inputs.months} months: ${f(w.typical)} launch wishlists (typical), ` +
         `${f(w.strong)} (strong conversion), ${f(w.weak)} (weak conversion). Copies per wishlist used: ${r.copiesPerWishlist.toFixed(3)}.`;
+      if (!r.inputs.price) t += ' No price given, so the rates for games at $10 or less apply; a higher price needs more wishlists.';
       if (r.gap) t += r.gap.reached ? ' The current wishlists already reach the typical target.' : ` ${f(r.gap.remaining)} more wishlists needed for the typical target.`;
       if (r.beyondCurve) t += ' Past 12 months the curve is held flat, so treat the result with more caution.';
       return t;
@@ -239,19 +243,20 @@ const TOOLS = [
     name: 'project_steam_launch_wishlists',
     title: 'Steam launch outlook (followers to wishlists)',
     description:
-      'Projects a Steam game\'s followers and wishlists at launch from today\'s followers, the recent follower pace and planned bursts ' +
+      'Projects a Steam game\'s followers and wishlists at launch from today\'s followers, the page\'s average follower pace and planned bursts ' +
       '(Next Fest, demo, trailer, press), in low, base and high cases, and compares them with a wishlist target. ' +
       'Same model as spritzconsulting.com/resources/tools/steam-launch-outlook-calculator.html. Wishlists per follower come from GameDiscoverCo ' +
-      '(Jun 2023 survey of 125+ games: median 12x, most between 7x and 20x; 16.1x median for games with more than 50,000 launch wishlists, May 2026), ' +
-      'or from the game\'s own wishlists divided by followers when currentWishlists is given. Pace decay, pace spread and the burst cap are assumptions ' +
+      '(Jun 2023 survey of 125+ games: median 12x, most between 7x and 20x), ' +
+      'or from the game\'s own wishlists divided by followers when currentWishlists is given. The average pace goes on in a straight line; low uses the slower of that and the last 30 days with a 25% lower ratio, ' +
+      'high uses 1.5 times the pace with a 25% higher ratio. The spreads and the burst cap are assumptions ' +
       'of the tool, not published figures. The model has not yet been checked against real launches.',
     inputSchema: {
       type: 'object',
       properties: {
         followers: num('Steam followers today.', 0, 1e8),
         launchDate: date('Planned launch date, YYYY-MM-DD, today or later.'),
-        pageOpenDate: date('Date the Steam page went live, YYYY-MM-DD. Used for the lifetime pace when followersLast30 is missing.'),
-        followersLast30: num('Followers gained in the last 30 days. The best measure of today\'s pace.', 0, 1e8),
+        pageOpenDate: date('Date the Steam page went live, YYYY-MM-DD. Gives the page\'s average follower pace, which drives the projection.'),
+        followersLast30: num('Followers gained in the last 30 days. The low case uses it when it is slower than the average pace.', 0, 1e8),
         gameType: oneOf(BUCKETS, 'deep (systemic: 4X, strategy, survival), casual (narrative, relaxing, puzzle) or unsure (all-game median, default).'),
         wishlistTarget: num('Launch wishlist target to compare against.', 0, 1e9),
         currentWishlists: num('Wishlists today from Steamworks. Replaces the survey multiplier with the game\'s own ratio.', 0, 1e9),
@@ -281,8 +286,8 @@ const TOOLS = [
       const s = r.scenarios;
       let t = `Launch on ${r.inputs.launchDate} (${r.inputs.daysToLaunch} days from ${r.inputs.today}). ` +
         `Projected launch wishlists: ${f(s.low.wishlists)} low, ${f(s.base.wishlists)} base, ${f(s.high.wishlists)} high ` +
-        `(followers ${f(s.low.followers)} / ${f(s.base.followers)} / ${f(s.high.followers)}; multipliers ${s.low.multiplier}x / ${s.base.multiplier}x / ${s.high.multiplier}x). ` +
-        `Pace used: about ${f(r.pace.followersPerWeek)} followers a week.`;
+        `(followers ${f(s.low.followers)} / ${f(s.base.followers)} / ${f(s.high.followers)}; wishlists per new follower ${s.low.multiplier}x / ${s.base.multiplier}x / ${s.high.multiplier}x). ` +
+        `Follower pace a week: about ${f(r.pace.lowPerWeek)} low, ${f(r.pace.followersPerWeek)} base, ${f(r.pace.highPerWeek)} high.`;
       if (r.gap) {
         t += r.gap.extraFollowersBase > 0
           ? ` To reach ${f(r.gap.target)} at the base multiplier the game needs about ${f(r.gap.followersNeededBase)} followers at launch, ${f(r.gap.extraFollowersBase)} more than the base case` +
@@ -300,8 +305,8 @@ const TOOLS = [
     description:
       'Estimates Steam copies sold in Week 1, Month 1 and Year One from the wishlists at launch, price and launch type (full release or Early Access), ' +
       'and optionally checks actual Week 1 sales after launch. Same model as spritzconsulting.com/resources/tools/steam-sales-forecast-calculator.html. ' +
-      'Week 1 conversion: 0.20 per wishlist under 10,000 wishlists, 0.17 from 10,000 to 25,000, 0.15 above 25,000 (GameDiscoverCo 2024 and Oct 2025); ' +
-      'games over $10 convert lower (0.10 vs 0.15, GameDiscoverCo Oct 2025); Early Access x0.67 (Gamalytic Apr 2024). Year One uses two methods: ' +
+      'Week 1 conversion: 0.20 per wishlist under 10,000 wishlists, 0.17 from 10,000 to 25,000, 0.15 above 25,000 (GameDiscoverCo 2024 and Oct 2025), held just above each step so more wishlists never give fewer copies; ' +
+      'games over $10 convert lower (0.10 vs 0.15, GameDiscoverCo Oct 2025); Early Access x0.67 (Gamalytic Apr 2024). Year One is the average of two methods: ' +
       'Week 1 x 3.16 (GameDiscoverCo Apr 2024) and 0.70 copies per wishlist (Chris Zukowski, Oct 2026). Not yet checked against real launches.',
     inputSchema: {
       type: 'object',
@@ -323,7 +328,7 @@ const TOOLS = [
     summarize: (r) => {
       const p = r.preLaunch;
       let t = `From ${f(r.inputs.wishlists)} launch wishlists: Week 1 about ${f(p.week1)} copies (low case ${f(p.week1LowCase)}), ` +
-        `Month 1 ${f(p.month1.base)} (${f(p.month1.low)} to ${f(p.month1.high)}), Year One ${f(p.year1.low)} to ${f(p.year1.high)} copies. ` +
+        `Month 1 ${f(p.month1.base)} (${f(p.month1.low)} to ${f(p.month1.high)}), Year One ${f(p.year1.base)} (${f(p.year1.low)} to ${f(p.year1.high)}) copies. ` +
         `Week 1 conversion used: ${(r.conversion.week1Rate * 100).toFixed(1)}%.`;
       if (p.year1.methodsDisagree) t += ' The two Year One methods differ by more than 2x, so Year One is very uncertain.';
       if (p.grossUSD) t += ` Gross before Steam's cut and taxes: Week 1 $${f(p.grossUSD.week1)}, Year One $${f(p.grossUSD.year1Low)} to $${f(p.grossUSD.year1High)}.`;

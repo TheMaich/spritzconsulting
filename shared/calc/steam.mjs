@@ -1,5 +1,5 @@
 // Steam Launch Outlook and Steam Sales Forecast for the MCP server.
-// The models are not copied: this file calls assets/js/steam-models.js, the same file the two
+// The models are not copied: this file calls assets/js/steam-models.js, the same file the
 // site pages load, so the maths cannot drift. Every constant and its source is in that file.
 // What lives here is only the page glue: dates to day counts, inputs to the model, rounding.
 
@@ -12,17 +12,19 @@ const r0 = (n) => Math.round(n);
 
 // Same wording as the Launch Outlook page (WARN_TEXT and renderWarnings).
 const WARN_TEXT = {
-  'recent-pace-over-2x': 'The last-30-day pace is more than 2x the lifetime pace. One festival, trailer or press hit can cause that, and the model lets the pace decay, but the base case may still be optimistic.',
-  'zero-last30': 'Followers gained in the last 30 days is 0, so the model projects no organic growth; only planned bursts add followers.',
+  'recent-pace-over-2x': 'The last-30-day pace is more than 2x the page\'s average pace. One festival, trailer or press hit can cause that. The base case stays on the average pace, so it is low if the new pace holds.',
+  'recent-pace-under-half': 'The last-30-day pace is less than half of the page\'s average pace. The base and high cases stay on the average, so they run high if growth keeps fading. Plan on the low case.',
+  'zero-last30': 'Followers gained in the last 30 days is 0, so the low case projects no organic growth; only planned bursts add followers to it.',
+  'low-base': 'Under 5,000 wishlists today, the high case keeps the average follower pace instead of 1.5 times that pace.',
   'last30-exceeds-current': 'Followers gained in the last 30 days are higher than the current total. Check both figures.',
-  'young-page': 'The page is under 30 days old. Its lifetime average includes the page-open burst, so it overstates a steady pace. A last-30-day figure is better.',
+  'young-page': 'The page is under 30 days old. Its lifetime average includes the page-open burst, so it overstates a steady pace. A last-30-day figure makes the low case better.',
   'page-opened-today': 'The page opened today, so there is no pace to measure. Only planned bursts add followers until a 30-day figure is given.',
   'old-page': 'The page has been open for over a year. In GameDiscoverCo\'s Oct 2025 comparison of two hand-picked groups, under-converting launches had averaged 411 days on Steam against 214 for the top 20. That is not a general rule, and the model does not adjust for it.',
   'burst-after-launch': 'A burst dated after the launch date is ignored.',
 };
 
 /**
- * Steam Launch Outlook: projects followers and launch wishlists from the follower pace,
+ * Steam Launch Outlook: projects followers and launch wishlists from the page's average follower pace,
  * planned bursts and a wishlist-per-follower multiplier.
  * @param {object} i
  * @param {number} i.followers            Steam followers today.
@@ -72,9 +74,10 @@ export function launchOutlook(i, today = todayUTC()) {
     if (w === 'burst-capped') warnings.push('A planned burst was capped at ' + r0(res.burstCap).toLocaleString('en-US') + ' followers (cap = ' + res.assumptions.burstCapPct + '% of followers today, floor ' + res.assumptions.burstCapFloor.toLocaleString('en-US') + '; both are assumptions of the tool).');
     else if (WARN_TEXT[w]) warnings.push(WARN_TEXT[w]);
   });
-  if (res.paceSource === 'lifetime') warnings.push('No 30-day figure given, so the lifetime average stands in for today\'s pace. After the page-open burst the real pace is usually lower, which is why the floor runs at ' + res.assumptions.paceLowPct + '% of it.');
-  if (p.notes.includes('big-tier')) warnings.push('The target is above 50,000 wishlists, so the base multiplier is the 16.1x median for games released in the last 12 months with more than 50,000 launch wishlists (GameDiscoverCo, May 2026). The low and high ends stay at the 2023 all-size range, 7x to 20x.');
-  if (p.notes.includes('big-tier-bucket')) warnings.push('Games that reach more than 50,000 launch wishlists ran at a 16.1x median in May 2026, above the tag-based range for this game type (which comes from small samples).');
+  if (last30 === null && daysSinceOpen > 0) warnings.push('No 30-day figure given, so the low and base cases share the same follower pace. Growth is often slower than the average after the first weeks, and followersLast30 would show it.');
+  if (!pageOpen && last30 !== null) warnings.push('No page open date given, so the last-30-day pace stands in for the page\'s average pace.');
+  if (!p.measured) warnings.push('Every case starts from today\'s estimate of ' + r0(res.wishlistsToday.base).toLocaleString('en-US') + ' wishlists. The true count can sit between ' + r0(res.wishlistsToday.low).toLocaleString('en-US') + ' and ' + r0(res.wishlistsToday.high).toLocaleString('en-US') + ', and the cases do not cover that spread. A real count from Steamworks fixes it.');
+  if (p.notes.includes('big-tier')) warnings.push('Games that reach more than 50,000 launch wishlists had a median of 16.1 wishlists per follower in May 2026 (GameDiscoverCo). The projection stays on the ratio for this game type, so it can be low if the game reaches that size.');
   if (p.highMultWarning) warnings.push('A base multiplier above about 16x is not free upside. In GameDiscoverCo\'s May 2026 sample of 600+ games with more than 50,000 launch wishlists, the 100 highest-multiplier games converted their launch wishlists to Month 1 sales at a median 0.22x, against 0.37x for the 100 lowest. GameDiscoverCo says that is not proof of cause and effect.');
 
   const scen = (k) => ({ followers: r0(sc[k].followers), multiplier: sc[k].multiplier, wishlists: r0(sc[k].wishlists) });
@@ -86,8 +89,9 @@ export function launchOutlook(i, today = todayUTC()) {
       currentWishlists: i.currentWishlists || null, multiplierOverride: i.multiplierOverride || null,
       today: iso(today), daysToLaunch: daysToLaunchRaw, daysSinceOpen,
     },
-    multiplier: { source: p.measured ? 'measured (current wishlists / followers, +/-25%)' : p.overridden ? 'override' : p.source, low: p.low, base: p.base, high: p.high },
-    pace: { source: res.paceSource, followersPerWeek: r0(res.pace * 7) },
+    multiplier: { source: p.measured ? 'measured (current wishlists / followers)' : p.overridden ? 'override' : p.source, low: sc.low.multiplier, base: p.base, high: sc.high.multiplier },
+    wishlistsToday: { low: r0(res.wishlistsToday.low), base: r0(res.wishlistsToday.base), high: r0(res.wishlistsToday.high) },
+    pace: { source: res.paceSource, followersPerWeek: r0(res.pace * 7), lowPerWeek: r0(res.paces.low * 7), highPerWeek: r0(res.paces.high * 7) },
     growthToLaunch: { organic: r0(res.organicGrowth), bursts: r0(res.burstGrowth), burstShare: Math.round(res.burstShare * 100) / 100 },
     bursts: res.bursts.map((b) => ({ inDays: b.day, followers: r0(b.boost), requested: b.requested, capped: b.capped, type: b.type })),
     scenarios: { low: scen('low'), base: scen('base'), high: scen('high') },
@@ -100,7 +104,7 @@ export function launchOutlook(i, today = todayUTC()) {
     },
     warnings,
     validation: SM.VALIDATION.blindRows >= SM.VALIDATION.required ? null
-      : 'Not yet validated against real launches: ' + SM.VALIDATION.blindRows + ' of the ' + SM.VALIDATION.required + ' blind, pre-launch cases needed for a first check are on file. The low and high cases stack every assumption in one direction; they are not a probability interval.',
+      : 'Not yet validated against real launches: ' + SM.VALIDATION.blindRows + ' of the ' + SM.VALIDATION.required + ' blind, pre-launch cases needed for a first check are on file. The low and high cases keep today\'s wishlist count fixed; they are not a probability interval.',
   };
 }
 
@@ -133,11 +137,12 @@ export function salesForecast(i) {
     preLaunch: {
       week1: r0(fs.week1), week1LowCase: r0(fs.lowCase),
       month1: { low: r0(fs.month1.low), base: r0(fs.month1.base), high: r0(fs.month1.high) },
-      year1: { methodA: r0(fs.year1.methodA), methodB: r0(fs.year1.methodB), low: r0(fs.year1.low), high: r0(fs.year1.high), methodsDisagree: fs.year1.disagree },
+      year1: { methodA: r0(fs.year1.methodA), methodB: r0(fs.year1.methodB), low: r0(fs.year1.low), base: r0(fs.year1.base), high: r0(fs.year1.high), methodsDisagree: fs.year1.disagree },
       ...(price > 0 ? { grossUSD: { week1: r0(fs.week1 * price), year1Low: r0(fs.year1.low * price), year1High: r0(fs.year1.high * price) } } : {}),
     },
     method: 'Week 1 = wishlists x tier rate x price factor x Early Access factor. Month 1 = Week 1 x 1.33 (range 1.23 to 1.47). ' +
       'Year One method A = Week 1 x 3.16 (GameDiscoverCo Apr 2024, a revenue ratio applied to units); method B = 0.70 per wishlist (Zukowski Oct 2026, 2023-25 launches). ' +
+      'The base Year One is the average of A and B. Just above a tier limit, Week 1 holds at the lower tier\'s top so that more wishlists never give fewer copies. ' +
       'Price factor is 1 up to $10 and falls to 0.667 at $15 (GameDiscoverCo Oct 2025); the ramp between $10 and $15 and the sub-$10 value are assumptions of the tool.',
   };
   if (i.followers > 0) {

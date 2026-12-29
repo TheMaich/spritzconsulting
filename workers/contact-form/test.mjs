@@ -38,4 +38,26 @@ const kv = new Map(), codes = [];
 for (let i = 0; i < 4; i++) codes.push((await send({ kv })).status);
 assert.deepEqual(codes, [200, 200, 200, 429]);
 
+// Daily check: one mail lists the unsent order emails; the keys go only when that mail went out.
+async function daily(kv, answer = '{"ok":true}') {
+  const mails = [];
+  globalThis.fetch = async (url, init) => { mails.push(JSON.parse(init.body)); return new Response(answer); };
+  const env = { NOTIFY_WEBHOOK_URL: 'https://mail.test/', NOTIFY_SECRET: 's', CONTACT_SUBMISSIONS: {
+    async list({ prefix }) { return { keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }; },
+    async get(k) { return kv.get(k) ?? null; }, async delete(k) { kv.delete(k); },
+  } };
+  await worker.scheduled({}, env).catch(() => {});
+  return mails;
+}
+const orders = () => new Map([['order:A1', 'x'], ['order:unsent:confirm:A1', 'answer quota'], ['order:unsent:notice:B2', 'timeout']]);
+let store = orders();
+let mails = await daily(store);
+assert.equal(mails.length, 1);
+assert.match(mails[0].text, /Confirmation to the customer, order A1: answer quota\nOrder notice to you, order B2: timeout/);
+assert.deepEqual([...store.keys()], ['order:A1']);
+store = orders();
+await daily(store, 'no');
+assert.equal(store.size, 3);
+assert.equal((await daily(new Map([['order:A1', 'x']]))).length, 0);
+
 console.info('all passed');

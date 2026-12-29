@@ -46,7 +46,7 @@
               "description": "Turn a budget into copies to sell, then into a wishlist target",
               "prompt": "My game sells for $19.99 and I need to recoup $150,000. How many copies must I sell, and how many Steam wishlists do I need at launch to sell them within 12 months?",
               "tools_triggered": "calculate_publishing_break_even, calculate_steam_wishlist_target",
-              "expected_behavior": "With the default factors, returns about $9.57 net per copy and 15,672 copies to recoup the budget once. Uses that number of copies as the wishlist target input and returns 22,389 wishlists in the typical case, with a strong and a weak case."
+              "expected_behavior": "With the default factors, returns about $9.57 net per copy and 15,672 copies to recoup the budget once. Uses that number of copies and the $19.99 price as the wishlist target inputs and returns 30,851 wishlists in the typical case, with a strong and a weak case."
             },
             {
               "description": "Project launch wishlists, then estimate sales",

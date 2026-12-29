@@ -8,6 +8,10 @@ routes = [
   { pattern = "www.spritzconsulting.com/api/contact", zone_name = "spritzconsulting.com" }
 ]
 
+# Daily check for order emails that were not sent (08:00 UTC).
+[triggers]
+crons = ["0 8 * * *"]
+
 # KV namespace holding submissions and rate-limit counters (live namespace).
 [[kv_namespaces]]
 binding = "CONTACT_SUBMISSIONS"
