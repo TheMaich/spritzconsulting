@@ -87,7 +87,7 @@
   }
   function loadPromo() {
     var code = (new URLSearchParams(location.search).get('promo') || '').trim().toUpperCase();
-    if (!/^[A-Z0-9]{3,30}$/.test(code)) return;
+    if (!/^[A-Z0-9-]{3,30}$/.test(code)) return;
     fetch('/api/order/promo?code=' + encodeURIComponent(code), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { if (j && j.valid === true && j.tier && j.amounts) promo = { code: code, tier: j.tier, amounts: j.amounts }; })

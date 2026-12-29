@@ -43,8 +43,8 @@
  * - Notification email: one plain text email per order, sent with a POST to a Google Apps Script web app (NOTIFY_URL, with
  *   NOTIFY_SECRET in the body and NOTIFY_TO as the recipient; see README). A Solo Dev order sends it once the order is stored.
  *   A paid order sends it only from the webhook, once per Checkout session (the order:paid: key), never when it is only
- *   started. The send runs in ctx.waitUntil, catches every error and logs only a status code, so it can never fail or delay
- *   an order. With a variable missing it is skipped and logged once. The IP address is not part of the email.
+ *   started. The send runs in ctx.waitUntil, catches every error and logs only a status code or the script's one-word answer,
+ *   so it can never fail or delay an order. A failed notice or confirmation leaves an order:unsent: key in KV. With a variable missing it is skipped and logged once. The IP address is not part of the email.
  * - Confirmation email: at the same two moments the Worker also posts { secret, kind: "confirm", to, orderId, due } to NOTIFY_URL
  *   (due is the delivery date, YYYY-MM-DD, left out when unknown), and the script mails the customer. It has a 5 second timeout and the same guarantees; the script de-duplicates by orderId.
  */
@@ -731,9 +731,28 @@ function yesNo(value) {
   return value === true ? 'Yes' : value === false ? 'No' : '-';
 }
 
+// Apps Script answers 200 even when it refuses, so only the body "ok" means the mail went out. Returns '' then, else the
+// reason. An unknown answer is not repeated: it can be a Google error page that holds the script URL.
+async function mailProblem(response) {
+  if (!response.ok) return 'status ' + response.status;
+  const answer = (await response.text()).trim();
+  if (answer === 'ok') return '';
+  return 'answer ' + (/^[a-z]{1,20}$/.test(answer) ? answer : 'unexpected');
+}
+
+// Leaves order:unsent:<notice|confirm>:<order id> in KV so a failed email can be found. Its own key, because KV refuses a
+// second write to the order record within one second. Never throws.
+async function markUnsent(env, mail, orderId, problem) {
+  try {
+    await env.CONTACT_SUBMISSIONS.put('order:unsent:' + mail + ':' + orderId, problem, { expirationTtl: ORDER_TTL_SECONDS });
+  } catch (err) {
+    console.log('unsent email could not be recorded: ' + mail + ' ' + orderId);
+  }
+}
+
 // Sends the notice. Never throws and never waits for the caller: the work runs in ctx.waitUntil, every error is caught,
-// and the log carries only a status code, never the URL or the secret.
-function notifyOrder(env, ctx, replyTo, subject, lines) {
+// and the log carries only the status code or the script's one-word answer, never the URL or the secret.
+function notifyOrder(env, ctx, order, subject, lines) {
   if (!env.NOTIFY_URL || !env.NOTIFY_SECRET || !env.NOTIFY_TO) {
     if (!notifySkipLogged) {
       notifySkipLogged = true;
@@ -742,16 +761,19 @@ function notifyOrder(env, ctx, replyTo, subject, lines) {
     return;
   }
   const job = (async () => {
+    let problem = 'no response';
     try {
       const response = await fetch(env.NOTIFY_URL, {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secret: env.NOTIFY_SECRET, to: env.NOTIFY_TO, replyTo, subject, body: lines.join('\n') }),
+        body: JSON.stringify({ secret: env.NOTIFY_SECRET, to: env.NOTIFY_TO, replyTo: order.email, subject, body: lines.join('\n') }),
       });
-      if (!response.ok) console.log('notification email failed: status ' + response.status);
-    } catch (err) {
-      console.log('notification email failed: no response');
+      problem = await mailProblem(response);
+    } catch (err) { /* no response */ }
+    if (problem) {
+      console.log('notification email failed: ' + problem);
+      await markUnsent(env, 'notice', order.id, problem);
     }
   })();
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job);
@@ -759,7 +781,7 @@ function notifyOrder(env, ctx, replyTo, subject, lines) {
 
 // Asks the same script to send the customer a plain confirmation. Only order paths call it; without an order id or a
 // valid address it does nothing. Like the notice it never throws and runs in ctx.waitUntil, it gives up after 5 seconds,
-// and the log carries only the status code, never the address. due is sent only when it is a YYYY-MM-DD string.
+// and the log carries only the status code or the script's one-word answer, never the address. due is sent only when it is a YYYY-MM-DD string.
 function sendConfirmation(env, ctx, { to, orderId, due }) {
   if (!env.NOTIFY_URL || !env.NOTIFY_SECRET || !orderId || !EMAIL_RE.test(String(to || ''))) return;
   const payload = { secret: env.NOTIFY_SECRET, kind: 'confirm', to, orderId };
@@ -767,6 +789,7 @@ function sendConfirmation(env, ctx, { to, orderId, due }) {
   const job = (async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CONFIRM_TIMEOUT_MS);
+    let problem = 'no response';
     try {
       const response = await fetch(env.NOTIFY_URL, {
         method: 'POST',
@@ -775,12 +798,12 @@ function sendConfirmation(env, ctx, { to, orderId, due }) {
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      console.log('confirmation email: status ' + response.status);
-    } catch (err) {
-      console.log('confirmation email: no response');
-    } finally {
+      problem = await mailProblem(response);
+    } catch (err) { /* no response, or slower than the timeout: the mail may still have gone out */ } finally {
       clearTimeout(timer);
     }
+    console.log('confirmation email: ' + (problem || 'ok'));
+    if (problem) await markUnsent(env, 'confirm', orderId, problem);
   })();
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job);
 }
@@ -802,7 +825,7 @@ function mailHead(order, appId) {
 }
 
 function notifyFreeOrder(env, ctx, order) {
-  notifyOrder(env, ctx, order.email, 'New Solo Dev order: app ' + order.appId, mailHead(order, order.appId));
+  notifyOrder(env, ctx, order, 'New Solo Dev order: app ' + order.appId, mailHead(order, order.appId));
 }
 
 function notifyPaidOrder(env, ctx, order) {
@@ -827,7 +850,7 @@ function notifyPaidOrder(env, ctx, order) {
     'Due date: ' + mailValue(order.due_date),
     'Stripe session id: ' + mailValue(order.stripeSessionId),
   ]);
-  notifyOrder(env, ctx, order.email, subject, lines);
+  notifyOrder(env, ctx, order, subject, lines);
 }
 
 // The numeric app id of a Steam link of the form /app/<id>/, or '' when the link has none.

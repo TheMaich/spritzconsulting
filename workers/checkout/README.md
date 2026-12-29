@@ -69,6 +69,7 @@ Keys in the `CONTACT_SUBMISSIONS` namespace. Order records expire after 30 days 
 - `order:<uuid>`: the order (tier, express, Steam link, email, optional fields, status, and after payment
   `paidAt`, `due_date`, `due_start_date`, `due_date_approx`, `amountTotal`, `paidCurrency` (the currency Stripe used), `expectedTotal` and `amountMatches`, plus `listTotal` (the total at list price)). `promo` and `discountApplied` are written only when Stripe took money off (`total_details.amount_discount` above 0); otherwise neither key exists, and `expectedTotal` is the list total.
 - `order:paid:<checkout session id>`: marks a session as processed, so a repeated Stripe delivery changes nothing.
+- `order:unsent:<notice or confirm>:<order id>`: that email was not confirmed as sent. The value is the reason (see "Notification email").
 - `order:rl:<ip>`: rate limit, 5 orders per IP per 10 minutes.
 
 ```
@@ -85,11 +86,11 @@ The Worker sends one plain text email per order by posting to a Google Apps Scri
 - Solo Dev: sent right after `order:<uuid>` is stored in `POST /api/order/free`. Subject `New Solo Dev order: app <appId>`.
 - Indie and Publisher: sent only from the webhook, when `checkout.session.completed` marks the order paid, and once per Checkout session (the `order:paid:<session id>` key stops a repeated delivery). Nothing is sent when an order is only started. Subject `New <Indie|Publisher> order paid: app <appId>`, plus ` + Express` when it applies.
 - The body has one field per line. Empty fields show `-`. The Steam link has its own line. The IP address is not included. The customer's address is the `replyTo`, so replying to the email writes to the customer.
-- The send runs in `ctx.waitUntil` and catches every error, so a failing script never changes the order response. The log carries only the status code (`notification email failed: status 500`), never the URL or the secret.
+- The send runs in `ctx.waitUntil` and catches every error, so a failing script never changes the order response. The log carries only the status code or the script's one-word answer (`notification email failed: answer forbidden`), never the URL or the secret.
 
 ### Customer confirmation
 
-At the same two moments (Solo Dev order stored, Indie or Publisher order marked paid) the Worker also posts `{ secret, kind: "confirm", to, orderId, due }` to `NOTIFY_URL`, where `to` is the customer's address and `due` is the optional delivery date (`YYYY-MM-DD`). Solo Dev counts 1 business day from the order (see "Delivery date"); a paid order sends its stored `due_date`, the same value as in the "order paid" notice. The Worker leaves `due` out when it has no valid date. The script must handle `kind: "confirm"` and de-duplicate by `orderId`; the Worker keeps no extra state. It needs `NOTIFY_URL` and `NOTIFY_SECRET` only, runs in `ctx.waitUntil` with a 5 second timeout, and logs `confirmation email: status <code>` or `confirmation email: no response`.
+At the same two moments (Solo Dev order stored, Indie or Publisher order marked paid) the Worker also posts `{ secret, kind: "confirm", to, orderId, due }` to `NOTIFY_URL`, where `to` is the customer's address and `due` is the optional delivery date (`YYYY-MM-DD`). Solo Dev counts 1 business day from the order (see "Delivery date"); a paid order sends its stored `due_date`, the same value as in the "order paid" notice. The Worker leaves `due` out when it has no valid date. The script must handle `kind: "confirm"` and de-duplicate by `orderId`; the Worker keeps no extra state. It needs `NOTIFY_URL` and `NOTIFY_SECRET` only, runs in `ctx.waitUntil` with a 5 second timeout, and logs `confirmation email: ok`, `status <code>`, `answer <word>` or `no response`.
 
 The live script has two branches: deliver (`DELIVER_SECRET`) and notify/confirm (`NOTIFY_SECRET`).
 
@@ -183,7 +184,7 @@ function sendConfirm(data, props, out) {
 }
 ```
 
-Apps Script answers 200 even for `forbidden` and `error`, so the Worker log cannot see a rejected secret. If emails stop arriving, open the script's Executions page. A free Google account sends about 100 emails a day through `MailApp`.
+Apps Script answers 200 even for `forbidden`, `error` and `quota`, so the Worker counts an email as sent only when the answer is exactly `ok`. Anything else is logged and leaves a KV key `order:unsent:notice:<order id>` (your notice) or `order:unsent:confirm:<order id>` (the customer's confirmation) with the reason, for as long as the order is kept. In the KV dashboard, search the prefix `order:unsent:` to list them. `no response` can also mean the script was slow and the email still went out. If emails stop arriving, open the script's Executions page. A free Google account sends about 100 emails a day through `MailApp`.
 
 ## Solo Dev (free) orders
 
@@ -230,7 +231,7 @@ An `INDIE-` code gives a buyer who already holds an Indie analysis the Publisher
 2. Code: `INDIE-` followed by 8 random capital letters or digits, for example `INDIE-K7M2Q9XA`. Use only A to Z, 0 to 9 and the one hyphen after `INDIE-`. The Worker upper-cases what the buyer types.
 3. Open **Additional options** (Opzioni aggiuntive). Tick **Limit the total number of times this code can be redeemed** and enter **1**. This is what makes the code one-time. A code with no limit is refused by the Worker.
 4. Leave **Active** on, and leave the other limits empty (first-time order only off, no minimum amount). An expiry date is optional.
-5. Click **Create code**. Send the code to the buyer. They type it in the promo field of the Publisher order form.
+5. Click **Create code**. Send the buyer the link `https://spritzconsulting.com/steam-analysis/?tier=publisher&promo=INDIE-K7M2Q9XA` with their code. It opens the Publisher order form with the lower price.
 6. After the payment Stripe shows the code as redeemed 1 of 1, and the Worker ignores it from then on. The order record in KV carries `promo` and `discountApplied: true`.
 
 The Worker accepts a code only when all of these hold: it starts with `INDIE-`, it is active, its coupon id equals `INDIE_PUBLISHER_COUPON_ID`,

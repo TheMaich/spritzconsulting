@@ -113,13 +113,14 @@ async function workerSuite(label, worker) {
   let notifyCalls = [];
   let confirmCalls = [];   // posts with kind "confirm" (the customer confirmation)
   let notifyMode = 200;   // an HTTP status, or 'throw' for a network failure
+  let notifyAnswer = 'ok';   // the body the script answers with
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
     if (href.startsWith(NOTIFY_URL)) {
       const sent = JSON.parse(init.body);
       (sent.kind === 'confirm' ? confirmCalls : notifyCalls).push({ url: href, init, body: sent });
       if (notifyMode === 'throw') throw new Error('network down ' + NOTIFY_URL + ' ' + NOTIFY_SECRET);
-      return new Response('ok', { status: notifyMode });
+      return new Response(notifyAnswer, { status: notifyMode });
     }
     stripeCalls.push({ url: href, method: init.method || 'GET', auth: (init.headers || {}).Authorization, params: new URLSearchParams(init.body || '') });
     if (href.startsWith('https://api.stripe.com/v1/promotion_codes')) {
@@ -1044,7 +1045,7 @@ async function workerSuite(label, worker) {
     try { await fn(); } finally { console.log = saved; }
     return out;
   };
-  const resetNotify = () => { resetFree(); notifyCalls = []; confirmCalls = []; notifyMode = 200; };
+  const resetNotify = () => { resetFree(); notifyCalls = []; confirmCalls = []; notifyMode = 200; notifyAnswer = 'ok'; };
   // Starts a paid order and prepares its paid webhook. hook() delivers it.
   async function paidWith(env, extra = {}, sid = 'cs_nt_1', total = 14800, cur = 'eur') {
     const r = await post(order({ steam: 'https://store.steampowered.com/app/4242/', email: 'buyer@studio.co', quarter: '2027-Q2', wishlists: 5000, price: 19.99, notes: 'Line one\nLine two', news: true, waiver: true, page: '/steam-analysis/', ...extra }), env);
@@ -1145,6 +1146,26 @@ async function workerSuite(label, worker) {
       assert.equal(l.includes(NOTIFY_SECRET) || l.includes('TESTSCRIPTID') || l.includes('script.google.com') || l.includes('owner@example.com'), false, l);
     }
   });
+  await test(label + ' ' + 'mail: a 200 whose answer is not ok is logged and leaves order:unsent: keys; ok leaves none', async () => {
+    const unsent = (id) => ['notice', 'confirm'].map((mail) => kv.get('order:unsent:' + mail + ':' + id));
+    const page = '<html>' + NOTIFY_URL + '</html>';
+    for (const [i, [answer, reason]] of [['ok', undefined], ['forbidden', 'answer forbidden'], ['error', 'answer error'], ['quota', 'answer quota'], [page, 'answer unexpected']].entries()) {
+      resetNotify();
+      notifyAnswer = answer;
+      let p;
+      const logs = await logsDuring(async () => {
+        p = await paidWith(notifyEnv, {}, 'cs_ma_' + i, 9900);
+        assert.equal((await p.hook()).status, 200);
+        await new Promise((r) => setTimeout(r, 5));
+      });
+      assert.equal(JSON.parse(kv.get('order:' + p.id)).status, 'paid');
+      assert.deepEqual(unsent(p.id).map((v) => v || undefined), [reason, reason], answer);
+      assert.equal(logs.includes('notification email failed: ' + reason), !!reason, logs.join('|'));
+      assert.ok(logs.includes('confirmation email: ' + (reason || 'ok')), logs.join('|'));
+      assert.equal(logs.some((l) => l.includes('TESTSCRIPTID') || l.includes(NOTIFY_SECRET)), false);
+    }
+    resetNotify();
+  });
   await test(label + ' ' + 'notify: a free order refused by a limit sends no email', async () => {
     resetNotify();
     await freePost(free(9300), undefined, notifyEnv);
@@ -1231,8 +1252,8 @@ await test('confirm: due is left out when it is missing or not a YYYY-MM-DD stri
   const src = readFileSync(new URL('./worker.single.js', import.meta.url), 'utf8');
   const fn = /^function sendConfirmation[\s\S]*?^\}/m.exec(src)[0];
   const sent = [];
-  const send = new Function('EMAIL_RE', 'CONFIRM_TIMEOUT_MS', 'fetch', 'console', 'return ' + fn)(
-    /@/, 5000, async (url, init) => { sent.push(JSON.parse(init.body)); return { status: 200 }; }, { log() {} });
+  const send = new Function('EMAIL_RE', 'CONFIRM_TIMEOUT_MS', 'fetch', 'console', 'mailProblem', 'return ' + fn)(
+    /@/, 5000, async (url, init) => { sent.push(JSON.parse(init.body)); return { status: 200 }; }, { log() {} }, async () => '');
   const env = { NOTIFY_URL: 'https://example.test/exec', NOTIFY_SECRET: 's' };
   for (const due of [undefined, null, '', '2026-1-5', '2026-12-02T00:00:00Z', 20261202, ['2026-12-02']]) {
     send(env, null, { to: 'a@b.co', orderId: 'o1', due });
@@ -1241,6 +1262,13 @@ await test('confirm: due is left out when it is missing or not a YYYY-MM-DD stri
   send(env, null, { to: 'a@b.co', orderId: 'o1', due: '2026-12-02' });
   assert.equal(sent.at(-1).due, '2026-12-02');
   assert.equal(sent.length, 8);
+});
+
+await test('the order page lets through every code shape the Worker accepts, INDIE- codes included', async () => {
+  const { readFileSync } = await import('node:fs');
+  const shape = (file) => /\/\^\[A-Z0-9-?\]\{3,30\}\$\//.exec(readFileSync(new URL(file, import.meta.url), 'utf8'))[0];
+  assert.equal(shape('../../assets/js/steam-order-modal.js'), shape('./worker.js'));
+  assert.ok(new RegExp(shape('./worker.js').slice(1, -1)).test('INDIE-K7M2Q9XA'));
 });
 
 await test('worker.single.js has no import or named export left', async () => {
