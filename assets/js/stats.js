@@ -83,4 +83,21 @@
   s.setAttribute('data-before-send', 'mdnStatsClean');
   s.onload = function () { queue.splice(0).forEach(function (q) { send(q[0], q[1]); }); };
   document.head.appendChild(s);
+
+  /* "engaged": once per page, after 15 seconds on screen and at least one scroll, tap, click or key press.
+     It gives one-page visits a duration, and simple bots do not trigger it. Which key or place is not sent. */
+  var ENGAGED_AFTER = 15, INPUTS = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+  var seconds = 0, acted = false;
+  function onInput(e) {
+    if (!e.isTrusted) return;
+    acted = true;
+    INPUTS.forEach(function (n) { document.removeEventListener(n, onInput, true); });
+  }
+  INPUTS.forEach(function (n) { document.addEventListener(n, onInput, { capture: true, passive: true }); });
+  var timer = setInterval(function () {
+    if (document.visibilityState === 'visible') seconds++;
+    if (seconds < ENGAGED_AFTER || !acted) return;
+    clearInterval(timer);
+    track('engaged');
+  }, 1000);
 })();
