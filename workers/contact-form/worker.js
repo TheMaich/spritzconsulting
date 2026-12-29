@@ -10,10 +10,14 @@
  *   get a fake 200 so they stop retrying, and nothing is stored.
  * - Rate limit: max SUBMISSIONS_PER_WINDOW per IP per RATE_WINDOW_SECONDS,
  *   tracked in the same KV namespace under rl: keys with a TTL.
+ * - Retention: a submission deletes itself after 24 months, as the privacy page says.
  * - Notification email: sent through a Google Apps Script web app (notify.gs)
  *   that mails the owner from their Google account. The submission is saved to
- *   KV first and the visitor always gets a success once it is saved; a failed
- *   notification is logged and marked notified:false on the stored record.
+ *   KV first and the visitor gets a success once it is saved; the email goes out
+ *   after the answer. A failed notification is logged and marked notified:false
+ *   on the stored record. If KV refuses the save (for example the free plan's
+ *   daily write limit), the visitor waits for the email instead and gets a
+ *   success only when it went out.
  * - CORS: only the production origins may POST.
  */
 
@@ -24,7 +28,8 @@ const ALLOWED_ORIGINS = [
 
 
 const RATE_WINDOW_SECONDS = 600;
-const SUBMISSIONS_PER_WINDOW = 5;
+const SUBMISSIONS_PER_WINDOW = 3;   // two KV writes each: one address stays under the free plan's 1,000 writes a day
+const SUBMISSION_TTL_SECONDS = 730 * 24 * 60 * 60;   // 24 months, the period on /privacy/
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
 
@@ -60,9 +65,13 @@ async function checkRateLimit(env, ip) {
   const current = parseInt((await env.CONTACT_SUBMISSIONS.get(key)) || '0', 10);
   if (current >= SUBMISSIONS_PER_WINDOW) return false;
   // Two coarse KV ops per request keep this cheap; the TTL resets the window.
-  await env.CONTACT_SUBMISSIONS.put(key, String(current + 1), {
-    expirationTtl: RATE_WINDOW_SECONDS,
-  });
+  try {
+    await env.CONTACT_SUBMISSIONS.put(key, String(current + 1), {
+      expirationTtl: RATE_WINDOW_SECONDS,
+    });
+  } catch (err) {
+    console.log('rate limit not counted: ' + (err && err.message));   // a full KV quota must not close the form
+  }
   return true;
 }
 
@@ -164,21 +173,34 @@ export default {
       country: (request.cf && request.cf.country) || '',
     };
 
-    // KV first: the lead is durably captured regardless of email outcome.
-    await env.CONTACT_SUBMISSIONS.put(key, JSON.stringify(submission));
+    const save = () => env.CONTACT_SUBMISSIONS.put(key, JSON.stringify(submission), { expirationTtl: SUBMISSION_TTL_SECONDS });
 
-    // The lead is already safe in KV, so the visitor always gets a success.
-    // If the notification fails, record that on the stored submission and log
-    // it; unsent leads are the ones with "notified": false.
+    // KV first: the lead is durably captured regardless of email outcome.
     try {
-      await sendNotification(env, submission);
-      submission.notified = true;
+      await save();
     } catch (err) {
-      console.log('notification email failed: ' + (err && err.message));
-      submission.notified = false;
-      submission.notifyError = String(err && err.message).slice(0, 200);
+      console.log('submission not saved: ' + (err && err.message));
+      try {
+        await sendNotification(env, submission);   // the email is the only copy now, so the visitor waits for it
+      } catch (mailErr) {
+        console.log('notification email failed: ' + (mailErr && mailErr.message));
+        return json(503, { ok: false, error: 'not_saved' }, origin);
+      }
+      return json(200, { ok: true }, origin);
     }
-    await env.CONTACT_SUBMISSIONS.put(key, JSON.stringify(submission));
+
+    // The lead is safe, so the email goes out after the answer. Unsent leads are the ones with "notified": false.
+    ctx.waitUntil((async () => {
+      try {
+        await sendNotification(env, submission);
+      } catch (err) {
+        console.log('notification email failed: ' + (err && err.message));
+        submission.notified = false;
+        submission.notifyError = String(err && err.message).slice(0, 200);
+        await new Promise((resolve) => setTimeout(resolve, 1100));   // KV takes one write per second on the same key
+        await save();
+      }
+    })());
 
     return json(200, { ok: true }, origin);
   },

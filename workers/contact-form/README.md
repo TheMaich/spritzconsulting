@@ -21,7 +21,7 @@ Google Apps Script web app.
 ```
 
 Responses: `200 {ok:true}` on success, `422` on invalid email or empty
-message, `429` when rate limited (5 submissions per IP per 10 minutes),
+message, `429` when rate limited (3 submissions per IP per 10 minutes),
 `403` for foreign origins.
 
 ## Deploy steps
@@ -83,7 +83,10 @@ app (`notify.gs`) that emails the owner from their Google account. No third
 party email service and no DNS changes are needed, and Gmail keeps receiving
 normal mail.
 
-The visitor always sees success once the submission is in KV. If the email
+The visitor sees success once the submission is in KV; the email goes out after
+the answer. A submission deletes itself after 24 months. If KV refuses the save
+(the free plan allows 1,000 writes a day), the visitor waits for the email and
+sees success only when it went out, so that email is the only copy. If the email
 step fails, the stored record gets `"notified": false` and a `notifyError`, and
 the failure is logged. Check KV for records with `notified` false after any
 outage.
