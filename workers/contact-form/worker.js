@@ -28,7 +28,7 @@ const ALLOWED_ORIGINS = [
 
 
 const RATE_WINDOW_SECONDS = 600;
-const SUBMISSIONS_PER_WINDOW = 3;   // two KV writes each: one address stays under the free plan's 1,000 writes a day
+const SUBMISSIONS_PER_WINDOW = 3;   // two KV writes each: about 860 a day from one address, of the 1,000 the free plan shares between this form and the checkout
 const SUBMISSION_TTL_SECONDS = 730 * 24 * 60 * 60;   // 24 months, the period on /privacy/
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
@@ -101,6 +101,7 @@ async function sendNotification(env, submission) {
   }
   const response = await fetch(env.NOTIFY_WEBHOOK_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(20000), // the runtime ends background work about 30 s after the answer; leave time to record a failure
     redirect: 'follow', // Apps Script answers POSTs through a 302
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({
