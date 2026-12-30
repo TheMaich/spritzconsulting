@@ -133,12 +133,33 @@
     });
     before = now;
   }
+  /* "scroll_25", "scroll_50", "scroll_75", "scroll_100": how far down the page the visitor got, each once per page,
+     with the heading they were at. The headings are read when the page loads, so nothing a visitor types can be in them. */
+  var steps = [25, 50, 75, 100];
+  var headings = [].map.call(document.querySelectorAll('main h1, main h2'), function (el) {
+    return { el: el, text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 100) };
+  });
+  function checkScroll() {
+    var room = document.documentElement.scrollHeight - window.innerHeight;
+    if (!acted || room < 50) return;
+    var percent = window.scrollY / room * 100 + 2;         /* 98% counts as the end */
+    if (percent < steps[0]) return;
+    var at = '', top = -Infinity;
+    headings.forEach(function (x) {
+      var r = x.el.getBoundingClientRect();
+      if (r.width && r.top <= window.innerHeight * 0.6 && r.top > top) { top = r.top; at = x.text; }
+    });
+    while (steps.length && percent >= steps[0]) track('scroll_' + steps.shift(), { heading: at });
+  }
+  window.addEventListener('pagehide', checkScroll);
+
   var timer = setInterval(function () {
     if (document.visibilityState !== 'visible') { before = []; return; }
     seconds++;
     if (!acted) return;
     checkSections();
+    checkScroll();
     if (!engaged && seconds >= ENGAGED_AFTER) { engaged = true; track('engaged'); }
-    if (engaged && !sections.length) clearInterval(timer);
+    if (engaged && !sections.length && !steps.length) clearInterval(timer);
   }, 1000);
 })();
