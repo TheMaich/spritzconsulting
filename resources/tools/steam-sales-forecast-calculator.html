@@ -1173,27 +1173,6 @@ html[data-theme="light"] .bg-aurora .blob{ opacity: 0.35; }
   .calc-result-wrap.is-sticky-mobile .confidence-row { display: none; }
 }
 
-/* Experimental badge */
-.experimental-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--sans);
-  font-size: var(--fs-label);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--clay);
-  margin-bottom: 16px;
-  border: 1px solid color-mix(in srgb, var(--clay) 40%, transparent);
-  padding: 6px 14px;
-  border-radius: 100px;
-}
-.experimental-badge svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
 .calc-notes .answer-lead{ font-size: var(--fs-body); line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
 .calc-notes .answer-lead strong{ font-weight: 500; }
 .calc-notes > p:not(.answer-lead):not(.calc-notes-meta){ font-size: var(--fs-body); line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
@@ -1470,10 +1449,6 @@ details.model-details { box-sizing: border-box; overflow: hidden; }
       <h1>Steam sales predictor: wishlist to sales and revenue calculator</h1>
       <p class="meta-line">Updated <time datetime="2026-12-29">29 December 2026</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
-      <div class="experimental-badge">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        Experimental
-      </div>
       <p class="deck">Predict Steam sales from your wishlist count with this free Steam sales and revenue calculator. Before launch: estimate Week 1, Month 1 and Year One copies sold from your wishlists. After launch: enter your actual Week 1 numbers and see how you track against benchmarks.</p>
       <p class="calc-hint">The current median wishlist to sales conversion on Steam is about 0.20 copies per wishlist in Week 1 across all games (<a href="https://newsletter.gamediscover.co/p/revealed-the-state-of-steam-wishlist" target="_blank" rel="noopener noreferrer">GameDiscoverCo, April 2024</a>). For games with over 25,000 wishlists at launch it is 0.15 (<a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, October 2025</a>). The calculator uses both figures.</p>
     </article>
