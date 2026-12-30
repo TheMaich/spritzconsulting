@@ -53,7 +53,30 @@
 
   /* Calls from the pages. booking_click is left out: the listener below counts it on every page, once. */
   window.zaraz = window.zaraz || {};
-  window.zaraz.track = function (name, props) { if (name !== 'booking_click') track(name, props); };
+  window.zaraz.track = function (name, props) {
+    if (name === 'order_form_open') openTier = props && props.tier;
+    if (name === 'order_form_submit') openTier = null;
+    if (name !== 'booking_click') track(name, props);
+  };
+
+  /* "order_form_close": the order form was closed, or the page was left, before the order was sent. Only the tier is sent. */
+  var openTier = null;
+  function onOrderClose() {
+    if (!openTier) return;
+    track('order_form_close', { tier: openTier });
+    openTier = null;
+  }
+  document.addEventListener('close', function (e) { if (e.target.id === 'order-modal') onOrderClose(); }, true);
+  window.addEventListener('pagehide', onOrderClose);
+
+  /* "faq_open": the question that was opened, once per page. Every way of opening one ends in a click on .faq-toggle. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.faq-toggle');
+    if (!b || b.statsSent || b.getAttribute('aria-expanded') === 'true') return;
+    var q = b.closest('.faq-item').querySelector('.faq-question');
+    b.statsSent = true;
+    track('faq_open', { question: q.textContent.trim().replace(/\s+/g, ' ') });
+  }, true);
 
   function onBooking(e) {
     if (e.type === 'auxclick' && e.button !== 1) return;
@@ -94,10 +117,28 @@
     INPUTS.forEach(function (n) { document.removeEventListener(n, onInput, true); });
   }
   INPUTS.forEach(function (n) { document.addEventListener(n, onInput, { capture: true, passive: true }); });
+  /* "section_view": once per section, when it stays in the middle of the screen for two checks in a row, one second apart.
+     It waits for the same first scroll, tap, click or key press, so that bots that only load a page do not trigger it. */
+  var sections = [].slice.call(document.querySelectorAll('.section[id]')), before = [], engaged = false;
+  function checkSections() {
+    var h = window.innerHeight;
+    var now = sections.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.top < h * 0.6 && r.bottom > h * 0.4;
+    });
+    now.forEach(function (el) {
+      if (before.indexOf(el) < 0) return;
+      sections.splice(sections.indexOf(el), 1);
+      track('section_view', { section: el.id });
+    });
+    before = now;
+  }
   var timer = setInterval(function () {
-    if (document.visibilityState === 'visible') seconds++;
-    if (seconds < ENGAGED_AFTER || !acted) return;
-    clearInterval(timer);
-    track('engaged');
+    if (document.visibilityState !== 'visible') { before = []; return; }
+    seconds++;
+    if (!acted) return;
+    checkSections();
+    if (!engaged && seconds >= ENGAGED_AFTER) { engaged = true; track('engaged'); }
+    if (engaged && !sections.length) clearInterval(timer);
   }, 1000);
 })();
