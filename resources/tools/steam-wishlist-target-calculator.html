@@ -1893,10 +1893,10 @@ import { breakEven } from '/shared/calc/break-even.mjs?v=20261229';
     if (window.zaraz) { zaraz.track('tool_used', { tool: 'steam_wishlist_calculator' }); }
   }
   document.addEventListener('input', trackUse, true);
-  // Counted once, and not when a link from the Break-Even Calculator opened it.
+  // Counted once, and not when a link from another calculator opened it.
   var targetTracked = false;
   panel.addEventListener('toggle', function() {
-    if (targetTracked || !panel.open || incomingUnits) return;
+    if (targetTracked || !panel.open || incomingUnits || incomingWishlists) return;
     targetTracked = true;
     if (window.zaraz) { zaraz.track('wishlist_target_open'); }
   });
@@ -1912,6 +1912,9 @@ import { breakEven } from '/shared/calc/break-even.mjs?v=20261229';
   var params = new URLSearchParams(window.location.search);
   var incomingPrice = (params.get('price') || '').replace(/[^0-9.]/g, '');
   if (incomingPrice) priceInput.value = incomingPrice;
+  // From the Steam Sales Predictor (?wishlists=N): the visitor comes for the target, so open it.
+  var incomingWishlists = digits(params.get('wishlists') || '');
+  if (incomingWishlists) { currentInput.value = Number(incomingWishlists).toLocaleString('en-US'); panel.open = true; }
   var incomingUnits = (params.get('units') || '').replace(/[^0-9.]/g, '');
   if (incomingUnits) {
     unitsInput.value = String(Math.ceil(Number(incomingUnits)) || '');

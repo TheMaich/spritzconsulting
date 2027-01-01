@@ -417,6 +417,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Two figures side by side:** the result on the left in clay, the visitor's own figure (money kept, or wishlists still to go) on the right in `--ink`, both at the same size. On phones both are `--fs-subtitle` in the floating card, which floats only once it has a number.
 - **After the card:** one next step that depends on the result, then the number breakdown. Links to other tools sit under the FAQ, and method details in the Notes.
 
+### Steam sales calculator flow (decision 1 Jan 2027)
+
+- **Same card as the wishlist calculator:** Year One copies on the left in clay, "You keep about" on the right in `--ink`, same size. The price starts at $19.99 and the card is empty until the visitor enters wishlists.
+- **Table under the card** (`.period-table`): Week 1, Month 1 and Year One with copies, money at full price and money kept, numbers right-aligned. It is the only place phones show Week 1 and Month 1.
+- **Money kept** uses the Break-Even Calculator's default rates (`shared/calc/break-even.mjs`), and the page says so.
+- **Top of the page:** the intro, then the first field. Sources, links and the next step come after the result.
+
 ### Nav Hover
 - **Source:** `assets/css/nav-hover.css` and `assets/js/nav-hover.js`, linked right after `page-transition.css` on every page. Decision 12 Dec 2026, after the top nav on estrela.studio. Desktop nav only; the script does nothing on touch screens or under reduced motion.
 - **Text roll:** the script wraps each label in `.nh-roll` with an `aria-hidden` copy under it. On hover and keyboard focus the label slides up out of view (`translateY(-110%)`) and the copy slides into its place, 0.8s on `--ease`.
