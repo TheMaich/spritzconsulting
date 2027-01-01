@@ -107,6 +107,18 @@
   s.onload = function () { queue.splice(0).forEach(function (q) { send(q[0], q[1]); }); };
   document.head.appendChild(s);
 
+  /* "slides_hover": once per page, when the mouse rests for one second on the analysis slides (home strip, sample
+     gallery on /steam-analysis/). The second filters out a pointer that only passes by while the page scrolls. */
+  var SLIDES = '.sas-deck-reel li, .sa-slide', hoverTimer = 0, hoverSent = false;
+  function onSlides(el) { return !!(el && el.closest && el.closest(SLIDES)); }
+  document.addEventListener('pointerover', function (e) {
+    if (hoverSent || hoverTimer || e.pointerType !== 'mouse' || !onSlides(e.target)) return;
+    hoverTimer = setTimeout(function () { hoverSent = true; track('slides_hover'); }, 1000);
+  });
+  document.addEventListener('pointerout', function (e) {
+    if (onSlides(e.target) && !onSlides(e.relatedTarget)) { clearTimeout(hoverTimer); hoverTimer = 0; }
+  });
+
   /* "engaged": once per page, after 15 seconds on screen and at least one scroll, tap, click or key press.
      It gives one-page visits a duration, and simple bots do not trigger it. Which key or place is not sent. */
   var ENGAGED_AFTER = 15, INPUTS = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
