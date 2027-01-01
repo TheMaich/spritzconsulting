@@ -14,7 +14,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#E5B415" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#8A6600" media="(prefers-color-scheme: light)">
-<meta name="description" content="This Steam wishlist calculator works back from your recoup target to the wishlists you need, in Weak, Typical and Strong tiers. It is free and needs no signup." />
+<meta name="description" content="This Steam wishlist calculator shows what your wishlists could sell, and how many you need at launch to earn back your budget. It is free and needs no signup." />
 <meta name="author" content="Michele Di Nardo" />
 <meta name="robots" content="index, follow" />
 <meta name="color-scheme" content="dark light" />
@@ -22,13 +22,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html">
 <meta property="og:title" content="Steam wishlist calculator: how many do you need? | Spritz">
-<meta property="og:description" content="This Steam wishlist calculator works back from your recoup target to the wishlists you need, in Weak, Typical and Strong tiers. It is free and needs no signup.">
+<meta property="og:description" content="This Steam wishlist calculator shows what your wishlists could sell, and how many you need at launch to earn back your budget. It is free and needs no signup.">
 <meta property="og:image" content="https://spritzconsulting.com/assets/steam-wishlist-target-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Steam wishlist calculator: how many do you need? | Spritz">
-<meta name="twitter:description" content="This Steam wishlist calculator works back from your recoup target to the wishlists you need, in Weak, Typical and Strong tiers. It is free and needs no signup.">
+<meta name="twitter:description" content="This Steam wishlist calculator shows what your wishlists could sell, and how many you need at launch to earn back your budget. It is free and needs no signup.">
 <meta name="twitter:image" content="https://spritzconsulting.com/assets/steam-wishlist-target-calculator.png">
 
 <link rel="preload" href="/assets/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -508,7 +508,7 @@
   font-size: var(--fs-label);
   letter-spacing: 0.065em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
   background: var(--paper-3);
   border: 1px solid var(--rule);
   border-radius: 100px;
@@ -552,14 +552,60 @@
   color: var(--ink-3);
   -webkit-text-fill-color: var(--ink-3);
 }
-.tier-gap {
-  font-family: var(--mono);
-  text-transform: uppercase;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.005em;
+
+.calculator [hidden]{ display: none !important; }
+/* Accordion, same as the two on the Steam Sales Predictor. */
+.expert-panel { border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); box-sizing: border-box; overflow: hidden; }
+.expert-panel > summary { position: relative; cursor: pointer; padding: 16px 52px 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; list-style: none; }
+.expert-panel > summary::-webkit-details-marker { display: none; }
+.expert-panel > summary::after { content: ""; position: absolute; right: 20px; top: 50%; margin-top: -8px; width: 16px; height: 16px; color: var(--clay);
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: background-size 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+.expert-panel[open] > summary::after { background-size: 100% 2px, 2px 0; }
+@media (prefers-reduced-motion: reduce) { .expert-panel > summary::after { transition: none; } }
+.expert-title { font-family: var(--serif); font-weight: 600; font-size: var(--fs-subtitle); letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+.expert-sub { flex-basis: 100%; font-family: var(--sans); font-size: var(--fs-label); color: var(--ink-2); }
+.expert-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 22px; }
+.expert-body .calc-label { font-size: var(--fs-body); }
+@media (max-width: 720px) { .expert-panel > summary { padding: 14px 48px 14px 16px; } .expert-panel > summary::after { right: 16px; } .expert-body { padding: 0 16px 16px; } }
+/* Main number on the left in clay, the visitor's own figure next to it at the same size. */
+#scenario-card .result-pair{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#scenario-card .result-pair .recoup-tier{ background: transparent; border: 0; padding: 0; gap: 4px; }
+#sales-tier{ margin-top: 18px; }
+#scenario-card .recoup-tier-sub{ color: var(--ink-2); }
+@media (max-width: 640px){
+  #scenario-card .result-pair{ gap: 14px; }
+  .calc-result-wrap.is-sticky #sales-tier{ margin-top: 0; }
+  .calc-result-wrap.is-sticky #scenario-card .result-pair .recoup-tier-value{ font-size: var(--fs-subtitle); font-weight: 700; line-height: 1; }
+  /* The floating card hides labels; these two lines say what the numbers are, so they go under them. */
+  .calc-result-wrap.is-sticky #scenario-card .side-figure .recoup-tier-label,
+  .calc-result-wrap.is-sticky #scenario-card #sales-span{ display: block; order: 1; letter-spacing: 0.06em; }
+}
+.calc-result-notes a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 640px){
+  /* The phone card stays small: the accordion above already offers the target. */
+  #sales-tier:not([hidden]) + .calc-empty{ display: none; }
+}
+/* No entrance delay: it appears as an answer to typing. */
+.calculator > .calc-result-breakdown{ animation: none; }
+.calc-estimate{ display: grid; gap: 8px; }
+.calc-estimate p{ margin: 0; }
+#budget-copies{ margin-top: 14px; }
+.calc-estimate p:first-child{ color: var(--ink); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.calc-empty{
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   line-height: 1.4;
+  text-align: left;
   color: var(--clay);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .calc-result-wrap {
@@ -1083,6 +1129,7 @@
 .calc-faq{ margin: 8px 0 44px; }
 .calc-faq h2{ font-family: var(--serif); font-size: var(--fs-subtitle); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink); margin: 26px 0 8px; }
 .calc-faq p{ font-size: var(--fs-body); line-height: 1.65; color: var(--ink-2); margin: 0 0 12px; }
+.calc-more a{ color: var(--clay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .calc-faq-table{ overflow-x: auto; margin: 4px 0 12px; }
 .calc-faq table{ border-collapse: collapse; font-size: var(--fs-label); color: var(--ink-2); }
 .calc-faq th, .calc-faq td{ text-align: left; padding: 7px 20px 7px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
@@ -1106,11 +1153,11 @@
       "@id": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html#app",
       "name": "Steam wishlist calculator: how many wishlists you need",
       "url": "https://spritzconsulting.com/resources/tools/steam-wishlist-target-calculator.html",
-      "description": "Work out how many Steam wishlists you need, working back from your recoup target and price in Weak, Typical and Strong tiers. The calculator is free and needs no signup.",
+      "description": "See what your Steam wishlists could sell, and how many you need at launch to earn back your budget at your price, in Weak, Typical and Strong tiers. The calculator is free and needs no signup.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "featureList": ["Wishlists needed at launch from a unit recoup target and price", "Weak, Typical and Strong conversion tiers", "Recoup window from 1 to 12 months", "Comparison with the 2020-22 conversion curve"],
+      "featureList": ["Estimated copies and income from the wishlists you have today", "Wishlists needed at launch from a budget or a number of copies", "Weak, Typical and Strong conversion tiers", "Time window from 1 to 12 months", "Comparison with the 2020-22 conversion curve"],
       "isAccessibleForFree": true,
       "datePublished": "2026-05-24",
       "offers": {
@@ -1140,7 +1187,7 @@
       "isPartOf": {
         "@id": "https://spritzconsulting.com/resources/#webpage"
       },
-      "dateModified": "2026-12-29",
+      "dateModified": "2027-01-01",
       "inLanguage": "en"
     },
     {
@@ -1291,71 +1338,18 @@
   <div class="article-wrap">
     <article>
       <h1>Steam wishlist calculator: how many wishlists you need</h1>
-      <p class="meta-line">Updated <time datetime="2026-12-29">29 December 2026</time>.</p>
+      <p class="meta-line">Updated <time datetime="2027-01-01">1 January 2027</time>.</p>
       <p class="byline">By <a href="/about/">Michele Di Nardo</a></p>
-      <p class="deck">Start from a unit recoup target and work back to the wishlist count you need on Steam. The calculator shows <em>Weak</em>, <em>Typical</em> and <em>Strong</em> tiers, with the same model as the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a>.</p>
-      <p>Already have wishlists? <a href="/resources/tools/steam-sales-forecast-calculator.html">Predict your Steam sales from your wishlist count</a>. Still building wishlists? The <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a> projects where you will be at launch. Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
+      <p class="deck">Enter the wishlists you have today to see what they could sell. To work back from a budget, open "How many wishlists do you need?". It uses the same model as the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a>.</p>
     </article>
   </div>
 
   <div class="calc-wrap">
     <div class="calculator">
 
-      <div class="calc-group">
-        <label class="calc-label" for="units">Units to sell to recoup</label>
-        <div class="calc-hint">Paste the figure from the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>, or type a unit target by hand. This is the number of copies you need to move to clear recoupment.</div>
-        <div class="calc-input-wrap">
-          <input type="number" id="units" class="calc-input" placeholder="50000" min="0" step="1000">
-          <span class="calc-suffix">units</span>
-        </div>
-        <div class="calc-presets" data-target="units">
-          <button type="button" class="preset-btn" data-value="10000">10k</button>
-          <button type="button" class="preset-btn" data-value="25000">25k</button>
-          <button type="button" class="preset-btn" data-value="50000">50k</button>
-          <button type="button" class="preset-btn" data-value="100000">100k</button>
-        </div>
-      </div>
-
-      <div class="calc-group">
-        <label class="calc-label" for="price">Game price at launch</label>
-        <div class="calc-hint">The price on your Steam store page on launch day. Games above $10 sell fewer copies per wishlist.</div>
-        <div class="calc-caution" id="price-hint" hidden>No price entered, so the result uses the rates for games at $10 or less.</div>
-        <div class="calc-input-wrap">
-          <span class="calc-currency">$</span>
-          <input type="text" id="price" class="calc-input" inputmode="decimal" autocomplete="off" placeholder="0">
-        </div>
-        <div class="calc-presets" data-target="price">
-          <button type="button" class="preset-btn" data-value="9.99">$9.99</button>
-          <button type="button" class="preset-btn" data-value="19.99">$19.99</button>
-          <button type="button" class="preset-btn" data-value="29.99">$29.99</button>
-          <button type="button" class="preset-btn" data-value="39.99">$39.99</button>
-        </div>
-        <div class="calc-toggle-row">
-          <button type="button" class="calc-toggle-btn" id="ea-toggle" aria-pressed="false">
-            <span class="calc-toggle-dot" aria-hidden="true"></span>
-            Launching in Early Access
-          </button>
-        </div>
-      </div>
-
-      <div class="calc-group">
-        <label class="calc-label" for="months">Months to recoup</label>
-        <div class="calc-hint">Enter how many months you give the launch window to clear the unit target. Default <strong>5 months</strong>. For a $19.99 game with 10,000 wishlists, month 1 brings about 57% of five-month sales and 32% of a full year.</div>
-        <div class="calc-input-wrap">
-          <input type="number" id="months" class="calc-input" placeholder="5" min="1" max="52" step="1" value="5">
-          <span class="calc-suffix">months</span>
-        </div>
-        <div class="calc-presets" data-target="months">
-          <button type="button" class="preset-btn" data-value="3">3</button>
-          <button type="button" class="preset-btn" data-value="5">5</button>
-          <button type="button" class="preset-btn" data-value="8">8</button>
-          <button type="button" class="preset-btn" data-value="12">12</button>
-        </div>
-      </div>
-
       <div class="calc-group" id="current-wishlists-group">
-        <label class="calc-label" for="current-wishlists">Current wishlists</label>
-        <div class="calc-hint">How many wishlists you have right now. Optional. Leave empty if you just want the target.</div>
+        <label class="calc-label" for="current-wishlists">How many wishlists do you have today?</label>
+        <div class="calc-hint">You find the number in Steamworks. Leave it empty if you only want a target.</div>
         <div class="calc-input-wrap">
           <input type="text" id="current-wishlists" class="calc-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0">
           <span class="calc-suffix">wishlists</span>
@@ -1374,12 +1368,107 @@
         </div>
       </div>
 
-      <div class="calc-result-breakdown" id="breakdown"></div>
+      <div class="calc-group">
+        <label class="calc-label" for="price">Game price at launch</label>
+        <div class="calc-hint">The price on your Steam store page on launch day. Games above $10 sell fewer copies per wishlist.</div>
+        <div class="calc-hint" id="price-hint" hidden></div>
+        <div class="calc-input-wrap">
+          <span class="calc-currency">$</span>
+          <input type="text" id="price" class="calc-input" inputmode="decimal" autocomplete="off" placeholder="0" value="19.99">
+        </div>
+        <div class="calc-presets" data-target="price">
+          <button type="button" class="preset-btn" data-value="9.99">$9.99</button>
+          <button type="button" class="preset-btn" data-value="19.99">$19.99</button>
+          <button type="button" class="preset-btn" data-value="29.99">$29.99</button>
+          <button type="button" class="preset-btn" data-value="39.99">$39.99</button>
+        </div>
+        <div class="calc-toggle-row">
+          <button type="button" class="calc-toggle-btn" id="ea-toggle" aria-pressed="false">
+            <span class="calc-toggle-dot" aria-hidden="true"></span>
+            Launching in Early Access
+          </button>
+        </div>
+      </div>
 
-      <div class="calc-result-wrap is-sticky">
+      <details class="expert-panel" id="publishing-panel">
+        <summary><span class="expert-title">How many wishlists do you need?</span><span class="expert-sub">Enter the budget your game has to earn back and get your target</span></summary>
+        <div class="expert-body">
+          <div class="calc-group">
+            <div class="calc-group" id="goal-budget">
+              <label class="calc-label" for="budget">How much does your game need to earn back?</label>
+              <div class="calc-hint">Development plus marketing. If you work solo, include pay for your own time.</div>
+              <div class="calc-input-wrap">
+                <span class="calc-currency">$</span>
+                <input type="text" id="budget" class="calc-input" inputmode="numeric" autocomplete="off" placeholder="0">
+              </div>
+              <div class="calc-presets" data-target="budget">
+                <button type="button" class="preset-btn" data-value="20000">$20k</button>
+                <button type="button" class="preset-btn" data-value="50000">$50k</button>
+                <button type="button" class="preset-btn" data-value="100000">$100k</button>
+                <button type="button" class="preset-btn" data-value="250000">$250k</button>
+              </div>
+            </div>
+            <div class="calc-group" id="goal-units" hidden>
+              <label class="calc-label" for="units">How many copies do you need to sell?</label>
+              <div class="calc-hint">Type your target, or work it out with the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>.</div>
+              <div class="calc-input-wrap">
+                <input type="text" id="units" class="calc-input" inputmode="numeric" autocomplete="off" placeholder="0">
+                <span class="calc-suffix">copies</span>
+              </div>
+              <div class="calc-presets" data-target="units">
+                <button type="button" class="preset-btn" data-value="10000">10k</button>
+                <button type="button" class="preset-btn" data-value="25000">25k</button>
+                <button type="button" class="preset-btn" data-value="50000">50k</button>
+                <button type="button" class="preset-btn" data-value="100000">100k</button>
+              </div>
+            </div>
+            <div class="calc-toggle-row">
+              <button type="button" class="calc-toggle-btn" id="units-toggle" aria-pressed="false">
+                <span class="calc-toggle-dot" aria-hidden="true"></span>
+                I know how many copies I need
+              </button>
+            </div>
+            <div class="calc-estimate" id="budget-copies" hidden>
+              <p id="budget-copies-text"></p>
+              <p class="calc-hint"><a id="budget-copies-link" href="/resources/tools/publishing-break-even-calculator.html">Change these figures in the Break-Even Calculator</a></p>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <label class="calc-label" for="months">Months to reach your goal</label>
+            <div class="calc-hint">How long you give the game after launch. Default <strong>5 months</strong>. For a $19.99 game with 10,000 wishlists, month 1 brings about 57% of five-month sales and 32% of a full year.</div>
+            <div class="calc-input-wrap">
+              <input type="number" id="months" class="calc-input" placeholder="5" min="1" max="52" step="1" value="5">
+              <span class="calc-suffix">months</span>
+            </div>
+            <div class="calc-presets" data-target="months">
+              <button type="button" class="preset-btn" data-value="3">3</button>
+              <button type="button" class="preset-btn" data-value="5">5</button>
+              <button type="button" class="preset-btn" data-value="8">8</button>
+              <button type="button" class="preset-btn" data-value="12">12</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="calc-result-wrap" id="result-wrap">
         <div class="calc-result calc-result-recoup" aria-live="polite" id="scenario-card">
-          <div class="calc-result-label">Wishlists required at launch</div>
-          <div class="recoup-grid scenario-grid">
+          <div class="calc-result-label" id="result-label">What your wishlists could sell</div>
+          <div class="result-pair" id="sales-tier" hidden>
+            <div class="recoup-tier scenario-median">
+              <div class="recoup-tier-label" id="sales-span"></div>
+              <div class="recoup-tier-value" id="sales-copies"></div>
+              <div class="recoup-tier-sub">Typical conversion for your price.</div>
+            </div>
+            <div class="recoup-tier side-figure">
+              <div class="recoup-tier-label">You keep about</div>
+              <div class="recoup-tier-value" id="sales-income"></div>
+              <div class="recoup-tier-sub">After Steam's cut, regional prices, discounts, tax and refunds.</div>
+            </div>
+          </div>
+          <button type="button" class="calc-empty" id="empty-result">Enter your wishlists to see it</button>
+          <div class="recoup-grid scenario-grid" id="result-grid" hidden>
+            <div class="result-pair">
             <div class="recoup-tier scenario-median">
               <div class="recoup-tier-label">Typical wishlist conversion</div>
               <div class="recoup-tier-value" id="wishlists-typical">0</div>
@@ -1390,7 +1479,12 @@
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
               </button>
-              <div class="tier-gap" id="wishlist-gap" hidden></div>
+            </div>
+            <div class="recoup-tier side-figure" id="wishlist-gap" hidden>
+              <div class="recoup-tier-label">Still to go</div>
+              <div class="recoup-tier-value" id="gap-value"></div>
+              <div class="recoup-tier-sub" id="gap-sub"></div>
+            </div>
             </div>
             <div class="scenario-pair">
             <div class="recoup-tier scenario-weak">
@@ -1420,10 +1514,15 @@
         </div>
       </div>
 
+      <div class="calc-estimate" id="next-step" hidden>
+        <p id="next-text"></p>
+        <p class="calc-hint"><a id="next-link" href="/resources/tools/steam-launch-outlook-calculator.html"></a></p>
+      </div>
+
+      <div class="calc-result-breakdown" id="breakdown" hidden></div>
+
       <div class="calc-result-notes">
-        <p id="old-cohort">Same game, 2020-22 cohort: 0 wishlists</p>
         <p class="calc-caution" id="months-caution" hidden>The data stops at 12 months, so the calculator holds the month 12 rate past that point.</p>
-        <p>Model updated on 29 Dec 2026: it now uses your price and the same maths as the Steam Sales Predictor. Results differ from earlier versions of this page.</p>
       </div>
 
       <div class="context-cta-shell">
@@ -1466,14 +1565,20 @@
         <p>At $19.99, about 1,800 copies in the first month, 3,500 by month six and 5,600 by the end of year one. At $9.99 the same wishlists give about 2,700, 4,400 and 6,700. These come from the Steam Sales Predictor model, which uses median conversion rates.</p>
       </section>
 
+      <section class="calc-faq calc-more" aria-labelledby="more-h">
+        <h2 id="more-h">More tools for your launch</h2>
+        <p>For the first week, the first month and the first year, <a href="/resources/tools/steam-sales-forecast-calculator.html">predict your Steam sales from your wishlist count</a>. Still building wishlists? The <a href="/resources/tools/steam-launch-outlook-calculator.html">Steam Follower to Wishlist Calculator</a> projects where you will be at launch. Then plan the launch itself with the <a href="/resources/tools/launch-week-planner-helper.html">Launch Week Planning Helper</a>. An honest read on how to reach the players is part of my <a href="/#svc-publishing-support">strategic publishing support</a> service. For a written analysis of one game, see <a href="/steam-analysis/">Steam Analysis</a>. You can also run it inside Claude or ChatGPT with the <a href="/resources/ai-connector.html">Spritz AI connector</a>.</p>
+      </section>
+
       <div class="calc-notes">
         <div class="calc-notes-label">Notes</div>
         <ul>
-          <li><strong>How the target is worked out.</strong> The calculator runs the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a> in reverse. Week 1 conversion comes from GameDiscoverCo's medians (0.20 copies per wishlist, 0.17 above 10,000 wishlists, 0.15 above 25,000, and lower for games above $10). Month 1 is Week 1 times 1.33. Year One is the average of Week 1 times 3.16 and 0.70 copies per wishlist. Between month 1 and month 12 the sales follow the shape of the 2023-25 curve below, with straight lines between its points. That last step is my choice, and the whole model has not been checked against actual launches. For Early Access it uses the same 0.67 factor as the Sales Predictor.</li>
+          <li><strong>How the target is worked out.</strong> The calculator runs the <a href="/resources/tools/steam-sales-forecast-calculator.html">Steam Sales Predictor</a> in reverse. Week 1 conversion comes from GameDiscoverCo's medians (0.20 copies per wishlist, 0.17 above 10,000 wishlists, 0.15 above 25,000, and lower for games above $10). Month 1 is Week 1 times 1.33. Year One is the average of Week 1 times 3.16 and 0.70 copies per wishlist. Between month 1 and month 12 the sales follow the shape of the 2023-25 curve below, with straight lines between its points. That last step is my choice, and the whole model has not been checked against actual launches. For Early Access it uses the same 0.67 factor as the Sales Predictor. The page has used this model since 29 December 2026, so results differ from earlier versions.</li>
+          <li><strong>How your budget becomes copies.</strong> The page divides your budget by what one copy leaves you, with the defaults of the <a href="/resources/tools/publishing-break-even-calculator.html">Publishing Break-Even Calculator</a>: 70% of the price after Steam's cut, 0.80 for regional prices and discounts, 0.90 for tax and 0.95 for refunds. At $19.99 that is $9.57 per copy, before any publisher share. The Steam cut is the standard 30%, and the other three are working averages from my own experience.</li>
           <li><strong>Conversion depends on when a game launched.</strong> Chris Zukowski collected launch data from 160 games: 34 released in 2020-22 and 126 released in 2023-25. For the recent group, each wishlist turned into about 0.22 copies after one month, 0.43 after six months and 0.70 after a year. Games from 2020-22 reached 0.45, 0.82 and 0.99 at the same points. Readers submitted the data themselves, so treat it as directional. Sources: <a href="https://howtomarketagame.com/?p=7127" target="_blank" rel="noopener noreferrer">Chris Zukowski, How to Market a Game</a>, <a href="https://gameworldobserver.com/2026/10/15/steam-is-experiencing-wishlist-inflation-but-they-are-still-important-analysis" target="_blank" rel="noopener noreferrer">Game World Observer, 15 Oct 2026</a>, <a href="https://invenglobal.com/articles/27273/steam-wishlist-inflation-value-of-1-wishlist-cut-in-half-but-predictive-power-remains-unchanged" target="_blank" rel="noopener noreferrer">Inven Global (secondary coverage)</a> and <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions" target="_blank" rel="noopener noreferrer">GameDiscoverCo, Oct 2025</a></li>
           <li><strong>Wishlists without a follow convert worse.</strong> GameDiscoverCo looked at 600+ games with over 50,000 launch wishlists and compared how many wishlists each had per Steam follower. The 100 games with the most wishlists per follower turned launch wishlists into month-one sales at a median of 0.22x. The 100 with the fewest reached 0.37x, which is 68% better. A wishlist without a follow is more likely to be casual, and most paid or broad calls to action now ask only for the wishlist. The Strong tier divides the Typical target by 1.68 to reflect it. The Weak tier multiplies by the same factor. That symmetry is my assumption, and no study has measured it. If you run paid acquisition or broad social campaigns to drive wishlists, plan with the Weak tier. Source: <a href="https://newsletter.gamediscover.co/p/launch-success-on-steam-are-there" target="_blank" rel="noopener noreferrer">GameDiscoverCo, May 2026</a></li>
           <li><strong>Recent wishlist velocity works as a flag.</strong> Velocity here means the wishlists you added in the last 30 days. In the same analysis, a model that combined velocity with the total reached an R&sup2; of 0.75, and the pooled total alone reached 0.73. Velocity therefore adds little over the total. It still helps as a warning: when your recent adds trail far behind your total, the total probably overstates real interest. A strong launch moment converts wishlists: a discount, a demo, festival visibility, influencer coverage, or a content drop.</li>
-          <li><strong>Estimation only.</strong> This calculator gives you a planning target. It doesn't forecast sales. The actual outcome will depend on your game quality, review scores, genre, timing, and marketing execution, and this tool models none of them. Use it to stress-test your recoup assumptions.</li>
+          <li><strong>Estimation only.</strong> This calculator gives you planning numbers. The actual outcome will depend on your game quality, review scores, genre, timing, and marketing execution, and this tool models none of them. Use it to test your budget and your plan.</li>
         </ul>
         <p class="calc-notes-meta">Last reviewed against the sources above: <time datetime="2026-10-18">18 Oct 2026</time></p>
       </div>
@@ -1481,6 +1586,32 @@
     </div>
   </div>
 </main>
+<script>
+/* Smooth open/close for details accordions: animates height with a strong ease-out. */
+(function() {
+  var EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('details.expert-panel').forEach(function(d) {
+    var sum = d.querySelector(':scope > summary');
+    if (!sum) return;
+    var anim = null;
+    sum.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (anim) anim.cancel();
+      var start = d.offsetHeight;
+      var opening = !d.open;
+      if (reduce || !d.animate) { d.open = opening; return; }
+      if (opening) d.open = true;
+      var sumH = sum.offsetHeight + 2;
+      var end = opening ? Math.max(d.scrollHeight + (d.offsetHeight - d.clientHeight), sumH) : sumH;
+      d.style.height = start + 'px';
+      anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: opening ? 420 : 300, easing: EASE });
+      anim.onfinish = function() { d.open = opening; d.style.height = ''; anim = null; };
+      anim.oncancel = function() { anim = null; };
+    });
+  });
+})();
+</script>
 
 <div class="wrap tool-footer-note-wrap">
   <style>
@@ -1533,9 +1664,20 @@
 
 <script src="/assets/js/steam-models.js?v=20261229b"></script>
 <script type="module">
-import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=20261229b';
+import { wishlistTarget, copiesByMonth, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=20261229b';
+import { breakEven } from '/shared/calc/break-even.mjs?v=20261229';
 (function() {
   var unitsInput = document.getElementById('units');
+  var budgetInput = document.getElementById('budget');
+  var unitsToggle = document.getElementById('units-toggle');
+  var panel = document.getElementById('publishing-panel');
+  var salesTier = document.getElementById('sales-tier');
+  var nextEl = document.getElementById('next-step');
+  var nextText = document.getElementById('next-text');
+  var nextLink = document.getElementById('next-link');
+  var budgetCopiesEl = document.getElementById('budget-copies');
+  var emptyEl = document.getElementById('empty-result');
+  var resultGrid = document.getElementById('result-grid');
   var monthsInput = document.getElementById('months');
   var priceInput = document.getElementById('price');
   var priceHintEl = document.getElementById('price-hint');
@@ -1543,7 +1685,6 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
   var typicalEl = document.getElementById('wishlists-typical');
   var strongEl = document.getElementById('wishlists-strong');
   var weakEl = document.getElementById('wishlists-weak');
-  var oldCohortEl = document.getElementById('old-cohort');
   var cautionEl = document.getElementById('months-caution');
   var breakdownEl = document.getElementById('breakdown');
   var currentInput = document.getElementById('current-wishlists');
@@ -1556,6 +1697,12 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     return prelaunchToggle.getAttribute('aria-pressed') === 'true';
   }
 
+  function copiesMode() {
+    return unitsToggle.getAttribute('aria-pressed') === 'true';
+  }
+
+  // Estimates are shown to three significant digits: 1,558 copies reads as more exact than it is.
+  function roughFmt(n){ return Number(n.toPrecision(3)).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
   function intFmt(n){ return Math.ceil(n).toLocaleString('en-US'); }
 
   var REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1591,39 +1738,123 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     el._rollRAF = requestAnimationFrame(tick);
   }
   function calculate() {
-    var result = wishlistTarget({ unitsTarget: unitsInput.value, price: priceInput.value, launchType: eaToggle.getAttribute('aria-pressed') === 'true' ? 'ea' : 'full', months: monthsInput.value, currentWishlists: currentInput.value, prelaunch: isPrelaunch() }, window.SteamModels);
-    priceHintEl.hidden = !!result.inputs.price;
+    var byCopies = copiesMode();
+    var launchType = eaToggle.getAttribute('aria-pressed') === 'true' ? 'ea' : 'full';
+    var income = breakEven({ srp: priceInput.value, budget: budgetInput.value });
+    var budget = income.inputs.budget;
+    var budgetUnits = income.unitsToRecoup ? income.unitsToRecoup.x1 : 0;
+    var result = wishlistTarget({ unitsTarget: byCopies ? unitsInput.value : budgetUnits, price: priceInput.value, launchType: launchType, months: monthsInput.value, currentWishlists: currentInput.value, prelaunch: isPrelaunch() }, window.SteamModels);
+    var price = result.inputs.price, months = result.inputs.months, wishlists = result.inputs.currentWishlists;
     var need = result.wishlistsNeeded, rate = result.copiesPerWishlist, gap = result.gap;
+    var ready = result.inputs.unitsTarget > 0;
+
+    priceHintEl.hidden = !!price;
+    priceHintEl.textContent = byCopies
+      ? 'No price entered, so the result uses the rates for games at $10 or less.'
+      : 'Enter a price to see a result.';
+
+    // Without a budget or a copy target, the card shows what today's wishlists could sell.
+    // That needs a price, because it also says what the copies earn.
+    var wantsTarget = ready || result.inputs.prelaunch || (!byCopies && budget > 0);
+    var hasSales = wishlists > 0 && !!price;
+    var showSales = hasSales && !wantsTarget;
+    salesTier.hidden = !showSales;
+    if (hasSales) {
+      var copies = copiesByMonth(window.SteamModels, wishlists, price, months, launchType);
+      var span = Math.min(months, 12) === 1 ? 'month' : Math.min(months, 12) + ' months';
+      var earns = '$' + roughFmt(copies * income.netPerUnit);
+      document.getElementById('sales-copies').textContent = roughFmt(copies) + ' copies';
+      document.getElementById('sales-span').textContent = 'In the first ' + span;
+      document.getElementById('sales-income').textContent = earns;
+    }
+
+    budgetCopiesEl.hidden = byCopies || !budgetUnits;
+    if (!budgetCopiesEl.hidden) {
+      document.getElementById('budget-copies-text').textContent = 'You need to sell about ' + intFmt(budgetUnits) + ' copies. Each one leaves you about $'
+        + income.netPerUnit.toFixed(2) + " after Steam's cut, regional prices, discounts, tax and refunds.";
+      document.getElementById('budget-copies-link').href = '/resources/tools/publishing-break-even-calculator.html?budget=' + budget + '&price=' + price;
+    }
+
+    document.getElementById('result-label').textContent = wantsTarget ? 'Wishlists required at launch' : 'What your wishlists could sell';
+    var goalInput = byCopies ? unitsInput : budgetInput;
+    var missing = showSales ? goalInput
+      : wantsTarget ? (!byCopies && budget ? priceInput : goalInput)
+      : (wishlists ? priceInput : currentInput);
+    var names = { units: 'copy target', budget: 'budget', price: 'price', 'current-wishlists': 'wishlists' };
+    emptyEl.hidden = ready;
+    emptyEl.textContent = showSales ? 'Find how many wishlists you need' : 'Enter your ' + names[missing.id] + ' to see it';
+    emptyEl.onclick = function() {
+      if (panel.contains(missing)) panel.open = true;
+      missing.focus();
+    };
+    resultGrid.hidden = breakdownEl.hidden = !ready;
+    // On phones the card floats only once it has a number, so it never covers the first field.
+    document.getElementById('result-wrap').classList.toggle('is-sticky', ready || showSales);
+
+    // One next step, picked from where the visitor stands.
+    var sales = !hasSales ? '' : ' They could sell ' + roughFmt(copies) + ' copies in the first ' + span + ', about ' + earns + ' for you.';
+    var outlook = ['See where your wishlists will be at launch', '/resources/tools/steam-launch-outlook-calculator.html'];
+    var next = null;
+    if (showSales) next = ['These are the numbers if you launched today.', 'See the first week, month and year in the Steam Sales Predictor',
+      '/resources/tools/steam-sales-forecast-calculator.html?w=' + wishlists + '&p=' + price + '&t=' + launchType];
+    else if (ready && gap && gap.reached) next = ['You already have the wishlists this goal needs at the typical rate.', 'Plan your launch week', '/resources/tools/launch-week-planner-helper.html'];
+    else if (ready && wishlists) next = ['You have about ' + Math.max(1, Math.floor(100 * wishlists / need.typical)) + '% of the wishlists you need.' + sales].concat(outlook);
+    else if (ready) next = ['Your Steam followers show how fast your wishlists grow.'].concat(outlook);
+    nextEl.hidden = !next;
+    if (next) { nextText.textContent = next[0]; nextLink.textContent = next[1]; nextLink.href = next[2]; }
 
     rollTo(typicalEl, need.typical, intFmt);
     rollTo(strongEl, need.strong, intFmt);
     rollTo(weakEl, need.weak, intFmt);
-    oldCohortEl.textContent = 'Same game, 2020-22 cohort: ' + intFmt(result.olderCohort2020to22.wishlistsNeeded) + ' wishlists';
     cautionEl.hidden = !result.beyondCurve;
 
-    // Gap line on the Typical tier only. Pre-launch ignores Current Wishlists.
+    // Gap against the Typical tier only. Pre-launch ignores Current Wishlists.
     gapEl.hidden = !gap;
-    gapEl.textContent = !gap ? ''
-      : result.inputs.prelaunch ? "You're starting from zero, you need all of them."
-      : gap.reached ? 'Target reached'
-      : 'You have ' + intFmt(gap.currentWishlists) + '. ' + intFmt(gap.remaining) + ' to go.';
+    if (gap) {
+      document.getElementById('gap-value').textContent = intFmt(gap.remaining);
+      document.getElementById('gap-sub').textContent = result.inputs.prelaunch ? 'You start from zero, so you need all of them.'
+        : 'You have ' + intFmt(gap.currentWishlists) + (gap.reached ? ', enough for this goal.' : ' today.');
+    }
 
     function row(label, value) {
       return '<div class="row"><span>' + label + '</span><span>' + value + '</span></div>';
     }
     var lines = [];
-    lines.push(row('Recoup target', intFmt(result.inputs.unitsTarget) + ' units'));
-    lines.push(row('Months', result.inputs.months + ' months'));
+    if (!byCopies) lines.push(row('To earn back', '$' + intFmt(budget)));
+    lines.push(row('Copies to sell', intFmt(result.inputs.unitsTarget)));
+    lines.push(row('Months', months + (months === 1 ? ' month' : ' months')));
     if (result.inputs.price) lines.push(row('Price', '$' + result.inputs.price.toFixed(2)));
     if (result.inputs.launchType === 'ea') lines.push(row('Launch type', 'Early Access'));
     lines.push(row('Copies per wishlist by then', rate.toFixed(3)));
     lines.push(row('Typical (target ÷ ' + rate.toFixed(3) + ')', intFmt(need.typical) + ' wishlists'));
     lines.push(row('Strong (Typical ÷ ' + QUALITY_GAP + ')', intFmt(need.strong) + ' wishlists'));
     lines.push(row('Weak (Typical × ' + QUALITY_GAP + ')', intFmt(need.weak) + ' wishlists'));
+    lines.push(row('Typical, at 2020-22 conversion rates', intFmt(result.olderCohort2020to22.wishlistsNeeded) + ' wishlists'));
     breakdownEl.innerHTML = lines.join('');
   }
 
-  var allInputs = [unitsInput, priceInput, monthsInput, currentInput];
+  // Whole-number fields: digits while typing, thousands separators on blur. Wired before calculate, so it reads clean digits.
+  function digits(v) { return v.replace(/[^0-9]/g, ''); }
+  function formatThousands(el) {
+    var v = digits(el.value);
+    if (v) el.value = Number(v).toLocaleString('en-US');
+  }
+  var wholeInputs = [currentInput, budgetInput, unitsInput];
+  wholeInputs.forEach(function(el) {
+    el.addEventListener('focus', function() { el.value = digits(el.value); });
+    el.addEventListener('blur', function() { formatThousands(el); });
+    el.addEventListener('input', function() {
+      var clean = digits(el.value);
+      if (clean !== el.value) el.value = clean;
+    });
+  });
+
+  // Many European keyboards type a decimal comma: 19,99 must read as 19.99.
+  priceInput.addEventListener('input', function() {
+    if (priceInput.value.includes(',')) priceInput.value = priceInput.value.replace(',', '.');
+  });
+
+  var allInputs = [budgetInput, unitsInput, priceInput, monthsInput, currentInput];
   allInputs.forEach(function(el) {
     ['input', 'change', 'touchend'].forEach(function(evt) {
       el.addEventListener(evt, calculate);
@@ -1640,41 +1871,52 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     calculate();
   });
 
+  function setCopiesMode(on) {
+    unitsToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('goal-units').hidden = !on;
+    document.getElementById('goal-budget').hidden = on;
+  }
+  unitsToggle.addEventListener('click', function() {
+    setCopiesMode(!copiesMode());
+    calculate();
+  });
+
   eaToggle.addEventListener('click', function() {
     eaToggle.setAttribute('aria-pressed', eaToggle.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     calculate();
   });
 
   var tracked = false;
-  document.addEventListener('input', function() {
+  function trackUse() {
     if (tracked) return;
     tracked = true;
     if (window.zaraz) { zaraz.track('tool_used', { tool: 'steam_wishlist_calculator' }); }
-  }, true);
-
-  function formatThousands(el) {
-    var v = parseFloat(el.value.toString().replace(/[^0-9.]/g, ''));
-    if (!isNaN(v) && v > 0) {
-      el.type = 'text';
-      el.value = Math.round(v).toLocaleString('en-US');
-    }
   }
-  function unformatThousands(el) {
-    // Keep the wishlist and price fields as type="text" with their inputmode;
-    // never flip it to type="number" on preset tap. Value still applies normally.
-    if (el.id === 'current-wishlists' || el.id === 'price') return;
-    if (el.type === 'text') {
-      var raw = el.value.replace(/[^0-9.]/g, '');
-      el.type = 'number';
-      el.value = raw;
-    }
-  }
+  document.addEventListener('input', trackUse, true);
+  // Counted once, and not when a link from the Break-Even Calculator opened it.
+  var targetTracked = false;
+  panel.addEventListener('toggle', function() {
+    if (targetTracked || !panel.open || incomingUnits) return;
+    targetTracked = true;
+    if (window.zaraz) { zaraz.track('wishlist_target_open'); }
+  });
 
   function syncGroup(groupEl, value) {
     var n = parseFloat(value);
     groupEl.querySelectorAll('.preset-btn').forEach(function(b) {
       b.classList.toggle('is-active', !isNaN(n) && parseFloat(b.dataset.value) === n);
     });
+  }
+
+  // Incoming values from the Break-Even Calculator (?units=N&price=N). Read before the presets sync to the fields.
+  var params = new URLSearchParams(window.location.search);
+  var incomingPrice = (params.get('price') || '').replace(/[^0-9.]/g, '');
+  if (incomingPrice) priceInput.value = incomingPrice;
+  var incomingUnits = (params.get('units') || '').replace(/[^0-9.]/g, '');
+  if (incomingUnits) {
+    unitsInput.value = String(Math.ceil(Number(incomingUnits)) || '');
+    setCopiesMode(true);
+    panel.open = true;
   }
 
   document.querySelectorAll('.calc-presets').forEach(function(group) {
@@ -1684,11 +1926,11 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     group.querySelectorAll('.preset-btn').forEach(function(btn) {
       var handler = function(e) {
         if (e && e.type === 'touchstart') e.preventDefault();
-        unformatThousands(input);
+        trackUse();
         input.value = btn.dataset.value;
         syncGroup(group, btn.dataset.value);
         calculate();
-        if (document.activeElement !== input && input.id === 'units') {
+        if (document.activeElement !== input && wholeInputs.includes(input)) {
           formatThousands(input);
         }
       };
@@ -1703,21 +1945,6 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
     syncGroup(group, input.value);
   });
 
-  unitsInput.addEventListener('blur', function() { formatThousands(unitsInput); });
-  unitsInput.addEventListener('focus', function() { unformatThousands(unitsInput); });
-
-  // Strip thousands separators on paste so "50,000" pasted into a number input
-  // doesn't get truncated to 50 by the browser.
-  unitsInput.addEventListener('paste', function(e) {
-    e.preventDefault();
-    var text = ((e.clipboardData || window.clipboardData).getData('text') || '');
-    var clean = text.replace(/[^0-9.]/g, '');
-    if (!clean) return;
-    if (unitsInput.type === 'text') { unitsInput.type = 'number'; }
-    unitsInput.value = clean;
-    unitsInput.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-
   allInputs.forEach(function(el) {
     el.addEventListener('wheel', function(e) {
       if (document.activeElement === el) {
@@ -1726,15 +1953,6 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
       }
     }, { passive: false });
   });
-
-  // Read incoming units and price from the URL (?units=N&price=N).
-  var params = new URLSearchParams(window.location.search);
-  var incoming = params.get('units');
-  priceInput.value = (params.get('price') || '').replace(/[^0-9.]/g, '');
-  if (incoming) {
-    var clean = incoming.replace(/[^0-9.]/g, '');
-    if (clean) unitsInput.value = clean;
-  }
 
   document.querySelectorAll('.calc-copy-btn[data-copy-target]').forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -1753,7 +1971,7 @@ import { wishlistTarget, QUALITY_GAP } from '/shared/calc/wishlist-target.mjs?v=
   });
 
   calculate();
-  if (incoming) formatThousands(unitsInput);
+  formatThousands(unitsInput);
 })();
 </script>
 

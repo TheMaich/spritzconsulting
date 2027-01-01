@@ -2093,8 +2093,14 @@ import { breakEven } from '/shared/calc/break-even.mjs?v=20261229';
     }, { passive: false });
   });
 
-  // Read incoming budget from URL param (?budget=N).
-  var incoming = new URLSearchParams(window.location.search).get('budget');
+  // Read incoming budget and price from the URL (?budget=N&price=N).
+  var params = new URLSearchParams(window.location.search);
+  var incomingPrice = parseFloat(params.get('price'));
+  if (incomingPrice > 0) {
+    srpInput.value = incomingPrice;
+    document.querySelectorAll('.calc-presets[data-target="srp"]').forEach(function(g) { syncGroup(g, srpInput.value); });
+  }
+  var incoming = params.get('budget');
   if (incoming) {
     var clean = incoming.replace(/[^0-9.]/g, '');
     if (clean) budgetInput.value = clean;

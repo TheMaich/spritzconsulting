@@ -410,6 +410,13 @@ Shadows appear in three places only: (a) hero-right panel and primary button get
 - **Value**: serif 600, `--fs-title`, ls -0.045em, opsz 96, tabular-nums.
 - **Breakdown rows**: Sofia XCond 13px mono, ls 0.045em, tabular-nums, separated by 1px clay-tinted rule.
 
+### Steam wishlist calculator flow (decision 1 Jan 2027)
+
+- **Order:** current wishlists first, because every developer knows that number, then the price. The budget and the months sit in a closed accordion, "How many wishlists do you need?", before the result. Accordion style: `.expert-panel`, from the sales forecast calculator.
+- **Result card, two states:** "What your wishlists could sell" without a budget, "Wishlists required at launch" with one.
+- **Two figures side by side:** the result on the left in clay, the visitor's own figure (money kept, or wishlists still to go) on the right in `--ink`, both at the same size. On phones both are `--fs-subtitle` in the floating card, which floats only once it has a number.
+- **After the card:** one next step that depends on the result, then the number breakdown. Links to other tools sit under the FAQ, and method details in the Notes.
+
 ### Nav Hover
 - **Source:** `assets/css/nav-hover.css` and `assets/js/nav-hover.js`, linked right after `page-transition.css` on every page. Decision 12 Dec 2026, after the top nav on estrela.studio. Desktop nav only; the script does nothing on touch screens or under reduced motion.
 - **Text roll:** the script wraps each label in `.nh-roll` with an `aria-hidden` copy under it. On hover and keyboard focus the label slides up out of view (`translateY(-110%)`) and the copy slides into its place, 0.8s on `--ease`.
